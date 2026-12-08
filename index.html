@@ -124,10 +124,11 @@ h1,h2,h3{line-height:1.1;margin:0}
 <div class="scrim" id="scrim"></div>
 
 <style>
-.sheet{background:#fff;color:#111;border-radius:3px;aspect-ratio:210/297;display:flex;flex-direction:column;justify-content:space-evenly;container-type:inline-size;padding:4% 2%}
+.sheet{background:#fff;color:#111;border-radius:3px;aspect-ratio:210/297;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;container-type:inline-size;padding:4% 0}
 .sheet.l{aspect-ratio:297/210}
-.ops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font:2.15cqi/1 Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
-.l .ops{font-size:1.5cqi}
+.ops{display:grid;font-family:Helvetica,Arial,sans-serif;line-height:1;font-variant-numeric:tabular-nums}
+.rad{border-top:.08em solid currentColor;padding-top:.05em;margin-left:.02em}
+.hf{flex:1 1 0;align-self:stretch;display:flex;align-items:center;justify-content:center}
 .col{display:flex;justify-content:center;gap:.3em}
 .sl>div{height:2.4em;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .fr .sl>div{height:3.4em}
@@ -137,6 +138,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .f{display:inline-flex;flex-direction:column;align-items:center;font-size:.85em;line-height:1.25}
 .f span+span{border-top:1px solid currentColor;align-self:stretch;text-align:center}
 .cut{border-top:1px dashed #999}
+.sheet{justify-content:stretch}
 .prev{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 70px;scroll-margin-top:110px}
 .prev h2{font-size:26px;margin-bottom:6px}
 .prev>p{color:var(--soft);margin:0 0 16px}
@@ -168,12 +170,12 @@ const CAT=[
   ["d3","Au millième · 10⁻³","3,472 < 3,4725 < 3,473"],["d2","Au centième · 10⁻²","3,47 < 3,472 < 3,48"],["d1","Au dixième · 10⁻¹","34,7 < 34,72 < 34,8"],
   ["e1","À l'unité · 10⁰","3 < 3,7 < 4"],["e10","À la dizaine · 10¹","340 < 347 < 350"],["e100","À la centaine · 10²","3 400 < 3 472 < 3 500"],["e1000","Au millier · 10³","45 000 < 45 678 < 46 000"]]},
  {k:"f",nom:"Fractions",d:"Simplifier jusqu'à la fraction irréductible.",items:[["f1","Fractions simples","12/18 = 2/3, résultat < 1"],["f2","Fractions avancées","dénominateurs jusqu'à 12"]]},
- {k:"q2",nom:"Équations",d:"Résoudre : 50 équations par fiche, solutions au verso. Fiches en paysage.",items:[
+ {k:"q2",nom:"Équations",d:"Toutes les formes : x des deux côtés, parenthèses, carrés, facteur commun, solutions fractionnaires ou irrationnelles, sans solution ou infinité de solutions. 50 équations par fiche au degré 1, 40 au degré 2. Fiches en paysage.",items:[
   ["l1","Degré 1 · ax + b = c","3x – 7 = 11"],["l2","Degré 1 · deux membres","5x + 4 = 2x – 8"],
   ["p1","Degré 2 · sans terme en x","2x² – 50 = 0"],["p2","Degré 2 · équations produit","(2x – 3)(x + 4) = 0"],["p3","Degré 2 · quelconques","x² – 2x – 15 = 0"]]}
 ];
 const ITEM={};CAT.forEach(c=>c.items.forEach(([code,nom,ex])=>ITEM[code]={code,nom,ex,ray:c.nom}));
-const NC=5,NL=10,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
+const NL=10,ncol=c=>c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
 const $=id=>document.getElementById(id);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -190,17 +192,17 @@ function pool(c){
  else if(c==="q10"){for(let d=1;d<=10;d++)for(let q=0;q<=10;q++)P.push([["n",""+d*q,"q"],["s","÷"],["n",""+d,"q"],["s","="],["n",""+q,"a"]])}
  else if(c[0]==="e"){
   const p=+c.slice(1),seen=new Set();
-  while(seen.size<NC*NL){let lo,x;
+  while(seen.size<ncol(c)*NL){let lo,x;
    if(p===1){const n=Math.random()<2/3?1:2,v=rnd(0,99)*10**n+rnd(1,10**n-1);if(v%10===0)continue;x=dec(v,n);lo=Math.floor(v/10**n)}
    else{const v=rnd(p+1,Math.min(p*100-1,98999));if(v%p===0)continue;x=fr(v);lo=Math.floor(v/p)*p}
    if(seen.has(x))continue;seen.add(x);enc(fr(lo),x,fr(lo+p));}
  }else if(c[0]==="d"){
   const n=+c[1],seen=new Set(),ip=n===1?99:9; /* encadrer à 10^-n : le nombre a n+1 décimales */
-  while(seen.size<NC*NL){const v=rnd(0,ip)*10**(n+1)+rnd(1,10**(n+1)-1);if(v%10===0)continue;const x=dec(v,n+1);
+  while(seen.size<ncol(c)*NL){const v=rnd(0,ip)*10**(n+1)+rnd(1,10**(n+1)-1);if(v%10===0)continue;const x=dec(v,n+1);
    if(seen.has(x))continue;seen.add(x);const L=Math.floor(v/10);enc(dec(L,n),x,dec(L+1,n));}
  }else if(c[0]==="l"||c[0]==="p"){
   const seen=new Set();
-  while(seen.size<NC*NL){const q=eqn(c);if(!q||seen.has(q[0]))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
+  while(seen.size<ncol(c)*NL){const q=eqn(c);if(!q||seen.has(q[0]))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
  }else{
   const adv=c==="f2",B=[];
   for(let b=2;b<=(adv?12:10);b++)for(let a=1;a<(adv?2*b:b);a++)if(gcd(a,b)===1)B.push([a,b]);
@@ -208,36 +210,134 @@ function pool(c){
  }
  return P;
 }
-const fiche=c=>shuf(pool(c)).slice(0,NC*NL);
+const fiche=c=>shuf(pool(c)).slice(0,ncol(c)*NL);
 
-/* ---- équations : [énoncé, solutions] ; « – » sert de signe moins (présent dans les polices du PDF) ---- */
+/* ---- équations : [énoncé, solutions] ----
+   « – » (tiret demi-cadratin) sert de signe moins : il existe dans les polices standard du PDF.
+   Chaque équation est d'abord construite sous une forme « … = 0 » connue, puis présentée
+   de façon variée (termes des deux côtés, ordre, membres échangés, parenthèses). */
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const nz=(a,b)=>{let v;do v=rnd(a,b);while(!v);return v};
-const sg=n=>(n<0?"–":"")+Math.abs(n);
-function poly(ts){let s="";for(const[k,v]of ts){if(!k)continue;const body=(Math.abs(k)===1&&v?"":Math.abs(k))+v;s+=s?(k<0?" – ":" + ")+body:(k<0?"–":"")+body}return s||"0"}
-const frac=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(Math.abs(n),d)||1;n/=g;d/=g;return d===1?sg(n):sg(n)+"/"+d};
-const sol=rs=>{const u=[...new Map(rs.map(([n,d])=>[n/d,[n,d]])).values()].sort((a,b)=>a[0]/a[1]-b[0]/b[1]);return u.map(([n,d])=>frac(n,d)).join(" ; ")};
-function eqn(c){
- if(c==="l1"){const a=nz(-9,9),x=rnd(-10,10),b=nz(-20,20);if(a===1&&Math.random()<.7)return null;return[poly([[a,"x"],[b,""]])+" = "+sg(a*x+b),sg(x)]}
- if(c==="l2"){const a=nz(-9,9),k=nz(-9,9),cc=a-k,x=rnd(-10,10),b=nz(-20,20);if(!cc)return null;const d=k*x+b;return[poly([[a,"x"],[b,""]])+" = "+poly([[cc,"x"],[d,""]]),sg(x)]}
- if(c==="p1"){const a=pick([1,1,1,2,3,4,5,-1,-2]),u=Math.random();
-  if(u<.12){const k=nz(1,40)*Math.sign(a);return[poly([[a,"x²"],[k,""]])+" = 0","aucune"]}
-  const r=Math.random()<.04?0:rnd(1,12);const ans=r?"–"+r+" ; "+r:"0";
-  return Math.random()<.6?[poly([[a,"x²"],[-a*r*r,""]])+" = 0",ans]:[poly([[a,"x²"]])+" = "+sg(a*r*r),ans]}
- if(c==="p2"){const f=()=>{const a=Math.random()<.6?1:pick([2,3,4,5]),b=Math.random()<.12?0:nz(-9,9);return[a,b]};
-  const[[a1,b1],[a2,b2]]=[f(),f()];if(!b1&&!b2)return null;
-  const fs=(a,b)=>{const t=poly([[a,"x"],[b,""]]);return b?"("+t+")":t};
-  const L=b1?fs(a1,b1)+fs(a2,b2):fs(a1,b1)+fs(a2,b2);
-  return[(!b2&&b1?fs(a2,b2)+fs(a1,b1):L)+" = 0",sol([[-b1,a1],[-b2,a2]])]}
- /* p3 */
- const u=Math.random();
- if(u<.15){const a=pick([1,1,2,3,-1]),b=nz(-8,8),k=Math.floor(b*b/(4*Math.abs(a)))+rnd(1,9);return[poly([[a,"x²"],[b,"x"],[k*Math.sign(a),""]])+" = 0","aucune"]}
- const a=pick([1,1,1,1,2,3,-1]),r=rnd(-9,9),s2=u<.3?r:rnd(-9,9),B=-a*(r+s2),C=a*r*s2;
- if(!B)return null;return[poly([[a,"x²"],[B,"x"],[C,""]])+" = 0",sol([[r,1],[s2,1]])];
+const ab=Math.abs;
+const sg=n=>(n<0?"–":"")+ab(n);
+function poly(ts){let s="";for(const[k,v]of ts){if(!k)continue;const body=(ab(k)===1&&v?"":ab(k))+v;s+=s?(k<0?" – ":" + ")+body:(k<0?"–":"")+body}return s||"0"}
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(ab(n),d)||1;return[n/g,d/g]};
+const fq=([n,d])=>d===1?sg(n):sg(n)+"/"+d;
+const ok1=([n,d])=>ab(n/d)<=30&&d<=12&&(d===1||Math.random()<.3);
+function sqf(n){let s=1,r=n;for(let k=2;k*k<=r;k++)while(r%(k*k)===0){r/=k*k;s*=k}return[s,r]}
+/* solutions exactes de a x² + b x + c = 0 */
+function solve2(a,b,c){
+ if(!a)return b?fq(Q(-c,b)):c?"aucune":"tout x";
+ const D=b*b-4*a*c;if(D<0)return"aucune";
+ const s=Math.round(Math.sqrt(D));
+ if(s*s===D){const r=[Q(-b-s,2*a),Q(-b+s,2*a)].sort((u,v)=>u[0]/u[1]-v[0]/v[1]);return D?r.map(fq).join(" ; "):fq(r[0])}
+ let[k,r]=sqf(D),p=-b,d=2*a;if(d<0){p=-p;d=-d}
+ const g=gcd(gcd(ab(p),k),d);p/=g;k/=g;d/=g;
+ const rad=(k===1?"":k)+"√"+r;
+ if(!p)return"±"+rad+(d===1?"":"/"+d);
+ return d===1?sg(p)+" ± "+rad:"("+sg(p)+" ± "+rad+")/"+d;
 }
+const deg=t=>t[1]==="x²"?2:t[1]==="x"?1:0;
+const ord=a=>Math.random()<.25?shuf(a):a.slice().sort((p,q)=>deg(q)-deg(p));
+/* présente « somme des termes = 0 » : chaque terme reste à gauche, passe à droite, ou est coupé en deux */
+function present(ts,o={}){
+ const pB=o.both??.18,pR=o.right??.3,L=[],R=[];
+ for(const[k,v]of ts){if(!k)continue;const u=Math.random(),force=o.force===v;
+  if(force||u<pB){let k1=nz(-9,9);while(force&&k1===k)k1=nz(-9,9);if(k1===k){L.push([k,v]);continue}
+   if(!force&&v&&Math.random()<.25){L.push([k1,v],[k-k1,v])}else{L.push([k1,v]);R.push([k1-k,v])}}
+  else if(u<pB+pR)R.push([-k,v]);else L.push([k,v])}
+ if(!L.length){const[k,v]=R.shift();L.push([-k,v])}
+ const l=poly(ord(L)),r=R.length?poly(ord(R)):"0";
+ return Math.random()<.22&&r!=="0"?r+" = "+l:l+" = "+r;
+}
+const kpre=k=>k===-1?"–":k===1?"":sg(k);
+const inner=(a,m)=>"("+poly(Math.random()<.2?[[m,""],[a,"x"]]:[[a,"x"],[m,""]])+")";
+/* k(ax + m) précédé ou suivi d'une constante e */
+function par(k,a,m,e=0){
+ const P=kpre(k)+inner(a,m);if(!e)return P;
+ return Math.random()<.5?P+(e<0?" – ":" + ")+ab(e):sg(e)+(k<0?" – ":" + ")+kpre(ab(k))+inner(a,m);
+}
+const swap=(l,r)=>Math.random()<.5?l+" = "+r:r+" = "+l;
+
+function eqL1(){
+ const u=Math.random();
+ if(u<.15){const q=pick([2,3,4,5,6]),x=nz(-10,10)*q,b=Math.random()<.4?0:nz(-12,12),c=x/q+b;
+  const t=b?poly(Math.random()<.7?[[1,"x/"+q],[b,""]]:[[b,""],[1,"x/"+q]]):"x/"+q;
+  return[swap(t,sg(c)),sg(x)]}
+ const a=nz(-9,9),b=u<.27?0:nz(-20,20),c=u>=.27&&u<.37?0:nz(-30,30),x=Q(c-b,a);
+ if(!ok1(x)||(a===1&&!b))return null;
+ const t=poly(Math.random()<.3?[[b,""],[a,"x"]]:[[a,"x"],[b,""]]);
+ return[Math.random()<.3?sg(c)+" = "+t:t+" = "+sg(c),fq(x)];
+}
+function eqL2(){
+ const u=Math.random();
+ if(u<.12){const k=pick([2,3,4,5,-2,-3]),a=pick([1,1,2]),m=nz(-9,9),d=Math.random()<.5?0:nz(-6,6);
+  const lin=poly(Math.random()<.3?[[k*m+d,""],[k*a,"x"]]:[[k*a,"x"],[k*m+d,""]]);
+  return[swap(par(k,a,m),lin),d?"aucune":"tout x"]}
+ if(u<.55){
+  const k=pick([2,3,4,5,-2,-3,-1]),a=pick([1,1,1,2,3]),m=nz(-9,9),e=Math.random()<.4?nz(-12,12):0;
+  let A=k*a,B=k*m+e,C,D,R;const v=Math.random();
+  if(v<.4){C=nz(-9,9);D=rnd(-20,20);R=poly(Math.random()<.3?[[D,""],[C,"x"]]:[[C,"x"],[D,""]])}
+  else if(v<.7){const j=pick([2,3,4,5,-2,-3,-1]),c=pick([1,1,2]),n=nz(-9,9);C=j*c;D=j*n;R=par(j,c,n)}
+  else if(v<.85){C=nz(-9,9);D=0;R=poly([[C,"x"]])}
+  else{C=0;D=rnd(-30,30);R=sg(D)}
+  if(A===C)return null;const x=Q(D-B,A-C);if(!ok1(x))return null;
+  return[swap(par(k,a,m,e),R),fq(x)];
+ }
+ const A=nz(-9,9),B=rnd(-20,20),x=Q(-B,A);if(!ok1(x))return null;
+ return[present([[A,"x"],[B,""]],{force:"x",right:.45}),fq(x)];
+}
+function eqP1(){
+ const u=Math.random();
+ if(u<.6){let a=pick([1,1,1,2,3,4,5,-1,-2]),c;const v=Math.random();
+  if(v<.45){const r=rnd(1,12);c=-a*r*r}
+  else if(v<.6){const k=pick([2,3,5,6,7,8,10,11,12,13,15,17,18,20,24,27]);c=-a*k}
+  else if(v<.78){const q=pick([2,3,4,5]),p=pick([1,2,3,4,5,7].filter(p=>gcd(p,q)===1));a=q*q*Math.sign(a);c=-Math.sign(a)*p*p}
+  else if(v<.93){c=nz(1,40)*Math.sign(a)}
+  else c=0;
+  return[present([[a,"x²"],[c,""]],{both:.25,right:.4}),solve2(a,0,c)]}
+ const a=pick([1,1,1,2,3]),m=nz(-9,9),v=Math.random(),k=v<.6?pick([0,1,4,9,16,25,36,49,64,81,100]):v<.85?pick([2,3,5,7,8,10,12,18,20]):-nz(1,25);
+ if(k===0&&Math.random()<.6)return null;
+ const P=inner(a,m)+"²",w=Math.random();
+ const txt=w<.6?swap(P,sg(k)):w<.85?P+(k<0?" + ":" – ")+ab(k)+" = 0":P+" = "+sg(k);
+ return[txt,solve2(a*a,2*a*m,m*m-k)];
+}
+const mul=([a,b],[c,d])=>[a*c,a*d+b*c,b*d];
+function fac(a,b){ /* un facteur ax + b écrit de façon variée */
+ if(!b)return kpre(a)+"x";
+ return"("+poly(Math.random()<.2?[[b,""],[a,"x"]]:[[a,"x"],[b,""]])+")";
+}
+function eqP2(){
+ const u=Math.random(),L=()=>[Math.random()<.6?1:pick([2,3,4,5,-1,-2]),nz(-9,9)];
+ if(u<.45){let f1=L(),f2=L();if(Math.random()<.15)f1=[pick([1,1,2,3,-1]),0];
+  const same=Math.random()<.1;if(same)f2=f1.slice();
+  if(!f2[1]&&f1[1])[f1,f2]=[f2,f1];
+  if(!f2[1])return null;
+  const k=!f1[1]?1:Math.random()<.12?pick([2,3,-1,-2]):1;
+  const body=same?fac(...f1)+"²":kpre(k)+fac(...f1)+fac(...f2);
+  return[Math.random()<.85?body+" = 0":"0 = "+body,solve2(...mul(f1,f2).map(t=>t*k))]}
+ if(u<.7){const a=pick([1,1,2,3,4,5,-1,-2,-3]),b=nz(-12,12);return[present([[a,"x²"],[b,"x"]],{both:.1,right:.5}),solve2(a,b,0)]}
+ if(u<.85){const a=pick([1,2,3]),b=nz(-9,9),c=pick([1,1,2,3]),d=nz(-9,9);if(a===c)return null;
+  const s=[a*a-c*c,2*(a*b-c*d),b*b-d*d];if(!s[0])return null;
+  return[inner(a,b)+"² = "+inner(c,d)+"²",solve2(...s)]}
+ const m=nz(-9,9),a=pick([1,2,3]),b=nz(-9,9),k=Math.random()<.5?1:nz(-5,5);
+ const xm="x"+(m<0?" – ":" + ")+ab(m),X="("+xm+")",lhs=X+inner(a,b),rhs=k===1?xm:kpre(k)+X;
+ return[swap(lhs,rhs),solve2(...mul([1,m],[a,b-k]))];
+}
+function eqP3(){
+ const u=Math.random();let a,b,c;
+ if(u<.45){const p=pick([1,1,1,2,3]),r=pick([1,1,1,2]),q=rnd(-9,9),s=rnd(-9,9),k=pick([1,1,1,-1,2]);[a,b,c]=mul([p,-q],[r,-s]).map(t=>t*k);if(p*s===r*q)return null}
+ else if(u<.57){const p=pick([1,1,2,3]),q=nz(-9,9),k=pick([1,1,-1,2]);[a,b,c]=mul([p,-q],[p,-q]).map(t=>t*k)}
+ else if(u<.7){a=pick([1,1,2,3,-1]);b=nz(-8,8);c=(Math.floor(b*b/(4*ab(a)))+rnd(1,9))*Math.sign(a)}
+ else{a=pick([1,1,1,2,3,-1]);b=nz(-9,9);c=nz(-12,12);const D=b*b-4*a*c,s=Math.round(Math.sqrt(Math.max(D,0)));if(D<=0||s*s===D)return null}
+ if(!b||ab(b)>30||ab(c)>60)return null;
+ return[present([[a,"x²"],[b,"x"],[c,""]]),solve2(a,b,c)];
+}
+const EQ={l1:eqL1,l2:eqL2,p1:eqP1,p2:eqP2,p3:eqP3},CAP={l:10.5,p:12.5};
+function eqn(c){const q=EQ[c]();return q&&em(q[0])<=CAP[c[0]]?q:null}
 
 /* mesures communes à l'aperçu et au PDF (em Helvetica, mm) */
-const CW={" ":.278,",":.278,"x":.5,"²":.333,"(":.333,")":.333,"/":.278,";":.278,"–":.556,"a":.556,"u":.556,"c":.5,"n":.556,"e":.556};
+const CW={" ":.278,",":.278,"x":.5,"²":.333,"(":.333,")":.333,"/":.278,";":.278,"–":.556,"a":.556,"u":.556,"c":.5,"n":.556,"e":.556,"√":.52,"t":.278,"o":.556};
 const W1=ch=>/\d/.test(ch)?.556:CW[ch]??.584;
 const em=t=>[...t].reduce((s,ch)=>s+W1(ch),0);
 const isA=t=>t[t.length-1]==="a";
@@ -255,22 +355,23 @@ function plan(ops,cw,rh){
 }
 
 /* ---- rendu HTML d'une feuille ---- */
-function sheetHTML(gs,code,corr){
- const L=land(code);
- return `<div class="sheet${L?" l":""}${corr?" back":" front"}">`+gs.map((ops,k)=>{
-  const P=plan(ops,L?54.6:37.2,22),frac=ops[0].some(t=>t[0]==="f");
-  const cols=range(0,NC-1).map(j=>{const col=ops.slice(j*NL,j*NL+NL);
+const rich=t=>t.replace(/√(\d+)/g,'√<span class="rad">$1</span>');
+function sheetHTML(items,corr,n=items.length){
+ const L=land(items[0].code),PW=L?297:210,PH=L?210:297,W=PW-24,rh=Math.min((PH-24-(n===2?10:0))/n/NL,22);
+ return `<div class="sheet${L?" l":""}${corr?" back":" front"}">`+range(0,n-1).map(k=>{const it=items[k];if(!it)return`<div class="hf"></div>`;const{code,ops}=it;
+  const nc=ncol(code),P=plan(ops,W/nc,rh),frac=ops[0].some(t=>t[0]==="f");
+  const cols=range(0,nc-1).map(j=>{const col=ops.slice(j*NL,j*NL+NL);
    return `<div class="col">${P.slots.map(([,l],i)=>{const t=col[0][i],a=isA(t);
     return `<div class="sl k-${t[0]}${a?" a":""}" style="width:${(l/P.u).toFixed(2)}em">${col.map(o=>{const v=o[i];
-     return `<div>${a&&!corr?"":v[0]==="f"?`<span class="f"><span>${v[1]}</span><span>${v[2]}</span></span>`:v[1]}</div>`}).join("")}</div>`}).join("")}</div>`}).join("");
-  return `${k?'<div class="cut"></div>':""}<div class="ops${corr?" corr":""}${frac?" fr":""}">${cols}</div>`}).join("")+`</div>`;
+     return `<div>${a&&!corr?"":v[0]==="f"?`<span class="f"><span>${v[1]}</span><span>${v[2]}</span></span>`:rich(v[1])}</div>`}).join("")}</div>`}).join("")}</div>`}).join("");
+  return `<div class="hf${k&&items.length>1?" cut":""}"><div class="ops${corr?" corr":""}${frac?" fr":""}" style="grid-template-columns:repeat(${nc},minmax(0,1fr));width:${(W/PW*100).toFixed(2)}cqi;font-size:${(P.fs*PT/PW*100).toFixed(3)}cqi">${cols}</div></div>`}).join("")+`</div>`;
 }
 
 /* ---- catalogue ---- */
 $("nav").innerHTML=CAT.map(c=>`<a href="#r-${c.k}">${c.nom}</a>`).join("")+`<a href="#apercu">Aperçu du PDF</a>`;
 $("catalog").innerHTML=CAT.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
- return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML(s,code,true)}${sheetHTML(s,code,false)}</div>
- <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags"><span class="tag">50 ${"lp".includes(code[0])?"équations":"opérations"}</span><span class="tag">corrigé au dos</span>${land(code)?'<span class="tag">paysage</span>':""}</div>
+ return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
+ <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags"><span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"opérations"}</span><span class="tag">corrigé au dos</span>${land(code)?'<span class="tag">paysage</span>':""}</div>
  <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><input value="1" inputmode="numeric" aria-label="Nombre de fiches ${nom}"><button data-q="1" aria-label="Plus">+</button></div>
  <button class="add" data-code="${code}">Ajouter</button></div></article>`}).join("")}</div></section>`).join("");
 
@@ -304,7 +405,7 @@ function renderCart(){
 function renderPreview(){
  const out=[];let page=1;
  for(const g of groups()){const c=g[0].code,L=land(c),gs=g.map(x=>x.ops),noms=[...new Set(g.map(x=>ITEM[x.code].nom))].join(" + ");
-  out.push(`<div class="pair${L?" l":""}"><div><p class="side">Page ${page} · ${noms}</p>${sheetHTML(gs,c,false)}</div><div><p class="side">Page ${page+1} · corrigé</p>${sheetHTML(gs,c,true)}</div></div>`);page+=2}
+  out.push(`<div class="pair${L?" l":""}"><div><p class="side">Page ${page} · ${noms}</p>${sheetHTML(g,false,pp)}</div><div><p class="side">Page ${page+1} · corrigé</p>${sheetHTML(g,true,pp)}</div></div>`);page+=2}
  $("pages").innerHTML=out.join("");
  $("prevsum").textContent=cart.length?`${plural(page-1,"page")}, dans l'ordre du panier. Ce que vous voyez est exactement ce qui sera imprimé.`:"Votre panier est vide : ajoutez une fiche pour voir les pages.";
 }
@@ -341,12 +442,20 @@ $("scrim").addEventListener("click",()=>openC(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openC(false)});
 
 /* ---- PDF : versos en paysage tournés de 180° pour que tout s'imprime en bord long ---- */
-function pdfSheet(doc,ops,x0,top,W,H,corr,R){
- const cw=W/NC,rh=Math.min(H/NL,22),y0=top+(H-rh*NL)/2,{fs,u,slots}=plan(ops,cw,rh);
+function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
+ const NC=ncol(code),cw=W/NC,rh=Math.min(H/NL,22),y0=top+(H-rh*NL)/2,{fs,u,slots}=plan(ops,cw,rh);
  const T=(t,x,y,al)=>{if(!R.rot){doc.text(t,x,y,al?{align:al}:{});return}
   const w=doc.getTextWidth(t),xl=al==="center"?x-w/2:al==="right"?x-w:x;doc.text(t,R.PW-xl,R.PH-y,{angle:180})};
  const Ln=(a,b,c,d)=>R.rot?doc.line(R.PW-a,R.PH-b,R.PW-c,R.PH-d):doc.line(a,b,c,d);
  const Rc=(x,y,w,h)=>R.rot?doc.rect(R.PW-x-w,R.PH-y-h,w,h,"S"):doc.rect(x,y,w,h,"S");
+ /* texte avec racines carrées : le signe √ est dessiné au trait (absent des polices standard du PDF) */
+ const TR=(t,x,y,al)=>{if(!t.includes("√")){T(t,x,y,al);return}
+  const e=doc.getFontSize()*PT,parts=t.split(/(√\d+)/).filter(Boolean),wd=p=>p[0]==="√"?.52*e+doc.getTextWidth(p.slice(1))+.04*e:doc.getTextWidth(p);
+  const tot=parts.reduce((s,p)=>s+wd(p),0);let cx=al==="center"?x-tot/2:al==="right"?x-tot:x;
+  for(const p of parts){if(p[0]!=="√"){T(p,cx,y);cx+=wd(p);continue}
+   const n=p.slice(1),w=doc.getTextWidth(n);doc.setLineWidth(e*.06);
+   Ln(cx+.04*e,y-.36*e,cx+.14*e,y-.42*e);Ln(cx+.14*e,y-.42*e,cx+.27*e,y+.04*e);Ln(cx+.27*e,y+.04*e,cx+.46*e,y-.8*e);Ln(cx+.46*e,y-.8*e,cx+.52*e+w+.04*e,y-.8*e);
+   T(n,cx+.52*e,y);cx+=wd(p)}};
  for(let j=0;j<NC;j++){
   const cx=x0+j*cw;
   for(let i=0;i<NL;i++){
@@ -356,7 +465,7 @@ function pdfSheet(doc,ops,x0,top,W,H,corr,R){
     const [sx,sw]=slots[k],g=corr&&!a?140:0;
     doc.setTextColor(g);doc.setDrawColor(g);doc.setFont("helvetica",a?"bold":"normal");
     if(t[0]==="s"){doc.setFontSize(fs);T(t[1],cx+sx+sw/2,ym+u*.35,"center")}
-    else if(t[0]==="n"){doc.setFontSize(fs);a?T(t[1],cx+sx+sw/2,ym+u*.35,"center"):T(t[1],cx+sx+sw,ym+u*.35,"right")}
+    else if(t[0]==="n"){doc.setFontSize(fs);a?TR(t[1],cx+sx+sw/2,ym+u*.35,"center"):TR(t[1],cx+sx+sw,ym+u*.35,"right")}
     else{const ff=fs*.85,uf=ff*PT,mid=cx+sx+sw/2,bar=a?sw-2*PAD*u:sw;
      doc.setFontSize(ff);T(t[1],mid,ym-uf*.28,"center");T(t[2],mid,ym+uf,"center");
      doc.setLineWidth(a?.39:.28);Ln(mid-bar/2,ym,mid+bar/2,ym)}
@@ -371,11 +480,11 @@ function buildPDF(){
  for(const g of groups()){
   const L=land(g[0].code),PW=L?297:210,PH=L?210:297,M=12,W=PW-2*M,HT=PH-2*M,o=L?"landscape":"portrait";
   {
-   const lot=g.map(x=>x.ops);
+   const lot=g;
    for(const corr of [false,true]){
     if(!doc){doc=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:o});doc.setProperties({title:"Fiches de calcul"})}else doc.addPage("a4",o);
     const R={rot:L&&corr,PW,PH},h=pp===1?HT:(HT-10)/2;
-    lot.forEach((g,k)=>pdfSheet(doc,g,M,M+k*(h+10),W,h,corr,R));
+    lot.forEach((f,k)=>pdfSheet(doc,f.code,f.ops,M,M+k*(h+10),W,h,corr,R));
     if(pp===2&&lot.length===2){doc.setLineDashPattern([2,3],0);doc.setLineWidth(.15);doc.line(M,PH/2,PW-M,PH/2);doc.setLineDashPattern([],0)}
    }
   }
