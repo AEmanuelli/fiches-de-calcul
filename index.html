@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiches de calcul</title>
+<meta name="claude:search" content="Boutique de fiches de calcul à imprimer, présentée comme un site d'achat en ligne : on ajoute au panier des fiches de 50 opérations (tables de multiplication de 0 jusqu'à 12, quotients, encadrements du millier au millième, fractions à simplifier), puis on télécharge un seul PDF recto-verso avec le corrigé au dos de chaque fiche. Catalogue avec miniatures, panier, aperçu des pages. Pour l'école primaire et le collège.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: boutique en ligne claire et chaleureuse, mais un outil d'enseignant : pas de gadgets.
+   IDEA: le rayon papeterie — chaque fiche est un article posé en pile (recto, corrigé derrière), le panier devient le PDF.
+   PICTURE: miniatures réelles des fiches, en petite pile recto/verso, sur chaque carte produit.
+   COLOUR and TYPE: bleu encre d'écolier, papier blanc, jaune surligneur pour l'action ; Andika partout.
+   LAYOUT: en-tête avec panier, rayons en grille de cartes, panier collant à droite (tiroir sur mobile), aperçu du PDF en bas. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0f1631);--card:light-dark(#fff,#18224a);--ink:light-dark(#141a33,#e8ecfa);--soft:light-dark(#5b6382,#a9b1cf);--line:light-dark(#d6dbea,#2b3768);--deep:#1b2a6b;--hi:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+.bar .in{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto;white-space:nowrap;flex:none}
+@media(max-width:420px){.logo{font-size:17px}.cartbtn>span:not(.badge){display:none}}
+.logo svg{flex:none}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff3;background:#fff1;color:#fff;cursor:pointer}
+.badge{background:var(--hi);color:var(--deep);border-radius:999px;min-width:24px;padding:0 6px;font-weight:700;text-align:center}
+.nav{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto}
+.nav a{flex:none;color:#d5dcf7;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px}
+.nav a:hover{background:#fff2;color:#fff}
+.hero{background:var(--deep);color:#fff;padding:18px max(4vw,16px) 34px}
+.hero .in{max-width:1320px;margin:0 auto}
+.hero h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance;margin-bottom:8px}
+.hero p{margin:0;max-width:64ch;color:#d5dcf7}
+</style>
+<header class="bar">
+ <div class="in">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="3" width="18" height="24" rx="2" fill="#8fa8ff"/><rect x="4" y="5" width="18" height="24" rx="2" fill="#fff"/><path d="M8 11h4M8 16h4M8 21h4M15 11h3M15 16h3M15 21h3" stroke="#1b2a6b" stroke-width="2" stroke-linecap="round"/></svg>Fiches de calcul</div>
+  <button class="cartbtn" id="openCart" aria-controls="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span>Panier</span><span class="badge" id="badge">0</span></button>
+ </div>
+ <nav class="nav" aria-label="Rayons" id="nav"></nav>
+</header>
+<section class="hero"><div class="in">
+ <h1>Composez votre PDF de fiches, corrigé au dos</h1>
+ <p>Ajoutez au panier autant de fiches que vous voulez, de plusieurs rayons. Chaque fiche compte 50 opérations en 5 colonnes de 10, tirées au hasard. Le PDF alterne exercice et corrigé : imprimez-le en recto-verso, bord long.</p>
+</div></section>
+
+<style>
+.shop{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+.rayon{margin-bottom:36px;scroll-margin-top:120px}
+.rayon h2{font-size:26px;margin-bottom:4px}
+.rayon>p{margin:0 0 14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.thumb{position:relative;height:190px;background:light-dark(#e4e9f6,#101a40);border-radius:10px;overflow:hidden}
+.thumb .sheet{position:absolute;width:min(62%,122px);left:0;right:0;margin:auto;top:12px;padding:4% 2%;box-shadow:0 6px 14px -6px #0005}
+.thumb.l .sheet{width:min(84%,226px);top:22px}
+.thumb .sheet.back{transform:rotate(5deg) translate(9%,4%)}
+.thumb .sheet.front{transform:rotate(-2deg)}
+.prod h3{font-size:18px}
+.ex{font-size:14px;color:var(--soft);font-family:Helvetica,Arial,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;background:light-dark(#e8ecfa,#23306a);color:light-dark(#1f3a93,#c7d2ff)}
+.buy{display:flex;gap:8px;margin-top:auto}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;flex:none}
+.qty button{width:34px;height:44px;border:0;background:none;cursor:pointer;font-size:18px}
+.qty input{width:34px;height:44px;border:0;background:none;text-align:center;font-size:16px;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.add{flex:1;min-height:44px;border:0;border-radius:10px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer}
+.add:active{transform:translateY(1px)}
+</style>
+<div class="shop">
+<main id="catalog" aria-label="Catalogue"></main>
+
+<style>
+.cart{position:sticky;top:120px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 140px);display:flex;flex-direction:column;gap:12px}
+.cart h2{font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.x{display:none;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+.lines{list-style:none;margin:0;padding:0;overflow:auto;flex:1 1 auto;min-height:60px;display:flex;flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line b{display:block}
+.line small{color:var(--soft)}
+.lacts{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lk{border:0;background:none;color:light-dark(#1f3a93,#a9bbff);text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px;font-size:14px}
+.ord{display:flex;gap:2px}
+.ord button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.ord button:disabled{opacity:.35}
+.empty{color:var(--soft);text-align:center;padding:26px 8px;border:2px dashed var(--line);border-radius:12px}
+.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
+.opt button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tot{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 10px;font-size:15px;border-top:2px solid var(--ink);padding-top:10px}
+.tot .big{font-size:20px;font-weight:700}
+.order{min-height:54px;border:0;border-radius:12px;background:var(--hi);color:var(--deep);font-weight:700;font-size:18px;cursor:pointer}
+.order:disabled{opacity:.5;cursor:not-allowed}
+#msg{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+.scrim{display:none}
+@media(max-width:960px){
+ .shop{grid-template-columns:minmax(0,1fr)}
+ .cart{position:fixed;inset:auto 0 0 0;top:auto;max-height:86vh;border-radius:18px 18px 0 0;z-index:40;transform:translateY(105%);transition:transform .25s}
+ .cart.open{transform:none}
+ .x{display:block}
+ .scrim{position:fixed;inset:0;background:#0007;z-index:39}
+ .scrim.open{display:block}
+}
+</style>
+<aside class="cart" id="cart" aria-label="Panier">
+ <h2>Votre panier <button class="x" id="closeCart" aria-label="Fermer le panier">×</button></h2>
+ <ul class="lines" id="lines"></ul>
+ <div class="opt"><span>Fiches par feuille :</span><button data-pp="2" aria-pressed="true">2, économe</button><button data-pp="1" aria-pressed="false">1, grand format</button></div>
+ <div class="tot" id="tot"></div>
+ <button class="order" id="dl">Télécharger le PDF</button>
+ <p id="msg" aria-live="polite"></p>
+</aside>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<style>
+.sheet{background:#fff;color:#111;border-radius:3px;aspect-ratio:210/297;display:flex;flex-direction:column;justify-content:space-evenly;container-type:inline-size;padding:4% 2%}
+.sheet.l{aspect-ratio:297/210}
+.ops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font:2.15cqi/1 Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.l .ops{font-size:1.5cqi}
+.col{display:flex;justify-content:center;gap:.3em}
+.sl>div{height:2.4em;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.fr .sl>div{height:3.4em}
+.sl.k-n>div{justify-content:flex-end}
+.sl.a{font-weight:700;border:1.5px solid transparent}
+.corr .sl:not(.a){color:#8c8c8c}.corr .sl.a{border-color:#111}
+.f{display:inline-flex;flex-direction:column;align-items:center;font-size:.85em;line-height:1.25}
+.f span+span{border-top:1px solid currentColor;align-self:stretch;text-align:center}
+.cut{border-top:1px dashed #999}
+.prev{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 70px;scroll-margin-top:110px}
+.prev h2{font-size:26px;margin-bottom:6px}
+.prev>p{color:var(--soft);margin:0 0 16px}
+.pages{display:grid;gap:26px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:900px}
+.pair.l{max-width:1320px}
+.side{font-size:14px;color:var(--soft);margin:0 0 6px}
+.pages .sheet{box-shadow:0 1px 0 #0001,0 10px 24px -12px #1b2a6b55}
+@media(max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;box-shadow:0 10px 30px -10px #000a;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:960px){.toast{bottom:auto;top:76px;transform:translate(-50%,-180%)}.toast.on{transform:translate(-50%,0)}}
+.mbar{display:none}
+@media(max-width:960px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);color:#fff;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}
+ .mbar button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer}
+ .prev{padding-bottom:110px}}
+</style>
+<section class="prev" id="apercu" aria-label="Aperçu du PDF"><h2>Aperçu de votre PDF</h2><div class="opt" style="margin-bottom:10px"><span>Fiches par feuille :</span><button data-pp="2" aria-pressed="true">2, économe</button><button data-pp="1" aria-pressed="false">1, grand format</button></div><p id="prevsum">Votre panier est vide : ajoutez une fiche pour voir les pages.</p><div class="pages" id="pages"></div></section>
+<div class="mbar" id="mbar"><span id="mtxt">Panier vide</span><button id="mopen">Voir le panier</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const CAT=[
+ {k:"x",nom:"Multiplications",d:"Les tables de 0 à 10, puis 11 et 12.",items:[["x7","Tables jusqu'à 7","7 × 8 = …"],["x11","Tables jusqu'à 11","11 × 6 = …"],["x12","Tables jusqu'à 12","12 × 9 = …"]]},
+ {k:"q",nom:"Divisions",d:"Retrouver le quotient d'une table.",items:[["q10","Quotients jusqu'à 10","56 ÷ 7 = …"]]},
+ {k:"e",nom:"Encadrements",d:"Encadrer un nombre entre deux valeurs, du millier (10³) au millième (10⁻³). Fiches en paysage.",items:[
+  ["d3","Au millième · 10⁻³","3,472 < 3,4725 < 3,473"],["d2","Au centième · 10⁻²","3,47 < 3,472 < 3,48"],["d1","Au dixième · 10⁻¹","34,7 < 34,72 < 34,8"],
+  ["e1","À l'unité · 10⁰","3 < 3,7 < 4"],["e10","À la dizaine · 10¹","340 < 347 < 350"],["e100","À la centaine · 10²","3 400 < 3 472 < 3 500"],["e1000","Au millier · 10³","45 000 < 45 678 < 46 000"]]},
+ {k:"f",nom:"Fractions",d:"Simplifier jusqu'à la fraction irréductible.",items:[["f1","Fractions simples","12/18 = 2/3, résultat < 1"],["f2","Fractions avancées","dénominateurs jusqu'à 12"]]}
+];
+const ITEM={};CAT.forEach(c=>c.items.forEach(([code,nom,ex])=>ITEM[code]={code,nom,ex,ray:c.nom}));
+const NC=5,NL=10,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
+const $=id=>document.getElementById(id);
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const land=c=>c[0]==="e"||c[0]==="d";
+const dec=(v,n)=>n?Math.floor(v/10**n)+","+String(v%10**n).padStart(n,"0"):String(v); /* v entier, n décimales */
+
+/* une opération = jetons : ["n",texte,rôle] ["s",symbole] ["f",num,den,rôle] ; rôle "q" question, "a" réponse */
+function pool(c){
+ const P=[],enc=(lo,x,hi)=>P.push([["n",lo,"a"],["s","<"],["n",x,"q"],["s","<"],["n",hi,"a"]]);
+ if(c[0]==="x"){for(let a=0;a<=+c.slice(1);a++)for(let b=0;b<=10;b++)P.push([["n",""+a,"q"],["s","×"],["n",""+b,"q"],["s","="],["n",""+a*b,"a"]])}
+ else if(c==="q10"){for(let d=1;d<=10;d++)for(let q=0;q<=10;q++)P.push([["n",""+d*q,"q"],["s","÷"],["n",""+d,"q"],["s","="],["n",""+q,"a"]])}
+ else if(c[0]==="e"){
+  const p=+c.slice(1),seen=new Set();
+  while(seen.size<NC*NL){let lo,x;
+   if(p===1){const n=Math.random()<2/3?1:2,v=rnd(0,99)*10**n+rnd(1,10**n-1);if(v%10===0)continue;x=dec(v,n);lo=Math.floor(v/10**n)}
+   else{const v=rnd(p+1,Math.min(p*100-1,98999));if(v%p===0)continue;x=fr(v);lo=Math.floor(v/p)*p}
+   if(seen.has(x))continue;seen.add(x);enc(fr(lo),x,fr(lo+p));}
+ }else if(c[0]==="d"){
+  const n=+c[1],seen=new Set(),ip=n===1?99:9; /* encadrer à 10^-n : le nombre a n+1 décimales */
+  while(seen.size<NC*NL){const v=rnd(0,ip)*10**(n+1)+rnd(1,10**(n+1)-1);if(v%10===0)continue;const x=dec(v,n+1);
+   if(seen.has(x))continue;seen.add(x);const L=Math.floor(v/10);enc(dec(L,n),x,dec(L+1,n));}
+ }else{
+  const adv=c==="f2",B=[];
+  for(let b=2;b<=(adv?12:10);b++)for(let a=1;a<(adv?2*b:b);a++)if(gcd(a,b)===1)B.push([a,b]);
+  for(const[a,b]of B)for(let k=2;k<=(adv?12:6);k++)if(a*k<=144&&b*k<=144)P.push([["f",""+a*k,""+b*k,"q"],["s","="],["f",""+a,""+b,"a"]]);
+ }
+ return P;
+}
+const fiche=c=>shuf(pool(c)).slice(0,NC*NL);
+
+/* mesures communes à l'aperçu et au PDF (em Helvetica, mm) */
+const W1=ch=>/\d/.test(ch)?.556:ch===" "||ch===","?.278:.584;
+const em=t=>[...t].reduce((s,ch)=>s+W1(ch),0);
+const isA=t=>t[t.length-1]==="a";
+const slotsEm=ops=>ops[0].map((t,i)=>t[0]==="s"?.584:t[0]==="n"?Math.max(...ops.map(o=>em(o[i][1]))):Math.max(...ops.map(o=>Math.max(em(o[i][1]),em(o[i][2]))))*.85);
+function writeMM(ops,i){
+ const n=ops[0][i][0]==="f"?Math.max(...ops.map(o=>Math.max(o[i][1].length,o[i][2].length))):Math.max(...ops.map(o=>(o[i][1].match(/\d/g)||[]).length+.5*(o[i][1].split(",").length-1)));
+ return 2.8*n+2.5;
+}
+function plan(ops,cw,rh){
+ const w=slotsEm(ops),rep=ops[0].map(isA),mini=rep.map((r,i)=>r?writeMM(ops,i):0),frac=ops[0].some(t=>t[0]==="f");
+ let fs=Math.min(13,rh/((frac?3.1:1.25)*PT)),larg,total,u;
+ for(;;){u=fs*PT;larg=w.map((wi,i)=>rep[i]?Math.max((wi+2*PAD)*u,mini[i]):wi*u);total=larg.reduce((a,b)=>a+b,0)+GAP*u*(w.length-1);if(total<=cw-2||fs<=6)break;fs-=.25}
+ let x=(cw-total)/2;const slots=larg.map(l=>{const s=[x,l];x+=l+GAP*u;return s});
+ return{fs,u,slots};
+}
+
+/* ---- rendu HTML d'une feuille ---- */
+function sheetHTML(gs,code,corr){
+ const L=land(code);
+ return `<div class="sheet${L?" l":""}${corr?" back":" front"}">`+gs.map((ops,k)=>{
+  const P=plan(ops,L?54.6:37.2,22),frac=ops[0].some(t=>t[0]==="f");
+  const cols=range(0,NC-1).map(j=>{const col=ops.slice(j*NL,j*NL+NL);
+   return `<div class="col">${P.slots.map(([,l],i)=>{const t=col[0][i],a=isA(t);
+    return `<div class="sl k-${t[0]}${a?" a":""}" style="width:${(l/P.u).toFixed(2)}em">${col.map(o=>{const v=o[i];
+     return `<div>${a&&!corr?"":v[0]==="f"?`<span class="f"><span>${v[1]}</span><span>${v[2]}</span></span>`:v[1]}</div>`}).join("")}</div>`}).join("")}</div>`}).join("");
+  return `${k?'<div class="cut"></div>':""}<div class="ops${corr?" corr":""}${frac?" fr":""}">${cols}</div>`}).join("")+`</div>`;
+}
+
+/* ---- catalogue ---- */
+$("nav").innerHTML=CAT.map(c=>`<a href="#r-${c.k}">${c.nom}</a>`).join("")+`<a href="#apercu">Aperçu du PDF</a>`;
+$("catalog").innerHTML=CAT.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
+ return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML(s,code,true)}${sheetHTML(s,code,false)}</div>
+ <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags"><span class="tag">50 opérations</span><span class="tag">corrigé au dos</span>${land(code)?'<span class="tag">paysage</span>':""}</div>
+ <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><input value="1" inputmode="numeric" aria-label="Nombre de fiches ${nom}"><button data-q="1" aria-label="Plus">+</button></div>
+ <button class="add" data-code="${code}">Ajouter</button></div></article>`}).join("")}</div></section>`).join("");
+
+/* ---- panier ---- */
+let cart=[],pp=2,uid=0,dl=null;
+try{const o2=localStorage.getItem("fiches-panier-2"),o=JSON.parse(o2||localStorage.getItem("fiches-panier")||"{}");if(o2)pp=o.pp===1?1:2;(o.lines||[]).forEach(l=>{if(ITEM[l.code]&&l.n>0)cart.push({id:++uid,code:l.code,f:range(1,Math.min(l.n,MAXF)).map(()=>fiche(l.code))})})}catch(e){}
+const save=()=>{try{localStorage.setItem("fiches-panier-2",JSON.stringify({pp,lines:cart.map(l=>({code:l.code,n:l.f.length}))}))}catch(e){}};
+const nF=()=>cart.reduce((s,l)=>s+l.f.length,0);
+/* feuilles : avec 2 par feuille, deux fiches qui se suivent sont réunies si elles ont la même orientation */
+function groups(){
+ const all=[];cart.forEach(l=>l.f.forEach(ops=>all.push({code:l.code,ops})));
+ const G=[];for(let i=0;i<all.length;){const a=all[i],b=all[i+1];
+  if(pp===2&&b&&land(b.code)===land(a.code)){G.push([a,b]);i+=2}else{G.push([a]);i++}}
+ return G;
+}
+const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+
+function renderCart(){
+ const n=nF(),pages=2*groups().length;
+ $("badge").textContent=n;
+ $("lines").innerHTML=cart.length?cart.map((l,i)=>`<li class="line" data-id="${l.id}"><div><b>${ITEM[l.code].nom}</b><small>${ITEM[l.code].ray} · ${plural(l.f.length,"fiche")}${land(l.code)?" · paysage":""}</small></div>
+  <div class="qty"><button data-a="dec" aria-label="Une fiche de moins">−</button><input value="${l.f.length}" inputmode="numeric" data-a="set" aria-label="Nombre de fiches"><button data-a="inc" aria-label="Une fiche de plus">+</button></div>
+  <div class="lacts"><div class="ord"><button data-a="up" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-a="down" aria-label="Descendre" ${i<cart.length-1?"":"disabled"}>↓</button></div><button class="lk" data-a="roll">Nouveau tirage</button><button class="lk" data-a="del">Retirer</button></div></li>`).join("")
+  :`<li class="empty">Votre panier est vide.<br>Choisissez des fiches dans les rayons.</li>`;
+ document.querySelectorAll(".opt button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pp===pp));
+ $("tot").innerHTML=`<span>Fiches</span><span>${n}</span><span>Pages A4</span><span>${pages}</span><span class="big">Feuilles recto-verso</span><span class="big">${pages/2}</span>`;
+ $("dl").disabled=!n;
+ $("mtxt").textContent=n?`${plural(n,"fiche")} · ${plural(pages/2,"feuille")}`:"Panier vide";
+ renderPreview();save();
+}
+function renderPreview(){
+ const out=[];let page=1;
+ for(const g of groups()){const c=g[0].code,L=land(c),gs=g.map(x=>x.ops),noms=[...new Set(g.map(x=>ITEM[x.code].nom))].join(" + ");
+  out.push(`<div class="pair${L?" l":""}"><div><p class="side">Page ${page} · ${noms}</p>${sheetHTML(gs,c,false)}</div><div><p class="side">Page ${page+1} · corrigé</p>${sheetHTML(gs,c,true)}</div></div>`);page+=2}
+ $("pages").innerHTML=out.join("");
+ $("prevsum").textContent=cart.length?`${plural(page-1,"page")}, dans l'ordre du panier. Ce que vous voyez est exactement ce qui sera imprimé.`:"Votre panier est vide : ajoutez une fiche pour voir les pages.";
+}
+let tt;const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2200)};
+const msg=t=>{$("msg").textContent=t};
+function add(code,n){
+ n=Math.max(1,Math.min(n,MAXF-nF()));if(nF()>=MAXF){toast(`Maximum ${MAXF} fiches par PDF.`);return}
+ let l=cart.find(x=>x.code===code);
+ if(l)l.f.push(...range(1,n).map(()=>fiche(code)));else cart.push({id:++uid,code,f:range(1,n).map(()=>fiche(code))});
+ renderCart();toast(`Ajouté : ${ITEM[code].nom} × ${n}`);
+}
+function setN(l,v){v=Math.round(+v);if(!(v>=0))v=l.f.length;v=Math.min(v,l.f.length+MAXF-nF());
+ if(v<=0){cart=cart.filter(x=>x!==l)}else if(v>l.f.length)l.f.push(...range(1,v-l.f.length).map(()=>fiche(l.code)));else l.f=l.f.slice(0,v);renderCart()}
+
+$("catalog").addEventListener("click",e=>{
+ const q=e.target.closest("[data-q]");if(q){const i=q.parentNode.querySelector("input");i.value=Math.max(1,Math.min(30,(+i.value||1)+ +q.dataset.q));return}
+ const b=e.target.closest(".add");if(b){const i=b.parentNode.querySelector("input");add(b.dataset.code,Math.max(1,Math.min(30,+i.value||1)))}
+});
+$("lines").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;const li=b.closest(".line"),l=cart.find(x=>x.id===+li.dataset.id),i=cart.indexOf(l),a=b.dataset.a;
+ if(a==="inc")setN(l,l.f.length+1);else if(a==="dec")setN(l,l.f.length-1);
+ else if(a==="del"){cart.splice(i,1);renderCart()}
+ else if(a==="roll"){l.f=l.f.map(()=>fiche(l.code));renderCart();toast("Nouveau tirage : "+ITEM[l.code].nom)}
+ else if(a==="up"&&i>0){[cart[i-1],cart[i]]=[cart[i],cart[i-1]];renderCart()}
+ else if(a==="down"&&i<cart.length-1){[cart[i+1],cart[i]]=[cart[i],cart[i+1]];renderCart()}
+});
+$("lines").addEventListener("change",e=>{if(e.target.dataset.a==="set"){const l=cart.find(x=>x.id===+e.target.closest(".line").dataset.id);setN(l,e.target.value)}});
+document.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",e=>{const b=e.target.closest("button");if(b){pp=+b.dataset.pp;renderCart()}}));
+const openC=o=>{$("cart").classList.toggle("open",o);$("scrim").classList.toggle("open",o)};
+$("openCart").addEventListener("click",()=>{if(matchMedia("(max-width:960px)").matches)openC(true);else $("cart").scrollIntoView({block:"nearest"})});
+$("mopen").addEventListener("click",()=>openC(true));
+$("closeCart").addEventListener("click",()=>openC(false));
+$("scrim").addEventListener("click",()=>openC(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openC(false)});
+
+/* ---- PDF : versos en paysage tournés de 180° pour que tout s'imprime en bord long ---- */
+function pdfSheet(doc,ops,x0,top,W,H,corr,R){
+ const cw=W/NC,rh=Math.min(H/NL,22),y0=top+(H-rh*NL)/2,{fs,u,slots}=plan(ops,cw,rh);
+ const T=(t,x,y,al)=>{if(!R.rot){doc.text(t,x,y,al?{align:al}:{});return}
+  const w=doc.getTextWidth(t),xl=al==="center"?x-w/2:al==="right"?x-w:x;doc.text(t,R.PW-xl,R.PH-y,{angle:180})};
+ const Ln=(a,b,c,d)=>R.rot?doc.line(R.PW-a,R.PH-b,R.PW-c,R.PH-d):doc.line(a,b,c,d);
+ const Rc=(x,y,w,h)=>R.rot?doc.rect(R.PW-x-w,R.PH-y-h,w,h,"S"):doc.rect(x,y,w,h,"S");
+ for(let j=0;j<NC;j++){
+  const cx=x0+j*cw;
+  for(let i=0;i<NL;i++){
+   const ym=y0+i*rh+rh/2;
+   ops[j*NL+i].forEach((t,k)=>{
+    const a=isA(t);if(a&&!corr)return;
+    const [sx,sw]=slots[k],g=corr&&!a?140:0;
+    doc.setTextColor(g);doc.setDrawColor(g);doc.setFont("helvetica",a?"bold":"normal");
+    if(t[0]==="s"){doc.setFontSize(fs);T(t[1],cx+sx+sw/2,ym+u*.35,"center")}
+    else if(t[0]==="n"){doc.setFontSize(fs);a?T(t[1],cx+sx+sw/2,ym+u*.35,"center"):T(t[1],cx+sx+sw,ym+u*.35,"right")}
+    else{const ff=fs*.85,uf=ff*PT,mid=cx+sx+sw/2,bar=a?sw-2*PAD*u:sw;
+     doc.setFontSize(ff);T(t[1],mid,ym-uf*.28,"center");T(t[2],mid,ym+uf,"center");
+     doc.setLineWidth(a?.39:.28);Ln(mid-bar/2,ym,mid+bar/2,ym)}
+   });
+  }
+  if(corr){doc.setDrawColor(0);doc.setLineWidth(.35);slots.forEach(([sx,sw],k)=>{if(isA(ops[0][k]))Rc(cx+sx,y0,sw,rh*NL)})}
+ }
+ doc.setTextColor(0);doc.setDrawColor(0);
+}
+function buildPDF(){
+ let doc=null;
+ for(const g of groups()){
+  const L=land(g[0].code),PW=L?297:210,PH=L?210:297,M=12,W=PW-2*M,HT=PH-2*M,o=L?"landscape":"portrait";
+  {
+   const lot=g.map(x=>x.ops);
+   for(const corr of [false,true]){
+    if(!doc){doc=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:o});doc.setProperties({title:"Fiches de calcul"})}else doc.addPage("a4",o);
+    const R={rot:L&&corr,PW,PH},h=pp===1?HT:(HT-10)/2;
+    lot.forEach((g,k)=>pdfSheet(doc,g,M,M+k*(h+10),W,h,corr,R));
+    if(pp===2&&lot.length===2){doc.setLineDashPattern([2,3],0);doc.setLineWidth(.15);doc.line(M,PH/2,PW-M,PH/2);doc.setLineDashPattern([],0)}
+   }
+  }
+ }
+ return doc.output("blob");
+}
+function saveHere(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+$("dl").addEventListener("click",async()=>{
+ if(!nF())return;
+ if(!window.jspdf){msg("Le générateur de PDF n'a pas pu se charger. Vérifiez la connexion et rechargez la page.");return}
+ const d=new Date(),name=`fiches-de-calcul-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.pdf`;
+ $("dl").disabled=true;msg("Préparation du PDF…");
+ try{const blob=buildPDF();
+  if(!window.claude){saveHere(blob,name);msg("PDF téléchargé. Imprimez-le en recto-verso, bord long.");return}
+  if(!dl){msg("Le téléchargement n'est pas disponible dans cette vue. Ouvrez la page dans le navigateur.");return}
+  const r=await dl.save({filename:name,data:blob});msg(r.status==="saved"?"PDF enregistré. Imprimez-le en recto-verso, bord long.":"PDF envoyé.")}
+ catch(e){const c=e&&e.code;msg(c==="declined"?"Téléchargement annulé.":c==="rate_limited"?"Une demande est déjà ouverte, réessayez dans un instant.":c==="host_unavailable"?"Cette application ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.":"Le téléchargement n'a pas abouti.")}
+ finally{$("dl").disabled=!nF()}
+});
+
+renderCart();
+const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});else if(t<20)setTimeout(()=>hook(t+1),300)};
+hook(0);
+}
+</script>
+</body>
+</html>
