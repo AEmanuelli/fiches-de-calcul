@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches de calcul</title>
-<meta name="claude:search" content="Boutique de fiches de calcul à imprimer, présentée comme un site d'achat en ligne : on ajoute au panier des fiches de 50 opérations (tables de multiplication de 0 jusqu'à 12, quotients, encadrements du millier au millième, fractions à simplifier), puis on télécharge un seul PDF recto-verso avec le corrigé au dos de chaque fiche. Catalogue avec miniatures, panier, aperçu des pages. Pour l'école primaire et le collège.">
+<meta name="claude:search" content="Boutique de fiches de calcul à imprimer, présentée comme un site d'achat en ligne : on ajoute au panier des fiches de 50 opérations (tables de multiplication de 0 jusqu'à 12, quotients, encadrements du millier au millième, fractions à simplifier, équations du premier et du second degré), puis on télécharge un seul PDF recto-verso avec le corrigé au dos de chaque fiche. Catalogue avec miniatures, panier, aperçu des pages. Pour l'école primaire et le collège.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -167,7 +167,10 @@ const CAT=[
  {k:"e",nom:"Encadrements",d:"Encadrer un nombre entre deux valeurs, du millier (10³) au millième (10⁻³). Fiches en paysage.",items:[
   ["d3","Au millième · 10⁻³","3,472 < 3,4725 < 3,473"],["d2","Au centième · 10⁻²","3,47 < 3,472 < 3,48"],["d1","Au dixième · 10⁻¹","34,7 < 34,72 < 34,8"],
   ["e1","À l'unité · 10⁰","3 < 3,7 < 4"],["e10","À la dizaine · 10¹","340 < 347 < 350"],["e100","À la centaine · 10²","3 400 < 3 472 < 3 500"],["e1000","Au millier · 10³","45 000 < 45 678 < 46 000"]]},
- {k:"f",nom:"Fractions",d:"Simplifier jusqu'à la fraction irréductible.",items:[["f1","Fractions simples","12/18 = 2/3, résultat < 1"],["f2","Fractions avancées","dénominateurs jusqu'à 12"]]}
+ {k:"f",nom:"Fractions",d:"Simplifier jusqu'à la fraction irréductible.",items:[["f1","Fractions simples","12/18 = 2/3, résultat < 1"],["f2","Fractions avancées","dénominateurs jusqu'à 12"]]},
+ {k:"q2",nom:"Équations",d:"Résoudre : 50 équations par fiche, solutions au verso. Fiches en paysage.",items:[
+  ["l1","Degré 1 · ax + b = c","3x – 7 = 11"],["l2","Degré 1 · deux membres","5x + 4 = 2x – 8"],
+  ["p1","Degré 2 · sans terme en x","2x² – 50 = 0"],["p2","Degré 2 · équations produit","(2x – 3)(x + 4) = 0"],["p3","Degré 2 · quelconques","x² – 2x – 15 = 0"]]}
 ];
 const ITEM={};CAT.forEach(c=>c.items.forEach(([code,nom,ex])=>ITEM[code]={code,nom,ex,ray:c.nom}));
 const NC=5,NL=10,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
@@ -177,7 +180,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
-const land=c=>c[0]==="e"||c[0]==="d";
+const land=c=>"edlp".includes(c[0]);
 const dec=(v,n)=>n?Math.floor(v/10**n)+","+String(v%10**n).padStart(n,"0"):String(v); /* v entier, n décimales */
 
 /* une opération = jetons : ["n",texte,rôle] ["s",symbole] ["f",num,den,rôle] ; rôle "q" question, "a" réponse */
@@ -195,6 +198,9 @@ function pool(c){
   const n=+c[1],seen=new Set(),ip=n===1?99:9; /* encadrer à 10^-n : le nombre a n+1 décimales */
   while(seen.size<NC*NL){const v=rnd(0,ip)*10**(n+1)+rnd(1,10**(n+1)-1);if(v%10===0)continue;const x=dec(v,n+1);
    if(seen.has(x))continue;seen.add(x);const L=Math.floor(v/10);enc(dec(L,n),x,dec(L+1,n));}
+ }else if(c[0]==="l"||c[0]==="p"){
+  const seen=new Set();
+  while(seen.size<NC*NL){const q=eqn(c);if(!q||seen.has(q[0]))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
  }else{
   const adv=c==="f2",B=[];
   for(let b=2;b<=(adv?12:10);b++)for(let a=1;a<(adv?2*b:b);a++)if(gcd(a,b)===1)B.push([a,b]);
@@ -204,13 +210,40 @@ function pool(c){
 }
 const fiche=c=>shuf(pool(c)).slice(0,NC*NL);
 
+/* ---- équations : [énoncé, solutions] ; « – » sert de signe moins (présent dans les polices du PDF) ---- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(a,b)=>{let v;do v=rnd(a,b);while(!v);return v};
+const sg=n=>(n<0?"–":"")+Math.abs(n);
+function poly(ts){let s="";for(const[k,v]of ts){if(!k)continue;const body=(Math.abs(k)===1&&v?"":Math.abs(k))+v;s+=s?(k<0?" – ":" + ")+body:(k<0?"–":"")+body}return s||"0"}
+const frac=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(Math.abs(n),d)||1;n/=g;d/=g;return d===1?sg(n):sg(n)+"/"+d};
+const sol=rs=>{const u=[...new Map(rs.map(([n,d])=>[n/d,[n,d]])).values()].sort((a,b)=>a[0]/a[1]-b[0]/b[1]);return u.map(([n,d])=>frac(n,d)).join(" ; ")};
+function eqn(c){
+ if(c==="l1"){const a=nz(-9,9),x=rnd(-10,10),b=nz(-20,20);if(a===1&&Math.random()<.7)return null;return[poly([[a,"x"],[b,""]])+" = "+sg(a*x+b),sg(x)]}
+ if(c==="l2"){const a=nz(-9,9),k=nz(-9,9),cc=a-k,x=rnd(-10,10),b=nz(-20,20);if(!cc)return null;const d=k*x+b;return[poly([[a,"x"],[b,""]])+" = "+poly([[cc,"x"],[d,""]]),sg(x)]}
+ if(c==="p1"){const a=pick([1,1,1,2,3,4,5,-1,-2]),u=Math.random();
+  if(u<.12){const k=nz(1,40)*Math.sign(a);return[poly([[a,"x²"],[k,""]])+" = 0","aucune"]}
+  const r=Math.random()<.04?0:rnd(1,12);const ans=r?"–"+r+" ; "+r:"0";
+  return Math.random()<.6?[poly([[a,"x²"],[-a*r*r,""]])+" = 0",ans]:[poly([[a,"x²"]])+" = "+sg(a*r*r),ans]}
+ if(c==="p2"){const f=()=>{const a=Math.random()<.6?1:pick([2,3,4,5]),b=Math.random()<.12?0:nz(-9,9);return[a,b]};
+  const[[a1,b1],[a2,b2]]=[f(),f()];if(!b1&&!b2)return null;
+  const fs=(a,b)=>{const t=poly([[a,"x"],[b,""]]);return b?"("+t+")":t};
+  const L=b1?fs(a1,b1)+fs(a2,b2):fs(a1,b1)+fs(a2,b2);
+  return[(!b2&&b1?fs(a2,b2)+fs(a1,b1):L)+" = 0",sol([[-b1,a1],[-b2,a2]])]}
+ /* p3 */
+ const u=Math.random();
+ if(u<.15){const a=pick([1,1,2,3,-1]),b=nz(-8,8),k=Math.floor(b*b/(4*Math.abs(a)))+rnd(1,9);return[poly([[a,"x²"],[b,"x"],[k*Math.sign(a),""]])+" = 0","aucune"]}
+ const a=pick([1,1,1,1,2,3,-1]),r=rnd(-9,9),s2=u<.3?r:rnd(-9,9),B=-a*(r+s2),C=a*r*s2;
+ if(!B)return null;return[poly([[a,"x²"],[B,"x"],[C,""]])+" = 0",sol([[r,1],[s2,1]])];
+}
+
 /* mesures communes à l'aperçu et au PDF (em Helvetica, mm) */
-const W1=ch=>/\d/.test(ch)?.556:ch===" "||ch===","?.278:.584;
+const CW={" ":.278,",":.278,"x":.5,"²":.333,"(":.333,")":.333,"/":.278,";":.278,"–":.556,"a":.556,"u":.556,"c":.5,"n":.556,"e":.556};
+const W1=ch=>/\d/.test(ch)?.556:CW[ch]??.584;
 const em=t=>[...t].reduce((s,ch)=>s+W1(ch),0);
 const isA=t=>t[t.length-1]==="a";
 const slotsEm=ops=>ops[0].map((t,i)=>t[0]==="s"?.584:t[0]==="n"?Math.max(...ops.map(o=>em(o[i][1]))):Math.max(...ops.map(o=>Math.max(em(o[i][1]),em(o[i][2]))))*.85);
 function writeMM(ops,i){
- const n=ops[0][i][0]==="f"?Math.max(...ops.map(o=>Math.max(o[i][1].length,o[i][2].length))):Math.max(...ops.map(o=>(o[i][1].match(/\d/g)||[]).length+.5*(o[i][1].split(",").length-1)));
+ const n=ops[0][i][0]==="f"?Math.max(...ops.map(o=>Math.max(o[i][1].length,o[i][2].length))):Math.max(...ops.map(o=>{const t=o[i][1],d=(t.match(/\d/g)||[]).length,cm=t.split(",").length-1;return d+.5*cm+.8*(t.replace(/[\d, ]/g,"").length)}));
  return 2.8*n+2.5;
 }
 function plan(ops,cw,rh){
@@ -237,7 +270,7 @@ function sheetHTML(gs,code,corr){
 $("nav").innerHTML=CAT.map(c=>`<a href="#r-${c.k}">${c.nom}</a>`).join("")+`<a href="#apercu">Aperçu du PDF</a>`;
 $("catalog").innerHTML=CAT.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
  return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML(s,code,true)}${sheetHTML(s,code,false)}</div>
- <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags"><span class="tag">50 opérations</span><span class="tag">corrigé au dos</span>${land(code)?'<span class="tag">paysage</span>':""}</div>
+ <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags"><span class="tag">50 ${"lp".includes(code[0])?"équations":"opérations"}</span><span class="tag">corrigé au dos</span>${land(code)?'<span class="tag">paysage</span>':""}</div>
  <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><input value="1" inputmode="numeric" aria-label="Nombre de fiches ${nom}"><button data-q="1" aria-label="Plus">+</button></div>
  <button class="add" data-code="${code}">Ajouter</button></div></article>`}).join("")}</div></section>`).join("");
 
