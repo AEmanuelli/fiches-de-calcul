@@ -83,6 +83,11 @@ h1,h2,h3{line-height:1.1;margin:0}
 .qty input::-webkit-inner-spin-button{-webkit-appearance:none}
 .add{flex:1;min-height:44px;border:0;border-radius:10px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer}
 .add:active{transform:translateY(1px)}
+.anh{font-size:19px;margin:14px 0 2px}.ann-n{margin:0 0 10px;color:var(--soft);font-size:15px}
+.ann{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ann li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ann li small{display:block;color:var(--soft);font-family:Helvetica,Arial,sans-serif;font-size:14px}
+.ann-b{display:flex;flex-wrap:wrap;gap:8px}.ann-b a{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;flex:1 1 auto}
 .pn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;font-weight:700;color:light-dark(#1f3a93,#c7d2ff)}
 </style>
 <style>
@@ -272,8 +277,8 @@ const CAT4=[
  {k:"4g",nom:"Géométrie",d:"Le théorème de Pythagore pour calculer une longueur.",items:[["r5","Pythagore","ABC rectangle en A : BC = ?"]]}
 ];
 const CAT3=[
- {k:"3b",nom:"Brevets blancs",d:"Sujets complets au format du brevet 2026 : partie automatismes (20 min, sans calculatrice, 6 points) puis partie raisonnement et résolution de problèmes (14 points), avec figures, programme Scratch et corrigé détaillé. Un nouveau sujet à chaque tirage.",items:[
-  ["b1","Brevet blanc · niveau 1","abordable : calculs directs, 4 exercices"],["b2","Brevet blanc · niveau 2","standard : 5 exercices, plusieurs étapes"],["b3","Brevet blanc · niveau 3","exigeant : réciproques, démonstrations, problèmes ouverts"]]},
+ {k:"3b",nom:"Brevets blancs d'entraînement",d:"Sujets générés par le site, ce ne sont pas des annales : chaque tirage produit un sujet inédit au format du brevet 2026 : partie automatismes (20 min, sans calculatrice, 6 points) puis partie raisonnement et résolution de problèmes (14 points), avec figures, programme Scratch et corrigé détaillé. Les vrais sujets officiels sont juste en dessous, dans « Annales officielles ».",items:[
+  ["b1","Brevet blanc d'entraînement · niveau 1","abordable : calculs directs, 4 exercices"],["b2","Brevet blanc d'entraînement · niveau 2","standard : 5 exercices, plusieurs étapes"],["b3","Brevet blanc d'entraînement · niveau 3","exigeant : réciproques, démonstrations, problèmes ouverts"]]},
  {k:"3n",nom:"Nombres et arithmétique",d:"Nombres premiers, notation scientifique, fractions irréductibles.",items:[["r6","Facteurs premiers","360 = 2³ × 3² × 5"],["r3","Notation scientifique","0,00045 = 4,5 × 10⁻⁴"],["f2","Fractions irréductibles","84/126 = 2/3"]]},
  {k:"3l",nom:"Calcul littéral et équations",d:"Identités remarquables, factorisation, équations, produit nul.",items:[["s7","Développer","(2x – 5)², (x + 4)(x – 4)"],["s8","Factoriser","x² – 49, 6x² + 9x"],["l2","Équations","5x + 4 = 2(x – 3)"],["p2","Équations produit nul","(2x – 3)(x + 4) = 0"]]},
  {k:"3f",nom:"Fonctions",d:"Fonctions affines : images, antécédents, expression.",items:[["r12","Fonctions affines","f(x) = 3x – 2 : f(4), antécédent de 7"]]},
@@ -1008,12 +1013,12 @@ function brevet(d){
  const list=d===1?[geo,don,alg]:[geo,don,alg,rest[0]],P2s=d===1?[4,3,4]:[3,3,3,2];
  const exs=shuf(list.map((f,i)=>f(d,P2s[i])));exs.splice(rnd(1,exs.length),0,exScratch(d,3));
  const head=t=>[{t:"title",s:t},{t:"info",s:"Niveau "+d+" ("+niv+") · sujet n° "+id}];
- const sujet=[...head("Brevet blanc de mathématiques"),
+ const sujet=[...head("Brevet blanc d'entraînement (sujet généré)"),
   {t:"p",s:"Durée : 2 heures. L'épreuve est notée sur 20 points. Partie 1 : automatismes, 20 minutes, sans calculatrice (6 points). Partie 2 : raisonnement et résolution de problèmes, calculatrice autorisée (14 points). Dans la partie 2, toutes les réponses doivent être justifiées ; les figures ne sont pas à l'échelle."},
   {t:"part",s:"Partie 1 · Automatismes (6 points, sans calculatrice)"},{t:"p",s:"Chaque bonne réponse rapporte 0,5 point. Aucune justification n'est demandée."},
   ...A.map((q,i)=>({t:"q",n:(i+1)+".",s:q[0]})),{t:"part",s:"Partie 2 · Raisonnement et résolution de problèmes (14 points)"}];
  exs.forEach((e,i)=>{e.sujet[0].n="Exercice "+(i+1)+" · "+e.sujet[0].n;e.corr[0].n="Exercice "+(i+1)+" · "+e.corr[0].n;sujet.push(...e.sujet,{t:"sp",h:2})});
- const corr=[...head("Corrigé · brevet blanc de mathématiques"),{t:"part",s:"Partie 1 · Automatismes"},...A.map((q,i)=>({t:"q",n:(i+1)+".",s:q[1]})),{t:"part",s:"Partie 2"}];
+ const corr=[...head("Corrigé · brevet blanc d'entraînement (sujet généré)"),{t:"part",s:"Partie 1 · Automatismes"},...A.map((q,i)=>({t:"q",n:(i+1)+".",s:q[1]})),{t:"part",s:"Partie 2"}];
  exs.forEach(e=>corr.push(...e.corr,{t:"sp",h:2}));
  return{doc:true,d,id,sujet,corr};
 }
@@ -1114,20 +1119,35 @@ function sheetHTML(items,corr,n=items.length){
 
 /* ---- catalogue ---- */
 const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Panier, PDF recto-verso, corrigé au dos."},
- troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs complets générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé."},
+ troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
  "":{K:[],h:"Progresse en maths, à ton rythme",p:"Un test de niveau rapide qui s'adapte à tes réponses, puis un parcours de compétences dans l'ordre du programme de 4e, 3e ou 2nde : leçons de 5 questions corrigées tout de suite, niveaux à faire monter, conseils quand ça coince, et la fiche à imprimer de chaque compétence. Les résultats partent chez le professeur avec les seules initiales."},
  fiches:{K:CAT,h:"Composez votre PDF de fiches, corrigé au dos",p:"Ajoutez au panier autant de fiches que vous voulez, de plusieurs rayons. Chaque fiche est tirée au hasard. Le PDF alterne exercice et corrigé : imprimez-le en recto-verso, bord long."},
  seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : panier, PDF recto-verso, corrigé au dos."}};
+/* ---- annales officielles : liens vers les PDF publiés, rien n'est recopié ---- */
+const MIN="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-",PI="https://pi.ac3j.fr/wp-content/uploads/";
+const ANN=[{y:"Session 2026 · nouveau format",n:"Partie automatismes (6 points, sans calculatrice) puis raisonnement et résolution de problèmes (14 points), noté sur 20 : le format que passeront vos élèves.",L:[
+ ["Métropole, La Réunion, Mayotte","mardi 30 juin 2026",MIN+"sciences-serie-generale-518633.pdf","https://www.freemaths.fr/sujets-dnb-college/brevet-serie-generale/mathematiques/annees/annee-2026/metropole/sujet-et-correction/corrige/brevet-mathematiques-metropole-2026-correction.pdf"],
+ ["Antilles et Guyane","juin 2026",MIN+"mathematiques-serie-generale-518657.pdf",PI+"Traces/PDF/BREVET2026.pdf","recueil"],
+ ["Centres étrangers (groupe 1)","jeudi 18 juin 2026",MIN+"mathematiques-serie-generale-518132.pdf",PI+"Traces/PDF/26GENMATG11.pdf"],
+ ["Asie-Pacifique","lundi 15 juin 2026",MIN+"mathematiques-serie-generale-517553.pdf",PI+"Traces/PDF/26GENMATAA1.pdf"],
+ ["Amérique du Nord","jeudi 4 juin 2026",PI+"Brevets/26GENMATAN1.pdf",PI+"Traces/PDF/26GENMATAN1.pdf"]]},
+ {y:"Sujets de référence 2026 (éduscol)",n:"Publiés par le ministère pour préparer le nouveau format ; chaque question indique les notions du programme qu'elle mobilise.",L:[
+ ["Sujet de référence n° 1","série générale","https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-mathematiques-serie-generale-n01-129658.pdf"],
+ ["Sujet de référence n° 2","série générale","https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-mathematiques-serie-generale-n02-129661.pdf"]]},
+ {y:"Session 2025 · ancien format",n:"Épreuve sur 100 points, sans partie automatismes séparée. Les exercices restent un très bon entraînement pour la partie 2.",L:[
+ ["Métropole, Antilles et Guyane","juin 2025","https://www.education.gouv.fr/media/228346/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"],
+ ["Asie","juin 2025","https://eduscol.education.fr/document/68113/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"]]}];
+const annHTML=()=>`<section class="rayon" id="r-ann"><h2>Annales officielles</h2><p>Les vrais sujets du brevet, en PDF. Les liens ouvrent les fichiers là où ils sont publiés (site du ministère, éduscol) : rien n'est recopié ici. Corrigés de Fabrice Arnaud (pi.ac3j.fr, licence CC BY-NC-SA, usage pédagogique non commercial) ou de freemaths.fr.</p>${ANN.map(g=>`<h3 class="anh">${g.y}</h3><p class="ann-n">${g.n}</p><ul class="ann">${g.L.map(([z,dt,su,co,rc])=>`<li><div><b>${z}</b><small>${dt}</small></div><div class="ann-b"><a class="add" href="${su}" target="_blank" rel="noopener">Sujet (PDF)</a>${co?`<a class="pn" href="${co}" target="_blank" rel="noopener">${rc?"Corrigés (recueil PDF)":"Corrigé (PDF)"}</a>`:""}</div></li>`).join("")}</ul>`).join("")}</section>`;
 function renderCatalog(){
  const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
  $("h1").textContent=P.h;$("hp").textContent=P.p;
- $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+`<button data-go="apercu">Aperçu du PDF</button>`);
+ $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+`<button data-go="apercu">Aperçu du PDF</button>`);
  $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("apercu").hidden=tr;$("mbar").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
  $("catalog").innerHTML=P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
  return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
  <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
  <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><input value="1" inputmode="numeric" aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}"><button data-q="1" aria-label="Plus">+</button></div>
- <button class="add" data-code="${code}">Ajouter à ma feuille</button></div><button class="pn" data-print="${code}">Imprimer maintenant</button></article>`}).join("")}</div></section>`).join("");
+ <button class="add" data-code="${code}">Ajouter à ma feuille</button></div><button class="pn" data-print="${code}">Imprimer maintenant</button></article>`}).join("")}</div></section>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
 }
 /* ---- entraînement en ligne : parcours de compétences, recommandations ---- */
 const GAS=`function doPost(e) {
