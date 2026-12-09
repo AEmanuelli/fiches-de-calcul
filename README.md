@@ -1,6 +1,6 @@
 # Fiches de calcul
 
-Générateur de fiches de mathématiques à imprimer, présenté comme une boutique en ligne : on ajoute des fiches au panier, puis on télécharge un seul PDF recto-verso avec le corrigé au dos de chaque fiche. Tout se passe dans le navigateur : pas de serveur, pas de base de données. Le site tient dans `index.html`.
+Générateur de fiches de mathématiques à imprimer, présenté comme une boutique en ligne : on ajoute des fiches à sa feuille d'entraînement (le panier), puis on télécharge un seul PDF recto-verso avec le corrigé au dos de chaque fiche. Tout se passe dans le navigateur : pas de serveur, pas de base de données. Le site tient dans `index.html`.
 
 ## Rubriques
 
@@ -8,7 +8,7 @@ Générateur de fiches de mathématiques à imprimer, présenté comme une bouti
 - **Quatrième** : relatifs, priorités, fractions, puissances de 10, réduire et développer, équations, Pythagore, proportionnalité, statistiques, pourcentages.
 - **Troisième** : brevets blancs complets en trois niveaux (format 2026 : automatismes 6 points sans calculatrice, puis problèmes 14 points, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
-- **S'entraîner en ligne** : un parcours de compétences façon Duolingo pour la 4e, la 3e et la 2nde. Leçons de 5 questions corrigées instantanément, compétences à faire monter jusqu'au niveau 5 (la suivante se débloque au niveau 1), XP, série de jours et objectif du jour, révision mixte ciblée sur les points faibles. Recommandations : rappel de méthode après deux erreurs, compétence signalée quand la réussite passe sous 60 %, proposition de revoir la notion préalable (par exemple Développer avant Factoriser). La progression est enregistrée sur l'appareil, par initiales ; chaque leçon terminée est envoyée au professeur.
+- **S'entraîner en ligne** (page d'accueil) : un test de niveau adaptatif d'une dizaine de questions (il sonde le parcours par dichotomie et s'arrête dès que le niveau est situé), qui débloque les compétences déjà acquises et indique le point de départ. Puis un parcours façon Duolingo dans l'ordre du programme (4e et 3e : programme du cycle 4 du BO du 30 juillet 2020, en vigueur en 2026-2027 ; 2nde : BO du 2 avril 2026) : leçons de 5 questions, niveaux 1 à 5 (la compétence suivante se débloque au niveau 1), XP, série de jours, révision mixte, rappels de méthode et recommandations. À côté de chaque compétence, la fiche à imprimer avec « Imprimer maintenant » et « Ajouter à ma feuille d'entraînement ». La progression est enregistrée sur l'appareil, par initiales ; chaque leçon et chaque test sont envoyés au professeur.
 
 Impression : recto-verso, bord long.
 
@@ -17,7 +17,7 @@ Impression : recto-verso, bord long.
 1. Créez une feuille Google Sheets vide.
 2. Menu **Extensions › Apps Script** : remplacez le code par celui affiché sur la page « S'entraîner en ligne » (rubrique « Enseignant »), puis enregistrez.
 3. **Déployer › Nouveau déploiement**, type « Application Web », exécuter en tant que **moi**, accès **tout le monde**. Autorisez, puis copiez l'URL qui se termine par `/exec`.
-4. Collez-la dans le champ prévu sur la page : vous obtenez un lien du type `https://aemanuelli.github.io/fiches-de-calcul/?feuille=…#entrainement` à donner aux élèves. Leurs résultats arrivent dans l'onglet « Résultats » de votre feuille (date, initiales, groupe, classe, compétence, score, niveau atteint, XP, durée, erreurs).
+4. Collez-la dans le champ prévu sur la page : vous obtenez un lien du type `https://aemanuelli.github.io/fiches-de-calcul/?feuille=…` à donner aux élèves. Leurs résultats arrivent dans l'onglet « Résultats » de votre feuille (date, initiales, groupe, classe, compétence, score, niveau atteint, XP, durée, erreurs).
 
 Seules les initiales et le groupe sont envoyés, jamais de nom.
 
