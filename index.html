@@ -112,7 +112,20 @@ h1,h2,h3{line-height:1.1;margin:0}
 .teach pre{background:var(--bg);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px}
 .lk2{border:1px solid var(--line);background:none;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;margin:4px 4px 4px 0}
 #tlink{word-break:break-all;font-size:14px}
-@media(max-width:640px){.tf.row{grid-template-columns:minmax(0,1fr)}}
+.prof{display:grid;gap:14px}.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px}.chips.sm button{min-height:38px}
+.stats{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px 26px;align-items:end}.stats span{display:block;font-size:13px;color:var(--soft)}.stats b{font-size:22px}
+.goal i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.goal em{display:block;height:100%;background:var(--hi)}
+.reco{border-left:5px solid var(--hi)}.reco p{margin:4px 0 12px}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0 26px}
+.nd{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x));width:180px;text-align:center}
+.node{width:78px;height:78px;border-radius:50%;border:0;padding:7px;cursor:pointer;background:conic-gradient(var(--hi) calc(var(--p)*360deg),var(--line) 0);box-shadow:0 6px 0 #0002;transition:transform .15s}
+.node:hover{transform:translateY(-2px)}.node .in{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);color:#fff;font-size:24px}
+.node.gold .in{background:#c99a06}.node.wk .in{background:#b4441f}
+.node.lock{cursor:not-allowed;background:var(--line);box-shadow:none}.node.lock .in{background:var(--card);color:var(--soft);border:2px solid var(--line)}
+.nm{font-weight:700;margin-top:8px;line-height:1.2}.st{font-size:13px;color:var(--soft);letter-spacing:.06em}
+.rap{background:var(--bg);border-radius:12px;padding:14px 16px;margin:6px 0 14px}.rap h3{font-size:18px;margin:0 0 6px}.rap p{margin:6px 0}.rex b{margin-right:8px}
+.rap .f,.reco .f{vertical-align:middle;margin:0 .1em}.rap sup{font-size:.62em;vertical-align:.5em;line-height:0}
+@media(max-width:640px){.tf.row{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.goal{grid-column:1/-1}.nd{--k:.6;transform:translateX(calc(var(--x)*.6))}}
 </style>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
 <div class="shop">
@@ -199,7 +212,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .pages .sheet{box-shadow:0 1px 0 #0001,0 10px 24px -12px #1b2a6b55}
 @media(max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;box-shadow:0 10px 30px -10px #000a;max-width:92vw}
-.toast.on{transform:translate(-50%,0)}
+.toast.on{transform:translate(-50%,0)}.toast:not(.on){visibility:hidden}
 @media(max-width:960px){.toast{bottom:auto;top:76px;transform:translate(-50%,-180%)}.toast.on{transform:translate(-50%,0)}}
 .mbar{display:none}
 @media(max-width:960px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);color:#fff;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}
@@ -1089,7 +1102,7 @@ function sheetHTML(items,corr,n=items.length){
 /* ---- catalogue ---- */
 const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Panier, PDF recto-verso, corrigé au dos."},
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs complets générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé."},
- entrainement:{K:[],h:"S'entraîner en ligne",p:"Questions corrigées instantanément, de la quatrième à la seconde. Les résultats sont envoyés au professeur avec les seules initiales de l'élève."},
+ entrainement:{K:[],h:"S'entraîner en ligne",p:"Un parcours de compétences pour la quatrième, la troisième et la seconde : leçons de 5 questions corrigées tout de suite, niveaux à faire monter, série de jours, et des conseils quand ça coince. Les résultats partent chez le professeur avec les seules initiales."},
  "":{K:CAT,h:"Composez votre PDF de fiches, corrigé au dos",p:"Ajoutez au panier autant de fiches que vous voulez, de plusieurs rayons. Chaque fiche est tirée au hasard. Le PDF alterne exercice et corrigé : imprimez-le en recto-verso, bord long."},
  seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : panier, PDF recto-verso, corrigé au dos."}};
 function renderCatalog(){
@@ -1103,13 +1116,13 @@ function renderCatalog(){
  <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><input value="1" inputmode="numeric" aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}"><button data-q="1" aria-label="Plus">+</button></div>
  <button class="add" data-code="${code}">Ajouter</button></div></article>`}).join("")}</div></section>`).join("");
 }
-/* ---- entraînement en ligne ---- */
+/* ---- entraînement en ligne : parcours de compétences, recommandations ---- */
 const GAS=`function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName("Résultats") || ss.insertSheet("Résultats");
-  if (sh.getLastRow() === 0) sh.appendRow(["Date", "Initiales", "Groupe", "Classe", "Thème", "Score", "Sur", "Durée (s)", "Erreurs"]);
+  if (sh.getLastRow() === 0) sh.appendRow(["Date", "Initiales", "Groupe", "Classe", "Compétence", "Score", "Sur", "Niveau", "XP total", "Durée (s)", "Erreurs"]);
   var d = JSON.parse(e.postData.contents);
-  sh.appendRow([new Date(), String(d.initiales).slice(0, 4), String(d.groupe).slice(0, 12), d.classe, d.theme, d.score, d.total, d.duree, String(d.erreurs).slice(0, 3000)]);
+  sh.appendRow([new Date(), String(d.initiales).slice(0, 4), String(d.groupe).slice(0, 12), d.classe, d.theme, d.score, d.total, d.niveau, d.xp, d.duree, String(d.erreurs).slice(0, 3000)]);
   return ContentService.createTextOutput("ok");
 }`;
 const okURL=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||"");
@@ -1117,75 +1130,151 @@ let SHEET="";try{const q=new URLSearchParams(location.search).get("feuille");if(
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plainT=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1/$2").replace(/\^\{([^}]*)\}/g,"^$1").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"vecteur $1");
 const PREF={s7:"Développer et réduire : ",s8:"Factoriser : ",r4:"Réduire ou développer : ",r6:"Décomposer en facteurs premiers : ",s10:"Résoudre (solution sous forme d'intervalle) : ",s5:"Écrire sous forme d'intervalle ou calculer : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
-const TS={step:"setup",cls:"troisieme",th:"all",n:10,ini:"",grp:"",qs:[],i:0,ok:0,log:[],fb:null,t0:0,sent:""};
-try{const o=JSON.parse(localStorage.getItem("fiches-train")||"{}");["cls","th","n","ini","grp"].forEach(k=>{if(o[k]!==undefined)TS[k]=o[k]})}catch(e){}
-if(!TRAIN[TS.cls])TS.cls="troisieme";
-const saveT=()=>{try{localStorage.setItem("fiches-train",JSON.stringify({cls:TS.cls,th:TS.th,n:TS.n,ini:TS.ini,grp:TS.grp}))}catch(e){}};
-const thName=()=>TS.th==="all"?"Tout mélanger":(TRAIN[TS.cls].th.find(t=>t[0]===TS.th)||[0,"?"])[1];
-function newQ(){const T=TRAIN[TS.cls].th,c=TS.th==="all"?pick(T)[0]:TS.th,q=trainQ(c);return q?[(PREF[c]||"")+(PREF[c]?q[0].replace(/ [:=]$/,""):q[0]),q[1],c]:null}
+/* fiches méthode : [règle, exemple] */
+const RAP={
+ r1:["Même signe : on ajoute les distances à zéro et on garde le signe. Signes contraires : on soustrait et on prend le signe du nombre le plus éloigné de zéro. Soustraire, c'est ajouter l'opposé. Produit ou quotient : signes identiques donnent un résultat positif, signes contraires un résultat négatif.","–7 + 3 = –4 ; 5 – (–2) = 5 + 2 = 7 ; (–4) × (–6) = 24"],
+ r2:["On calcule d'abord ce qui est entre parenthèses, puis les multiplications et divisions de gauche à droite, enfin les additions et soustractions.","3 + 4 × (–5) = 3 + (–20) = –17"],
+ s3:["Addition, soustraction : même dénominateur d'abord. Multiplication : numérateurs entre eux, dénominateurs entre eux. Division : on multiplie par l'inverse. On simplifie à la fin.","{2/3} + {1/4} = {8/12} + {3/12} = {11/12} ; {5/6} ÷ {10/3} = {5/6} × {3/10} = {1/4}"],
+ r3:["10^{a} × 10^{b} = 10^{a + b} ; 10^{a} ÷ 10^{b} = 10^{a – b} ; 10^{–n} = 0,0…01 avec n chiffres après la virgule. Écriture scientifique : a × 10^{n} avec 1 ≤ a < 10.","0,00045 = 4,5 × 10^{–4} ; 32 000 = 3,2 × 10^{4}"],
+ r4:["On regroupe les termes de même nature : les x avec les x, les nombres avec les nombres. Distributivité : k(a + b) = ka + kb.","3(2x – 5) – x = 6x – 15 – x = 5x – 15"],
+ l1:["On isole x : on enlève la constante des deux côtés, puis on divise les deux côtés par le coefficient de x.","3x – 7 = 11 ; 3x = 18 ; x = 6"],
+ l2:["On regroupe les x d'un côté et les nombres de l'autre, en faisant la même opération des deux côtés. On développe d'abord les parenthèses.","5x + 4 = 2x – 8 ; 3x = –12 ; x = –4"],
+ r5:["Dans un triangle rectangle, le carré de l'hypoténuse (le côté opposé à l'angle droit) est égal à la somme des carrés des deux autres côtés.","AB = 6 et AC = 8 : BC² = 36 + 64 = 100, donc BC = 10"],
+ r11:["On ramène à l'unité, ou on utilise le produit en croix. Distance = vitesse × durée (durée en heures).","3 cahiers coûtent 4,50 €, donc 1 cahier coûte 1,50 € et 7 cahiers 10,50 €"],
+ r10:["Moyenne : somme des valeurs ÷ nombre de valeurs. Médiane : on range les valeurs, c'est celle du milieu (ou la moyenne des deux du milieu). Étendue : plus grande valeur – plus petite.","2 ; 5 ; 9 ; 12 : moyenne 7, médiane (5 + 9) ÷ 2 = 7, étendue 10"],
+ r6:["On divise par 2 tant que c'est possible, puis par 3, 5, 7, 11… et on regroupe les facteurs identiques en puissances.","360 = 2 × 2 × 2 × 3 × 3 × 5 = 2^{3} × 3^{2} × 5"],
+ s7:["(a + b)² = a² + 2ab + b² ; (a – b)² = a² – 2ab + b² ; (a + b)(a – b) = a² – b² ; (a + b)(c + d) = ac + ad + bc + bd.","(2x – 5)² = 4x² – 20x + 25"],
+ s8:["On cherche un facteur commun, ou on reconnaît une identité remarquable : a² – b² = (a – b)(a + b), a² + 2ab + b² = (a + b)².","x² – 49 = (x – 7)(x + 7) ; 6x² + 9x = 3x(2x + 3)"],
+ p2:["Un produit est nul si et seulement si l'un de ses facteurs est nul : on résout chaque facteur égal à 0.","(2x – 3)(x + 4) = 0 : x = {3/2} ou x = –4"],
+ p1:["x² = a : si a > 0, x = –√a ou x = √a ; si a = 0, x = 0 ; si a < 0, pas de solution.","2x² = 50 ; x² = 25 ; x = –5 ou x = 5"],
+ r8:["Si (MN) // (BC), avec M sur (AB) et N sur (AC) : {AM/AB} = {AN/AC} = {MN/BC}. On choisit deux rapports et on fait un produit en croix.","AM = 3, AB = 5, AN = 4,2 : AC = 5 × 4,2 ÷ 3 = 7"],
+ r7:["Dans un triangle rectangle : cos = adjacent ÷ hypoténuse, sin = opposé ÷ hypoténuse, tan = opposé ÷ adjacent. Calculatrice en degrés.","BC = 12 et angle ABC = 35° : AC = 12 × sin(35°) ≈ 6,9"],
+ r9:["Quand toutes les issues ont la même chance : probabilité = nombre d'issues favorables ÷ nombre total d'issues. P(contraire) = 1 – P.","dé : P(pair) = {3/6} = {1/2}"],
+ r12:["f(x) = ax + b. Image de k : on remplace x par k. Antécédent de y : on résout ax + b = y.","f(x) = 3x – 2 : f(4) = 10 ; antécédent de 7 : 3x – 2 = 7, x = 3"],
+ s4:["t % de N : N × {t/100}. Augmenter de t % : multiplier par 1 + {t/100} ; baisser : par 1 – {t/100}. Évolutions successives : on multiplie les coefficients.","+20 % puis –10 % : 1,2 × 0,9 = 1,08, soit +8 %"],
+ s1:["a^{m} × a^{n} = a^{m + n} ; a^{m} ÷ a^{n} = a^{m – n} ; (a^{m})^{n} = a^{m × n} ; a^{0} = 1 ; a^{–n} = 1 ÷ a^{n}.","2^{5} × 2^{–3} = 2^{2} = 4 ; (3a)^{2} = 9a^{2}"],
+ s2:["√{a × b} = √a × √b et (√a)² = a. Pour simplifier, on cherche le plus grand carré qui divise le nombre.","√72 = √{36 × 2} = 6√2 ; √8 + √18 = 2√2 + 3√2 = 5√2"],
+ s5:["x ≥ a s'écrit [a ; +∞[ ; x < a s'écrit ]–∞ ; a[. Le crochet est tourné vers l'intérieur quand la borne est comprise. |x – a| ≤ r s'écrit [a – r ; a + r].","–2 ≤ x < 5 : [–2 ; 5[ ; |x – 3| ≤ 2 : [1 ; 5]"],
+ s10:["On procède comme pour une équation, mais si on multiplie ou divise par un nombre négatif, on change le sens de l'inégalité.","–2x + 1 ≥ 9 ; –2x ≥ 8 ; x ≤ –4 : ]–∞ ; –4]"],
+ s11:["Milieu : ({xA + xB/2} ; {yA + yB/2}). →{AB}(xB – xA ; yB – yA). AB = √{(xB – xA)² + (yB – yA)²}. det(→{u}, →{v}) = xy' – yx'.","A(1 ; 2), B(5 ; –4) : milieu (3 ; –1), →{AB}(4 ; –6)"],
+ s12:["Pente m = (yB – yA) ÷ (xB – xA), puis p = yA – m × xA, et y = mx + p. Système : substitution ou combinaison.","A(1 ; 5), B(–1 ; 1) : m = 2, p = 3, y = 2x + 3"],
+ s13:["On remplace x par la valeur, en mettant des parenthèses autour des nombres négatifs, puis on respecte les priorités.","f(x) = 2x² – 3x + 1 : f(–2) = 2 × (–2)² – 3 × (–2) + 1 = 15"]
+};
+const PREREQ={r2:"r1",r4:"r2",l2:"l1",s8:"s7",p2:"s8",p1:"s2",s10:"l2",r7:"r5",r12:"l1",s12:"s11",s13:"r2",r8:"s3"};
+const thN=c=>{for(const k in TRAIN){const t=TRAIN[k].th.find(x=>x[0]===c);if(t)return t[1]}return c};
+/* progression enregistrée sur l'appareil, par élève (initiales) */
+let PR={cur:"",list:{}};try{PR=Object.assign(PR,JSON.parse(localStorage.getItem("fiches-progres")||"{}"))}catch(e){}
+const saveP=()=>{try{localStorage.setItem("fiches-progres",JSON.stringify(PR))}catch(e){}};
+const me=()=>PR.list[PR.cur];
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const skill=c=>{const u=me();u.sk[c]=u.sk[c]||{lvl:0,h:[]};return u.sk[c]};
+const acc=c=>{const h=skill(c).h;return h.length?h.filter(Boolean).length/h.length:null};
+const weak=c=>{const h=skill(c).h;return h.length>=5&&acc(c)<.6};
+const unlocked=(cls,i)=>i===0||skill(TRAIN[cls].th[i-1][0]).lvl>=1;
+const GOAL=30,LESSON=5;
+const TS={view:"path",open:null,les:null,msg:""};
+function streakTxt(u){return u.streak?plural(u.streak,"jour")+" d'affilée":"pas encore commencée"}
+function reco(u){
+ const th=TRAIN[u.cls].th,w=th.filter(([c],i)=>unlocked(u.cls,i)&&weak(c)).sort((a,b)=>acc(a[0])-acc(b[0]));
+ if(w.length){const[c]=w[0],pq=PREREQ[c];return{c,t:`Tu as ${Math.round(acc(c)*100)} % de réussite en ${thN(c)}. Veux-tu revoir la méthode puis refaire une leçon ?`,pre:pq&&th.some(x=>x[0]===pq)?pq:null}}
+ const i=th.findIndex(([c],k)=>unlocked(u.cls,k)&&skill(c).lvl<5&&(k===th.length-1||!unlocked(u.cls,k+1)||skill(c).lvl===0));
+ const j=i>=0?i:th.findIndex(([c],k)=>unlocked(u.cls,k)&&skill(c).lvl<5);
+ return j>=0?{c:th[j][0],t:`Prochaine étape : ${th[j][1]} (niveau ${skill(th[j][0]).lvl} sur 5).`,next:1}:{c:null,t:"Toutes les compétences sont au niveau maximal. Bravo ! La révision mixte garde tout en mémoire."};
+}
 function teacherPanel(){return`<details class="teach tcard"><summary>Enseignant : recevoir les résultats dans une feuille Google</summary>
  <ol><li>Créez une feuille Google Sheets vide.</li><li>Menu <b>Extensions › Apps Script</b> : remplacez le code par celui-ci, puis enregistrez.</li></ol>
  <pre>${esc(GAS)}</pre><button class="lk2" id="cgas">Copier le code</button>
- <ol start="3"><li><b>Déployer › Nouveau déploiement</b>, type « Application Web ». Exécuter en tant que : <b>moi</b>. Qui a accès : <b>tout le monde</b>. Autorisez, puis copiez l'URL qui se termine par /exec.</li><li>Collez-la ici. Vous obtenez le lien à donner aux élèves : leurs résultats arriveront dans l'onglet « Résultats » de votre feuille.</li></ol>
+ <ol start="3"><li><b>Déployer › Nouveau déploiement</b>, type « Application Web ». Exécuter en tant que : <b>moi</b>. Qui a accès : <b>tout le monde</b>. Autorisez, puis copiez l'URL qui se termine par /exec.</li><li>Collez-la ici. Vous obtenez le lien à donner aux élèves : chaque leçon terminée ajoute une ligne dans l'onglet « Résultats » de votre feuille.</li></ol>
  <div class="tf"><input id="turl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SHEET)}" aria-label="URL de l'application Web"></div><button class="lk2" id="tsave">Relier cette feuille</button>
- <p id="tlink">${SHEET?linkHTML():""}</p><p class="note2">Seules les initiales et le groupe sont envoyés, jamais de nom. L'envoi fonctionne depuis le site publié (par exemple sur GitHub Pages), pas depuis l'aperçu dans Claude.</p></details>`}
+ <p id="tlink">${SHEET?linkHTML():""}</p><p class="note2">Seules les initiales et le groupe sont envoyés, jamais de nom. La progression de chaque élève reste enregistrée sur l'appareil utilisé. L'envoi fonctionne depuis le site publié (par exemple sur GitHub Pages), pas depuis l'aperçu dans Claude.</p></details>`}
 function linkHTML(){const L=location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement";return`Lien pour les élèves : <a href="${esc(L)}">${esc(L)}</a> <button class="lk2" id="clink">Copier le lien</button>`}
+const OFF=[0,56,88,56,0,-56,-88,-56];
+const lock=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+function rapHTML(c){const r=RAP[c];return r?`<div class="rap"><h3>Méthode · ${esc(thN(c))}</h3><p>${richH(r[0])}</p><p class="rex"><b>Exemple</b> ${richH(r[1])}</p></div>`:""}
 function renderTrain(){
- const T=TRAIN[TS.cls];let h="";
- if(TS.step==="setup")h=`<div class="tcard"><h2>S'entraîner aux automatismes</h2><p class="lead">Des questions tirées au hasard et corrigées tout de suite. À la fin, le score part chez le professeur avec les seules initiales.</p>
-  <div class="tf"><span class="lab2">Classe</span><div class="chips" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===TS.cls}">${v.nom}</button>`).join("")}</div></div>
-  <div class="tf"><span class="lab2">Thème</span><div class="chips" id="tth"><button data-v="all" aria-pressed="${TS.th==="all"}">Tout mélanger</button>${T.th.map(([c,n])=>`<button data-v="${c}" aria-pressed="${TS.th===c}">${n}</button>`).join("")}</div></div>
-  <div class="tf row"><label>Nombre de questions<select id="tn">${[5,10,15,20].map(n=>`<option ${n===TS.n?"selected":""}>${n}</option>`).join("")}</select></label>
-   <label>Initiales<input id="tini" maxlength="4" autocomplete="off" placeholder="ex. AB" value="${esc(TS.ini)}"></label>
-   <label>Groupe (facultatif)<input id="tgrp" maxlength="12" autocomplete="off" placeholder="ex. 3B" value="${esc(TS.grp)}"></label></div>
-  <p class="note2">${SHEET?"Les résultats seront envoyés à la feuille de votre professeur.":"Aucune feuille de résultats n'est reliée : le score s'affichera mais ne sera pas envoyé."} N'écrivez jamais votre nom complet.</p>
-  <button class="go2" id="tstart">Commencer</button><p class="note2" id="terr"></p></div>${teacherPanel()}`;
- else if(TS.step==="q"){const q=TS.qs[TS.i],fb=TS.fb;
-  h=`<div class="tcard"><div class="prog"><span>${esc(T.nom)} · ${esc(thName())} · question ${TS.i+1} sur ${TS.n}</span><span>${plural(TS.ok,"bonne réponse")}</span></div><div class="bar2"><i style="width:${TS.i/TS.n*100}%"></i></div>
+ const u=me();let h="";
+ if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">Des leçons de 5 questions, des compétences à faire monter jusqu'au niveau 5, une série de jours à tenir. Ta progression est enregistrée sur cet appareil.</p>
+  <div class="tf"><span class="lab2">Classe</span><div class="chips" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===(TS.cls||"troisieme")}">${v.nom}</button>`).join("")}</div></div>
+  <div class="tf row"><label>Initiales<input id="tini" maxlength="4" autocomplete="off" placeholder="ex. AB"></label><label>Groupe (facultatif)<input id="tgrp" maxlength="12" autocomplete="off" placeholder="ex. 3B"></label></div>
+  <p class="note2">N'écris jamais ton nom complet.${Object.keys(PR.list).length?` Déjà enregistrés ici : ${Object.keys(PR.list).map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join("")}`:""}</p>
+  <button class="go2" id="tstart">C'est parti</button><p class="note2" id="terr"></p></div>${teacherPanel()}`}
+ else if(TS.view==="path"){const th=TRAIN[u.cls].th,R=reco(u),dx=u.day&&u.day.d===today()?u.day.xp:0;
+  h=`<div class="tcard prof"><div class="who"><b>${esc(PR.cur)}</b>${u.grp?" · "+esc(u.grp):""}<div class="chips sm" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===u.cls}">${v.nom}</button>`).join("")}</div><button class="lk2" id="tswitch">Changer d'élève</button></div>
+   <div class="stats"><div><span>XP</span><b>${u.xp}</b></div><div><span>Série</span><b>${streakTxt(u)}</b></div><div class="goal"><span>Objectif du jour · ${Math.min(dx,GOAL)} / ${GOAL} XP</span><i><em style="width:${Math.min(100,dx/GOAL*100)}%"></em></i></div></div></div>
+  ${TS.msg?`<p class="fb good">${esc(TS.msg)}</p>`:""}
+  <div class="tcard reco"><span class="lab2">Recommandé pour toi</span><p>${esc(R.t)}</p>${R.c?(R.next?`<button class="go2" data-les="${R.c}">Continuer</button>`:`<button class="go2" data-rap="${R.c}">Revoir la méthode</button> <button class="lk2" data-les="${R.c}">Refaire une leçon</button>${R.pre?` <button class="lk2" data-rap="${R.pre}">Revoir d'abord ${esc(thN(R.pre))}</button>`:""}`):""}</div>
+  ${TS.open?`<div class="tcard sk">${rapHTML(TS.open)}<button class="go2" data-les="${TS.open}">Commencer une leçon</button> <button class="lk2" id="tclose">Fermer</button></div>`:""}
+  <div class="path">${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>`}).join("")}</div>
+  <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button></div>${teacherPanel()}`}
+ else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb;
+  h=`<div class="tcard"><div class="prog"><span>${esc(L.title)} · question ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
   <div class="qbox">${richH(q[0])}</div>
-  <form id="tform" autocomplete="off"><input id="tans" aria-label="Votre réponse" placeholder="Votre réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):""}"><button class="go2">${fb?(TS.i+1<TS.n?"Suivant":"Voir le score"):"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
-  <p class="hint">Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparez-les par « ; ». Intervalle : ]–∞ ; 4].</p></div>`}
- else{const pc=Math.round(TS.ok/TS.n*100),er=TS.log.filter(l=>!l.ok);
-  h=`<div class="tcard"><h2>Résultat</h2><p class="score">${TS.ok} / ${TS.n}</p><p class="lead">${pc} % de bonnes réponses · ${esc(T.nom)} · ${esc(thName())}</p><p class="note2" id="tsent">${esc(TS.sent)}</p>
-  ${er.length?`<h3>À revoir</h3><ul class="errs">${er.map(l=>`<li>${richH(l.q)}<br>Votre réponse : ${esc(l.g)||"(vide)"} · attendu : <b>${richH(l.a)}</b></li>`).join("")}</ul>`:"<p>Aucune erreur, bravo.</p>"}
-  <button class="go2" id="tagain">Recommencer</button> <button class="lk2" id="tback">Changer de thème</button></div>`}
- $("tin").innerHTML=h;if(TS.step==="q")setTimeout(()=>{const i=$("tans");if(i&&!i.disabled)i.focus();else{const b=document.querySelector("#tform button");b&&b.focus()}},0);
+  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
+  ${L.ask?`<div class="tcard reco"><p>Deux erreurs en ${esc(thN(L.ask))}. Veux-tu revoir la méthode avant de continuer ?</p>${L.showRap?rapHTML(L.ask):`<button class="go2" id="trap">Revoir la méthode</button> <button class="lk2" id="tnorap">Non, continuer</button>`}</div>`:""}
+  <p class="hint">Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparées par « ; ». Intervalle : ]–∞ ; 4].</p></div>`}
+ else{const L=TS.les,er=L.log.filter(l=>!l.ok);
+  h=`<div class="tcard"><h2>${L.ok===L.qs.length?"Sans faute !":L.pass?"Leçon réussie":"Leçon terminée"}</h2><p class="score">${L.ok} / ${L.qs.length}</p>
+  <p class="lead">+${L.xp} XP${L.up?` · ${esc(L.title)} passe au niveau ${L.up} sur 5`:""}${L.unl?` · Nouvelle compétence débloquée : ${esc(thN(L.unl))}`:""}</p><p class="note2">${esc(L.sent||"")}</p>
+  ${L.rec?`<div class="tcard reco"><p>${esc(L.rec.t)}</p><button class="go2" data-rap="${L.rec.c}">Revoir la méthode</button>${L.rec.pre?` <button class="lk2" data-rap="${L.rec.pre}">Revoir d'abord ${esc(thN(L.rec.pre))}</button>`:""}</div>`:""}
+  ${er.length?`<h3>À revoir</h3><ul class="errs">${er.map(l=>`<li>${richH(l.q)}<br>Ta réponse : ${esc(l.g)||"(vide)"} · attendu : <b>${richH(l.a)}</b></li>`).join("")}</ul>`:""}
+  <button class="go2" id="tpath">Retour au parcours</button> ${L.code?`<button class="lk2" data-les="${L.code}">Refaire une leçon</button>`:""}</div>`}
+ $("tin").innerHTML=h;
+ if(TS.view==="les")setTimeout(()=>{const i=$("tans");if(i&&!i.disabled)i.focus();else{const b=document.querySelector("#tform button");b&&b.focus()}},0);
 }
-function startT(){
- const ini=($("tini").value||"").trim().toUpperCase(),grp=($("tgrp").value||"").trim();
- if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(ini)){$("terr").textContent="Indiquez vos initiales (1 à 4 lettres).";return}
- TS.ini=ini;TS.grp=grp.replace(/[^\w À-ÿ-]/g,"").slice(0,12);TS.n=+$("tn").value;saveT();
- TS.qs=[];const seen=new Set();let k=0;while(TS.qs.length<TS.n&&k++<400){const q=newQ();if(q&&!seen.has(q[0])){seen.add(q[0]);TS.qs.push(q)}}
- TS.n=TS.qs.length;TS.i=0;TS.ok=0;TS.log=[];TS.fb=null;TS.sent="";TS.t0=Date.now();TS.step="q";renderTrain();
+function mkQ(c){const q=trainQ(c);return q?[(PREF[c]||"")+(PREF[c]?q[0].replace(/ [:=]$/,""):q[0]),q[1],c]:null}
+function startLesson(code){
+ const u=me(),qs=[],seen=new Set();let k=0;
+ if(code){while(qs.length<LESSON&&k++<200){const q=mkQ(code);if(q&&!seen.has(q[0])){seen.add(q[0]);qs.push(q)}}}
+ else{const th=TRAIN[u.cls].th.filter((_,i)=>unlocked(u.cls,i)).map(t=>t[0]),wt=th.map(c=>(1-(acc(c)??.5))+.15);
+  while(qs.length<10&&k++<400){let r=Math.random()*wt.reduce((a,b)=>a+b,0),j=0;while(r>wt[j]){r-=wt[j];j++}const q=mkQ(th[Math.min(j,th.length-1)]);if(q&&!seen.has(q[0])){seen.add(q[0]);qs.push(q)}}}
+ TS.les={code,title:code?thN(code):"Révision mixte",qs,i:0,ok:0,log:[],fb:null,err:{},ask:null,asked:{},t0:Date.now()};TS.view="les";TS.open=null;TS.msg="";renderTrain();scrollTo(0,$("train").offsetTop-90);
 }
-async function sendT(){
- const p={initiales:TS.ini,groupe:TS.grp,classe:TRAIN[TS.cls].nom,theme:thName(),score:TS.ok,total:TS.n,duree:Math.round((Date.now()-TS.t0)/1000),
-  erreurs:TS.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
- if(!SHEET){TS.sent="Résultat non envoyé : aucune feuille n'est reliée sur cet appareil.";return}
- try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});TS.sent="Résultat envoyé au professeur."}
- catch(e){TS.sent="L'envoi n'a pas abouti (connexion, ou page ouverte hors du site publié)."}
+async function endLesson(){
+ const u=me(),L=TS.les,lvl0=L.code?skill(L.code).lvl:0;L.xp=L.ok*10+(L.ok===L.qs.length?5:0);u.xp+=L.xp;
+ const t=today(),y=new Date(Date.now()-864e5),yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+ if(u.last!==t){u.streak=u.last===yd?(u.streak||0)+1:1;u.last=t}
+ u.day=u.day&&u.day.d===t?{d:t,xp:u.day.xp+L.xp}:{d:t,xp:L.xp};
+ if(L.code){L.pass=L.ok>=LESSON-1;if(L.pass&&lvl0<5){skill(L.code).lvl=lvl0+1;L.up=lvl0+1;
+   const th=TRAIN[u.cls].th,i=th.findIndex(x=>x[0]===L.code);if(lvl0===0&&i>=0&&th[i+1])L.unl=th[i+1][0]}}
+ const bad=Object.entries(L.err).sort((a,b)=>b[1]-a[1])[0];
+ if(bad&&(L.code?L.ok<=LESSON-3:bad[1]>=2)){const c=bad[0],pq=PREREQ[c];L.rec={c,t:L.code?`Ça coince sur ${thN(c)}. Revois la méthode, puis refais une leçon.`:`${bad[1]} erreurs en ${thN(c)} : un petit rappel de méthode ?`,pre:pq&&TRAIN[u.cls].th.some(x=>x[0]===pq)?pq:null}}
+ saveP();TS.view="end";
+ const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:L.title,score:L.ok,total:L.qs.length,niveau:L.code?skill(L.code).lvl:"",xp:u.xp,duree:Math.round((Date.now()-L.t0)/1000),
+  erreurs:L.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
+ if(!SHEET)L.sent="Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
+ else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});L.sent="Résultat envoyé au professeur."}catch(e){L.sent="L'envoi n'a pas abouti (connexion, ou page ouverte hors du site publié)."}}
+ renderTrain();
 }
 $("tin").addEventListener("click",async e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.closest("#tcls")){TS.cls=b.dataset.v;TS.th="all";saveT();renderTrain();return}
- if(b.closest("#tth")){TS.th=b.dataset.v;saveT();renderTrain();return}
- if(b.dataset.k){const i=$("tans");const k=b.dataset.k;const st=i.selectionStart??i.value.length;i.value=i.value.slice(0,st)+k+i.value.slice(i.selectionEnd??st);i.focus();i.setSelectionRange(st+k.length,st+k.length);return}
- if(b.id==="tstart")startT();
- if(b.id==="tagain"){TS.step="setup";startT0()}
- if(b.id==="tback"){TS.step="setup";renderTrain()}
+ const b=e.target.closest("button");if(!b)return;const u=me();
+ if(b.closest("#tcls")){if(u){u.cls=b.dataset.v;saveP();TS.open=null}else TS.cls=b.dataset.v;renderTrain();return}
+ if(b.dataset.prof){PR.cur=b.dataset.prof;saveP();TS.view="path";renderTrain();return}
+ if(b.dataset.k){const i=$("tans");const k=b.dataset.k,st=i.selectionStart??i.value.length;i.value=i.value.slice(0,st)+k+i.value.slice(i.selectionEnd??st);i.focus();i.setSelectionRange(st+k.length,st+k.length);return}
+ if(b.dataset.node){if(b.dataset.ok!=="1"){toast("Fais d'abord monter la compétence précédente au niveau 1.");return}TS.open=b.dataset.node;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
+ if(b.dataset.les){startLesson(b.dataset.les);return}
+ if(b.dataset.rap){TS.open=b.dataset.rap;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
+ if(b.id==="tstart"){const ini=($("tini").value||"").trim().toUpperCase(),grp=($("tgrp").value||"").trim().replace(/[^\w À-ÿ-]/g,"").slice(0,12);
+  if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(ini)){$("terr").textContent="Indique tes initiales (1 à 4 lettres).";return}
+  PR.cur=ini;PR.list[ini]=PR.list[ini]||{grp,cls:TS.cls||"troisieme",xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[ini].grp=grp;saveP();TS.view="path";renderTrain();return}
+ if(b.id==="tswitch"){PR.cur="";saveP();renderTrain();return}
+ if(b.id==="tclose"){TS.open=null;renderTrain();return}
+ if(b.id==="tmix"){startLesson(null);return}
+ if(b.id==="tquit"||b.id==="tpath"){TS.view="path";renderTrain();return}
+ if(b.id==="trap"){TS.les.showRap=1;renderTrain();return}
+ if(b.id==="tnorap"){TS.les.ask=null;renderTrain();return}
  if(b.id==="cgas"||b.id==="clink"){try{await navigator.clipboard.writeText(b.id==="cgas"?GAS:location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement");b.textContent="Copié"}catch(err){b.textContent="Copie impossible : sélectionnez le texte"}}
- if(b.id==="tsave"){const u=$("turl").value.trim();if(!okURL(u)){$("tlink").textContent="Cette adresse ne ressemble pas à une URL d'application Web Apps Script (…/macros/s/…/exec).";return}
-  SHEET=u;try{localStorage.setItem("fiches-feuille",u)}catch(err){}$("tlink").innerHTML=linkHTML()}
+ if(b.id==="tsave"){const v=$("turl").value.trim();if(!okURL(v)){$("tlink").textContent="Cette adresse ne ressemble pas à une URL d'application Web Apps Script (…/macros/s/…/exec).";return}
+  SHEET=v;try{localStorage.setItem("fiches-feuille",v)}catch(err){}$("tlink").innerHTML=linkHTML()}
 });
-function startT0(){renderTrain();startT()}
 $("tin").addEventListener("submit",async e=>{
- e.preventDefault();if(TS.step!=="q")return;const q=TS.qs[TS.i];
- if(!TS.fb){const g=$("tans").value;const ok=check(q[1],g);TS.fb={ok,g};TS.log.push({q:q[0],a:q[1],g,ok});if(ok)TS.ok++;renderTrain();return}
- TS.fb=null;TS.i++;if(TS.i>=TS.n){TS.step="end";await sendT()}renderTrain();
+ e.preventDefault();if(TS.view!=="les")return;const L=TS.les,q=L.qs[L.i];
+ if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
+  if(ok)L.ok++;else{L.err[q[2]]=(L.err[q[2]]||0)+1;if(L.err[q[2]]===2&&!L.asked[q[2]]&&RAP[q[2]]){L.ask=q[2];L.asked[q[2]]=1;L.showRap=0}}
+  saveP();renderTrain();return}
+ L.fb=null;L.ask=null;L.i++;if(L.i>=L.qs.length){await endLesson();return}renderTrain();
 });
 
-renderCatalog();
 addEventListener("hashchange",()=>{renderCatalog();scrollTo(0,0)});
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)$(b.dataset.go).scrollIntoView({block:"start"})});
 
@@ -1337,6 +1426,7 @@ $("dl").addEventListener("click",async()=>{
  finally{$("dl").disabled=!nF()}
 });
 
+renderCatalog();
 renderCart();
 const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});else if(t<20)setTimeout(()=>hook(t+1),300)};
 hook(0);
