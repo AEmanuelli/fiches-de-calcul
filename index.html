@@ -187,6 +187,41 @@ h1,h2,h3{line-height:1.1;margin:0}
 .side{font-size:14px;color:var(--soft);margin:0 0 6px}
 .pages .sheet{box-shadow:0 1px 0 #0001,0 10px 24px -12px #1b2a6b55}
 @media(max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}}
+.addf{min-height:40px;border:1px dashed light-dark(#8b9ad6,#5a6bb0);border-radius:10px;background:none;cursor:pointer;color:light-dark(#1f3a93,#c7d2ff);font-weight:700;font-size:15px}
+.addf:hover,.addf:focus-visible{border-style:solid}
+.fbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);color:#fff;box-shadow:0 -8px 24px -12px #0008}
+.fbar .in{max-width:1320px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.fbar #ftxt{flex:1 1 260px}.fbar #ftxt b{font-weight:700}
+.fbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff6;background:none;color:#fff;cursor:pointer;font-weight:700}
+.fgo{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer}
+.fgo:disabled{opacity:.5;cursor:not-allowed}
+body.hasf{padding-bottom:76px}
+@media(max-width:600px){.fbar .in{gap:8px;padding:8px 12px}.fbar #ftxt{flex:1 1 100%;font-size:14px}.fbar .fbtn,.fbar .fgo{flex:1 1 0;min-height:42px;padding:0 10px;font-size:15px}body.hasf{padding-bottom:110px}}
+.fdlg{width:min(980px,96vw);max-height:92vh;border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink)}
+.fdlg::backdrop{background:#0009}
+.fdlg .fin{padding:20px clamp(14px,3vw,28px) 28px;display:flex;flex-direction:column;gap:12px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.fhead h2{font-size:24px;margin:0}
+.fsub{margin:0;color:var(--soft)}
+.x{width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:inherit}
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}.line:last-child{border-bottom:0}
+.line b{display:block}.line small{color:var(--soft)}
+.lacts{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lk{border:0;background:none;color:light-dark(#1f3a93,#a9bbff);text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px;font-size:14px}
+.ord{display:flex;gap:2px}.ord button{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;color:inherit}.ord button:disabled{opacity:.35}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}.qty button{width:34px;height:40px;border:0;background:none;cursor:pointer;font-size:18px;color:inherit}.qty input{width:38px;height:40px;border:0;background:none;text-align:center;font-size:16px}
+.tot{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft)}.tot b{color:var(--ink)}
+.fact{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#msg{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+.fdlg h3{font-size:19px;margin:8px 0 0}
+.empty{color:var(--soft);text-align:center;padding:22px 8px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px}
+.ccard img{width:120px;height:auto;border-radius:6px;box-shadow:0 6px 14px -6px #0005;background:#fff}
+.ccard h3{font-size:19px;margin:0 0 4px}.ccard p{margin:0 0 8px;font-size:15px}.ccard .lv{color:var(--soft);font-size:14px}
+.cbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.cbtn a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.cbtn a.o{background:var(--hi);color:var(--deep)}.cbtn a.d{border:1px solid var(--line);color:light-dark(#1f3a93,#c7d2ff)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
+@media(max-width:520px){.ccard{grid-template-columns:minmax(0,1fr)}.ccard img{width:150px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;box-shadow:0 10px 30px -10px #000a;max-width:92vw}
 .toast.on{transform:translate(-50%,0)}.toast:not(.on){visibility:hidden}
 @media(max-width:960px){.toast{bottom:auto;top:76px;transform:translate(-50%,-180%)}.toast.on{transform:translate(-50%,0)}}
@@ -195,6 +230,16 @@ h1,h2,h3{line-height:1.1;margin:0}
  .mbar button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer}
  .prev{padding-bottom:110px}}
 </style>
+<div class="fbar" id="fbar" hidden><div class="in"><span id="ftxt"></span><button class="fbtn" id="fopen" aria-haspopup="dialog">Voir et modifier</button><button class="fgo" id="fprint">Imprimer ma feuille</button></div></div>
+<dialog class="fdlg" id="fdlg" aria-labelledby="fdt"><div class="fin">
+ <div class="fhead"><h2 id="fdt">Ma feuille d'entraînement</h2><button class="x" id="fclose" aria-label="Fermer">×</button></div>
+ <p class="fsub">Les fiches s'impriment dans cet ordre, en un seul PDF recto-verso, corrigé au dos. Chaque fiche est tirée au hasard ; « Nouveau tirage » en change les questions.</p>
+ <ul class="lines" id="lines"></ul>
+ <div class="tot" id="tot"></div>
+ <div class="fact"><button class="lk" id="fclear">Tout retirer</button><button class="fgo" id="fprint2">Imprimer ma feuille</button></div>
+ <p id="msg" aria-live="polite"></p>
+ <h3>Aperçu des pages</h3><p class="fsub" id="prevsum"></p><div class="pages" id="pages"></div>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1080,6 +1125,7 @@ const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
  "":{K:[],h:"Progresse en maths, à ton rythme",p:"Un test de niveau rapide qui s'adapte à tes réponses, puis un parcours de compétences dans l'ordre du programme de 4e, 3e ou 2nde : leçons de 5 questions corrigées tout de suite, niveaux à faire monter, conseils quand ça coince, et la fiche à imprimer de chaque compétence. Les résultats partent chez le professeur avec les seules initiales."},
  fiches:{K:CAT,h:"Fiches à imprimer, corrigé au dos",p:"Tables, quotients, encadrements, fractions, équations. Chaque fiche est tirée au hasard, donc jamais deux fois la même. Choisissez le nombre de fiches, puis Imprimer : le PDF alterne exercice et corrigé, à imprimer en recto-verso, bord long."},
+ cours:{K:[],h:"Cours et exercices",p:"Des cours rédigés, avec leurs exercices, à imprimer ou à lire à l'écran. Pour chacun, les fiches de calcul qui permettent de s'entraîner ensuite."},
  seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : PDF recto-verso, corrigé au dos, mode d'emploi sur chaque fiche."}};
 /* ---- annales officielles : liens vers les PDF publiés, rien n'est recopié ---- */
 const MIN="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-",PI="https://pi.ac3j.fr/wp-content/uploads/";
@@ -1096,6 +1142,18 @@ const ANN=[{y:"Session 2026 · nouveau format",n:"Partie automatismes (6 points,
  ["Métropole, Antilles et Guyane","juin 2025","https://www.education.gouv.fr/media/228346/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"],
  ["Asie","juin 2025","https://eduscol.education.fr/document/68113/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"]]}];
 const annHTML=()=>`<section class="rayon" id="r-ann"><h2>Annales officielles</h2><p>Les vrais sujets du brevet, en PDF. Les liens ouvrent les fichiers là où ils sont publiés (site du ministère, éduscol) : rien n'est recopié ici. Corrigés de Fabrice Arnaud (pi.ac3j.fr, licence CC BY-NC-SA, usage pédagogique non commercial) ou de freemaths.fr.</p>${ANN.map(g=>`<h3 class="anh">${g.y}</h3><p class="ann-n">${g.n}</p><ul class="ann">${g.L.map(([z,dt,su,co,rc])=>`<li><div><b>${z}</b><small>${dt}</small></div><div class="ann-b"><a class="add" href="${su}" target="_blank" rel="noopener">Sujet (PDF)</a>${co?`<a class="pn" href="${co}" target="_blank" rel="noopener">${rc?"Corrigés (recueil PDF)":"Corrigé (PDF)"}</a>`:""}</div></li>`).join("")}</ul>`).join("")}</section>`;
+/* ---- cours rédigés (PDF faits en LaTeX), avec les fiches pour s'entraîner ensuite ---- */
+const COURS=[
+ {f:"parentheses-calcul-litteral-equations",t:"Parenthèses, calcul littéral et équations",lv:"4e et 3e · 4 pages",pg:["quatrieme","troisieme"],
+  d:"Le cours : supprimer des parenthèses précédées de + ou de –, distributivité simple et double, factorisation, équations du premier degré (principe de la balance, méthode en 5 étapes). Puis 9 exercices : échauffement avec tous les signes visibles, parenthèses, distributivité, factorisation, équations simples, inconnue des deux côtés, équations avec parenthèses, petits problèmes.",
+  fi:["r4","l1","l2"]},
+ {f:"ensembles-de-nombres-et-fractions",t:"Ensembles de nombres et fractions",lv:"fin de 3e et 2nde · 6 pages",pg:["troisieme","seconde"],
+  d:"Le cours : ℕ, ℤ, 𝔻, ℚ, ℝ et la méthode pour trouver le plus petit ensemble ; fractions : simplifier, additionner, multiplier, diviser, comparer. Puis 3 listes de nombres à classer, 4 exercices sur les fractions, une synthèse de 20 calculs à faire puis classer, et une page sur les pièges.",
+  fi:["f2","s3"]}];
+const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if(!L.length)return"";
+ return`<section class="rayon" id="r-cours">${pg==="cours"?"":`<h2>Cours</h2><p>Cours rédigés avec leurs exercices, à imprimer ou à lire à l'écran avant de passer aux fiches.</p>`}<div class="cgrid">${L.map(c=>`<article class="ccard"><img src="cours/${c.f}.png" alt="Première page du cours ${c.t}" width="120" height="170" loading="lazy"><div><h3>${c.t}</h3><p class="lv">${c.lv}</p><p>${c.d}</p>
+  <div class="cbtn"><a class="o" href="cours/${c.f}.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a><a class="d" href="cours/${c.f}.pdf" download="${c.f}.pdf">Télécharger</a></div>
+  <p class="lv" style="margin-top:10px">Pour s'entraîner ensuite, ajouter à ma feuille d'entraînement : ${c.fi.map(x=>`<button class="lk" data-addf="${x}">${ITEM[x].nom}</button>`).join(" · ")}</p></div></article>`).join("")}</div></section>`};
 /* ---- mode d'emploi de chaque fiche : [consigne et conseils, durée conseillée] ---- */
 const MODE={
  x7:["Écrire le résultat de chaque produit, de tête, sans poser l'opération. Chronométrer, puis refaire une autre fiche pour battre son temps. Après la correction, recopier trois fois chaque produit raté.","5 min (objectif : 3 min)"],
@@ -1145,18 +1203,19 @@ const MODE={
  b2:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées. Corriger avec le corrigé détaillé et son barème.","2 h"],
  b3:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées, démonstrations rédigées. Corriger avec le corrigé détaillé et son barème.","2 h"]};
 const modeHTML=c=>MODE[c]?`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p></details>`:"";
-const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><p>Choisir le nombre de fiches puis Imprimer : chaque fiche est tirée au hasard. Imprimer le PDF en recto-verso, bord long, pour avoir le corrigé au dos ; avec 2 fiches par feuille, couper sur le pointillé.</p></div>`;
+const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
 function renderCatalog(){
  const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
  $("h1").textContent=P.h;$("hp").textContent=P.p;
- $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+"");
+ $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+(COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:"")+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+"");
  $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
- $("catalog").innerHTML=fmtHTML()+P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
+ $("catalog").innerHTML=coursHTML(pg)+(P.K.length?fmtHTML():"")+P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
  return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
  <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
  ${modeHTML(code)}
  <div class="buy"><label class="nb">${code[0]==="b"?"Sujets":"Fiches"} <select aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}">${[1,2,3,4,6,8,10,20,30].map(v=>`<option${v===(code[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>
- <button class="pn go" data-print="${code}">Imprimer</button></div></article>`}).join("")}</div></section>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
+ <button class="pn go" data-print="${code}">Imprimer</button></div>
+ <button class="addf" data-addf="${code}">Ajouter à ma feuille d'entraînement</button></article>`}).join("")}</div></section>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
 }
 /* ---- entraînement en ligne : parcours de compétences, recommandations ---- */
 const GAS=`function doPost(e) {
@@ -1250,7 +1309,7 @@ function renderTrain(){
   <div class="tcard reco"><span class="lab2">Recommandé pour toi</span><p>${esc(R.t)}</p>${R.c?(R.next?`<button class="go2" data-les="${R.c}">Continuer</button>`:`<button class="go2" data-rap="${R.c}">Revoir la méthode</button> <button class="lk2" data-les="${R.c}">Refaire une leçon</button>${R.pre?` <button class="lk2" data-rap="${R.pre}">Revoir d'abord ${esc(thN(R.pre))}</button>`:""}`):""}</div>
   ${TS.open?`<div class="tcard sk">${rapHTML(TS.open)}<button class="go2" data-les="${TS.open}">Commencer une leçon</button> <button class="lk2" id="tclose">Fermer</button></div>`:""}
   <div class="path"><p class="note2 pord">Dans l'ordre du programme${u.cls==="seconde"?" de seconde (BO du 2 avril 2026)":" du cycle 4 (BO du 30 juillet 2020, en vigueur cette année en 4e et en 3e)"}. À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
-   <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button></div></div>`).join("")}</div></div>`}).join("")}</div>
+   <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button><button class="lk2" data-addf="${pc}">Ajouter à ma feuille d'entraînement</button></div></div>`).join("")}</div></div>`}).join("")}</div>
   <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.pl&&u.pl[u.cls]?` <button class="lk2" id="tplace">Refaire le test de niveau</button>`:""}</div>${teacherPanel()}`}
  else if(TS.view==="pl"){const P=TS.pl,q=P.q,fb=P.fb;
   h=`<div class="tcard"><div class="prog"><span>Test de niveau · ${esc(TRAIN[u.cls].nom)} · question ${P.n+(fb?0:1)}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/11*100)}%"></i></div>
@@ -1328,6 +1387,7 @@ $("tin").addEventListener("click",async e=>{
  if(b.dataset.node){if(b.dataset.ok!=="1"){toast("Fais d'abord monter la compétence précédente au niveau 1.");return}TS.open=b.dataset.node;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
  if(b.dataset.les){startLesson(b.dataset.les);return}
  if(b.dataset.print){printNow(b.dataset.print);return}
+ if(b.dataset.addf){add(b.dataset.addf,1);return}
  if(b.id==="tplace"){startPlace();return}
  if(b.id==="tskip"){plAnswer("",true);return}
  if(b.dataset.rap){TS.open=b.dataset.rap;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
@@ -1369,11 +1429,64 @@ function groups(lines){
 }
 const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
 let tt;const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2600)};
+/* ---- ma feuille d'entraînement : plusieurs fiches réunies dans un seul PDF ---- */
+let cart=[],uid=0;
+try{const o=JSON.parse(localStorage.getItem("fiches-panier-2")||"{}");(o.lines||[]).forEach(l=>{if(ITEM[l.code]&&l.n>0)cart.push({id:++uid,code:l.code,f:range(1,Math.min(l.n,MAXF)).map(()=>fiche(l.code))})})}catch(e){}
+const save=()=>{try{localStorage.setItem("fiches-panier-2",JSON.stringify({pp,lines:cart.map(l=>({code:l.code,n:l.f.length}))}))}catch(e){}};
+const nF=()=>cart.reduce((s,l)=>s+l.f.length,0);
+const gPages=g=>g[0].ops.doc?docPages(g[0].ops).reduce((a,b)=>a+b,0):2;
+const msg=t=>{$("msg").textContent=t};
+function renderCart(){
+ const n=nF(),pages=groups(cart).reduce((s,g)=>s+gPages(g),0);
+ $("fbar").hidden=!n;document.body.classList.toggle("hasf",!!n);
+ $("ftxt").innerHTML=`<b>Ma feuille d'entraînement</b> · ${plural(n,"fiche")}, ${plural(pages/2,"feuille")} recto-verso`;
+ $("lines").innerHTML=cart.length?cart.map((l,i)=>`<li class="line" data-id="${l.id}"><div><b>${ITEM[l.code].nom}</b><small>${ITEM[l.code].ray}${land(l.code)?" · paysage":""}</small></div>
+  <div class="qty"><button data-a="dec" aria-label="Une fiche de moins">−</button><input value="${l.f.length}" inputmode="numeric" data-a="set" aria-label="Nombre de fiches ${ITEM[l.code].nom}"><button data-a="inc" aria-label="Une fiche de plus">+</button></div>
+  <div class="lacts"><div class="ord"><button data-a="up" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-a="down" aria-label="Descendre" ${i<cart.length-1?"":"disabled"}>↓</button></div><button class="lk" data-a="roll">Nouveau tirage</button><button class="lk" data-a="del">Retirer</button></div></li>`).join("")
+  :`<li class="empty">La feuille est vide.</li>`;
+ $("tot").innerHTML=`<span><b>${plural(n,"fiche")}</b></span><span>${plural(pages,"page")} A4</span><span><b>${plural(pages/2,"feuille")} recto-verso</b></span><span>${pp===2?"2 fiches par feuille":"1 fiche par feuille"}</span>`;
+ $("fprint").disabled=$("fprint2").disabled=!n;
+ if($("fdlg").open)renderPreview();save();
+}
+function renderPreview(){
+ const out=[];let page=1;
+ for(const g of groups(cart)){const c=g[0].code,L=land(c),gs=g.map(x=>x.ops),noms=[...new Set(g.map(x=>ITEM[x.code].nom))].join(" + ");
+  if(gs[0].doc){const[a,b]=docPages(gs[0]);out.push(`<div class="pair"><div><p class="side">Pages ${page} à ${page+a-1} · ${noms}, sujet n° ${gs[0].id}</p>${sheetHTML(g,false)}</div><div><p class="side">Pages ${page+a} à ${page+a+b-1} · corrigé</p>${sheetHTML(g,true)}</div></div>`);page+=a+b;continue}
+  out.push(`<div class="pair${L?" l":""}"><div><p class="side">Page ${page} · ${noms}</p>${sheetHTML(g,false,pp)}</div><div><p class="side">Page ${page+1} · corrigé</p>${sheetHTML(g,true,pp)}</div></div>`);page+=2}
+ $("pages").innerHTML=out.join("");
+ $("prevsum").textContent=cart.length?`${plural(page-1,"page")}, exactement comme à l'impression.`:"";
+}
+function add(code,n){
+ n=Math.max(1,Math.min(n,MAXF-nF()));if(nF()>=MAXF){toast(`Maximum ${MAXF} fiches par PDF.`);return}
+ let l=cart.find(x=>x.code===code);
+ if(l)l.f.push(...range(1,n).map(()=>fiche(code)));else cart.push({id:++uid,code,f:range(1,n).map(()=>fiche(code))});
+ renderCart();toast(`Ajouté à ta feuille d'entraînement : ${ITEM[code].nom} × ${n}`);
+}
+function setN(l,v){v=Math.round(+v);if(!(v>=0))v=l.f.length;v=Math.min(v,l.f.length+MAXF-nF());
+ if(v<=0){cart=cart.filter(x=>x!==l)}else if(v>l.f.length)l.f.push(...range(1,v-l.f.length).map(()=>fiche(l.code)));else l.f=l.f.slice(0,v);renderCart()}
+const nSel=el=>{const q=el.closest(".prod")?.querySelector("select");return Math.max(1,Math.min(30,q?+q.value||1:2))};
 $("catalog").addEventListener("click",e=>{
- const f=e.target.closest("[data-pp]");if(f){pp=+f.dataset.pp;try{localStorage.setItem("fiches-format",String(pp))}catch(e){}document.querySelectorAll("[data-pp]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pp===pp));return}
- const pn=e.target.closest("[data-print]");if(pn){const n=Math.max(1,Math.min(30,+pn.closest(".prod").querySelector("select").value||1)),c=pn.dataset.print;pn.disabled=true;
+ const f=e.target.closest("[data-pp]");if(f){pp=+f.dataset.pp;try{localStorage.setItem("fiches-format",String(pp))}catch(e){}document.querySelectorAll("[data-pp]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pp===pp));renderCart();return}
+ const pn=e.target.closest("[data-print]");if(pn){const n=nSel(pn),c=pn.dataset.print;pn.disabled=true;
   savePDF([{code:c,f:range(1,n).map(()=>fiche(c))}],toast).finally(()=>{pn.disabled=false});return}
+ const a=e.target.closest("[data-addf]");if(a){add(a.dataset.addf,nSel(a));return}
 });
+$("lines").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;const li=b.closest(".line"),l=cart.find(x=>x.id===+li.dataset.id),i=cart.indexOf(l),a=b.dataset.a;
+ if(a==="inc")setN(l,l.f.length+1);else if(a==="dec")setN(l,l.f.length-1);
+ else if(a==="del"){cart.splice(i,1);renderCart()}
+ else if(a==="roll"){l.f=l.f.map(()=>fiche(l.code));renderCart();msg("Nouveau tirage : "+ITEM[l.code].nom)}
+ else if(a==="up"&&i>0){[cart[i-1],cart[i]]=[cart[i],cart[i-1]];renderCart()}
+ else if(a==="down"&&i<cart.length-1){[cart[i+1],cart[i]]=[cart[i],cart[i+1]];renderCart()}
+});
+$("lines").addEventListener("change",e=>{if(e.target.dataset.a==="set"){const l=cart.find(x=>x.id===+e.target.closest(".line").dataset.id);setN(l,e.target.value)}});
+$("fopen").addEventListener("click",()=>{msg("");$("fdlg").showModal();renderPreview()});
+$("fclose").addEventListener("click",()=>$("fdlg").close());
+$("fdlg").addEventListener("click",e=>{if(e.target===$("fdlg"))$("fdlg").close()});
+$("fclear").addEventListener("click",()=>{cart=[];renderCart();$("fdlg").close();toast("Feuille d'entraînement vidée.")});
+const printAll=async(b,say)=>{if(!nF())return;b.disabled=true;await savePDF(cart,say);b.disabled=!nF()};
+$("fprint").addEventListener("click",()=>printAll($("fprint"),toast));
+$("fprint2").addEventListener("click",()=>printAll($("fprint2"),msg));
 
 /* ---- PDF : versos en paysage tournés de 180° pour que tout s'imprime en bord long ---- */
 function mkDraw(doc,R){
@@ -1456,6 +1569,7 @@ const printNow=code=>savePDF([{code,f:[fiche(code)]}],toast);
 
 
 renderCatalog();
+renderCart();
 const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});else if(t<20)setTimeout(()=>hook(t+1),300)};
 hook(0);
 }
