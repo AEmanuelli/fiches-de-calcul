@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches de calcul</title>
-<meta name="claude:search" content="Boutique de fiches de calcul à imprimer, présentée comme un site d'achat en ligne : on ajoute au panier des fiches (tables de multiplication de 0 jusqu'à 12, quotients, encadrements, fractions, équations, et une page Seconde alignée sur le programme 2026 : puissances, racines, pourcentages, développer, factoriser, inéquations, droites, fonctions), puis on télécharge un seul PDF recto-verso avec le corrigé au dos de chaque fiche. Catalogue avec miniatures, panier, aperçu des pages. Pour l'école primaire et le collège.">
+<meta name="claude:search" content="Fiches de calcul à imprimer, corrigé au dos : tables de multiplication de 0 à 12, quotients, encadrements, fractions, équations, automatismes de 4e, de 3e et de seconde (programme 2026), brevets blancs générés et annales officielles. Chaque fiche a son mode d'emploi et se télécharge en PDF recto-verso, deux fiches par feuille. Entraînement en ligne avec test de niveau et parcours de compétences.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: boutique en ligne claire et chaleureuse, mais un outil d'enseignant : pas de gadgets.
-   IDEA: le rayon papeterie — chaque fiche est un article posé en pile (recto, corrigé derrière), le panier devient le PDF.
+/* VOICE: un outil d'enseignant clair et chaleureux : pas de gadgets.
+   IDEA: la pile de fiches — chaque fiche est posée en pile (recto, corrigé derrière) et s'imprime d'un clic.
    PICTURE: miniatures réelles des fiches, en petite pile recto/verso, sur chaque carte produit.
    COLOUR and TYPE: bleu encre d'écolier, papier blanc, jaune surligneur pour l'action ; Andika partout.
-   LAYOUT: en-tête avec panier, rayons en grille de cartes, panier collant à droite (tiroir sur mobile), aperçu du PDF en bas. */
+   LAYOUT: en-tête, rubriques en grille de cartes, mode d'emploi dépliable, bouton Imprimer sur chaque carte. */
 :root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0f1631);--card:light-dark(#fff,#18224a);--ink:light-dark(#141a33,#e8ecfa);--soft:light-dark(#5b6382,#a9b1cf);--line:light-dark(#d6dbea,#2b3768);--deep:#1b2a6b;--hi:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,10 +29,8 @@ h1,h2,h3{line-height:1.1;margin:0}
 .bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
 .bar .in{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto;white-space:nowrap;flex:none}
-@media(max-width:420px){.logo{font-size:17px}.cartbtn>span:not(.badge){display:none}}
+@media(max-width:420px){.logo{font-size:17px}}
 .logo svg{flex:none}
-.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff3;background:#fff1;color:#fff;cursor:pointer}
-.badge{background:var(--hi);color:var(--deep);border-radius:999px;min-width:24px;padding:0 6px;font-weight:700;text-align:center}
 .nav{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto}
 .nav a{flex:none;color:#d5dcf7;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px}
 .nav a:hover,.nav button:hover{background:#fff2;color:#fff}
@@ -51,17 +49,16 @@ h1,h2,h3{line-height:1.1;margin:0}
 <header class="bar">
  <div class="in">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="3" width="18" height="24" rx="2" fill="#8fa8ff"/><rect x="4" y="5" width="18" height="24" rx="2" fill="#fff"/><path d="M8 11h4M8 16h4M8 21h4M15 11h3M15 16h3M15 21h3" stroke="#1b2a6b" stroke-width="2" stroke-linecap="round"/></svg>Fiches de calcul</div>
-  <button class="cartbtn" id="openCart" aria-controls="cart" aria-label="Ma feuille d'entraînement à imprimer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span>Ma feuille</span><span class="badge" id="badge">0</span></button>
  </div>
- <nav class="nav" aria-label="Rayons" id="nav"></nav>
+ <nav class="nav" aria-label="Rubriques" id="nav"></nav>
 </header>
 <section class="hero"><div class="in">
  <h1 id="h1">Composez votre PDF de fiches, corrigé au dos</h1>
- <p id="hp">Ajoutez au panier autant de fiches que vous voulez, de plusieurs rayons. Chaque fiche est tirée au hasard. Le PDF alterne exercice et corrigé : imprimez-le en recto-verso, bord long.</p>
+ <p id="hp"></p>
 </div></section>
 
 <style>
-.shop{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+.shop{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 60px}
 .rayon{margin-bottom:36px;scroll-margin-top:120px}
 .rayon h2{font-size:26px;margin-bottom:4px}
 .rayon>p{margin:0 0 14px;color:var(--soft)}
@@ -77,7 +74,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;padding:1px 8px;border-radius:999px;background:light-dark(#e8ecfa,#23306a);color:light-dark(#1f3a93,#c7d2ff)}
 .buy{display:flex;gap:8px;margin-top:auto}
-.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;flex:none}
+.nb{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--soft);flex:none}.nb select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;padding:0 8px}
 .qty button{width:34px;height:44px;border:0;background:none;cursor:pointer;font-size:18px}
 .qty input{width:34px;height:44px;border:0;background:none;text-align:center;font-size:16px;-moz-appearance:textfield}
 .qty input::-webkit-inner-spin-button{-webkit-appearance:none}
@@ -88,6 +85,10 @@ h1,h2,h3{line-height:1.1;margin:0}
 .ann li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .ann li small{display:block;color:var(--soft);font-family:Helvetica,Arial,sans-serif;font-size:14px}
 .ann-b{display:flex;flex-wrap:wrap;gap:8px}.ann-b a{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;flex:1 1 auto}
+.mode{font-size:15px;border-top:1px solid var(--line);padding-top:8px}.mode summary{cursor:pointer;font-weight:700;color:light-dark(#1f3a93,#c7d2ff);min-height:32px;display:flex;align-items:center}.mode p{margin:6px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}.mode .du{color:var(--soft)}
+.fmt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:26px;font-size:15px}.fmt p{margin:0;flex:1 1 320px;color:var(--soft)}
+.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.opt button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}.opt button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pn.go{flex:1;border:0;background:var(--hi);color:var(--deep)}
 .pn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;font-weight:700;color:light-dark(#1f3a93,#c7d2ff)}
 </style>
 <style>
@@ -147,48 +148,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 <div class="shop">
 <main id="catalog" aria-label="Catalogue"></main>
 
-<style>
-.cart{position:sticky;top:120px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 140px);display:flex;flex-direction:column;gap:12px}
-.cart h2{font-size:22px;display:flex;justify-content:space-between;align-items:center}
-.x{display:none;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
-.lines{list-style:none;margin:0;padding:0;overflow:auto;flex:1 1 auto;min-height:60px;display:flex;flex-direction:column;gap:10px}
-.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.line b{display:block}
-.line small{color:var(--soft)}
-.lacts{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.lk{border:0;background:none;color:light-dark(#1f3a93,#a9bbff);text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px;font-size:14px}
-.ord{display:flex;gap:2px}
-.ord button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
-.ord button:disabled{opacity:.35}
-.empty{color:var(--soft);text-align:center;padding:26px 8px;border:2px dashed var(--line);border-radius:12px}
-.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
-.opt button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}
-.opt button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.tot{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 10px;font-size:15px;border-top:2px solid var(--ink);padding-top:10px}
-.tot .big{font-size:20px;font-weight:700}
-.order{min-height:54px;border:0;border-radius:12px;background:var(--hi);color:var(--deep);font-weight:700;font-size:18px;cursor:pointer}
-.order:disabled{opacity:.5;cursor:not-allowed}
-#msg{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
-.scrim{display:none}
-@media(max-width:960px){
- .shop{grid-template-columns:minmax(0,1fr)}
- .cart{position:fixed;inset:auto 0 0 0;top:auto;max-height:86vh;border-radius:18px 18px 0 0;z-index:40;transform:translateY(105%);transition:transform .25s}
- .cart.open{transform:none}
- .x{display:block}
- .scrim{position:fixed;inset:0;background:#0007;z-index:39}
- .scrim.open{display:block}
-}
-</style>
-<aside class="cart" id="cart" aria-label="Ma feuille d'entraînement">
- <h2>Ma feuille d'entraînement <button class="x" id="closeCart" aria-label="Fermer">×</button></h2>
- <ul class="lines" id="lines"></ul>
- <div class="opt"><span>Fiches par feuille :</span><button data-pp="2" aria-pressed="true">2, économe</button><button data-pp="1" aria-pressed="false">1, grand format</button></div>
- <div class="tot" id="tot"></div>
- <button class="order" id="dl">Télécharger le PDF</button>
- <p id="msg" aria-live="polite"></p>
-</aside>
 </div>
-<div class="scrim" id="scrim"></div>
 
 <style>
 .sheet{background:#fff;color:#111;border-radius:3px;aspect-ratio:210/297;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;container-type:inline-size;padding:4% 0}
@@ -235,8 +195,6 @@ h1,h2,h3{line-height:1.1;margin:0}
  .mbar button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer}
  .prev{padding-bottom:110px}}
 </style>
-<section class="prev" id="apercu" aria-label="Aperçu du PDF"><h2>Aperçu de votre PDF</h2><div class="opt" style="margin-bottom:10px"><span>Fiches par feuille :</span><button data-pp="2" aria-pressed="true">2, économe</button><button data-pp="1" aria-pressed="false">1, grand format</button></div><p id="prevsum">La feuille d'entraînement est vide : ajoutez une fiche pour voir les pages.</p><div class="pages" id="pages"></div></section>
-<div class="mbar" id="mbar"><span id="mtxt">Feuille d'entraînement vide</span><button id="mopen">Voir ma feuille</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -251,7 +209,7 @@ const CAT=[
  {k:"f",nom:"Fractions",d:"Simplifier jusqu'à la fraction irréductible.",items:[["f1","Fractions simples","12/18 = 2/3, résultat < 1"],["f2","Fractions avancées","dénominateurs jusqu'à 12"]]},
  {k:"q2",nom:"Équations",d:"Toutes les formes : x des deux côtés, parenthèses, carrés, facteur commun, solutions fractionnaires ou irrationnelles, sans solution ou infinité de solutions. 50 équations par fiche au degré 1, 40 au degré 2. Fiches en paysage.",items:[
   ["l1","Degré 1 · ax + b = c","3x – 7 = 11"],["l2","Degré 1 · deux membres","5x + 4 = 2x – 8"],
-  ["p1","Degré 2 · sans terme en x","2x² – 50 = 0"],["p2","Degré 2 · équations produit","(2x – 3)(x + 4) = 0"],["p3","Degré 2 · quelconques","x² – 2x – 15 = 0"]]}
+  ["p1","Degré 2 · forme x² = a","2x² – 50 = 0, (x + 3)² = 25"],["p2","Degré 2 · produit nul","(2x – 3)(x + 4) = 0, x² = 5x"],["p3","Degré 2 · quelconques","x² – 2x – 15 = 0"]]}
 ];
 /* page Seconde : programme de mathématiques de seconde générale et technologique (BO n° 14 du 2 avril 2026, rentrée 2026) */
 const CAT2=[
@@ -274,16 +232,16 @@ const CAT4=[
  {k:"4n",nom:"Nombres",d:"Relatifs, priorités opératoires, fractions, puissances de 10.",items:[["r1","Nombres relatifs","–7 + (–5), (–6) × 4, (–48) ÷ 6"],["r2","Priorités opératoires","3 + 4 × (–5), (–2 – 6) ÷ 4"],["s3","Fractions","2/3 + 1/4, 5/6 ÷ 10/3"],["r3","Puissances de 10","10³ × 10⁻⁵, 3,2 × 10⁴, écriture scientifique"]]},
  {k:"4l",nom:"Calcul littéral et équations",d:"Réduire, développer avec la distributivité simple, résoudre ax + b = c.",items:[["r4","Réduire et développer","3x + 5x – 2x, 2(x + 3), 3x × 2x"],["l1","Équations du premier degré","3x – 7 = 11, x/4 + 2 = 5"]]},
  {k:"4p",nom:"Proportionnalité et données",d:"Quatrième proportionnelle, vitesses, échelles, pourcentages, moyenne et médiane, probabilités.",items:[["r11","Proportionnalité","prix, vitesses, échelles, recettes"],["s4","Pourcentages","15 % de 80, évolutions"],["r10","Statistiques","moyenne, médiane, étendue"],["r9","Probabilités","dé, urne, jeu de 32 cartes"]]},
- {k:"4g",nom:"Géométrie",d:"Le théorème de Pythagore pour calculer une longueur.",items:[["r5","Pythagore","ABC rectangle en A : BC = ?"]]}
+ {k:"4g",nom:"Géométrie",d:"Le théorème de Pythagore pour calculer une longueur.",items:[["r5","Pythagore","IJK rectangle en I : JK = ?"]]}
 ];
 const CAT3=[
  {k:"3b",nom:"Brevets blancs d'entraînement",d:"Sujets générés par le site, ce ne sont pas des annales : chaque tirage produit un sujet inédit au format du brevet 2026 : partie automatismes (20 min, sans calculatrice, 6 points) puis partie raisonnement et résolution de problèmes (14 points), avec figures, programme Scratch et corrigé détaillé. Les vrais sujets officiels sont juste en dessous, dans « Annales officielles ».",items:[
   ["b1","Brevet blanc d'entraînement · niveau 1","abordable : calculs directs, 4 exercices"],["b2","Brevet blanc d'entraînement · niveau 2","standard : 5 exercices, plusieurs étapes"],["b3","Brevet blanc d'entraînement · niveau 3","exigeant : réciproques, démonstrations, problèmes ouverts"]]},
- {k:"3n",nom:"Nombres et arithmétique",d:"Nombres premiers, notation scientifique, fractions irréductibles.",items:[["r6","Facteurs premiers","360 = 2³ × 3² × 5"],["r3","Notation scientifique","0,00045 = 4,5 × 10⁻⁴"],["f2","Fractions irréductibles","84/126 = 2/3"]]},
+ {k:"3n",nom:"Nombres et arithmétique",d:"Nombres premiers, notation scientifique, fractions irréductibles.",items:[["r6","Facteurs premiers","360 = 2³ × 3² × 5"],["r3","Notation scientifique","0,00045 = 4,5 × 10⁻⁴"],["f2","Fractions irréductibles","84/108 = 7/9"]]},
  {k:"3l",nom:"Calcul littéral et équations",d:"Identités remarquables, factorisation, équations, produit nul.",items:[["s7","Développer","(2x – 5)², (x + 4)(x – 4)"],["s8","Factoriser","x² – 49, 6x² + 9x"],["l2","Équations","5x + 4 = 2(x – 3)"],["p2","Équations produit nul","(2x – 3)(x + 4) = 0"]]},
  {k:"3f",nom:"Fonctions",d:"Fonctions affines : images, antécédents, expression.",items:[["r12","Fonctions affines","f(x) = 3x – 2 : f(4), antécédent de 7"]]},
  {k:"3s",nom:"Statistiques, probabilités, pourcentages",d:"Évolutions, moyenne et médiane, dés, urnes, cartes.",items:[["s4","Pourcentages","CM(+5 %), évolutions successives"],["r10","Statistiques","moyenne, médiane, étendue"],["r9","Probabilités","dé, urne, jeu de 32 cartes"]]},
- {k:"3g",nom:"Géométrie",d:"Pythagore, Thalès, trigonométrie (résultats arrondis au dixième ou au degré).",items:[["r5","Pythagore","longueur exacte ou arrondie"],["r8","Thalès","(MN) // (BC) : AC, MN, BC"],["r7","Trigonométrie","longueurs et angles"]]}
+ {k:"3g",nom:"Géométrie",d:"Pythagore, Thalès, trigonométrie (résultats arrondis au dixième ou au degré).",items:[["r5","Pythagore","hypoténuse exacte et arrondie"],["r8","Thalès","(MN) // (BC) : AC, MN, BC"],["r7","Trigonométrie","longueurs et angles"]]}
 ];
 const ITEM={};[CAT,CAT3,CAT4,CAT2].forEach(K=>K.forEach(c=>c.items.forEach(([code,nom,ex])=>{if(!ITEM[code])ITEM[code]={code,nom,ex,ray:c.nom}})));
 const NL=10,ncol=c=>META[c]?META[c][1]:c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
@@ -311,7 +269,7 @@ function pool(c){
   const n=+c[1],seen=new Set(),ip=n===1?99:9; /* encadrer à 10^-n : le nombre a n+1 décimales */
   while(seen.size<ncol(c)*NL){const v=rnd(0,ip)*10**(n+1)+rnd(1,10**(n+1)-1);if(v%10===0)continue;const x=dec(v,n+1);
    if(seen.has(x))continue;seen.add(x);const L=Math.floor(v/10);enc(dec(L,n),x,dec(L+1,n));}
- }else if(c[0]==="s"){
+ }else if(S2[c]){
   const g=S2[c],seen=new Set();
   while(seen.size<ncol(c)*NL){const q=g();if(!q||seen.has(q[0])||em(q[0])>(CAPS[c]||99))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
  }else if(c[0]==="l"||c[0]==="p"){
@@ -725,7 +683,7 @@ function rProba(){
  if(u<.3){const ev=pick([["pair",[2,4,6]],["impair",[1,3,5]],["multiple de 3",[3,6]],["supérieur à 4",[5,6]],["inférieur ou égal à 2",[1,2]],["premier",[2,3,5]],["égal à 7",[]],["inférieur à 7",[1,2,3,4,5,6]],["égal à 6",[6]]]);
   return["dé à 6 faces, P(nombre "+ev[0]+") =",FRn(Q(ev[1].length,6))]}
  if(u<.7){const r=rnd(1,9),b=rnd(1,9),v=rnd(0,6),T=r+b+v,c=pick([["rouge",r],["bleue",b],["verte",v],["pas rouge",T-r],["rouge ou bleue",r+b]]);if(!v&&/verte/.test(c[0]))return null;
-  return[r+" rouges, "+b+" bleues"+(v?", "+v+" vertes":"")+" : P("+c[0]+") =",FRn(Q(c[1],T))]}
+  const pl=(k,w)=>k+" "+w+(k>1?"s":"");return["urne : "+pl(r,"rouge")+", "+pl(b,"bleue")+(v?", "+pl(v,"verte"):"")+" : P("+c[0]+") =",FRn(Q(c[1],T))]}
  const c=pick([["un as",4],["un cœur",8],["une figure",12],["un roi rouge",2],["un trèfle",8],["une carte noire",16]]);
  return["jeu de 32 cartes, P("+c[0]+") =",FRn(Q(c[1],32))];
 }
@@ -739,7 +697,7 @@ const eur=x=>numF(Math.round(x*100)/100).replace(/,(\d)$/,",$10")+" €";
 function rProp(){
  const u=Math.random();
  if(u<.3){const n=rnd(2,6),p=rnd(5,60)/10*n,m=rnd(2,12);if(m===n)return null;return[n+" cahiers coûtent "+eur(p)+" ; "+m+" cahiers :",eur(p/n*m)]}
- if(u<.5){const v=pick([40,50,60,80,90,100,120]),t=pick([.5,1.5,2,2.5,3,.25,.75]),h=Math.floor(t),mi=Math.round((t-h)*60);return["à "+v+" km/h pendant "+(h?h+" h ":"")+(mi?mi+" min":"")+" :",numF(v*t)+" km"]}
+ if(u<.5){const v=pick([40,50,60,80,90,100,120]),t=pick([.5,1.5,2,2.5,3,.25,.75]),h=Math.floor(t),mi=Math.round((t-h)*60);return["à "+v+" km/h pendant "+((h?h+" h ":"")+(mi?mi+" min":"")).trim()+" :",numF(v*t)+" km"]}
  if(u<.7){const e=pick([25000,50000,100000,10000,200000]),c=rnd(1,12)*pick([1,.5]),km=c*e/100000;return["échelle 1/"+fr(e)+", "+numF(c)+" cm sur la carte :",numF(km)+" km"]}
  const g=rnd(1,8)*50,p=pick([2,4,6,8]),q=pick([3,5,6,10,12]);if(p===q||!isDec(g/p*q,1))return null;return[fr(g)+" g de farine pour "+p+" personnes ; "+q+" personnes :",numF(g/p*q)+" g"];
 }
@@ -751,7 +709,7 @@ function rAff(){
 }
 Object.assign(S2,{r1:rRel,r2:rPrio,r3:rP10,r4:rRed,r5:rPyth,r6:rFP,r7:rTrig,r8:rThales,r9:rProba,r10:rStat,r11:rProp,r12:rAff});
 Object.assign(META,{r1:[0,4],r2:[0,3],r3:[0,3],r4:[1,4],r5:[1,3],r6:[0,3],r7:[1,3],r8:[1,3],r9:[1,3],r10:[1,3],r11:[1,3],r12:[1,3]});
-Object.assign(CAPS,{r5:17,r7:22,r8:20,r9:17,r10:16,r11:18,r12:17});
+Object.assign(CAPS,{r5:17,r7:22,r8:20,r9:19,r10:16,r11:18,r12:17});
 
 /* ---- entraînement en ligne : lecture et comparaison des réponses saisies ---- */
 function mathParse(src){
@@ -834,7 +792,7 @@ function autos(d){
   ()=>{const r=d===1?rRed():sDev();return r?["Développer et réduire : "+r[0].replace(/ =$/,"")+".",r[1]]:null},
   ()=>{const r=rP10();return r&&r[1].includes("× 10")?["Donner l'écriture scientifique de "+r[0].replace(/ =$/,"")+".",r[1]]:null},
   ()=>{const r=rProba();if(!r)return null;const c=r[0].replace(/[,:] P\(.*$/,"").trim(),e=r[0].match(/P\((.*)\)/)[1];
-   return[c.startsWith("dé")?"On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir un nombre "+e.replace(/^nombre /,"")+" ?":c.startsWith("jeu")?"On tire une carte au hasard dans un jeu de 32 cartes. Quelle est la probabilité de tirer "+e+" ?":"Une urne contient "+c.replace(/rouges/,"boules rouges")+". On tire une boule au hasard. Quelle est la probabilité qu'elle soit "+e+" ?",r[1]]},
+   return[c.startsWith("dé")?"On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir un nombre "+e.replace(/^nombre /,"")+" ?":c.startsWith("jeu")?"On tire une carte au hasard dans un jeu de 32 cartes. Quelle est la probabilité de tirer "+e+" ?":"Une urne contient "+c.replace(/^urne : /,"").replace(/^(\d+) rouge(s?)/,(m,n,x)=>n+" boule"+x+" rouge"+x)+". On tire une boule au hasard. Quelle est la probabilité qu'elle "+(e.startsWith("pas ")?"ne soit "+e:"soit "+e)+" ?",r[1]]},
   ()=>{const r=rStat();return r?["Calculer la "+r[0].replace(/ =$/,"").replace(/^(\S+) de /,"$1 de la série : ")+".",r[1]]:null},
   ()=>{const[a,b,c]=pick(TRIPLES.slice(0,3)),k=pick([1,2]);return["Un triangle ABC est rectangle en A avec AB = "+a*k+" cm et AC = "+b*k+" cm. Calculer BC.","BC = "+c*k+" cm"]},
   ()=>{const r=rProp();if(!r)return null;const q=r[0].replace(/ :$/,"");
@@ -911,7 +869,7 @@ function exStats(d,pt){
 }
 function exProba(d,pt){
  const r=rnd(2,7),b=rnd(2,7),v=rnd(1,6),T=r+b+v,F=(a,c)=>FRn(Q(a,c));
- const suj=[{t:"p",s:"Une urne contient "+r+" boules rouges, "+b+" boules bleues et "+v+" boules vertes, indiscernables au toucher. On tire une boule au hasard."},
+ const suj=[{t:"p",s:"Une urne contient "+r+" boule"+(r>1?"s":"")+" rouge"+(r>1?"s":"")+", "+b+" boule"+(b>1?"s":"")+" bleue"+(b>1?"s":"")+" et "+v+" boule"+(v>1?"s":"")+" verte"+(v>1?"s":"")+", indiscernables au toucher. On tire une boule au hasard."},
   {t:"q",n:"1.",s:"Quelle est la probabilité de tirer une boule rouge ?"},{t:"q",n:"2.",s:"Quelle est la probabilité de ne pas tirer une boule bleue ?"},{t:"q",n:"3.",s:"Quelle est la probabilité de tirer une boule rouge ou verte ?"}];
  const corr=[{t:"p",s:"Il y a "+T+" boules et chaque boule a la même probabilité d'être tirée."},{t:"q",n:"1.",s:"P(rouge) = "+F(r,T)+"."},{t:"q",n:"2.",s:"P(pas bleue) = 1 – "+F(b,T)+" = "+F(T-b,T)+"."},{t:"q",n:"3.",s:"P(rouge ou verte) = "+F(r+v,T)+"."}];
  if(d>=2){const add=T-2*v;if(add>0){suj.push({t:"q",n:"4.",s:"Combien de boules vertes faut-il ajouter pour que la probabilité de tirer une boule verte soit égale à {1/2} ?"});corr.push({t:"q",n:"4.",s:"Avec n boules vertes ajoutées : {"+v+" + n/"+T+" + n} = {1/2}, soit 2("+v+" + n) = "+T+" + n, donc n = "+add+"."})}}
@@ -1118,11 +1076,11 @@ function sheetHTML(items,corr,n=items.length){
 }
 
 /* ---- catalogue ---- */
-const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Panier, PDF recto-verso, corrigé au dos."},
+const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos, avec son mode d'emploi."},
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
  "":{K:[],h:"Progresse en maths, à ton rythme",p:"Un test de niveau rapide qui s'adapte à tes réponses, puis un parcours de compétences dans l'ordre du programme de 4e, 3e ou 2nde : leçons de 5 questions corrigées tout de suite, niveaux à faire monter, conseils quand ça coince, et la fiche à imprimer de chaque compétence. Les résultats partent chez le professeur avec les seules initiales."},
- fiches:{K:CAT,h:"Composez votre PDF de fiches, corrigé au dos",p:"Ajoutez au panier autant de fiches que vous voulez, de plusieurs rayons. Chaque fiche est tirée au hasard. Le PDF alterne exercice et corrigé : imprimez-le en recto-verso, bord long."},
- seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : panier, PDF recto-verso, corrigé au dos."}};
+ fiches:{K:CAT,h:"Fiches à imprimer, corrigé au dos",p:"Tables, quotients, encadrements, fractions, équations. Chaque fiche est tirée au hasard, donc jamais deux fois la même. Choisissez le nombre de fiches, puis Imprimer : le PDF alterne exercice et corrigé, à imprimer en recto-verso, bord long."},
+ seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : PDF recto-verso, corrigé au dos, mode d'emploi sur chaque fiche."}};
 /* ---- annales officielles : liens vers les PDF publiés, rien n'est recopié ---- */
 const MIN="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-",PI="https://pi.ac3j.fr/wp-content/uploads/";
 const ANN=[{y:"Session 2026 · nouveau format",n:"Partie automatismes (6 points, sans calculatrice) puis raisonnement et résolution de problèmes (14 points), noté sur 20 : le format que passeront vos élèves.",L:[
@@ -1138,16 +1096,67 @@ const ANN=[{y:"Session 2026 · nouveau format",n:"Partie automatismes (6 points,
  ["Métropole, Antilles et Guyane","juin 2025","https://www.education.gouv.fr/media/228346/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"],
  ["Asie","juin 2025","https://eduscol.education.fr/document/68113/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"]]}];
 const annHTML=()=>`<section class="rayon" id="r-ann"><h2>Annales officielles</h2><p>Les vrais sujets du brevet, en PDF. Les liens ouvrent les fichiers là où ils sont publiés (site du ministère, éduscol) : rien n'est recopié ici. Corrigés de Fabrice Arnaud (pi.ac3j.fr, licence CC BY-NC-SA, usage pédagogique non commercial) ou de freemaths.fr.</p>${ANN.map(g=>`<h3 class="anh">${g.y}</h3><p class="ann-n">${g.n}</p><ul class="ann">${g.L.map(([z,dt,su,co,rc])=>`<li><div><b>${z}</b><small>${dt}</small></div><div class="ann-b"><a class="add" href="${su}" target="_blank" rel="noopener">Sujet (PDF)</a>${co?`<a class="pn" href="${co}" target="_blank" rel="noopener">${rc?"Corrigés (recueil PDF)":"Corrigé (PDF)"}</a>`:""}</div></li>`).join("")}</ul>`).join("")}</section>`;
+/* ---- mode d'emploi de chaque fiche : [consigne et conseils, durée conseillée] ---- */
+const MODE={
+ x7:["Écrire le résultat de chaque produit, de tête, sans poser l'opération. Chronométrer, puis refaire une autre fiche pour battre son temps. Après la correction, recopier trois fois chaque produit raté.","5 min (objectif : 3 min)"],
+ x11:["Même principe que les tables jusqu'à 7, avec les tables de 8 à 11 en plus. Astuce pour 11 : 11 × n, c'est 10 × n + n.","6 min (objectif : 4 min)"],
+ x12:["Toutes les tables de 0 à 12. Astuce pour 12 : 12 × n, c'est 10 × n + 2 × n.","6 min (objectif : 4 min)"],
+ q10:["Trouver le quotient en remontant la table : 56 ÷ 7, c'est « 7 fois combien font 56 ? ». 0 divisé par un nombre donne 0.","6 min"],
+ d3:["Écrire à gauche le nombre tronqué au millième, à droite le millième suivant. Attention aux retenues : 1,2999 s'encadre par 1,299 et 1,300.","15 min"],
+ d2:["Écrire à gauche le nombre tronqué au centième, à droite le centième suivant. Attention aux retenues : 7,998 s'encadre par 7,99 et 8,00.","15 min"],
+ d1:["Écrire à gauche le nombre tronqué au dixième, à droite le dixième suivant. Attention aux retenues : 12,97 s'encadre par 12,9 et 13,0.","15 min"],
+ e1:["Écrire les deux entiers consécutifs qui entourent le nombre : on garde la partie entière, puis on ajoute 1.","10 min"],
+ e10:["Écrire les deux dizaines consécutives qui entourent le nombre : on remplace le chiffre des unités par 0, puis on ajoute 10.","10 min"],
+ e100:["Écrire les deux centaines consécutives qui entourent le nombre : on remplace les deux derniers chiffres par 0, puis on ajoute 100.","10 min"],
+ e1000:["Écrire les deux milliers consécutifs qui entourent le nombre : on remplace les trois derniers chiffres par 0, puis on ajoute 1 000.","10 min"],
+ f1:["Simplifier jusqu'à la fraction irréductible : diviser le numérateur et le dénominateur par un même nombre (2, 3, 5, 7…) tant que c'est possible. Le résultat est toujours inférieur à 1.","15 min"],
+ f2:["Simplifier jusqu'à la fraction irréductible. Les nombres sont plus grands et le résultat peut dépasser 1 : le garder sous forme de fraction. Astuce : chercher le plus grand diviseur commun.","20 min"],
+ l1:["Résoudre chaque équation au brouillon en isolant x, et écrire la solution. Si elle n'est pas entière, la donner en fraction irréductible.","25 min"],
+ l2:["Développer, regrouper les x d'un côté et les nombres de l'autre, puis diviser. Deux cas particuliers : « aucune » solution ou « tout x » (une infinité).","30 min"],
+ p1:["Isoler le carré (x² = a ou (x + b)² = a). Si a > 0, deux solutions opposées ; si a = 0, une seule ; si a < 0, aucune. Simplifier les racines.","25 min"],
+ p2:["Se ramener à un produit nul, en factorisant si besoin (ne jamais diviser par x), puis écrire que chaque facteur vaut 0.","25 min"],
+ p3:["Tout passer d'un côté et réduire, puis factoriser, ou utiliser le discriminant Δ = b² – 4ac (programme de 1re).","35 min"],
+ r1:["Calculer de tête. Même signe : on ajoute les distances à zéro. Signes contraires : on soustrait et on garde le signe du plus éloigné de zéro. Soustraire, c'est ajouter l'opposé.","15 min"],
+ r2:["Calculer d'abord les parenthèses, puis les multiplications et divisions, enfin les additions et soustractions. Écrire les étapes au brouillon.","20 min"],
+ r3:["Appliquer les règles des puissances de 10 et donner l'écriture scientifique a × 10ⁿ avec 1 ≤ a < 10, ou l'écriture décimale.","15 min"],
+ r4:["Regrouper les termes en x et les nombres, développer k(a + b) = ka + kb. Pour 3x × 2x, multiplier les nombres puis x × x = x².","20 min"],
+ r5:["Calculer l'hypoténuse avec le théorème de Pythagore. Donner la valeur exacte (√…) puis l'arrondi au dixième, à la calculatrice.","20 min, calculatrice"],
+ r6:["Décomposer en produit de facteurs premiers : diviser par 2 tant que possible, puis par 3, 5, 7, 11, 13. Écrire le résultat avec des puissances.","20 min"],
+ r7:["Choisir cosinus, sinus ou tangente selon les côtés connus. Calculatrice en mode degrés. Arrondir les longueurs au dixième, les angles au degré.","25 min, calculatrice"],
+ r8:["Écrire l'égalité des trois rapports de Thalès, garder les deux utiles et faire un produit en croix.","20 min"],
+ r9:["Compter les issues favorables et les issues possibles, puis donner la fraction irréductible.","15 min"],
+ r10:["Moyenne : somme des valeurs divisée par leur nombre. Médiane : ranger les valeurs d'abord. Étendue : la plus grande moins la plus petite.","20 min"],
+ r11:["Passer par l'unité ou par un produit en croix. Pour les vitesses, convertir la durée en heures (45 min = 0,75 h). Pour les échelles, convertir les cm en km.","25 min"],
+ r12:["Image : remplacer x par le nombre. Antécédent : résoudre f(x) = nombre. Expression : calculer a = différence des images ÷ différence des x, puis b.","25 min"],
+ s1:["Appliquer les règles : aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁻ⁿ = 1 ÷ aⁿ. Écriture scientifique : a × 10ⁿ avec 1 ≤ a < 10.","20 min"],
+ s2:["Simplifier sous la forme a√b avec b le plus petit possible : chercher le plus grand carré qui divise le nombre. (a + b)(a – b) = a² – b².","25 min"],
+ s3:["Donner le résultat en fraction irréductible. Addition : même dénominateur d'abord. Division : multiplier par l'inverse. Attention aux signes.","25 min"],
+ s4:["t % de N : N × t ÷ 100. Augmenter de t % : multiplier par CM = 1 + t ÷ 100 ; baisser : par 1 – t ÷ 100. Évolutions successives : multiplier les coefficients. taux(×k) : retrouver l'évolution qui correspond au coefficient k.","20 min"],
+ s5:["Traduire chaque inégalité en intervalle (crochet fermé si la borne est comprise) ; |x – a| ≤ r donne [a – r ; a + r]. Calculer les valeurs absolues.","20 min"],
+ s6:["Convertir dans l'unité demandée. Pour les m² et m³, décaler de 2 ou 3 rangs par unité. 1 L = 1 dm³. km/h vers m/s : diviser par 3,6.","20 min"],
+ s7:["Développer puis réduire. Identités : (a + b)² = a² + 2ab + b², (a – b)² = a² – 2ab + b², (a + b)(a – b) = a² – b².","25 min"],
+ s8:["Factoriser au maximum : facteur commun, ou identité remarquable lue de droite à gauche.","25 min"],
+ s9:["Isoler la lettre demandée en faisant la même opération des deux côtés, ou remplacer par les valeurs et calculer.","20 min"],
+ s10:["Résoudre comme une équation, en changeant le sens de l'inégalité si on multiplie ou divise par un nombre négatif. Donner l'ensemble des solutions en intervalle.","25 min"],
+ s11:["Milieu : moyenne des coordonnées. Vecteur AB : (xB – xA ; yB – yA). Distance : racine de la somme des carrés. det(u, v) = xy' – yx'.","25 min"],
+ s12:["Calculer la pente m puis l'ordonnée à l'origine p pour écrire y = mx + p. Systèmes : par substitution ou par combinaison.","30 min"],
+ s13:["Remplacer x par la valeur, avec des parenthèses autour des nombres négatifs, et respecter les priorités.","20 min"],
+ b1:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées. Corriger avec le corrigé détaillé et son barème.","2 h"],
+ b2:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées. Corriger avec le corrigé détaillé et son barème.","2 h"],
+ b3:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées, démonstrations rédigées. Corriger avec le corrigé détaillé et son barème.","2 h"]};
+const modeHTML=c=>MODE[c]?`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p></details>`:"";
+const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><p>Choisir le nombre de fiches puis Imprimer : chaque fiche est tirée au hasard. Imprimer le PDF en recto-verso, bord long, pour avoir le corrigé au dos ; avec 2 fiches par feuille, couper sur le pointillé.</p></div>`;
 function renderCatalog(){
  const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
  $("h1").textContent=P.h;$("hp").textContent=P.p;
- $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+`<button data-go="apercu">Aperçu du PDF</button>`);
- $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("apercu").hidden=tr;$("mbar").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
- $("catalog").innerHTML=P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
+ $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+"");
+ $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
+ $("catalog").innerHTML=fmtHTML()+P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
  return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
  <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
- <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><input value="1" inputmode="numeric" aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}"><button data-q="1" aria-label="Plus">+</button></div>
- <button class="add" data-code="${code}">Ajouter à ma feuille</button></div><button class="pn" data-print="${code}">Imprimer maintenant</button></article>`}).join("")}</div></section>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
+ ${modeHTML(code)}
+ <div class="buy"><label class="nb">${code[0]==="b"?"Sujets":"Fiches"} <select aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}">${[1,2,3,4,6,8,10,20,30].map(v=>`<option${v===(code[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>
+ <button class="pn go" data-print="${code}">Imprimer</button></div></article>`}).join("")}</div></section>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
 }
 /* ---- entraînement en ligne : parcours de compétences, recommandations ---- */
 const GAS=`function doPost(e) {
@@ -1241,7 +1250,7 @@ function renderTrain(){
   <div class="tcard reco"><span class="lab2">Recommandé pour toi</span><p>${esc(R.t)}</p>${R.c?(R.next?`<button class="go2" data-les="${R.c}">Continuer</button>`:`<button class="go2" data-rap="${R.c}">Revoir la méthode</button> <button class="lk2" data-les="${R.c}">Refaire une leçon</button>${R.pre?` <button class="lk2" data-rap="${R.pre}">Revoir d'abord ${esc(thN(R.pre))}</button>`:""}`):""}</div>
   ${TS.open?`<div class="tcard sk">${rapHTML(TS.open)}<button class="go2" data-les="${TS.open}">Commencer une leçon</button> <button class="lk2" id="tclose">Fermer</button></div>`:""}
   <div class="path"><p class="note2 pord">Dans l'ordre du programme${u.cls==="seconde"?" de seconde (BO du 2 avril 2026)":" du cycle 4 (BO du 30 juillet 2020, en vigueur cette année en 4e et en 3e)"}. À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
-   <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer maintenant</button><button class="lk2" data-addf="${pc}">Ajouter à ma feuille d'entraînement</button></div></div>`).join("")}</div></div>`}).join("")}</div>
+   <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button></div></div>`).join("")}</div></div>`}).join("")}</div>
   <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.pl&&u.pl[u.cls]?` <button class="lk2" id="tplace">Refaire le test de niveau</button>`:""}</div>${teacherPanel()}`}
  else if(TS.view==="pl"){const P=TS.pl,q=P.q,fb=P.fb;
   h=`<div class="tcard"><div class="prog"><span>Test de niveau · ${esc(TRAIN[u.cls].nom)} · question ${P.n+(fb?0:1)}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/11*100)}%"></i></div>
@@ -1319,7 +1328,6 @@ $("tin").addEventListener("click",async e=>{
  if(b.dataset.node){if(b.dataset.ok!=="1"){toast("Fais d'abord monter la compétence précédente au niveau 1.");return}TS.open=b.dataset.node;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
  if(b.dataset.les){startLesson(b.dataset.les);return}
  if(b.dataset.print){printNow(b.dataset.print);return}
- if(b.dataset.addf){add(b.dataset.addf,1);return}
  if(b.id==="tplace"){startPlace();return}
  if(b.id==="tskip"){plAnswer("",true);return}
  if(b.dataset.rap){TS.open=b.dataset.rap;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
@@ -1349,74 +1357,23 @@ $("tin").addEventListener("submit",async e=>{
 addEventListener("hashchange",()=>{renderCatalog();scrollTo(0,0)});
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)$(b.dataset.go).scrollIntoView({block:"start"})});
 
-/* ---- panier ---- */
-let cart=[],pp=2,uid=0,dl=null;
-try{const o2=localStorage.getItem("fiches-panier-2"),o=JSON.parse(o2||localStorage.getItem("fiches-panier")||"{}");if(o2)pp=o.pp===1?1:2;(o.lines||[]).forEach(l=>{if(ITEM[l.code]&&l.n>0)cart.push({id:++uid,code:l.code,f:range(1,Math.min(l.n,MAXF)).map(()=>fiche(l.code))})})}catch(e){}
-const save=()=>{try{localStorage.setItem("fiches-panier-2",JSON.stringify({pp,lines:cart.map(l=>({code:l.code,n:l.f.length}))}))}catch(e){}};
-const nF=()=>cart.reduce((s,l)=>s+l.f.length,0);
+/* ---- impression : une fiche (ou plusieurs exemplaires) par PDF, 2 fiches par feuille A4 par défaut ---- */
+let pp=2,dl=null;
+try{pp=localStorage.getItem("fiches-format")==="1"?1:2}catch(e){}
 /* feuilles : avec 2 par feuille, deux fiches qui se suivent sont réunies si elles ont la même orientation */
-function groups(lines=cart){
+function groups(lines){
  const all=[];lines.forEach(l=>l.f.forEach(ops=>all.push({code:l.code,ops})));
  const G=[];for(let i=0;i<all.length;){const a=all[i],b=all[i+1];
   if(pp===2&&b&&!a.ops.doc&&!b.ops.doc&&land(b.code)===land(a.code)){G.push([a,b]);i+=2}else{G.push([a]);i++}}
  return G;
 }
 const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
-const gPages=g=>g[0].ops.doc?docPages(g[0].ops).reduce((a,b)=>a+b,0):2;
-
-function renderCart(){
- const n=nF(),pages=groups().reduce((s,g)=>s+gPages(g),0);
- $("badge").textContent=n;
- $("lines").innerHTML=cart.length?cart.map((l,i)=>`<li class="line" data-id="${l.id}"><div><b>${ITEM[l.code].nom}</b><small>${ITEM[l.code].ray} · ${plural(l.f.length,l.code[0]==="b"?"sujet":"fiche")}${land(l.code)?" · paysage":""}</small></div>
-  <div class="qty"><button data-a="dec" aria-label="Une fiche de moins">−</button><input value="${l.f.length}" inputmode="numeric" data-a="set" aria-label="Nombre de fiches"><button data-a="inc" aria-label="Une fiche de plus">+</button></div>
-  <div class="lacts"><div class="ord"><button data-a="up" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-a="down" aria-label="Descendre" ${i<cart.length-1?"":"disabled"}>↓</button></div><button class="lk" data-a="roll">Nouveau tirage</button><button class="lk" data-a="del">Retirer</button></div></li>`).join("")
-  :`<li class="empty">Ta feuille d'entraînement est vide.<br>Ajoute des fiches depuis les rayons ou depuis ton parcours.</li>`;
- document.querySelectorAll(".opt button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pp===pp));
- $("tot").innerHTML=`<span>Fiches</span><span>${n}</span><span>Pages A4</span><span>${pages}</span><span class="big">Feuilles recto-verso</span><span class="big">${pages/2}</span>`;
- $("dl").disabled=!n;
- $("mtxt").textContent=n?`${plural(n,"fiche")} · ${plural(pages/2,"feuille")} recto-verso`:"Feuille d'entraînement vide";
- renderPreview();save();
-}
-function renderPreview(){
- const out=[];let page=1;
- for(const g of groups()){const c=g[0].code,L=land(c),gs=g.map(x=>x.ops),noms=[...new Set(g.map(x=>ITEM[x.code].nom))].join(" + ");
-  if(gs[0].doc){const[a,b]=docPages(gs[0]);out.push(`<div class="pair"><div><p class="side">Pages ${page} à ${page+a-1} · ${noms}, sujet n° ${gs[0].id}</p>${sheetHTML(g,false)}</div><div><p class="side">Pages ${page+a} à ${page+a+b-1} · corrigé</p>${sheetHTML(g,true)}</div></div>`);page+=a+b;continue}
-  out.push(`<div class="pair${L?" l":""}"><div><p class="side">Page ${page} · ${noms}</p>${sheetHTML(g,false,pp)}</div><div><p class="side">Page ${page+1} · corrigé</p>${sheetHTML(g,true,pp)}</div></div>`);page+=2}
- $("pages").innerHTML=out.join("");
- $("prevsum").textContent=cart.length?`${plural(page-1,"page")}, dans l'ordre de la feuille d'entraînement. Ce que vous voyez est exactement ce qui sera imprimé.`:"La feuille d'entraînement est vide : ajoutez une fiche pour voir les pages.";
-}
-let tt;const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2200)};
-const msg=t=>{$("msg").textContent=t};
-function add(code,n){
- n=Math.max(1,Math.min(n,MAXF-nF()));if(nF()>=MAXF){toast(`Maximum ${MAXF} fiches par PDF.`);return}
- let l=cart.find(x=>x.code===code);
- if(l)l.f.push(...range(1,n).map(()=>fiche(code)));else cart.push({id:++uid,code,f:range(1,n).map(()=>fiche(code))});
- renderCart();toast(`Ajouté à ta feuille d'entraînement : ${ITEM[code].nom} × ${n}`);
-}
-function setN(l,v){v=Math.round(+v);if(!(v>=0))v=l.f.length;v=Math.min(v,l.f.length+MAXF-nF());
- if(v<=0){cart=cart.filter(x=>x!==l)}else if(v>l.f.length)l.f.push(...range(1,v-l.f.length).map(()=>fiche(l.code)));else l.f=l.f.slice(0,v);renderCart()}
-
+let tt;const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2600)};
 $("catalog").addEventListener("click",e=>{
- const q=e.target.closest("[data-q]");if(q){const i=q.parentNode.querySelector("input");i.value=Math.max(1,Math.min(30,(+i.value||1)+ +q.dataset.q));return}
- const pn=e.target.closest("[data-print]");if(pn){const q=pn.closest(".prod").querySelector(".qty input"),n=Math.max(1,Math.min(30,+q.value||1));savePDF([{code:pn.dataset.print,f:range(1,n).map(()=>fiche(pn.dataset.print))}],toast);return}
- const b=e.target.closest(".add");if(b){const i=b.parentNode.querySelector("input");add(b.dataset.code,Math.max(1,Math.min(30,+i.value||1)))}
+ const f=e.target.closest("[data-pp]");if(f){pp=+f.dataset.pp;try{localStorage.setItem("fiches-format",String(pp))}catch(e){}document.querySelectorAll("[data-pp]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pp===pp));return}
+ const pn=e.target.closest("[data-print]");if(pn){const n=Math.max(1,Math.min(30,+pn.closest(".prod").querySelector("select").value||1)),c=pn.dataset.print;pn.disabled=true;
+  savePDF([{code:c,f:range(1,n).map(()=>fiche(c))}],toast).finally(()=>{pn.disabled=false});return}
 });
-$("lines").addEventListener("click",e=>{
- const b=e.target.closest("button[data-a]");if(!b)return;const li=b.closest(".line"),l=cart.find(x=>x.id===+li.dataset.id),i=cart.indexOf(l),a=b.dataset.a;
- if(a==="inc")setN(l,l.f.length+1);else if(a==="dec")setN(l,l.f.length-1);
- else if(a==="del"){cart.splice(i,1);renderCart()}
- else if(a==="roll"){l.f=l.f.map(()=>fiche(l.code));renderCart();toast("Nouveau tirage : "+ITEM[l.code].nom)}
- else if(a==="up"&&i>0){[cart[i-1],cart[i]]=[cart[i],cart[i-1]];renderCart()}
- else if(a==="down"&&i<cart.length-1){[cart[i+1],cart[i]]=[cart[i],cart[i+1]];renderCart()}
-});
-$("lines").addEventListener("change",e=>{if(e.target.dataset.a==="set"){const l=cart.find(x=>x.id===+e.target.closest(".line").dataset.id);setN(l,e.target.value)}});
-document.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",e=>{const b=e.target.closest("button");if(b){pp=+b.dataset.pp;renderCart()}}));
-const openC=o=>{$("cart").classList.toggle("open",o);$("scrim").classList.toggle("open",o)};
-$("openCart").addEventListener("click",()=>{if(matchMedia("(max-width:960px)").matches)openC(true);else $("cart").scrollIntoView({block:"nearest"})});
-$("mopen").addEventListener("click",()=>openC(true));
-$("closeCart").addEventListener("click",()=>openC(false));
-$("scrim").addEventListener("click",()=>openC(false));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")openC(false)});
 
 /* ---- PDF : versos en paysage tournés de 180° pour que tout s'imprime en bord long ---- */
 function mkDraw(doc,R){
@@ -1466,7 +1423,7 @@ function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
  }
  doc.setTextColor(0);doc.setDrawColor(0);
 }
-function buildPDF(lines=cart){
+function buildPDF(lines){
  let doc=null;
  for(const g of groups(lines)){
   if(g[0].ops.doc){const f=g[0].ops;for(const part of[f.sujet,f.corr]){const P=layoutDoc(part);if(P.length%2)P.push([]);
@@ -1496,11 +1453,9 @@ async function savePDF(lines,say){
  catch(e){const c=e&&e.code;say(c==="declined"?"Téléchargement annulé.":c==="rate_limited"?"Une demande est déjà ouverte, réessayez dans un instant.":c==="host_unavailable"?"Cette application ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.":"Le téléchargement n'a pas abouti.")}
 }
 const printNow=code=>savePDF([{code,f:[fiche(code)]}],toast);
-$("dl").addEventListener("click",async()=>{if(!nF())return;$("dl").disabled=true;await savePDF(cart,msg);$("dl").disabled=!nF()});
 
 
 renderCatalog();
-renderCart();
 const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});else if(t<20)setTimeout(()=>hook(t+1),300)};
 hook(0);
 }
