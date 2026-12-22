@@ -1265,14 +1265,17 @@ const modeHTML=c=>MODE[c]?`<details class="mode"><summary>Mode d'emploi</summary
 const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
 /* séances mélangées : la classe, les chapitres décochés (gardés sur l'appareil), un bouton */
 const MIX={cls:"troisieme",off:{}};try{Object.assign(MIX,JSON.parse(localStorage.getItem("fiches-seances")||"{}"));if(!TRAIN[MIX.cls])MIX.cls="troisieme"}catch(e){}
-const mixCodes=()=>TRAIN[MIX.cls].th.map(t=>t[0]).filter(c=>!MIX.off[MIX.cls+c]);
+/* en 3e, on garde des bases de 4e : les automatismes du brevet 2026 les redemandent */
+const BASES={troisieme:["r1","s3","r11","r5"]};
+const mixTh=cls=>(BASES[cls]||[]).map(c=>TRAIN.quatrieme.th.find(t=>t[0]===c)).concat(TRAIN[cls].th);
+const mixCodes=()=>mixTh(MIX.cls).map(t=>t[0]).filter(c=>!MIX.off[MIX.cls+c]);
 function renderMix(pg){const here=pg===""||pg in TRAIN;if(pg in TRAIN)MIX.cls=pg;const A=pg===""?"mix0":"mix",el=$(A);["mix","mix0"].forEach(i=>{$(i).hidden=!(here&&i===A);if(i!==A)$(i).innerHTML=""});if(!here)return;
  const open=!!el.querySelector("details[open]");
  el.innerHTML=`<div class="mc"><h2 id="mixt">Parents, professeurs : la séance mélangée à imprimer</h2>
  <p>12 questions de plusieurs chapitres, 10 à 15 minutes. Corrigé et méthodes au dos de la feuille.</p>
  ${pg===""?`<div class="chips" role="group" aria-label="Classe">${Object.entries(TRAIN).map(([k,v])=>`<button data-mcls="${k}" aria-pressed="${k===MIX.cls}">${v.nom}</button>`).join("")}</div>`:""}
  <div class="act"><button class="go2" data-mix="1">Imprimer une séance</button><button class="lk2" data-mix="8">Imprimer 4 semaines (8 séances, 2 par semaine)</button></div>
- <details${open?" open":""}><summary>Un chapitre n'a pas encore été vu en classe ? Décochez-le.</summary><div class="chs">${TRAIN[MIX.cls].th.map(([c,n])=>`<label><input type="checkbox" data-mch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details></div>`}
+ <details${open?" open":""}><summary>Un chapitre n'a pas encore été vu en classe ? Décochez-le.</summary><div class="chs">${mixTh(MIX.cls).map(([c,n])=>`<label><input type="checkbox" data-mch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details></div>`}
 ["mix","mix0"].forEach(i=>{const garde=()=>{try{localStorage.setItem("fiches-seances",JSON.stringify(MIX))}catch(e){}};
  $(i).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.mcls){MIX.cls=b.dataset.mcls;garde();renderMix("");$(i).querySelector(`[data-mcls="${MIX.cls}"]`).focus();return}
