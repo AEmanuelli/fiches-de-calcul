@@ -688,7 +688,7 @@ function rRed(){
  if(u<.38){const a=nz(-9,9),b=nz(-9,9),c=nz(-9,9),d=nz(-9,9);return[poly([[a,"x"],[b,""]])+(c<0?" – ":" + ")+(ab(c)===1?"":ab(c))+"x"+(d<0?" – ":" + ")+ab(d)+" =",poly([[a+c,"x"],[b+d,""]])]}
  if(u<.56){const k=pick([2,3,4,5,-2,-3,-1]),a=pick([1,1,2,3]),b=nz(-9,9);return[kpre(k)+inner(a,b)+" =",poly([[k*a,"x"],[k*b,""]])]}
  if(u<.68){const a=nz(-6,6),b=nz(-6,6);return[poly([[a,"x"]])+" × "+(b<0?"("+poly([[b,"x"]])+")":poly([[b,"x"]]))+" =",poly([[a*b,"x²"]])]}
- if(u<.82){const a=nz(-6,6),b=nz(-9,9),c=nz(-6,6);if(!a+c)return null;return[poly([[a,"x²"],[b,"x"],[c,"x²"]])+" =",poly([[a+c,"x²"],[b,"x"]])]}
+ if(u<.82){const a=nz(-6,6),b=nz(-9,9),c=nz(-6,6);if(!(a+c))return null;return[poly([[a,"x²"],[b,"x"],[c,"x²"]])+" =",poly([[a+c,"x²"],[b,"x"]])]}
  const k=pick([2,3,4,5]),a=pick([1,2,3]),b=nz(-9,9),c=nz(-5,5);return[kpre(k)+inner(a,b)+(c<0?" – ":" + ")+(ab(c)===1?"":ab(c))+"x =",poly([[k*a+c,"x"],[k*b,""]])];
 }
 const TRIPLES=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]];
