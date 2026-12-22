@@ -40,6 +40,10 @@ h1,h2,h3{line-height:1.1;margin:0}
 .nav .tab.hot{background:var(--hi);color:var(--deep);border-color:var(--hi)}.nav .tab.hot[aria-current=page]{background:#fff;box-shadow:inset 0 0 0 3px var(--hi)}
 .promo{max-width:1320px;margin:22px auto 0;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,light-dark(#fff3c2,#3a3312),var(--card));border:2px solid var(--hi);border-radius:16px;width:calc(100% - 2*max(4vw,16px))}
 .promo div{flex:1 1 420px}.promo .go2{display:inline-flex;align-items:center;text-decoration:none}
+.mix{max-width:1320px;margin:0 auto;padding:22px max(4vw,16px) 0}
+.mix .mc{background:var(--card);border:2px solid var(--hi);border-radius:16px;padding:16px 20px;display:grid;gap:10px}
+.mix h2{font-size:24px}.mix p{margin:0;max-width:75ch}.mix .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mix summary{cursor:pointer;min-height:32px}.mix .chs{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:6px}.mix .chs label{display:flex;gap:8px;align-items:center;min-height:36px}.mix .chs input{width:20px;height:20px}
 .nav .sep{flex:none;width:1px;background:#fff3;margin:4px 6px}
 .hero{background:var(--deep);color:#fff;padding:18px max(4vw,16px) 34px}
 .hero .in{max-width:1320px;margin:0 auto}
@@ -114,7 +118,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 #tform{display:flex;gap:10px}#tans{flex:1;font-size:22px}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .keys button{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;font-size:18px;cursor:pointer}
-.fb{font-size:18px;padding:12px 14px;border-radius:10px}.fb.good{background:#dff5e3;color:#1d5b2b}.fb.bad{background:#fde3e1;color:#8a1f17}
+.fb{font-size:18px;padding:12px 14px;border-radius:10px}.fb.good{background:#dff5e3;color:#1d5b2b}.fb.bad{background:#fde3e1;color:#8a1f17}.fb.form{background:#fff3c2;color:#4a3b00}
 .hint{font-size:13px;color:var(--soft)}
 .score{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
 .errs{list-style:none;padding:0;margin:12px 0}.errs li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -143,8 +147,10 @@ h1,h2,h3{line-height:1.1;margin:0}
 .rap .f,.reco .f{vertical-align:middle;margin:0 .1em}.rap sup{font-size:.62em;vertical-align:.5em;line-height:0}
 @media(max-width:640px){.tf.row{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.goal{grid-column:1/-1}.nd{--k:.6;transform:translateX(calc(var(--x)*.6))}.prow{grid-template-columns:minmax(0,1fr)}.pf{justify-content:center;text-align:center}}
 </style>
+<section class="mix" id="mix0" hidden aria-labelledby="mixt"></section>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
 <div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b> · test de niveau en une dizaine de questions, parcours de compétences dans l'ordre du programme, corrigé immédiat. Les résultats arrivent chez le professeur.</div><a class="go2" href="#">Commencer</a></div>
+<section class="mix" id="mix" hidden aria-labelledby="mixt"></section>
 <div class="shop">
 <main id="catalog" aria-label="Catalogue"></main>
 
@@ -688,7 +694,7 @@ function rRed(){
  if(u<.38){const a=nz(-9,9),b=nz(-9,9),c=nz(-9,9),d=nz(-9,9);return[poly([[a,"x"],[b,""]])+(c<0?" – ":" + ")+(ab(c)===1?"":ab(c))+"x"+(d<0?" – ":" + ")+ab(d)+" =",poly([[a+c,"x"],[b+d,""]])]}
  if(u<.56){const k=pick([2,3,4,5,-2,-3,-1]),a=pick([1,1,2,3]),b=nz(-9,9);return[kpre(k)+inner(a,b)+" =",poly([[k*a,"x"],[k*b,""]])]}
  if(u<.68){const a=nz(-6,6),b=nz(-6,6);return[poly([[a,"x"]])+" × "+(b<0?"("+poly([[b,"x"]])+")":poly([[b,"x"]]))+" =",poly([[a*b,"x²"]])]}
- if(u<.82){const a=nz(-6,6),b=nz(-9,9),c=nz(-6,6);if(!a+c)return null;return[poly([[a,"x²"],[b,"x"],[c,"x²"]])+" =",poly([[a+c,"x²"],[b,"x"]])]}
+ if(u<.82){const a=nz(-6,6),b=nz(-9,9),c=nz(-6,6);if(!(a+c))return null;return[poly([[a,"x²"],[b,"x"],[c,"x²"]])+" =",poly([[a+c,"x²"],[b,"x"]])]}
  const k=pick([2,3,4,5]),a=pick([1,2,3]),b=nz(-9,9),c=nz(-5,5);return[kpre(k)+inner(a,b)+(c<0?" – ":" + ")+(ab(c)===1?"":ab(c))+"x =",poly([[k*a+c,"x"],[k*b,""]])];
 }
 const TRIPLES=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]];
@@ -757,26 +763,51 @@ Object.assign(META,{r1:[0,4],r2:[0,3],r3:[0,3],r4:[1,4],r5:[1,3],r6:[0,3],r7:[1,
 Object.assign(CAPS,{r5:17,r7:22,r8:20,r9:19,r10:16,r11:18,r12:17});
 
 /* ---- entraînement en ligne : lecture et comparaison des réponses saisies ---- */
+/* valeur d'essai d'une lettre (k = 0 ou 1) : x négatif au second essai, les autres positives et croissantes (√(c² – b²) reste défini) */
+const LV=(c,k)=>c==="x"?(k?-.61:1.37):k?c.charCodeAt(0)**2/5000:c.charCodeAt(0)/40;
 function mathParse(src){
- let s=src.replace(/[−–—]/g,"-").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/√/g,"r").replace(/\s+/g,"").toLowerCase();
+ let s=src.replace(/[−–—]/g,"-").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/√/g,"r").replace(/\s+/g,"").replace(/X/g,"x");
  let i=0;const peek=()=>s[i],eat=c=>s[i]===c?(i++,true):false;
  function E(){let v=T();for(;;){if(eat("+"))v=add(v,T());else if(eat("-"))v=add(v,neg(T()));else return v}}
- function T(){let v=F();for(;;){if(eat("*"))v=mulF(v,F());else if(eat("/"))v=divF(v,F());else if(peek()&&/[0-9.(xra]/.test(peek()))v=mulF(v,F());else return v}}
+ function T(){let v=F();for(;;){if(eat("*"))v=mulF(v,F());else if(eat("/"))v=divF(v,F());else if(peek()&&/[0-9.(a-zA-Z]/.test(peek()))v=mulF(v,F());else return v}}
  function F(){if(eat("-"))return neg(F());if(eat("+"))return F();let b=A();if(eat("^"))b=powF(b,F());return b}
  function A(){
   if(eat("(")){const v=E();if(!eat(")"))throw 0;return v}
   if(eat("r")){return sqrtF(peek()==="("?A():A())}
-  if(peek()==="x"){i++;return x=>x}
-  if(peek()==="a"){i++;return x=>x}
+  if(peek()&&/[a-zA-Z]/.test(peek())){const c=s[i++];return k=>LV(c,k)}
   const m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;const c=+m[0];return()=>c;
  }
  const add=(f,g)=>x=>f(x)+g(x),neg=f=>x=>-f(x),mulF=(f,g)=>x=>f(x)*g(x),divF=(f,g)=>x=>f(x)/g(x),powF=(f,g)=>x=>Math.pow(f(x),g(x)),sqrtF=f=>x=>Math.sqrt(f(x));
  const v=E();if(i<s.length)throw 0;return v;
 }
 const plainA=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"($1)/($2)").replace(/\^\{([^}]*)\}/g,"^($1)").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"$1");
-const num=t=>{try{const f=mathParse(plainA(t));const a=f(1.37),b=f(-.61);return[a,b]}catch(e){return null}};
+const num=t=>{try{const f=mathParse(plainA(t));return[f(0),f(1)]}catch(e){return null}};
 const same=(u,v)=>u&&v&&u.every((x,k)=>isFinite(x)&&isFinite(v[k])&&Math.abs(x-v[k])<=1e-6*(1+Math.abs(x)+Math.abs(v[k])));
+const FORMULE=/[b-wzA-WYZ]/; /* la réponse attendue est une formule avec d'autres lettres que x, y et a */
 function check(exp,given){
+ if(!/aucune|tout x|km|g$/.test(exp)&&FORMULE.test(exp)){const v=given.replace(/^\s*[a-zA-Z]\s*=/,"");return[v,v.replace(/\/([a-zA-Z]{2,})/g,"/($1)")].some(g=>same(num(exp),num(g)))}
+ return check1(exp,given)||(/^\s*A/.test(given)&&check1(exp,given.replace(/A/g,"a")));
+}
+/* la valeur est juste, mais est-ce la forme demandée ? Renvoie "" ou le conseil à afficher : l'élève corrige, rien n'est compté faux.
+   Sans ce contrôle, recopier l'énoncé (« (–9) × (–2) ») était accepté comme réponse. */
+function forme(exp,given){
+ if(/^[\[\]]|aucune|tout x|≈/.test(exp)||(FORMULE.test(exp)&&!/ (km|g)$/.test(exp)))return"";
+ const FINI="La valeur est juste, mais le calcul n'est pas terminé. Donne le résultat le plus simple.";
+ const nor=t=>{let u=plainA(t).replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/(km|g|€|%|°)$/,"").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/r/g,"√").replace(/[A-Z]/g,c=>c.toLowerCase());
+  if(/^\(.*;.*\)$/.test(u))u=u.slice(1,-1);
+  return u.split(/;|ou|et/).map(p=>p.replace(/^[xys]=/,"").replace(/√\((\d+)\)/g,"√$1").replace(/(?<![\w)√.])\((-?[\d.]+)\)/g,"$1").replace(/^\+/,"").replace(/(^|(?<!\^)[+-])([\d.]+)\*(?=[xa√(])/g,"$1$2")).flatMap(p=>p.includes("±")?[p.replace("±","+"),p.replace("±","-")]:[p]).join(";")};
+ const E=nor(exp),G=nor(given),haut=t=>{let d=0,k=0;[...t].forEach((c,i)=>{if(c==="(")d++;else if(c===")")d--;else if(d===0&&i&&/[+-]/.test(c)&&!/[*\/^]/.test(t[i-1]))k++});return k};
+ for(const m of G.matchAll(/(?<![\d.^])(\d+)\/(\d+)(?![\d.])/g))if(gcd(+m[1],+m[2])>1||m[2]==="1")return"La valeur est juste, mais la fraction peut encore se simplifier.";
+ if(/\(/.test(E)&&/x/.test(E))return haut(G)>haut(E)?"La valeur est juste, mais ce n'est pas un produit : il faut une forme factorisée.":"";
+ if(/^-?\d(\.\d+)?\*10\^/.test(E)){const m=G.match(/^-?([\d.]+)\*10/);return!m||(+m[1]>=1&&+m[1]<10)?"":"La valeur est juste, mais en écriture scientifique le premier nombre est compris entre 1 et 10."}
+ const bases=t=>t.split("*").map(p=>p.split("^")[0]);
+ if(/^\d+(\^\d+)?(\*\d+(\^\d+)?)+$/.test(E))return bases(G).every(b=>bases(E).includes(b))?"":"La valeur est juste, mais tous les facteurs doivent être premiers.";
+ if(/\(/.test(G)&&!/\(/.test(E))return FINI;
+ const rad=t=>Math.max(0,...[...t.matchAll(/√(\d+)/g)].map(m=>+m[1]));if(rad(G)>rad(E))return FINI;
+ const op=t=>(t.replace(/(^|;)(-?)1\/(?=[xa]|\d+\^)/g,"$1$2").replace(/(\d+)\/(\d+)/g,"1").replace(/([xa])\^-?\d+/g,"$1").replace(/(^|[;*\/^+(-])-/g,"$1").match(/[+*\/^-]/g)||[]).length;
+ return op(G)>op(E)?FINI:"";
+}
+function check1(exp,given){
  const raw=given.trim().replace(/[−—]/g,"–");if(!raw)return false;
  if(/^[xy] = /.test(exp)){const v=exp[0],m=raw.replace(/\s/g,"").match(new RegExp("^"+v+"=(.*)$","i"));return!!(m&&same(num(exp.slice(4)),num(m[1])))}
  let g=raw.replace(/^(x|s)\s*=\s*(?=[\[\]{(–\-\d.,√]|aucun)/i,"");
@@ -792,7 +823,7 @@ function check(exp,given){
  const unit=exp.match(/\s?(km|g|€|%|°)$/);let e2=exp,g2=g;
  if(unit){e2=exp.replace(/\s*(km|g|€|%|°)$/,"");g2=g.replace(/\s*(km|g|€|%|°)\s*$/,"")}
  if(e2.startsWith("+")){e2=e2.slice(1);if(g2.trim().startsWith("–")===false)g2=g2.replace(/^\+/,"")}
- if(e2.includes("≈")){const v=num(e2.split("≈")[1]);const gv=num(g2.includes("≈")?g2.split("≈")[1]:g2);return!!(v&&gv&&Math.abs(v[0]-gv[0])<=.051)}
+ if(e2.includes("≈")){if(/[a-qs-zA-Z]/.test(g2.split("≈").pop()))return false;const v=num(e2.split("≈")[1]);const gv=num(g2.includes("≈")?g2.split("≈")[1]:g2);return!!(v&&gv&&Math.abs(v[0]-gv[0])<=.051)}
  const A=num(e2),B=num(g2);if(!A||!B)return false;
  if(/\(/.test(exp)&&/x/.test(exp)&&!/\(/.test(g))return false; /* factoriser : il faut une forme factorisée */
  if(/×/.test(exp)&&/\^\{/.test(exp)&&!/[*×^²³]/.test(g))return false; /* décomposition : produit attendu */
@@ -1058,7 +1089,8 @@ function layoutDoc(B){
   else if(b.t==="info"){para(b.s,9.5,M,W,{g:1});y+=2}
   else if(b.t==="part"){need(18);y+=3;para(b.s,12.5,M,W,{b:1});y+=1.5}
   else if(b.t==="ex"){need(12+est(nx)+(nx&&nx.t==="p"?est(nx2):0));y+=2;const h=lh(11.5,"");add({k:"t",x:M,y:y+h*.76,s:b.n,sz:11.5,b:1});add({k:"t",x:M+W,y:y+h*.76,s:"("+pts(b.pts)+")",sz:10,al:"right",g:1});y+=h+.8;add({k:"l",x1:M,y1:y,x2:M+W,y2:y,w:.2,g:1});y+=2}
-  else if(b.t==="p"){if(nx&&"fig scratch tab".includes(nx.t))need(wrapT(b.s,10.5,W).length*5.4+est(nx));para(b.s,10.5,M,W);y+=1.5}
+  else if(b.t==="p"){if(nx&&"fig scratch tab".includes(nx.t))need(wrapT(b.s,10.5,W).length*5.4+est(nx));para(b.s,b.sz||10.5,M,W);y+=1.5}
+  else if(b.t==="rep"){need(b.h);y+=b.h;add({k:"l",x1:M+8,y1:y-1.5,x2:M+W,y2:y-1.5,w:.15,g:1})}
   else if(b.t==="q"){const ind=8;let first=true;for(const ln of wrapT(b.s,10.5,W-ind)){const h=lh(10.5,ln);need(h);const yb=y+h*(hasFrac(ln)?.64:.76);if(first){add({k:"t",x:M,y:yb,s:b.n,sz:10.5,b:1});first=false}add({k:"t",x:M+ind,y:yb,s:ln,sz:10.5});y+=h}y+=1.3}
   else if(b.t==="m"){const h=lh(11,b.s)+2;need(h);add({k:"t",x:M+W/2,y:y+h*(hasFrac(b.s)?.62:.7),s:b.s,sz:11,al:"center"});y+=h+1}
   else if(b.t==="tab"){const sz=10,e=sz*PT,cw=b.rows[0].map((_,j)=>Math.max(...b.rows.map(r=>em(r[j])*e))+5),tw=cw.reduce((a,c)=>a+c,0),rh=7,h=rh*b.rows.length;need(h+3);const x0=M+(W-tw)/2;
@@ -1105,7 +1137,34 @@ function docHTML(B){return B.map(b=>{const R=richH;switch(b.t){
  case"tab":return`<table>${b.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${R(c)}</td>`:`<th>${R(c)}</th>`).join("")}</tr>`).join("")}</table>`;
  case"fig":return figSVG(b);case"scratch":return`<div class="scr">${b.lines.map(([c,t])=>`<div class="sb ${c}">${R(t)}</div>`).join("")}</div>`;
  default:return""}}).join("")}
-const docPages=f=>{if(!f._ps){f._ps=layoutDoc(f.sujet).length;f._pc=layoutDoc(f.corr).length}return[f._ps+f._ps%2,f._pc+f._pc%2]};
+/* ---- séances mélangées et espacées : 12 questions, 2 par chapitre, jamais deux fois de suite le même chapitre ----
+   Mélanger : Rohrer et al. 2020 (doi 10.1037/edu0000367). Espacer : Murray et al. 2025 (doi 10.1007/s10648-025-10035-1).
+   Quels chapitres dans quelle séance : FSRS-6, paramètres par défaut de ts-fsrs 5.4.2, chaque passage étant supposé « réussi »
+   (sur papier on ne connaît pas le résultat). Ces paramètres viennent de cartes mémoire, pas d'exercices de maths. */
+const FW=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542];
+const fsD0=g=>FW[4]-Math.exp(FW[5]*(g-1))+1;
+const fsR=(t,S)=>(1+(.9**(-1/FW[20])-1)*t/S)**-FW[20];
+const fsBon=(c,j)=>{if(!c)return{S:FW[2],D:fsD0(3),j};const R=fsR(j-c.j,c.S); /* c : dernier passage (stabilité S, difficulté D, jour j) */
+ return{S:c.S*(1+Math.exp(FW[8])*(11-c.D)*c.S**-FW[9]*(Math.exp(FW[10]*(1-R))-1)),D:FW[7]*fsD0(4)+(1-FW[7])*c.D,j}};
+const JOURS=[0,3,7,10,14,17,21,24],PARS=6,NQ=12;
+/* pour chaque séance, les chapitres que l'élève risque le plus d'avoir oubliés ce jour-là */
+function planSeances(codes,n){const c={};
+ return JOURS.slice(0,n).map(j=>{const r=k=>c[k]?fsR(j-c[k].j,c[k].S):-1,l=codes.slice().sort((a,b)=>r(a)-r(b)).slice(0,PARS);l.forEach(k=>{c[k]=fsBon(c[k],j)});return l})}
+function ordreMele(l,n){const o=[];while(o.length<n){let t=shuf(l);if(o.length&&t[0]===o[o.length-1])t.push(t.shift());o.push(...t)}return o.slice(0,n)}
+const CALC={r5:1,r7:1};
+const clair=t=>t.replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :").replace(/^[a-zéà](?=[a-zé]{2}| \d+ km)/,c=>c.toUpperCase());
+function seance(cls,codes,i,n){
+ const vus=new Set(),qs=ordreMele(codes,NQ).map(c=>{let q;do q=mkQ(c);while(vus.has(q[0]));vus.add(q[0]);return q}),nom=TRAIN[cls].nom+(n>1?" · séance "+(i+1)+" sur "+n:"");
+ return{doc:true,rv:true,id:i+1,codes,qs, /* rv : sujet au recto, corrigé au verso de la même feuille */
+  sujet:[{t:"title",s:"Séance mélangée · "+nom},{t:"info",s:(n>1?(i?"À faire "+JOURS[i]+" jours après la première séance. ":"Première séance. "):"")+"10 à 15 minutes, correction comprise."},
+   {t:"p",s:"Les chapitres sont mélangés exprès : avant de calculer, demande-toi quelle méthode choisir. C'est plus difficile qu'une fiche sur un seul chapitre, et c'est normal."},
+   ...qs.flatMap((q,k)=>[{t:"q",n:(k+1)+".",s:clair(q[0])+(CALC[q[2]]?" (calculatrice)":"")},{t:"rep",h:9.5}]),{t:"info",s:"Date : ……………………     Réponses justes : ……… / "+NQ}],
+  corr:[{t:"title",s:"Corrigé · "+nom},{t:"info",s:"Une erreur ? Lis la méthode du chapitre ci-dessous, puis refais la question sans regarder la réponse."},
+   ...qs.map((q,k)=>({t:"q",n:(k+1)+".",s:q[1]+"   ·   "+thN(q[2])})),{t:"part",s:"Méthodes des chapitres de cette séance"},
+   ...codes.map(c=>({t:"p",sz:8.8,s:thN(c)+". "+(RAP[c]?RAP[c][0]+" Exemple : "+RAP[c][1]+".":MODE[c][0])}))]};
+}
+const seances=(cls,codes,n)=>planSeances(codes,n).map((l,i)=>seance(cls,l,i,n));
+const docPages=f=>{if(!f._ps){f._ps=layoutDoc(f.sujet).length;f._pc=layoutDoc(f.corr).length}return f.rv?[f._ps,f._pc]:[f._ps+f._ps%2,f._pc+f._pc%2]};
 
 /* ---- rendu HTML d'une feuille ---- */
 function sheetHTML(items,corr,n=items.length){
@@ -1204,11 +1263,30 @@ const MODE={
  b3:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées, démonstrations rédigées. Corriger avec le corrigé détaillé et son barème.","2 h"]};
 const modeHTML=c=>MODE[c]?`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p></details>`:"";
 const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
+/* séances mélangées : la classe, les chapitres décochés (gardés sur l'appareil), un bouton */
+const MIX={cls:"troisieme",off:{}};try{Object.assign(MIX,JSON.parse(localStorage.getItem("fiches-seances")||"{}"));if(!TRAIN[MIX.cls])MIX.cls="troisieme"}catch(e){}
+/* en 3e, on garde des bases de 4e : les automatismes du brevet 2026 les redemandent */
+const BASES={troisieme:["r1","s3","r11","r5"]};
+const mixTh=cls=>(BASES[cls]||[]).map(c=>TRAIN.quatrieme.th.find(t=>t[0]===c)).concat(TRAIN[cls].th);
+const mixCodes=()=>mixTh(MIX.cls).map(t=>t[0]).filter(c=>!MIX.off[MIX.cls+c]);
+function renderMix(pg){const here=pg===""||pg in TRAIN;if(pg in TRAIN)MIX.cls=pg;const A=pg===""?"mix0":"mix",el=$(A);["mix","mix0"].forEach(i=>{$(i).hidden=!(here&&i===A);if(i!==A)$(i).innerHTML=""});if(!here)return;
+ const open=!!el.querySelector("details[open]");
+ el.innerHTML=`<div class="mc"><h2 id="mixt">Parents, professeurs : la séance mélangée à imprimer</h2>
+ <p>12 questions de plusieurs chapitres, 10 à 15 minutes. Corrigé et méthodes au dos de la feuille.</p>
+ ${pg===""?`<div class="chips" role="group" aria-label="Classe">${Object.entries(TRAIN).map(([k,v])=>`<button data-mcls="${k}" aria-pressed="${k===MIX.cls}">${v.nom}</button>`).join("")}</div>`:""}
+ <div class="act"><button class="go2" data-mix="1">Imprimer une séance</button><button class="lk2" data-mix="8">Imprimer 4 semaines (8 séances, 2 par semaine)</button></div>
+ <details${open?" open":""}><summary>Un chapitre n'a pas encore été vu en classe ? Décochez-le.</summary><div class="chs">${mixTh(MIX.cls).map(([c,n])=>`<label><input type="checkbox" data-mch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details></div>`}
+["mix","mix0"].forEach(i=>{const garde=()=>{try{localStorage.setItem("fiches-seances",JSON.stringify(MIX))}catch(e){}};
+ $(i).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.mcls){MIX.cls=b.dataset.mcls;garde();renderMix("");$(i).querySelector(`[data-mcls="${MIX.cls}"]`).focus();return}
+  const l=mixCodes();if(l.length<3){toast("Gardez au moins 3 chapitres pour une séance mélangée.");return}
+  b.disabled=true;const n=+b.dataset.mix;savePDF([{code:"seance",f:seances(MIX.cls,n>1?l:shuf(l),n)}],toast).finally(()=>{b.disabled=false})});
+ $(i).addEventListener("change",e=>{const c=e.target.dataset.mch;if(c){if(e.target.checked)delete MIX.off[MIX.cls+c];else MIX.off[MIX.cls+c]=1;garde()}})});
 function renderCatalog(){
  const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
  $("h1").textContent=P.h;$("hp").textContent=P.p;
  $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+(COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:"")+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+"");
- $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
+ $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;renderMix(pg);if(tr){renderTrain();return}
  $("catalog").innerHTML=coursHTML(pg)+(P.K.length?fmtHTML():"")+P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
  return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
  <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
@@ -1311,21 +1389,21 @@ function renderTrain(){
   <div class="path"><p class="note2 pord">Dans l'ordre du programme${u.cls==="seconde"?" de seconde (BO du 2 avril 2026)":" du cycle 4 (BO du 30 juillet 2020, en vigueur cette année en 4e et en 3e)"}. À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
    <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button><button class="lk2" data-addf="${pc}">Ajouter à ma feuille d'entraînement</button></div></div>`).join("")}</div></div>`}).join("")}</div>
   <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.pl&&u.pl[u.cls]?` <button class="lk2" id="tplace">Refaire le test de niveau</button>`:""}</div>${teacherPanel()}`}
- else if(TS.view==="pl"){const P=TS.pl,q=P.q,fb=P.fb;
+ else if(TS.view==="pl"){const P=TS.pl,X=P,q=P.q,fb=P.fb;
   h=`<div class="tcard"><div class="prog"><span>Test de niveau · ${esc(TRAIN[u.cls].nom)} · question ${P.n+(fb?0:1)}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/11*100)}%"></i></div>
   <p class="note2">Le test s'adapte à tes réponses : il monte quand tu réussis, redescend quand tu bloques. Environ 10 questions.</p>
   <div class="qbox">${richH(q[0])}</div>
-  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div><button class="lk2" id="tskip">Je ne sais pas</button>`}</div>`}
+  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div><button class="lk2" id="tskip">Je ne sais pas</button>`}</div>`}
  else if(TS.view==="plend"){const P=TS.pl,th=TRAIN[u.cls].th,f=P.ans+1;
   h=`<div class="tcard"><h2>Ton niveau</h2><p class="score">${f} / ${th.length}</p><p class="lead">${f===0?"On commence au début du parcours, tranquillement.":f===th.length?"Tu maîtrises tout le parcours de "+esc(TRAIN[u.cls].nom)+". Monte les compétences au niveau 5 !":(f===1?"Tu maîtrises la première compétence du parcours.":"Tu maîtrises les "+f+" premières compétences du parcours.")+" On te propose de commencer par "+esc(th[f][1])+"."}</p><p class="note2">${esc(P.sent||"")}</p>
   <ul class="plist">${th.map(([c,n],i)=>`<li class="${P.res[i]===true||i<=P.ans?"ok":i===f?"go":""}"><b>${i+1}. ${esc(n)}</b><span>${P.res[i]===true?"acquis (testé)":P.res[i]===false?"à travailler (testé)":i<=P.ans?"acquis d'après le test":i===f?"à travailler : c'est ton point de départ":"à travailler"}</span></li>`).join("")}</ul>
   ${f<th.length?`<button class="go2" data-les="${th[f][0]}">Commencer : ${esc(th[f][1])}</button> `:""}<button class="lk2" id="tpath">Voir mon parcours</button></div>`}
- else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb;
+ else if(TS.view==="les"){const L=TS.les,X=L,q=L.qs[L.i],fb=L.fb;
   h=`<div class="tcard"><div class="prog"><span>${esc(L.title)} · question ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
   <div class="qbox">${richH(q[0])}</div>
-  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
+  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
   ${L.ask?`<div class="tcard reco"><p>Deux erreurs en ${esc(thN(L.ask))}. Veux-tu revoir la méthode avant de continuer ?</p>${L.showRap?rapHTML(L.ask):`<button class="go2" id="trap">Revoir la méthode</button> <button class="lk2" id="tnorap">Non, continuer</button>`}</div>`:""}
   <p class="hint">Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparées par « ; ». Intervalle : ]–∞ ; 4].</p></div>`}
  else{const L=TS.les,er=L.log.filter(l=>!l.ok);
@@ -1350,7 +1428,7 @@ async function endPlace(){const P=TS.pl,u=me(),th=TRAIN[u.cls].th;
  if(!SHEET)P.sent="Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
  else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});P.sent="Résultat envoyé au professeur."}catch(e){P.sent="L'envoi n'a pas abouti."}}
  renderTrain();}
-function plAnswer(g,skip){const P=TS.pl,q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]);P.fb={ok,g:skip?"(je ne sais pas)":g};P.n++;if(ok)P.ok++;P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);
+function plAnswer(g,skip){const P=TS.pl,q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]);P.hint=ok?forme(q[1],g):"";P.last=g;if(P.hint){renderTrain();return}P.fb={ok,g:skip?"(je ne sais pas)":g};P.n++;if(ok)P.ok++;P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);
  P.tries.push(ok);const t=P.tries,k=t.filter(Boolean).length;let dec=null;
  if(t.length===2&&t[0]===t[1])dec=t[0];else if(t.length===3)dec=k>=2;else if(skip&&t.length===1)dec=false;
  if(dec!==null){P.res[P.m]=dec;if(dec){P.ans=Math.max(P.ans,P.m);P.lo=P.m+1}else P.hi=P.m-1;P.tries=[]}
@@ -1408,7 +1486,7 @@ $("tin").addEventListener("submit",async e=>{
  e.preventDefault();
  if(TS.view==="pl"){if(!TS.pl.fb)plAnswer($("tans").value);else plNext();return}
  if(TS.view!=="les")return;const L=TS.les,q=L.qs[L.i];
- if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
+ if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.hint=ok?forme(q[1],g):"";L.last=g;if(L.hint){renderTrain();return}L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
   if(ok)L.ok++;else{L.err[q[2]]=(L.err[q[2]]||0)+1;if(L.err[q[2]]===2&&!L.asked[q[2]]&&RAP[q[2]]){L.ask=q[2];L.asked[q[2]]=1;L.showRap=0}}
   saveP();renderTrain();return}
  L.fb=null;L.ask=null;L.i++;if(L.i>=L.qs.length){await endLesson();return}renderTrain();
@@ -1539,7 +1617,7 @@ function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
 function buildPDF(lines){
  let doc=null;
  for(const g of groups(lines)){
-  if(g[0].ops.doc){const f=g[0].ops;for(const part of[f.sujet,f.corr]){const P=layoutDoc(part);if(P.length%2)P.push([]);
+  if(g[0].ops.doc){const f=g[0].ops;for(const part of[f.sujet,f.corr]){const P=layoutDoc(part);if(P.length%2&&!f.rv)P.push([]);
     for(const pg of P){if(!doc){doc=new jspdf.jsPDF({unit:"mm",format:"a4"});doc.setProperties({title:"Fiches de calcul"})}else doc.addPage("a4","portrait");drawOps(doc,pg)}}continue}
   const L=land(g[0].code),PW=L?297:210,PH=L?210:297,M=12,W=PW-2*M,HT=PH-2*M,o=L?"landscape":"portrait";
   {
