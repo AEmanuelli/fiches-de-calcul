@@ -114,7 +114,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 #tform{display:flex;gap:10px}#tans{flex:1;font-size:22px}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .keys button{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;font-size:18px;cursor:pointer}
-.fb{font-size:18px;padding:12px 14px;border-radius:10px}.fb.good{background:#dff5e3;color:#1d5b2b}.fb.bad{background:#fde3e1;color:#8a1f17}
+.fb{font-size:18px;padding:12px 14px;border-radius:10px}.fb.good{background:#dff5e3;color:#1d5b2b}.fb.bad{background:#fde3e1;color:#8a1f17}.fb.form{background:#fff3c2;color:#4a3b00}
 .hint{font-size:13px;color:var(--soft)}
 .score{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
 .errs{list-style:none;padding:0;margin:12px 0}.errs li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -757,26 +757,51 @@ Object.assign(META,{r1:[0,4],r2:[0,3],r3:[0,3],r4:[1,4],r5:[1,3],r6:[0,3],r7:[1,
 Object.assign(CAPS,{r5:17,r7:22,r8:20,r9:19,r10:16,r11:18,r12:17});
 
 /* ---- entraînement en ligne : lecture et comparaison des réponses saisies ---- */
+/* valeur d'essai d'une lettre (k = 0 ou 1) : x négatif au second essai, les autres positives et croissantes (√(c² – b²) reste défini) */
+const LV=(c,k)=>c==="x"?(k?-.61:1.37):k?c.charCodeAt(0)**2/5000:c.charCodeAt(0)/40;
 function mathParse(src){
- let s=src.replace(/[−–—]/g,"-").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/√/g,"r").replace(/\s+/g,"").toLowerCase();
+ let s=src.replace(/[−–—]/g,"-").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/√/g,"r").replace(/\s+/g,"").replace(/X/g,"x");
  let i=0;const peek=()=>s[i],eat=c=>s[i]===c?(i++,true):false;
  function E(){let v=T();for(;;){if(eat("+"))v=add(v,T());else if(eat("-"))v=add(v,neg(T()));else return v}}
- function T(){let v=F();for(;;){if(eat("*"))v=mulF(v,F());else if(eat("/"))v=divF(v,F());else if(peek()&&/[0-9.(xra]/.test(peek()))v=mulF(v,F());else return v}}
+ function T(){let v=F();for(;;){if(eat("*"))v=mulF(v,F());else if(eat("/"))v=divF(v,F());else if(peek()&&/[0-9.(a-zA-Z]/.test(peek()))v=mulF(v,F());else return v}}
  function F(){if(eat("-"))return neg(F());if(eat("+"))return F();let b=A();if(eat("^"))b=powF(b,F());return b}
  function A(){
   if(eat("(")){const v=E();if(!eat(")"))throw 0;return v}
   if(eat("r")){return sqrtF(peek()==="("?A():A())}
-  if(peek()==="x"){i++;return x=>x}
-  if(peek()==="a"){i++;return x=>x}
+  if(peek()&&/[a-zA-Z]/.test(peek())){const c=s[i++];return k=>LV(c,k)}
   const m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;const c=+m[0];return()=>c;
  }
  const add=(f,g)=>x=>f(x)+g(x),neg=f=>x=>-f(x),mulF=(f,g)=>x=>f(x)*g(x),divF=(f,g)=>x=>f(x)/g(x),powF=(f,g)=>x=>Math.pow(f(x),g(x)),sqrtF=f=>x=>Math.sqrt(f(x));
  const v=E();if(i<s.length)throw 0;return v;
 }
 const plainA=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"($1)/($2)").replace(/\^\{([^}]*)\}/g,"^($1)").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"$1");
-const num=t=>{try{const f=mathParse(plainA(t));const a=f(1.37),b=f(-.61);return[a,b]}catch(e){return null}};
+const num=t=>{try{const f=mathParse(plainA(t));return[f(0),f(1)]}catch(e){return null}};
 const same=(u,v)=>u&&v&&u.every((x,k)=>isFinite(x)&&isFinite(v[k])&&Math.abs(x-v[k])<=1e-6*(1+Math.abs(x)+Math.abs(v[k])));
+const FORMULE=/[b-wzA-WYZ]/; /* la réponse attendue est une formule avec d'autres lettres que x, y et a */
 function check(exp,given){
+ if(!/aucune|tout x|km|g$/.test(exp)&&FORMULE.test(exp)){const v=given.replace(/^\s*[a-zA-Z]\s*=/,"");return[v,v.replace(/\/([a-zA-Z]{2,})/g,"/($1)")].some(g=>same(num(exp),num(g)))}
+ return check1(exp,given)||(/^\s*A/.test(given)&&check1(exp,given.replace(/A/g,"a")));
+}
+/* la valeur est juste, mais est-ce la forme demandée ? Renvoie "" ou le conseil à afficher : l'élève corrige, rien n'est compté faux.
+   Sans ce contrôle, recopier l'énoncé (« (–9) × (–2) ») était accepté comme réponse. */
+function forme(exp,given){
+ if(/^[\[\]]|aucune|tout x|≈/.test(exp)||(FORMULE.test(exp)&&!/ (km|g)$/.test(exp)))return"";
+ const FINI="La valeur est juste, mais le calcul n'est pas terminé. Donne le résultat le plus simple.";
+ const nor=t=>{let u=plainA(t).replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/(km|g|€|%|°)$/,"").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/r/g,"√").replace(/[A-Z]/g,c=>c.toLowerCase());
+  if(/^\(.*;.*\)$/.test(u))u=u.slice(1,-1);
+  return u.split(/;|ou|et/).map(p=>p.replace(/^[xys]=/,"").replace(/√\((\d+)\)/g,"√$1").replace(/(?<![\w)√.])\((-?[\d.]+)\)/g,"$1").replace(/^\+/,"").replace(/(^|(?<!\^)[+-])([\d.]+)\*(?=[xa√(])/g,"$1$2")).flatMap(p=>p.includes("±")?[p.replace("±","+"),p.replace("±","-")]:[p]).join(";")};
+ const E=nor(exp),G=nor(given),haut=t=>{let d=0,k=0;[...t].forEach((c,i)=>{if(c==="(")d++;else if(c===")")d--;else if(d===0&&i&&/[+-]/.test(c)&&!/[*\/^]/.test(t[i-1]))k++});return k};
+ for(const m of G.matchAll(/(?<![\d.^])(\d+)\/(\d+)(?![\d.])/g))if(gcd(+m[1],+m[2])>1||m[2]==="1")return"La valeur est juste, mais la fraction peut encore se simplifier.";
+ if(/\(/.test(E)&&/x/.test(E))return haut(G)>haut(E)?"La valeur est juste, mais ce n'est pas un produit : il faut une forme factorisée.":"";
+ if(/^-?\d(\.\d+)?\*10\^/.test(E)){const m=G.match(/^-?([\d.]+)\*10/);return!m||(+m[1]>=1&&+m[1]<10)?"":"La valeur est juste, mais en écriture scientifique le premier nombre est compris entre 1 et 10."}
+ const bases=t=>t.split("*").map(p=>p.split("^")[0]);
+ if(/^\d+(\^\d+)?(\*\d+(\^\d+)?)+$/.test(E))return bases(G).every(b=>bases(E).includes(b))?"":"La valeur est juste, mais tous les facteurs doivent être premiers.";
+ if(/\(/.test(G)&&!/\(/.test(E))return FINI;
+ const rad=t=>Math.max(0,...[...t.matchAll(/√(\d+)/g)].map(m=>+m[1]));if(rad(G)>rad(E))return FINI;
+ const op=t=>(t.replace(/(^|;)(-?)1\/(?=[xa]|\d+\^)/g,"$1$2").replace(/(\d+)\/(\d+)/g,"1").replace(/([xa])\^-?\d+/g,"$1").replace(/(^|[;*\/^+(-])-/g,"$1").match(/[+*\/^-]/g)||[]).length;
+ return op(G)>op(E)?FINI:"";
+}
+function check1(exp,given){
  const raw=given.trim().replace(/[−—]/g,"–");if(!raw)return false;
  if(/^[xy] = /.test(exp)){const v=exp[0],m=raw.replace(/\s/g,"").match(new RegExp("^"+v+"=(.*)$","i"));return!!(m&&same(num(exp.slice(4)),num(m[1])))}
  let g=raw.replace(/^(x|s)\s*=\s*(?=[\[\]{(–\-\d.,√]|aucun)/i,"");
@@ -792,7 +817,7 @@ function check(exp,given){
  const unit=exp.match(/\s?(km|g|€|%|°)$/);let e2=exp,g2=g;
  if(unit){e2=exp.replace(/\s*(km|g|€|%|°)$/,"");g2=g.replace(/\s*(km|g|€|%|°)\s*$/,"")}
  if(e2.startsWith("+")){e2=e2.slice(1);if(g2.trim().startsWith("–")===false)g2=g2.replace(/^\+/,"")}
- if(e2.includes("≈")){const v=num(e2.split("≈")[1]);const gv=num(g2.includes("≈")?g2.split("≈")[1]:g2);return!!(v&&gv&&Math.abs(v[0]-gv[0])<=.051)}
+ if(e2.includes("≈")){if(/[a-qs-zA-Z]/.test(g2.split("≈").pop()))return false;const v=num(e2.split("≈")[1]);const gv=num(g2.includes("≈")?g2.split("≈")[1]:g2);return!!(v&&gv&&Math.abs(v[0]-gv[0])<=.051)}
  const A=num(e2),B=num(g2);if(!A||!B)return false;
  if(/\(/.test(exp)&&/x/.test(exp)&&!/\(/.test(g))return false; /* factoriser : il faut une forme factorisée */
  if(/×/.test(exp)&&/\^\{/.test(exp)&&!/[*×^²³]/.test(g))return false; /* décomposition : produit attendu */
@@ -1311,21 +1336,21 @@ function renderTrain(){
   <div class="path"><p class="note2 pord">Dans l'ordre du programme${u.cls==="seconde"?" de seconde (BO du 2 avril 2026)":" du cycle 4 (BO du 30 juillet 2020, en vigueur cette année en 4e et en 3e)"}. À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
    <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button><button class="lk2" data-addf="${pc}">Ajouter à ma feuille d'entraînement</button></div></div>`).join("")}</div></div>`}).join("")}</div>
   <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.pl&&u.pl[u.cls]?` <button class="lk2" id="tplace">Refaire le test de niveau</button>`:""}</div>${teacherPanel()}`}
- else if(TS.view==="pl"){const P=TS.pl,q=P.q,fb=P.fb;
+ else if(TS.view==="pl"){const P=TS.pl,X=P,q=P.q,fb=P.fb;
   h=`<div class="tcard"><div class="prog"><span>Test de niveau · ${esc(TRAIN[u.cls].nom)} · question ${P.n+(fb?0:1)}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/11*100)}%"></i></div>
   <p class="note2">Le test s'adapte à tes réponses : il monte quand tu réussis, redescend quand tu bloques. Environ 10 questions.</p>
   <div class="qbox">${richH(q[0])}</div>
-  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div><button class="lk2" id="tskip">Je ne sais pas</button>`}</div>`}
+  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div><button class="lk2" id="tskip">Je ne sais pas</button>`}</div>`}
  else if(TS.view==="plend"){const P=TS.pl,th=TRAIN[u.cls].th,f=P.ans+1;
   h=`<div class="tcard"><h2>Ton niveau</h2><p class="score">${f} / ${th.length}</p><p class="lead">${f===0?"On commence au début du parcours, tranquillement.":f===th.length?"Tu maîtrises tout le parcours de "+esc(TRAIN[u.cls].nom)+". Monte les compétences au niveau 5 !":(f===1?"Tu maîtrises la première compétence du parcours.":"Tu maîtrises les "+f+" premières compétences du parcours.")+" On te propose de commencer par "+esc(th[f][1])+"."}</p><p class="note2">${esc(P.sent||"")}</p>
   <ul class="plist">${th.map(([c,n],i)=>`<li class="${P.res[i]===true||i<=P.ans?"ok":i===f?"go":""}"><b>${i+1}. ${esc(n)}</b><span>${P.res[i]===true?"acquis (testé)":P.res[i]===false?"à travailler (testé)":i<=P.ans?"acquis d'après le test":i===f?"à travailler : c'est ton point de départ":"à travailler"}</span></li>`).join("")}</ul>
   ${f<th.length?`<button class="go2" data-les="${th[f][0]}">Commencer : ${esc(th[f][1])}</button> `:""}<button class="lk2" id="tpath">Voir mon parcours</button></div>`}
- else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb;
+ else if(TS.view==="les"){const L=TS.les,X=L,q=L.qs[L.i],fb=L.fb;
   h=`<div class="tcard"><div class="prog"><span>${esc(L.title)} · question ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
   <div class="qbox">${richH(q[0])}</div>
-  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
+  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
   ${L.ask?`<div class="tcard reco"><p>Deux erreurs en ${esc(thN(L.ask))}. Veux-tu revoir la méthode avant de continuer ?</p>${L.showRap?rapHTML(L.ask):`<button class="go2" id="trap">Revoir la méthode</button> <button class="lk2" id="tnorap">Non, continuer</button>`}</div>`:""}
   <p class="hint">Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparées par « ; ». Intervalle : ]–∞ ; 4].</p></div>`}
  else{const L=TS.les,er=L.log.filter(l=>!l.ok);
@@ -1350,7 +1375,7 @@ async function endPlace(){const P=TS.pl,u=me(),th=TRAIN[u.cls].th;
  if(!SHEET)P.sent="Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
  else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});P.sent="Résultat envoyé au professeur."}catch(e){P.sent="L'envoi n'a pas abouti."}}
  renderTrain();}
-function plAnswer(g,skip){const P=TS.pl,q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]);P.fb={ok,g:skip?"(je ne sais pas)":g};P.n++;if(ok)P.ok++;P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);
+function plAnswer(g,skip){const P=TS.pl,q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]);P.hint=ok?forme(q[1],g):"";P.last=g;if(P.hint){renderTrain();return}P.fb={ok,g:skip?"(je ne sais pas)":g};P.n++;if(ok)P.ok++;P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);
  P.tries.push(ok);const t=P.tries,k=t.filter(Boolean).length;let dec=null;
  if(t.length===2&&t[0]===t[1])dec=t[0];else if(t.length===3)dec=k>=2;else if(skip&&t.length===1)dec=false;
  if(dec!==null){P.res[P.m]=dec;if(dec){P.ans=Math.max(P.ans,P.m);P.lo=P.m+1}else P.hi=P.m-1;P.tries=[]}
@@ -1408,7 +1433,7 @@ $("tin").addEventListener("submit",async e=>{
  e.preventDefault();
  if(TS.view==="pl"){if(!TS.pl.fb)plAnswer($("tans").value);else plNext();return}
  if(TS.view!=="les")return;const L=TS.les,q=L.qs[L.i];
- if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
+ if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.hint=ok?forme(q[1],g):"";L.last=g;if(L.hint){renderTrain();return}L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
   if(ok)L.ok++;else{L.err[q[2]]=(L.err[q[2]]||0)+1;if(L.err[q[2]]===2&&!L.asked[q[2]]&&RAP[q[2]]){L.ask=q[2];L.asked[q[2]]=1;L.showRap=0}}
   saveP();renderTrain();return}
  L.fb=null;L.ask=null;L.i++;if(L.i>=L.qs.length){await endLesson();return}renderTrain();
