@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches de calcul</title>
 <meta name="claude:search" content="Fiches de calcul à imprimer, corrigé au dos : tables de multiplication de 0 à 12, quotients, encadrements, fractions, équations, automatismes de 4e, de 3e et de seconde (programme 2026), brevets blancs générés et annales officielles. Chaque fiche a son mode d'emploi et se télécharge en PDF recto-verso, deux fiches par feuille. Entraînement en ligne avec test de niveau et parcours de compétences.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: un outil d'enseignant clair et chaleureux : pas de gadgets.
    IDEA: la pile de fiches — chaque fiche est posée en pile (recto, corrigé derrière) et s'imprime d'un clic.
@@ -16,7 +14,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0f1631);--card:light-dark(#fff,#18224a);--ink:light-dark(#141a33,#e8ecfa);--soft:light-dark(#5b6382,#a9b1cf);--line:light-dark(#d6dbea,#2b3768);--deep:#1b2a6b;--hi:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+@font-face{font-family:FichesAndika;src:url(lib/fs-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:FichesAndika;src:url(lib/fs-Bold.woff) format("woff");font-weight:700;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 FichesAndika,Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 h1,h2,h3{line-height:1.1;margin:0}
@@ -31,6 +31,23 @@ h1,h2,h3{line-height:1.1;margin:0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto;white-space:nowrap;flex:none}
 @media(max-width:420px){.logo{font-size:17px}}
 .logo svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.srch{position:relative;flex:0 1 420px;display:flex;align-items:center}
+.srch svg{position:absolute;left:12px;color:#5b6ba8;pointer-events:none}
+.srch input{width:100%;min-height:42px;border-radius:999px;border:0;padding:0 14px 0 38px;background:#fff;color:#0f1a3d;font-size:16px}
+.srch input::placeholder{color:#6b77a3}
+@media(max-width:600px){.bar .in{flex-wrap:wrap;gap:8px}.srch{flex:1 1 100%}}
+.sres{max-width:1320px;margin:20px auto 0;width:calc(100% - 2*max(4vw,16px))}
+.sres h2{font-size:22px;margin:0 0 4px}.sres>p{margin:0 0 12px;color:var(--soft)}
+.hits{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.hit b{display:block;font-size:17px}.hit small{color:var(--soft);font-size:14px}
+.hit .lv{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.hit .lv span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--soft)}
+.hacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.hacts button,.hacts a{min-height:42px;padding:0 14px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-size:15px}
+.hacts .p{border:0;background:var(--hi);color:var(--deep)}.hacts .s{border:1px solid var(--line);background:none;color:light-dark(#1f3a93,#c7d2ff)}
+@media(max-width:600px){.hit{grid-template-columns:minmax(0,1fr)}.hacts{justify-content:flex-start}}
+.flash{animation:fl 1.6s ease-out}@keyframes fl{0%{box-shadow:0 0 0 4px var(--hi)}100%{box-shadow:0 0 0 0 transparent}}
 .nav{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;display:flex;gap:6px;overflow-x:auto}
 .nav a{flex:none;color:#d5dcf7;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px}
 .nav a:hover,.nav button:hover{background:#fff2;color:#fff}
@@ -40,7 +57,14 @@ h1,h2,h3{line-height:1.1;margin:0}
 .nav .tab.hot{background:var(--hi);color:var(--deep);border-color:var(--hi)}.nav .tab.hot[aria-current=page]{background:#fff;box-shadow:inset 0 0 0 3px var(--hi)}
 .promo{max-width:1320px;margin:22px auto 0;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,light-dark(#fff3c2,#3a3312),var(--card));border:2px solid var(--hi);border-radius:16px;width:calc(100% - 2*max(4vw,16px))}
 .promo div{flex:1 1 420px}.promo .go2{display:inline-flex;align-items:center;text-decoration:none}
-.nav .sep{flex:none;width:1px;background:#fff3;margin:4px 6px}
+.jump{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 22px}.jump span{color:var(--soft);font-size:15px;margin-right:4px}
+.jump button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;cursor:pointer;font-size:15px}
+details.rayon>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0}
+details.rayon>summary::-webkit-details-marker{display:none}
+details.rayon>summary h2{display:inline}details.rayon>summary::after{content:"";width:10px;height:10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin-left:auto;align-self:center;opacity:.6}
+details.rayon[open]>summary::after{transform:rotate(-135deg)}
+details.rayon .cnt{color:var(--soft);font-size:15px}
+details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .hero{background:var(--deep);color:#fff;padding:18px max(4vw,16px) 34px}
 .hero .in{max-width:1320px;margin:0 auto}
 .hero h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance;margin-bottom:8px}
@@ -49,9 +73,11 @@ h1,h2,h3{line-height:1.1;margin:0}
 <header class="bar">
  <div class="in">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="3" width="18" height="24" rx="2" fill="#8fa8ff"/><rect x="4" y="5" width="18" height="24" rx="2" fill="#fff"/><path d="M8 11h4M8 16h4M8 21h4M15 11h3M15 16h3M15 21h3" stroke="#1b2a6b" stroke-width="2" stroke-linecap="round"/></svg>Fiches de calcul</div>
+  <form class="srch" role="search" id="srch" onsubmit="return false"><label class="sr" for="q">Chercher une fiche ou un cours</label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Chercher : fractions, Pythagore, table de 7…" autocomplete="off" enterkeyhint="search"></form>
  </div>
  <nav class="nav" aria-label="Rubriques" id="nav"></nav>
 </header>
+<section class="sres" id="sres" hidden aria-live="polite"></section>
 <section class="hero"><div class="in">
  <h1 id="h1">Composez votre PDF de fiches, corrigé au dos</h1>
  <p id="hp"></p>
@@ -144,7 +170,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 @media(max-width:640px){.tf.row{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.goal{grid-column:1/-1}.nd{--k:.6;transform:translateX(calc(var(--x)*.6))}.prow{grid-template-columns:minmax(0,1fr)}.pf{justify-content:center;text-align:center}}
 </style>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
-<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b> · test de niveau en une dizaine de questions, parcours de compétences dans l'ordre du programme, corrigé immédiat. Les résultats arrivent chez le professeur.</div><a class="go2" href="#">Commencer</a></div>
+<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · test de niveau en une dizaine de questions, parcours de compétences dans l'ordre du programme, corrigé immédiat. Les résultats arrivent chez le professeur.</span></div><a class="go2" href="#">Commencer</a></div>
 <div class="shop">
 <main id="catalog" aria-label="Catalogue"></main>
 
@@ -189,6 +215,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 @media(max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}}
 .addf{min-height:40px;border:1px dashed light-dark(#8b9ad6,#5a6bb0);border-radius:10px;background:none;cursor:pointer;color:light-dark(#1f3a93,#c7d2ff);font-weight:700;font-size:15px}
 .addf:hover,.addf:focus-visible{border-style:solid}
+.addf .sm{display:none}
 .fbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);color:#fff;box-shadow:0 -8px 24px -12px #0008}
 .fbar .in{max-width:1320px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
 .fbar #ftxt{flex:1 1 260px}.fbar #ftxt b{font-weight:700}
@@ -222,6 +249,29 @@ body.hasf{padding-bottom:76px}
 .cbtn a.o{background:var(--hi);color:var(--deep)}.cbtn a.d{border:1px solid var(--line);color:light-dark(#1f3a93,#c7d2ff)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
 @media(max-width:520px){.ccard{grid-template-columns:minmax(0,1fr)}.ccard img{width:150px}}
+.mode .apres{color:var(--ink)}
+.exo{display:flex;gap:8px;align-items:center;flex:1 1 100%;font-size:15px}.exo input{width:20px;height:20px;flex:none}
+.nots{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}.nots legend{font-weight:700;padding:0 4px}
+.nots label{display:flex;gap:6px;align-items:center;min-height:32px}.nots input{width:18px;height:18px}
+.due{background:var(--card);border:2px solid var(--hi);border-radius:16px;padding:14px 18px;margin-bottom:24px}.due h2{font-size:21px}.due p{margin:4px 0 10px;color:var(--soft)}
+.due ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.due li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+.due small{color:var(--soft)}.dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dact .pn{flex:none;padding:0 16px}.dact .addf{padding:0 12px}
+.aide{display:grid;gap:18px;max-width:900px}.aide section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.aide h2{font-size:22px;margin-bottom:8px}.aide ol,.aide ul{margin:6px 0 0;padding-left:22px}.aide li{margin:6px 0}.aide p{margin:6px 0}
+.foot{max-width:1320px;margin:0 auto;padding:22px max(4vw,16px) 90px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px}.foot a{color:inherit}
+@media(max-width:600px){
+ .prod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;align-items:start}
+ .prod{grid-template-columns:84px minmax(0,1fr) auto}
+ .prod>.thumb{grid-row:span 2;height:104px}.prod>*:not(.thumb){grid-column:2/-1}.prod>.tags{display:none}
+ .prod>.mode,.prod>.nots{grid-column:1/-1}.prod>.buy{grid-column:1/3}.prod>.addf{grid-column:3;align-self:stretch;padding:0 10px}
+ .prod>.addf .lg{display:none}.prod>.addf .sm{display:inline}
+ .mixc>.buy,.mixc>.addf{grid-column:auto}
+ .mixc{display:flex}
+ .promo>div{font-size:15px}.promo>div b~*{display:none}
+ .hero p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .hero{padding-bottom:20px}
+}
+[id^="r-"],[id^="p-"]{scroll-margin-top:170px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;box-shadow:0 10px 30px -10px #000a;max-width:92vw}
 .toast.on{transform:translate(-50%,0)}.toast:not(.on){visibility:hidden}
 @media(max-width:960px){.toast{bottom:auto;top:76px;transform:translate(-50%,-180%)}.toast.on{transform:translate(-50%,0)}}
@@ -240,9 +290,11 @@ body.hasf{padding-bottom:76px}
  <p id="msg" aria-live="polite"></p>
  <h3>Aperçu des pages</h3><p class="fsub" id="prevsum"></p><div class="pages" id="pages"></div>
 </div></dialog>
+<footer class="foot"><a href="#aide">Mode d'emploi du site</a><a href="https://github.com/AEmanuelli/fiches-de-calcul/blob/main/RECHERCHE.md" target="_blank" rel="noopener">Les études sur lesquelles s'appuie le site</a><a href="https://github.com/AEmanuelli/fiches-de-calcul" target="_blank" rel="noopener">Code source</a><span>Aucune publicité, aucun cookie, rien n'est collecté sur les fiches.</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script>/* repli si le fichier local manque : la même version depuis cdnjs */if(!window.jspdf)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>')</script>
 <script>
 {
 const CAT=[
@@ -289,14 +341,14 @@ const CAT3=[
  {k:"3g",nom:"Géométrie",d:"Pythagore, Thalès, trigonométrie (résultats arrondis au dixième ou au degré).",items:[["r5","Pythagore","hypoténuse exacte et arrondie"],["r8","Thalès","(MN) // (BC) : AC, MN, BC"],["r7","Trigonométrie","longueurs et angles"]]}
 ];
 const ITEM={};[CAT,CAT3,CAT4,CAT2].forEach(K=>K.forEach(c=>c.items.forEach(([code,nom,ex])=>{if(!ITEM[code])ITEM[code]={code,nom,ex,ray:c.nom}})));
-const NL=10,ncol=c=>META[c]?META[c][1]:c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
+const NL=10,ncol=c=>META[c]?META[c][1]:"mt".includes(c[0])?3:c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
 const $=id=>document.getElementById(id);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
-const land=c=>META[c]?!!META[c][0]:"edlp".includes(c[0]);
+const land=c=>META[c]?!!META[c][0]:"edlpmt".includes(c[0]);
 const dec=(v,n)=>n?Math.floor(v/10**n)+","+String(v%10**n).padStart(n,"0"):String(v); /* v entier, n décimales */
 
 /* une opération = jetons : ["n",texte,rôle] ["s",symbole] ["f",num,den,rôle] ; rôle "q" question, "a" réponse */
@@ -316,10 +368,10 @@ function pool(c){
    if(seen.has(x))continue;seen.add(x);const L=Math.floor(v/10);enc(dec(L,n),x,dec(L+1,n));}
  }else if(S2[c]){
   const g=S2[c],seen=new Set();
-  while(seen.size<ncol(c)*NL){const q=g();if(!q||seen.has(q[0])||em(q[0])>(CAPS[c]||99))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
+  while(seen.size<ncol(c)*NL){const q=g();if(!q||seen.has(q[0])||RES.has(q[0])||em(q[0])>(CAPS[c]||99))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
  }else if(c[0]==="l"||c[0]==="p"){
   const seen=new Set();
-  while(seen.size<ncol(c)*NL){const q=eqn(c);if(!q||seen.has(q[0]))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
+  while(seen.size<ncol(c)*NL){const q=eqn(c);if(!q||seen.has(q[0])||RES.has(q[0]))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a",q[2]||""]])}
  }else{
   const adv=c==="f2",B=[];
   for(let b=2;b<=(adv?12:10);b++)for(let a=1;a<(adv?2*b:b);a++)if(gcd(a,b)===1)B.push([a,b]);
@@ -327,7 +379,27 @@ function pool(c){
  }
  return P;
 }
-const fiche=c=>c[0]==="b"?brevet(+c[1]):shuf(pool(c)).slice(0,ncol(c)*NL);
+const fiche=c=>c[0]==="b"?brevet(+c[1]):c[0]==="m"?mixOps(c.slice(2).split(".")):c[0]==="t"?testOps(c):shuf(pool(c)).slice(0,ncol(c)*NL);
+/* ---- révision mélangée (entrelacement) et tests A/B à questions réservées ---- */
+const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function seeded(seed,fn){const R=Math.random;Math.random=mul32(seed);try{return fn()}finally{Math.random=R}}
+const PREFM={s7:"Développer : ",s8:"Factoriser : ",r4:"Réduire : ",r6:"Décomposer : ",s10:"Résoudre : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
+let RES=new Set();
+function mixQ(c,res){for(let k=0;k<300;k++){const q=pool1(c);if(!q||(res&&RES.has(q[0])))continue;const t=PREFM[c]?PREFM[c]+q[0].replace(/ [:=]$/,""):q[0];if(em(t)>16)continue;return[t,q[1],q[0]]}return null}
+function mixGen(codes,n,res){const out=[],raw=[],seen=new Set();let bag=[],last="",g=0;
+ while(out.length<n&&g++<4000){if(!bag.length)bag=shuf(codes);let c=bag.shift();if(c===last&&bag.length){bag.push(c);c=bag.shift()}
+  const q=mixQ(c,res);if(!q||seen.has(q[2]))continue;seen.add(q[2]);last=c;raw.push(q[2]);out.push([["n",q[0],"q"],["n",q[1],"a"]])}
+ out.raw=raw;return out}
+const mixOps=codes=>mixGen(codes.filter(c=>S2[c]||EQ[c]),30,true);
+const TLV={4:"quatrieme",3:"troisieme",2:"seconde"},TNOM={4:"4e",3:"3e",2:"2nde"};
+function testOps(c){const f=c[1],lv=+c[2],o=seeded((f==="A"?101:202)*1000+lv*7919,()=>mixGen(TRAIN[TLV[lv]].th.map(x=>x[0]),30,false));
+ o.head={l:"Test "+f+" · "+TNOM[lv],r:"Score : ........ / 30",rc:"Corrigé · test "+f+" · 1 point par réponse juste"};return o}
+function regMix(code){if(code&&code.startsWith("m:")&&!ITEM[code]){const L=code.slice(2).split(".");ITEM[code]={nom:"Révision mélangée · "+plural(L.length,"notion"),ex:L.map(thN).join(", "),ray:"Révision mélangée"}}return code}
+for(const lv of[4,3,2])for(const f of["A","B"])ITEM["t"+f+lv]={nom:"Test "+f+" · "+TNOM[lv],ex:f==="A"?"avant l'entraînement":"3 à 4 semaines après",ray:"Tests"};
+/* exemple résolu en haut de fiche (option) : celui de la fiche méthode, sinon une question tirée avec sa réponse */
+let EXON=false;try{EXON=localStorage.getItem("fiches-exemple")==="1"}catch(e){}
+function exOf(c){if(RAP[c])return RAP[c][1];const P=pool(c);if(!P.length)return"";const o=P[Math.floor(Math.random()*P.length)];
+ return o.map(t=>t[0]==="f"?"{"+t[1]+"/"+t[2]+"}":t[1]).join(" ").replace(/ ([:=])  ?/," $1 ").replace(/: (\S)/,": $1")}
 const pool1=c=>S2[c]?S2[c]():EQ[c]?eqn(c):null;
 
 /* ---- équations : [énoncé, solutions] ----
@@ -381,11 +453,11 @@ function eqL1(){
  const u=Math.random();
  if(u<.15){const q=pick([2,3,4,5,6]),x=nz(-10,10)*q,b=Math.random()<.4?0:nz(-12,12),c=x/q+b;
   const t=b?poly(Math.random()<.7?[[1,"x/"+q],[b,""]]:[[b,""],[1,"x/"+q]]):"x/"+q;
-  return[swap(t,sg(c)),sg(x)]}
+  return[swap(t,sg(c)),sg(x),b?"x/"+q+" = "+sg(c-b):""]}
  const a=nz(-9,9),b=u<.27?0:nz(-20,20),c=u>=.27&&u<.37?0:nz(-30,30),x=Q(c-b,a);
  if(!ok1(x)||(a===1&&!b&&Math.random()<.85))return null;
  const t=poly(Math.random()<.3?[[b,""],[a,"x"]]:[[a,"x"],[b,""]]);
- return[Math.random()<.3?sg(c)+" = "+t:t+" = "+sg(c),fq(x)];
+ return[Math.random()<.3?sg(c)+" = "+t:t+" = "+sg(c),fq(x),b&&a!==1?poly([[a,"x"]])+" = "+sg(c-b):""];
 }
 function eqL2(){
  const u=Math.random();
@@ -400,10 +472,10 @@ function eqL2(){
   else if(v<.85){C=nz(-9,9);D=0;R=poly([[C,"x"]])}
   else{C=0;D=rnd(-30,30);R=sg(D)}
   if(A===C)return null;const x=Q(D-B,A-C);if(!ok1(x))return null;
-  return[swap(par(k,a,m,e),R),fq(x)];
+  return[swap(par(k,a,m,e),R),fq(x),A-C!==1?poly([[A-C,"x"]])+" = "+sg(D-B):""];
  }
  const A=nz(-9,9),B=rnd(-20,20),x=Q(-B,A);if(!ok1(x))return null;
- return[present([[A,"x"],[B,""]],{force:"x",right:.45}),fq(x)];
+ return[present([[A,"x"],[B,""]],{force:"x",right:.45}),fq(x),A!==1&&B?poly([[A,"x"]])+" = "+sg(-B):""];
 }
 function eqP1(){
  const u=Math.random();
@@ -805,7 +877,7 @@ const TRAIN={
  troisieme:{nom:"Troisième",th:[["r6","Facteurs premiers"],["r3","Notation scientifique"],["s7","Développer"],["s8","Factoriser"],["l2","Équations"],["p2","Produit nul"],["r12","Fonctions affines"],["s4","Pourcentages"],["r10","Statistiques"],["r9","Probabilités"],["r8","Thalès"],["r7","Trigonométrie"]]},
  seconde:{nom:"Seconde",th:[["s5","Intervalles et valeur absolue"],["s1","Puissances"],["s2","Racines carrées"],["s3","Fractions"],["s7","Développer"],["s8","Factoriser"],["s9","Isoler une variable"],["l2","Équations"],["p1","x² = a"],["p2","Produit nul"],["s10","Inéquations"],["s11","Repère et vecteurs"],["s12","Droites et systèmes"],["s13","Images"],["s4","Pourcentages et évolutions"]]}
 };
-function trainQ(code){for(let k=0;k<200;k++){const o=pool1(code);if(o)return o}return null}
+function trainQ(code){for(let k=0;k<200;k++){const o=pool1(code);if(o&&!RES.has(o[0]))return o}return null}
 
 /* ---- brevets blancs : sujet et corrigé sous forme de blocs ----
    blocs : title, info, part, ex(n,pts), p, q(n,s,lv), m (formule centrée), tab(rows), fig(w,h,prims), scratch(lines), sp(h)
@@ -1029,7 +1101,7 @@ function brevet(d){
 /* mesures communes à l'aperçu et au PDF (em Helvetica, mm) */
 const CW={" ":.278,",":.278,"x":.5,"²":.333,"(":.333,")":.333,"/":.278,";":.278,"–":.556,"a":.556,"u":.556,"c":.5,"n":.556,"e":.556,"√":.52,"t":.278,"o":.556};
 const W1=ch=>/\d/.test(ch)?.556:CW[ch]??HW[ch]??HW[ch.normalize("NFD")[0]]??.584;
-const isA=t=>t[t.length-1]==="a";
+const isA=t=>t[0]==="f"?t[3]==="a":t[2]==="a";
 const slotsEm=ops=>ops[0].map((t,i)=>t[0]==="s"?.584:t[0]==="n"?Math.max(...ops.map(o=>em(o[i][1]))):Math.max(...ops.map(o=>Math.max(em(o[i][1]),em(o[i][2]))))*.85);
 function writeMM(ops,i){
  const n=ops[0][i][0]==="f"?Math.max(...ops.map(o=>Math.max(o[i][1].length,o[i][2].length))):Math.max(...ops.map(o=>cnt(o[i][1])));
@@ -1125,6 +1197,7 @@ const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
  "":{K:[],h:"Progresse en maths, à ton rythme",p:"Un test de niveau rapide qui s'adapte à tes réponses, puis un parcours de compétences dans l'ordre du programme de 4e, 3e ou 2nde : leçons de 5 questions corrigées tout de suite, niveaux à faire monter, conseils quand ça coince, et la fiche à imprimer de chaque compétence. Les résultats partent chez le professeur avec les seules initiales."},
  fiches:{K:CAT,h:"Fiches à imprimer, corrigé au dos",p:"Tables, quotients, encadrements, fractions, équations. Chaque fiche est tirée au hasard, donc jamais deux fois la même. Choisissez le nombre de fiches, puis Imprimer : le PDF alterne exercice et corrigé, à imprimer en recto-verso, bord long."},
+ aide:{K:[],h:"Mode d'emploi du site",p:"Trouver une fiche, l'imprimer, s'en servir pour progresser : pour les élèves, les parents et les enseignants."},
  cours:{K:[],h:"Cours et exercices",p:"Des cours rédigés, avec leurs exercices, à imprimer ou à lire à l'écran. Pour chacun, les fiches de calcul qui permettent de s'entraîner ensuite."},
  seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : PDF recto-verso, corrigé au dos, mode d'emploi sur chaque fiche."}};
 /* ---- annales officielles : liens vers les PDF publiés, rien n'est recopié ---- */
@@ -1141,7 +1214,7 @@ const ANN=[{y:"Session 2026 · nouveau format",n:"Partie automatismes (6 points,
  {y:"Session 2025 · ancien format",n:"Épreuve sur 100 points, sans partie automatismes séparée. Les exercices restent un très bon entraînement pour la partie 2.",L:[
  ["Métropole, Antilles et Guyane","juin 2025","https://www.education.gouv.fr/media/228346/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"],
  ["Asie","juin 2025","https://eduscol.education.fr/document/68113/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"]]}];
-const annHTML=()=>`<section class="rayon" id="r-ann"><h2>Annales officielles</h2><p>Les vrais sujets du brevet, en PDF. Les liens ouvrent les fichiers là où ils sont publiés (site du ministère, éduscol) : rien n'est recopié ici. Corrigés de Fabrice Arnaud (pi.ac3j.fr, licence CC BY-NC-SA, usage pédagogique non commercial) ou de freemaths.fr.</p>${ANN.map(g=>`<h3 class="anh">${g.y}</h3><p class="ann-n">${g.n}</p><ul class="ann">${g.L.map(([z,dt,su,co,rc])=>`<li><div><b>${z}</b><small>${dt}</small></div><div class="ann-b"><a class="add" href="${su}" target="_blank" rel="noopener">Sujet (PDF)</a>${co?`<a class="pn" href="${co}" target="_blank" rel="noopener">${rc?"Corrigés (recueil PDF)":"Corrigé (PDF)"}</a>`:""}</div></li>`).join("")}</ul>`).join("")}</section>`;
+const annHTML=()=>`<details class="rayon" id="r-ann"${OPEN?" open":""}><summary><h2>Annales officielles</h2><span class="cnt">sujets et corrigés en PDF</span></summary><p>Les vrais sujets du brevet, en PDF. Les liens ouvrent les fichiers là où ils sont publiés (site du ministère, éduscol) : rien n'est recopié ici. Corrigés de Fabrice Arnaud (pi.ac3j.fr, licence CC BY-NC-SA, usage pédagogique non commercial) ou de freemaths.fr.</p>${ANN.map(g=>`<h3 class="anh">${g.y}</h3><p class="ann-n">${g.n}</p><ul class="ann">${g.L.map(([z,dt,su,co,rc])=>`<li><div><b>${z}</b><small>${dt}</small></div><div class="ann-b"><a class="add" href="${su}" target="_blank" rel="noopener">Sujet (PDF)</a>${co?`<a class="pn" href="${co}" target="_blank" rel="noopener">${rc?"Corrigés (recueil PDF)":"Corrigé (PDF)"}</a>`:""}</div></li>`).join("")}</ul>`).join("")}</details>`;
 /* ---- cours rédigés (PDF faits en LaTeX), avec les fiches pour s'entraîner ensuite ---- */
 const COURS=[
  {f:"parentheses-calcul-litteral-equations",t:"Parenthèses, calcul littéral et équations",lv:"4e et 3e · 4 pages",pg:["quatrieme","troisieme"],
@@ -1151,9 +1224,42 @@ const COURS=[
   d:"Le cours : ℕ, ℤ, 𝔻, ℚ, ℝ et la méthode pour trouver le plus petit ensemble ; fractions : simplifier, additionner, multiplier, diviser, comparer. Puis 3 listes de nombres à classer, 4 exercices sur les fractions, une synthèse de 20 calculs à faire puis classer, et une page sur les pièges.",
   fi:["f2","s3"]}];
 const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if(!L.length)return"";
- return`<section class="rayon" id="r-cours">${pg==="cours"?"":`<h2>Cours</h2><p>Cours rédigés avec leurs exercices, à imprimer ou à lire à l'écran avant de passer aux fiches.</p>`}<div class="cgrid">${L.map(c=>`<article class="ccard"><img src="cours/${c.f}.png" alt="Première page du cours ${c.t}" width="120" height="170" loading="lazy"><div><h3>${c.t}</h3><p class="lv">${c.lv}</p><p>${c.d}</p>
+ return`${pg==="cours"?`<section class="rayon" id="r-cours">`:`<details class="rayon" id="r-cours"${OPEN?" open":""}><summary><h2>Cours</h2><span class="cnt">${plural(L.length,"cours","cours")}</span></summary><p>Cours rédigés avec leurs exercices, à imprimer ou à lire à l'écran avant de passer aux fiches.</p>`}<div class="cgrid">${L.map(c=>`<article class="ccard"><img src="cours/${c.f}.png" alt="Première page du cours ${c.t}" width="120" height="170" loading="lazy"><div><h3>${c.t}</h3><p class="lv">${c.lv}</p><p>${c.d}</p>
   <div class="cbtn"><a class="o" href="cours/${c.f}.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a><a class="d" href="cours/${c.f}.pdf" download="${c.f}.pdf">Télécharger</a></div>
-  <p class="lv" style="margin-top:10px">Pour s'entraîner ensuite, ajouter à ma feuille d'entraînement : ${c.fi.map(x=>`<button class="lk" data-addf="${x}">${ITEM[x].nom}</button>`).join(" · ")}</p></div></article>`).join("")}</div></section>`};
+  <p class="lv" style="margin-top:10px">Pour s'entraîner ensuite, ajouter à ma feuille d'entraînement : ${c.fi.map(x=>`<button class="lk" data-addf="${x}">${ITEM[x].nom}</button>`).join(" · ")}</p></div></article>`).join("")}</div>${pg==="cours"?"</section>":"</details>"}`};
+/* ---- page « Mode d'emploi » ---- */
+const aideHTML=()=>`<div class="aide">
+<section><h2>Imprimer une fiche en 30 secondes</h2><ol>
+ <li>Choisir le niveau dans les onglets (4e, 3e, 2nde, toutes les fiches), ou taper une notion dans la recherche en haut : « fractions », « Pythagore », « table de 7 »…</li>
+ <li>Sur la fiche, choisir le nombre d'exemplaires puis <b>Imprimer</b>. Chaque exemplaire a d'autres questions.</li>
+ <li>Imprimer le PDF en <b>recto-verso, bord long</b> : le corrigé tombe au dos. Avec 2 fiches par feuille, couper la feuille en deux sur le pointillé.</li></ol>
+ <p>Pour réunir plusieurs fiches dans un même PDF : <b>Ajouter à ma feuille d'entraînement</b> sur chacune, puis la barre en bas de l'écran (<b>Voir et modifier</b>, <b>Imprimer ma feuille</b>).</p></section>
+<section><h2>Élèves : progresser vraiment</h2><ul>
+ <li><b>Court et souvent</b> : une fiche de 10 à 15 minutes plusieurs fois par semaine vaut mieux qu'une longue séance la veille du contrôle.</li>
+ <li><b>Corriger tout de suite</b> avec le verso, puis suivre « Après la correction » dans le mode d'emploi de la fiche : passer à la suite, refaire, ou revenir en arrière.</li>
+ <li><b>Mélanger</b> : une fois les notions vues, la <b>révision mélangée</b> oblige à reconnaître quelle méthode utiliser. C'est plus dur, et c'est pour ça qu'on retient mieux.</li>
+ <li><b>Revenir plus tard</b> : le site propose « À refaire aujourd'hui » les fiches imprimées il y a 3 jours, puis 1 semaine, 3 semaines, 2 mois.</li>
+ <li><b>Débuter une notion</b> : cocher « Exemple corrigé en haut de chaque fiche », puis le décocher quand la notion est comprise.</li>
+ <li><b>Mesurer</b> : test A avant de s'entraîner, test B 3 à 4 semaines après. Le progrès, c'est la différence des scores.</li></ul>
+ <p>Ton parcours n'est pas celui du site ? Aucun problème : la recherche trouve n'importe quelle notion, et chaque fiche marche seule.</p></section>
+<section><h2>Parents</h2><ul>
+ <li>Votre rôle : donner la fiche, chronométrer si votre enfant le veut, le laisser corriger seul avec le verso.</li>
+ <li>Pas besoin de réexpliquer : la méthode est dans le mode d'emploi de chaque fiche et dans les cours. Si vous-même n'aimez pas les maths, mieux vaut aider un peu moins souvent mais rester positif.</li>
+ <li>Un moment court et agréable autour des maths, à deux, compte plus que la longueur de la séance.</li></ul></section>
+<section><h2>Enseignants</h2><ul>
+ <li>30 exemplaires d'une fiche = 30 fiches différentes, chacune avec son corrigé : pas de copie possible entre voisins.</li>
+ <li>Tests A et B par niveau, aux questions réservées, pour mesurer les progrès d'une classe sans aucune donnée nominative.</li>
+ <li>L'onglet « S'entraîner en ligne » propose un test de niveau et un parcours ; les résultats peuvent arriver dans votre feuille Google, avec les seules initiales.</li></ul></section>
+<section><h2>Vie privée</h2><p>Aucune publicité, aucun cookie, aucun compte. La feuille d'entraînement, l'historique d'impression et la progression en ligne restent dans le navigateur de l'appareil. Rien n'est envoyé, sauf les résultats de l'entraînement en ligne si un enseignant a donné le lien de sa feuille. La police et le générateur de PDF sont servis par le site lui-même.</p></section>
+<section><h2>Sur quoi s'appuie le site</h2><ul>
+ <li>Mélanger les types d'exercices : essais randomisés en classe de 5e (Rohrer et coll., 2014, 2020).</li>
+ <li>Espacer les révisions : méta-analyse sur les maths (Murray, Horner et Göbel, 2025).</li>
+ <li>Exemples résolus pour débuter, retirés ensuite : méta-analyses de Barbieri et coll. (2023) et de Tetzlaff et coll. (2025).</li>
+ <li>Corrigé immédiat et informatif : Wisniewski, Zierer et Hattie (2020).</li>
+ <li>Viser un taux de réussite élevé : Jansen et coll. (2013), avec Math Garden.</li>
+ <li>Pas de « série de jours » ni d'IA conversationnelle : lignes directrices européennes de 2025 sur les mineurs, Silverman et Barasch (2023), Bastani et coll. (2025).</li></ul>
+ <p><a href="https://github.com/AEmanuelli/fiches-de-calcul/blob/main/RECHERCHE.md" target="_blank" rel="noopener">Liste complète des études, avec leurs résultats et leurs limites</a></p></section>
+</div>`;
 /* ---- mode d'emploi de chaque fiche : [consigne et conseils, durée conseillée] ---- */
 const MODE={
  x7:["Écrire le résultat de chaque produit, de tête, sans poser l'opération. Chronométrer, puis refaire une autre fiche pour battre son temps. Après la correction, recopier trois fois chaque produit raté.","5 min (objectif : 3 min)"],
@@ -1169,8 +1275,8 @@ const MODE={
  e1000:["Écrire les deux milliers consécutifs qui entourent le nombre : on remplace les trois derniers chiffres par 0, puis on ajoute 1 000.","10 min"],
  f1:["Simplifier jusqu'à la fraction irréductible : diviser le numérateur et le dénominateur par un même nombre (2, 3, 5, 7…) tant que c'est possible. Le résultat est toujours inférieur à 1.","15 min"],
  f2:["Simplifier jusqu'à la fraction irréductible. Les nombres sont plus grands et le résultat peut dépasser 1 : le garder sous forme de fraction. Astuce : chercher le plus grand diviseur commun.","20 min"],
- l1:["Résoudre chaque équation au brouillon en isolant x, et écrire la solution. Si elle n'est pas entière, la donner en fraction irréductible.","25 min"],
- l2:["Développer, regrouper les x d'un côté et les nombres de l'autre, puis diviser. Deux cas particuliers : « aucune » solution ou « tout x » (une infinité).","30 min"],
+ l1:["Résoudre chaque équation au brouillon en isolant x, et écrire la solution. Si elle n'est pas entière, la donner en fraction irréductible. Au verso, l'étape clé (par exemple 3x = 12) est écrite en petit au-dessus de la solution.","25 min"],
+ l2:["Développer, regrouper les x d'un côté et les nombres de l'autre, puis diviser. Deux cas particuliers : « aucune » solution ou « tout x » (une infinité). Au verso, l'étape clé est écrite en petit au-dessus de la solution.","30 min"],
  p1:["Isoler le carré (x² = a ou (x + b)² = a). Si a > 0, deux solutions opposées ; si a = 0, une seule ; si a < 0, aucune. Simplifier les racines.","25 min"],
  p2:["Se ramener à un produit nul, en factorisant si besoin (ne jamais diviser par x), puis écrire que chaque facteur vaut 0.","25 min"],
  p3:["Tout passer d'un côté et réduire, puis factoriser, ou utiliser le discriminant Δ = b² – 4ac (programme de 1re).","35 min"],
@@ -1202,20 +1308,41 @@ const MODE={
  b1:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées. Corriger avec le corrigé détaillé et son barème.","2 h"],
  b2:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées. Corriger avec le corrigé détaillé et son barème.","2 h"],
  b3:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées, démonstrations rédigées. Corriger avec le corrigé détaillé et son barème.","2 h"]};
-const modeHTML=c=>MODE[c]?`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p></details>`:"";
-const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
+const modeHTML=(c,nb=[])=>{if(!MODE[c])return"";const n=ncol(c)*NL,a=Math.round(n*.1),b=Math.round(n*.3),L=x=>x&&ITEM[x]?`<button class="lk" data-go="p-${x}">${ITEM[x].nom}</button>`:"";
+ return`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p>${c[0]==="b"?"":`<p class="apres"><b>Après la correction</b> · 0 à ${a} erreurs : ${nb[1]?"passer à "+L(nb[1]):"passer à la révision mélangée"}. De ${a+1} à ${b} : refaire une fiche du même type, les questions changent. Plus de ${b} : ${nb[0]?"revenir à "+L(nb[0])+" ou ":""}relire la méthode, puis refaire une fiche.</p>`}</details>`};
+const dueHTML=codes=>{const D=dueList([...new Set(codes)]);if(!D.length)return"";
+ return`<section class="due" aria-labelledby="dueh"><h2 id="dueh">À refaire aujourd'hui</h2><p>Refaire une notion quelques jours plus tard aide à la retenir. Ces fiches ont été imprimées sur cet appareil ; rien n'est envoyé.</p><ul>${D.map(([c,d])=>`<li><span><b>${ITEM[c].nom}</b> <small>imprimée il y a ${plural(d,"jour")}</small></span><span class="dact"><button class="pn go" data-print="${c}">Imprimer</button><button class="addf" data-addf="${c}">Ajouter à ma feuille</button><button class="lk" data-forget="${c}">Ne plus proposer</button></span></li>`).join("")}</ul></section>`};
+const MIXPG={quatrieme:4,troisieme:3,seconde:2};
+const mixHTML=pg=>{const lv=MIXPG[pg];if(!lv)return"";const th=TRAIN[TLV[lv]].th,sel=v=>[1,2,3,4,6,10,20,30].map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
+ return`<details class="rayon" id="r-mix"${OPEN?" open":""}><summary><h2>Révision mélangée et tests</h2><span class="cnt">3 fiches</span></summary><p>Une fois les notions vues en classe : mélanger pour apprendre à reconnaître quelle méthode utiliser, et mesurer les progrès avec deux tests aux questions réservées.</p><div class="grid">
+ <article class="prod mixc" id="p-mix"><h3>Révision mélangée</h3><div class="ex">30 questions de notions différentes, jamais deux de suite sur la même.</div>
+  <fieldset class="nots"><legend>Notions à mélanger (au moins deux)</legend>${th.map(([c,n])=>`<label><input type="checkbox" value="${c}" checked> ${n}</label>`).join("")}</fieldset>
+  <details class="mode"><summary>Mode d'emploi</summary><p>Décocher les notions pas encore vues. Pour chaque question, se demander d'abord de quel type elle est, puis la résoudre. Ce mélange est plus difficile que les fiches d'une seule notion : c'est voulu, on retient mieux. Refaire une révision mélangée chaque semaine ou deux.</p><p class="du">Durée conseillée : 25 min.</p></details>
+  <div class="buy"><label class="nb">Fiches <select aria-label="Nombre de fiches de révision mélangée">${sel(1)}</select></label><button class="pn go" data-mix="print">Imprimer</button></div>
+  <button class="addf" data-mix="add">Ajouter à ma feuille d'entraînement</button></article>
+ <article class="prod" id="p-tA${lv}"><h3>Test A · avant</h3><div class="ex">30 questions fixes, sur toutes les notions de ${TNOM[lv]}.</div>
+  <details class="mode"><summary>Mode d'emploi</summary><p>À faire avant de commencer l'entraînement, en 30 minutes, sans aide. Noter le score sur la feuille. Ces questions sont réservées : elles n'apparaissent dans aucune autre fiche ni dans l'entraînement en ligne.</p><p class="du">Durée : 30 min.</p></details>
+  <div class="buy"><button class="pn go" data-print="tA${lv}" data-n="1">Imprimer le test A</button></div></article>
+ <article class="prod" id="p-tB${lv}"><h3>Test B · après</h3><div class="ex">Même niveau, autres questions, pour comparer.</div>
+  <details class="mode"><summary>Mode d'emploi</summary><p>3 à 4 semaines plus tard, dans les mêmes conditions que le test A (même durée, même matériel). Progrès = score B – score A. Pour un groupe, comparer les scores des mêmes élèves, sans noms.</p><p class="du">Durée : 30 min.</p></details>
+  <div class="buy"><button class="pn go" data-print="tB${lv}" data-n="1">Imprimer le test B</button></div></article></div></details>`};
+const OPEN=!matchMedia("(max-width:720px)").matches; /* sur téléphone, rubriques repliées : on ouvre celle qu'on veut */
+const jumpHTML=(pg,P)=>`<div class="jump"><span>Sur cette page :</span>${COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:""}${MIXPG[pg]?`<button data-go="r-mix">Révision et tests</button>`:""}${P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")}${pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:""}</div>`;
+const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><label class="exo"><input type="checkbox" id="exon"${EXON?" checked":""}> Exemple corrigé en haut de chaque fiche (pour découvrir une notion ; à enlever ensuite)</label><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
 function renderCatalog(){
  const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
  $("h1").textContent=P.h;$("hp").textContent=P.p;
- $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("")+(tr?"":`<span class="sep" aria-hidden="true"></span>`+(COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:"")+P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")+(pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:"")+"");
+ $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"],["aide","Mode d'emploi"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("");
  $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
- $("catalog").innerHTML=coursHTML(pg)+(P.K.length?fmtHTML():"")+P.K.map(c=>`<section class="rayon" id="r-${c.k}"><h2>${c.nom}</h2><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
- return `<article class="prod"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
+ if(pg==="aide"){$("catalog").innerHTML=aideHTML();return}
+ const ALL=P.K.flatMap(c=>c.items.map(i=>i[0])),NB={};ALL.forEach((x,i)=>{NB[x]=[ALL[i-1],ALL[i+1]]});
+ $("catalog").innerHTML=dueHTML(pg==="fiches"||pg==="cours"?Object.keys(HIST):ALL)+(P.K.length?jumpHTML(pg,P):"")+coursHTML(pg)+(P.K.length?fmtHTML():"")+mixHTML(pg)+P.K.map(c=>`<details class="rayon" id="r-${c.k}"${OPEN?" open":""}><summary><h2>${c.nom}</h2><span class="cnt">${plural(c.items.length,c.k==="3b"?"sujet":"fiche")}</span></summary><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
+ return `<article class="prod" id="p-${code}"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
  <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
- ${modeHTML(code)}
+ ${modeHTML(code,NB[code])}
  <div class="buy"><label class="nb">${code[0]==="b"?"Sujets":"Fiches"} <select aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}">${[1,2,3,4,6,8,10,20,30].map(v=>`<option${v===(code[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>
  <button class="pn go" data-print="${code}">Imprimer</button></div>
- <button class="addf" data-addf="${code}">Ajouter à ma feuille d'entraînement</button></article>`}).join("")}</div></section>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
+ <button class="addf" data-addf="${code}" aria-label="Ajouter à ma feuille d'entraînement"><span class="lg">Ajouter à ma feuille d'entraînement</span><span class="sm" aria-hidden="true">+ Ma feuille</span></button></article>`}).join("")}</div></details>${pg==="troisieme"&&c.k==="3b"?annHTML():""}`).join("");
 }
 /* ---- entraînement en ligne : parcours de compétences, recommandations ---- */
 const GAS=`function doPost(e) {
@@ -1274,7 +1401,7 @@ const weak=c=>{const h=skill(c).h;return h.length>=5&&acc(c)<.6};
 const unlocked=(cls,i)=>i===0||skill(TRAIN[cls].th[i-1][0]).lvl>=1;
 const GOAL=30,LESSON=5;
 const TS={view:"path",open:null,les:null,msg:""};
-function streakTxt(u){return u.streak?plural(u.streak,"jour")+" d'affilée":"pas encore commencée"}
+function weekN(u){const D=u.days||{},now=dayN(today());return Object.entries(D).reduce((s,[d,n])=>s+(now-dayN(d)<7?n:0),0)}
 function reco(u){
  const th=TRAIN[u.cls].th,w=th.filter(([c],i)=>unlocked(u.cls,i)&&weak(c)).sort((a,b)=>acc(a[0])-acc(b[0]));
  if(w.length){const[c]=w[0],pq=PREREQ[c];return{c,t:`Tu as ${Math.round(acc(c)*100)} % de réussite en ${thN(c)}. Veux-tu revoir la méthode puis refaire une leçon ?`,pre:pq&&th.some(x=>x[0]===pq)?pq:null}}
@@ -1296,14 +1423,14 @@ const lock=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="
 function rapHTML(c){const r=RAP[c];return r?`<div class="rap"><h3>Méthode · ${esc(thN(c))}</h3><p>${richH(r[0])}</p><p class="rex"><b>Exemple</b> ${richH(r[1])}</p></div>`:""}
 function renderTrain(){
  const u=me();let h="";
- if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">D'abord un test de niveau d'une dizaine de questions, qui s'adapte à tes réponses. Ensuite, des leçons de 5 questions, des compétences à faire monter jusqu'au niveau 5, une série de jours à tenir. Ta progression est enregistrée sur cet appareil.</p>
+ if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">D'abord un test de niveau d'une dizaine de questions, qui s'adapte à tes réponses. Ensuite, des leçons de 5 questions, des compétences à faire monter jusqu'au niveau 5, le nombre de leçons de la semaine. Ta progression est enregistrée sur cet appareil.</p>
   <div class="tf"><span class="lab2">Classe</span><div class="chips" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===(TS.cls||"troisieme")}">${v.nom}</button>`).join("")}</div></div>
   <div class="tf row"><label>Initiales<input id="tini" maxlength="4" autocomplete="off" placeholder="ex. AB"></label><label>Groupe (facultatif)<input id="tgrp" maxlength="12" autocomplete="off" placeholder="ex. 3B"></label></div>
   <p class="note2">N'écris jamais ton nom complet.${Object.keys(PR.list).length?` Déjà enregistrés ici : ${Object.keys(PR.list).map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join("")}`:""}</p>
   <button class="go2" id="tstart">Commencer par le test de niveau</button><p class="note2" id="terr"></p></div>${teacherPanel()}`}
  else if(TS.view==="path"){const th=TRAIN[u.cls].th,R=reco(u),dx=u.day&&u.day.d===today()?u.day.xp:0;
   h=`<div class="tcard prof"><div class="who"><b>${esc(PR.cur)}</b>${u.grp?" · "+esc(u.grp):""}<div class="chips sm" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===u.cls}">${v.nom}</button>`).join("")}</div><button class="lk2" id="tswitch">Changer d'élève</button></div>
-   <div class="stats"><div><span>XP</span><b>${u.xp}</b></div><div><span>Série</span><b>${streakTxt(u)}</b></div><div class="goal"><span>Objectif du jour · ${Math.min(dx,GOAL)} / ${GOAL} XP</span><i><em style="width:${Math.min(100,dx/GOAL*100)}%"></em></i></div></div></div>
+   <div class="stats"><div><span>XP</span><b>${u.xp}</b></div><div><span>Cette semaine</span><b>${plural(weekN(u),"leçon")}</b></div><div class="goal"><span>Objectif du jour · ${Math.min(dx,GOAL)} / ${GOAL} XP</span><i><em style="width:${Math.min(100,dx/GOAL*100)}%"></em></i></div></div></div>
   ${TS.msg?`<p class="fb good">${esc(TS.msg)}</p>`:""}
   ${u.pl&&u.pl[u.cls]?"":`<div class="tcard hero2"><span class="lab2">Pour commencer</span><h3>Test de niveau · ${esc(TRAIN[u.cls].nom)}</h3><p>Une dizaine de questions qui s'adaptent à tes réponses. Le test repère ce que tu maîtrises déjà, débloque les compétences correspondantes et te dit par où commencer.</p><button class="go2" id="tplace">Faire le test de niveau</button></div>`}
   <div class="tcard reco"><span class="lab2">Recommandé pour toi</span><p>${esc(R.t)}</p>${R.c?(R.next?`<button class="go2" data-les="${R.c}">Continuer</button>`:`<button class="go2" data-rap="${R.c}">Revoir la méthode</button> <button class="lk2" data-les="${R.c}">Refaire une leçon</button>${R.pre?` <button class="lk2" data-rap="${R.pre}">Revoir d'abord ${esc(thN(R.pre))}</button>`:""}`):""}</div>
@@ -1366,7 +1493,7 @@ function startLesson(code){
 async function endLesson(){
  const u=me(),L=TS.les,lvl0=L.code?skill(L.code).lvl:0;L.xp=L.ok*10+(L.ok===L.qs.length?5:0);u.xp+=L.xp;
  const t=today(),y=new Date(Date.now()-864e5),yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
- if(u.last!==t){u.streak=u.last===yd?(u.streak||0)+1:1;u.last=t}
+ u.last=t;u.days=u.days||{};u.days[t]=(u.days[t]||0)+1;const now=dayN(t);for(const d in u.days)if(now-dayN(d)>14)delete u.days[d];
  u.day=u.day&&u.day.d===t?{d:t,xp:u.day.xp+L.xp}:{d:t,xp:L.xp};
  if(L.code){L.pass=L.ok>=LESSON-1;if(L.pass&&lvl0<5){skill(L.code).lvl=lvl0+1;L.up=lvl0+1;
    const th=TRAIN[u.cls].th,i=th.findIndex(x=>x[0]===L.code);if(lvl0===0&&i>=0&&th[i+1])L.unl=th[i+1][0]}}
@@ -1415,7 +1542,8 @@ $("tin").addEventListener("submit",async e=>{
 });
 
 addEventListener("hashchange",()=>{renderCatalog();scrollTo(0,0)});
-$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)$(b.dataset.go).scrollIntoView({block:"start"})});
+const goTo=id=>{const el=$(id);if(!el)return;const d=el.closest("details")||(el.tagName==="DETAILS"?el:null);if(d)d.open=true;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")};
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---- impression : une fiche (ou plusieurs exemplaires) par PDF, 2 fiches par feuille A4 par défaut ---- */
 let pp=2,dl=null;
@@ -1427,11 +1555,11 @@ function groups(lines){
   if(pp===2&&b&&!a.ops.doc&&!b.ops.doc&&land(b.code)===land(a.code)){G.push([a,b]);i+=2}else{G.push([a]);i++}}
  return G;
 }
-const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+const plural=(n,w,pl)=>`${n} ${n>1?(pl||w+"s"):w}`;
 let tt;const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2600)};
 /* ---- ma feuille d'entraînement : plusieurs fiches réunies dans un seul PDF ---- */
 let cart=[],uid=0;
-try{const o=JSON.parse(localStorage.getItem("fiches-panier-2")||"{}");(o.lines||[]).forEach(l=>{if(ITEM[l.code]&&l.n>0)cart.push({id:++uid,code:l.code,f:range(1,Math.min(l.n,MAXF)).map(()=>fiche(l.code))})})}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("fiches-panier-2")||"{}");(o.lines||[]).forEach(l=>{if((regMix(l.code),ITEM[l.code])&&l.n>0)cart.push({id:++uid,code:l.code,f:range(1,Math.min(l.n,MAXF)).map(()=>fiche(l.code))})})}catch(e){}
 const save=()=>{try{localStorage.setItem("fiches-panier-2",JSON.stringify({pp,lines:cart.map(l=>({code:l.code,n:l.f.length}))}))}catch(e){}};
 const nF=()=>cart.reduce((s,l)=>s+l.f.length,0);
 const gPages=g=>g[0].ops.doc?docPages(g[0].ops).reduce((a,b)=>a+b,0):2;
@@ -1464,12 +1592,17 @@ function add(code,n){
 }
 function setN(l,v){v=Math.round(+v);if(!(v>=0))v=l.f.length;v=Math.min(v,l.f.length+MAXF-nF());
  if(v<=0){cart=cart.filter(x=>x!==l)}else if(v>l.f.length)l.f.push(...range(1,v-l.f.length).map(()=>fiche(l.code)));else l.f=l.f.slice(0,v);renderCart()}
-const nSel=el=>{const q=el.closest(".prod")?.querySelector("select");return Math.max(1,Math.min(30,q?+q.value||1:2))};
+const nSel=el=>{if(el.dataset.n)return +el.dataset.n;const q=el.closest(".prod,.hit")?.querySelector("select");return Math.max(1,Math.min(30,q?+q.value||1:2))};
 $("catalog").addEventListener("click",e=>{
  const f=e.target.closest("[data-pp]");if(f){pp=+f.dataset.pp;try{localStorage.setItem("fiches-format",String(pp))}catch(e){}document.querySelectorAll("[data-pp]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pp===pp));renderCart();return}
  const pn=e.target.closest("[data-print]");if(pn){const n=nSel(pn),c=pn.dataset.print;pn.disabled=true;
   savePDF([{code:c,f:range(1,n).map(()=>fiche(c))}],toast).finally(()=>{pn.disabled=false});return}
  const a=e.target.closest("[data-addf]");if(a){add(a.dataset.addf,nSel(a));return}
+ const mx=e.target.closest("[data-mix]");if(mx){const card=mx.closest(".prod"),L=[...card.querySelectorAll("input[type=checkbox]:checked")].map(i=>i.value);
+  if(L.length<2){toast("Cochez au moins deux notions à mélanger.");return}const code=regMix("m:"+L.join(".")),n=nSel(mx);
+  if(mx.dataset.mix==="add")add(code,n);else{mx.disabled=true;savePDF([{code,f:range(1,n).map(()=>fiche(code))}],toast).finally(()=>{mx.disabled=false})}return}
+ const fo=e.target.closest("[data-forget]");if(fo){const h=HIST[fo.dataset.forget];if(h){h.off=1;try{localStorage.setItem("fiches-historique",JSON.stringify(HIST))}catch(e){}}fo.closest("li").remove();return}
+ const ex=e.target.closest("#exon");if(ex){EXON=ex.checked;try{localStorage.setItem("fiches-exemple",EXON?"1":"0")}catch(e){}return}
 });
 $("lines").addEventListener("click",e=>{
  const b=e.target.closest("button[data-a]");if(!b)return;const li=b.closest(".line"),l=cart.find(x=>x.id===+li.dataset.id),i=cart.indexOf(l),a=b.dataset.a;
@@ -1496,7 +1629,8 @@ function mkDraw(doc,R){
  const Rc=(x,y,w,h)=>R.rot?doc.rect(R.PW-x-w,R.PH-y-h,w,h,"S"):doc.rect(x,y,w,h,"S");
  const El=(x,y,rx,ry)=>R.rot?doc.ellipse(R.PW-x,R.PH-y,rx,ry,"S"):doc.ellipse(x,y,rx,ry,"S");
  /* écriture enrichie : exposants, fractions en hauteur, racines, vecteurs, ≤ ≥ ∞ sont dessinés (absents des polices standard du PDF) */
- const TR=(t,x,y,al)=>{const parts=parseRich(t);if(parts.length===1&&parts[0].k==="t"){T(t,x,y,al);return}
+ const TR=(t,x,y,al)=>{t=String(t).replace(/[²³]/g,m=>"^{"+(m==="²"?2:3)+"}"); /* ² et ³ ne s'affichent pas avec la police standard du PDF : on les dessine en exposant */
+  const parts=parseRich(t);if(parts.length===1&&parts[0].k==="t"){T(t,x,y,al);return}
   const f0=doc.getFontSize(),e=f0*PT,W=s=>doc.getTextWidth(s),sz=(k,fn)=>{doc.setFontSize(f0*k);const r=fn();doc.setFontSize(f0);return r};
   const ws=parts.map(p=>p.k==="t"?W(p.s):p.k==="sup"?sz(.62,()=>W(p.s)):p.k==="frac"?sz(.85,()=>Math.max(W(p.n),W(p.d)))+.1*e:p.k==="rad"?.56*e+W(p.s):p.k==="vec"?W(p.s):p.k==="∞"?.75*e:p.k==="π"?.55*e:.584*e);
   let cx=x-(al==="center"?.5:al==="right"?1:0)*ws.reduce((a,b)=>a+b,0);doc.setLineWidth(e*.06);
@@ -1515,8 +1649,13 @@ function mkDraw(doc,R){
  return{T,Ln,Rc,El,TR};
 }
 function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
- const NC=ncol(code),cw=W/NC,rh=Math.min(H/NL,22),y0=top+(H-rh*NL)/2,{fs,u,slots}=plan(ops,cw,rh);
+ if(EXON&&!"bmt".includes(code[0])&&ops._ex===undefined)ops._ex=exOf(code);
+ const ex=EXON&&!"bmt".includes(code[0])?ops._ex:"",hd=ops.head?9:ex?14:0;
+ const NC=ncol(code),cw=W/NC,rh=Math.min((H-hd)/NL,22),y0=top+hd+(H-hd-rh*NL)/2,stp=ops.some(o=>o.some(t=>t[0]==="n"&&t[3])),{fs,u,slots}=plan(ops,cw,stp?rh*1.25/2.45:rh);
  const{T,Ln,Rc,El,TR}=mkDraw(doc,R);
+ if(ops.head){doc.setTextColor(0);doc.setFont("helvetica","bold");doc.setFontSize(11);T(ops.head.l,x0,top+5);doc.setFont("helvetica","normal");T(corr?ops.head.rc:ops.head.r,x0+W,top+5,"right")}
+ else if(ex){doc.setTextColor(corr?140:0);doc.setDrawColor(corr?140:0);doc.setLineWidth(.25);Rc(x0,top,W,11);let f=10;while(f>6&&(em(ex)+5)*f*PT>W-6)f-=.5;
+  doc.setFont("helvetica","bold");doc.setFontSize(f);T("Exemple",x0+3,top+7);doc.setFont("helvetica","normal");TR(ex,x0+3+5.2*f*PT*1.1,top+7)}
  for(let j=0;j<NC;j++){
   const cx=x0+j*cw;
   for(let i=0;i<NL;i++){
@@ -1526,6 +1665,8 @@ function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
     const [sx,sw]=slots[k],g=corr&&!a?140:0;
     doc.setTextColor(g);doc.setDrawColor(g);doc.setFont("helvetica",a?"bold":"normal");
     if(t[0]==="s"){doc.setFontSize(fs);T(t[1],cx+sx+sw/2,ym+u*.35,"center")}
+    else if(t[0]==="n"&&a&&t[3]&&rh>=2.4*u){const fz=Math.min(fs*.72,(sw-1)/(Math.max(em(t[3]),.5)*PT));doc.setFont("helvetica","normal");doc.setFontSize(fz);doc.setTextColor(90);TR(t[3],cx+sx+sw/2,ym-u*.32,"center");
+     doc.setTextColor(0);doc.setFont("helvetica","bold");doc.setFontSize(fs);TR(t[1],cx+sx+sw/2,ym+u*.78,"center")}
     else if(t[0]==="n"){doc.setFontSize(fs);a?TR(t[1],cx+sx+sw/2,ym+u*.35,"center"):TR(t[1],cx+sx+sw,ym+u*.35,"right")}
     else{const ff=fs*.85,uf=ff*PT,mid=cx+sx+sw/2,bar=a?sw-2*PAD*u:sw;
      doc.setFontSize(ff);T(t[1],mid,ym-uf*.28,"center");T(t[2],mid,ym+uf,"center");
@@ -1560,14 +1701,67 @@ async function savePDF(lines,say){
  const d=new Date(),name=`fiches-de-calcul-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.pdf`;
  say("Préparation du PDF…");
  try{const blob=buildPDF(lines);
+  logPrint(lines);
   if(!window.claude){saveHere(blob,name);say("PDF téléchargé. Imprimez-le en recto-verso, bord long.");return}
   if(!dl){say("Le téléchargement n'est pas disponible dans cette vue. Ouvrez la page dans le navigateur.");return}
   const r=await dl.save({filename:name,data:blob});say(r.status==="saved"?"PDF enregistré. Imprimez-le en recto-verso, bord long.":"PDF envoyé.")}
  catch(e){const c=e&&e.code;say(c==="declined"?"Téléchargement annulé.":c==="rate_limited"?"Une demande est déjà ouverte, réessayez dans un instant.":c==="host_unavailable"?"Cette application ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.":"Le téléchargement n'a pas abouti.")}
 }
 const printNow=code=>savePDF([{code,f:[fiche(code)]}],toast);
+/* ---- refaire plus tard : intervalles croissants (3, 7, 21 puis 60 jours), tout reste sur l'appareil ---- */
+let HIST={};try{HIST=JSON.parse(localStorage.getItem("fiches-historique")||"{}")}catch(e){}
+const INTV=[3,7,21,60],dayN=d=>Math.floor(Date.parse(d+"T12:00:00")/864e5);
+function logPrint(lines){const t=today();lines.forEach(l=>{if("bmt".includes(l.code[0]))return;const h=HIST[l.code]||{n:0};if(h.last!==t){h.n++;h.last=t}HIST[l.code]=h});try{localStorage.setItem("fiches-historique",JSON.stringify(HIST))}catch(e){}}
+function dueList(codes){const now=dayN(today());return codes.filter(c=>{const h=HIST[c];return h&&!h.off&&ITEM[c]&&now-dayN(h.last)>=INTV[Math.min(h.n,4)-1]}).map(c=>[c,now-dayN(HIST[c].last)])}
 
 
+for(const lv of[4,3,2])for(const f of["A","B"])testOps("t"+f+lv).raw.forEach(q=>RES.add(q));
+
+/* ---- recherche : fiches, cours, annales, tests, mode d'emploi ---- */
+const KW={x7:"multiplication multiplier fois produit tables",x11:"multiplication multiplier fois produit tables",x12:"multiplication multiplier fois produit tables",q10:"division diviser quotient tables",
+ e1:"encadrer encadrement entier unite arrondi",e10:"encadrer encadrement dizaine",e100:"encadrer encadrement centaine",e1000:"encadrer encadrement millier",d1:"encadrer encadrement dixieme decimaux virgule",d2:"encadrer encadrement centieme decimaux virgule",d3:"encadrer encadrement millieme decimaux virgule",
+ f1:"fractions simplifier irreductible",f2:"fractions simplifier irreductible",l1:"equations premier degre resoudre inconnue",l2:"equations premier degre resoudre inconnue parentheses",p1:"equations second degre carre racine",p2:"equations produit nul second degre factoriser",p3:"equations second degre discriminant",
+ r1:"relatifs negatifs signes addition soustraction",r2:"priorites operatoires parentheses calcul",r3:"puissances de 10 notation scientifique",r4:"calcul litteral reduire developper",r5:"pythagore triangle rectangle hypotenuse geometrie",r6:"decomposition facteurs premiers arithmetique diviseurs",r7:"trigonometrie cosinus sinus tangente angle geometrie",r8:"thales triangles paralleles geometrie",r9:"probabilites hasard de urne cartes",r10:"statistiques moyenne mediane etendue",r11:"proportionnalite prix vitesse echelle recette produit en croix",r12:"fonctions affines image antecedent",
+ s1:"puissances exposants notation scientifique",s2:"racines carrees radicaux",s3:"fractions operations",s4:"pourcentages evolutions coefficient multiplicateur taux",s5:"intervalles valeur absolue inegalites",s6:"conversions unites aires volumes vitesses",s7:"developper identites remarquables calcul litteral",s8:"factoriser identites remarquables calcul litteral",s9:"isoler variable formule",s10:"inequations resoudre intervalles",s11:"repere vecteurs milieu distance coordonnees",s12:"droites equation systemes",s13:"fonctions images calculer",
+ b1:"brevet blanc dnb examen",b2:"brevet blanc dnb examen",b3:"brevet blanc dnb examen"};
+const STOP=new Set("de des du la le les l d a au aux et en un une pour sur avec fiche fiches exercice exercices je veux faire sur".split(" "));
+const SYN={trigo:"trigonometrie",thales:"thales",proba:"probabilites",stat:"statistiques",stats:"statistiques",pct:"pourcentages",pourcent:"pourcentages",negatif:"relatifs",negatifs:"relatifs",fois:"multiplication",calc:"calcul",equa:"equations",inequa:"inequations",frac:"fractions",dnb:"brevet",annale:"annales",aide:"mode emploi",tuto:"mode emploi",tutoriel:"mode emploi",comment:"mode emploi",melange:"revision melangee",revision:"revision melangee",evaluation:"test",diagnostic:"test"};
+const nrm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1 $2").replace(/[^a-z0-9%²]+/g," ").trim();
+let IDX=null;
+function buildIdx(){
+ const lvOf=c=>[[CAT4,"4e","quatrieme"],[CAT3,"3e","troisieme"],[CAT2,"2nde","seconde"],[CAT,"","fiches"]].filter(([K])=>K.some(r=>r.items.some(i=>i[0]===c)));
+ const out=[];
+ for(const c in ITEM){if(c.startsWith("m:"))continue;const it=ITEM[c],L=c[0]==="t"?[[0,TNOM[c[2]],TLV[c[2]]]]:lvOf(c);if(!L.length)continue;
+  out.push({k:"f",c,nom:it.nom,ex:it.ex,ray:it.ray,lv:L.map(x=>x[1]).filter(Boolean).concat(L.every(x=>!x[1])?["toutes classes"]:[]),pg:L[0][2],a:nrm(it.nom),b:nrm((KW[c]||"")+" "+it.ray+(c[0]==="t"?" test evaluation avant apres progres":"")),z:nrm(it.ex+" "+(MODE[c]?MODE[c][0]:""))})}
+ for(const lv of[4,3,2])out.push({k:"m",nom:"Révision mélangée · "+TNOM[lv],ex:"plusieurs notions mélangées",lv:[TNOM[lv]],pg:TLV[lv],a:nrm("revision melangee"),b:nrm("melanger revision entrelacement toutes notions "+TRAIN[TLV[lv]].th.map(x=>x[1]).join(" ")),z:""});
+ COURS.forEach(c=>out.push({k:"c",f:c.f,nom:"Cours · "+c.t,ex:c.lv,lv:[],a:nrm(c.t+" cours"),b:nrm("cours lecon pdf "+c.fi.map(x=>KW[x]||"").join(" ")),z:nrm(c.d)}));
+ out.push({k:"a",nom:"Annales officielles du brevet",ex:"vrais sujets et corrigés en PDF",lv:["3e"],a:nrm("annales officielles brevet"),b:nrm("dnb sujets corriges examen 2025 2026"),z:""});
+ out.push({k:"g",nom:"Mode d'emploi du site",ex:"trouver, imprimer, progresser ; parents et enseignants",lv:[],a:nrm("mode emploi"),b:nrm("aide tutoriel comment imprimer recto verso parents enseignants vie privee"),z:""});
+ return out;
+}
+function search(q){IDX=IDX||buildIdx();
+ const T=nrm(q).split(" ").filter(w=>w&&!STOP.has(w)).map(w=>SYN[w]?[w,nrm(SYN[w])]:[w]);if(!T.length)return[];
+ const hasW=(h,w)=>(" "+h).includes(" "+w);
+ return IDX.map(e=>{let sc=0;for(const alts of T){let m=0;for(const w of alts){if(hasW(e.a,w))m=Math.max(m,3);else if(hasW(e.b,w))m=Math.max(m,2);else if(hasW(e.z,w))m=Math.max(m,1)}if(!m)return null;sc+=m}return[sc,e]}).filter(Boolean).sort((x,y)=>y[0]-x[0]).slice(0,12).map(x=>x[1]);
+}
+function renderSearch(){const q=$("q").value.trim(),box=$("sres");if(!q){box.hidden=true;box.innerHTML="";return}
+ const H=search(q),lvs=e=>e.lv.length?`<span class="lv">${e.lv.map(l=>`<span>${l}</span>`).join("")}</span>`:"";
+ box.hidden=false;
+ box.innerHTML=`<h2>Recherche : « ${esc(q)} »</h2><p>${H.length?plural(H.length,"résultat"):"Aucune fiche ne correspond. Essayez un mot plus court ou une notion : fractions, équations, pourcentages, Pythagore, tables…"}</p><ul class="hits">${H.map(e=>{
+  const act=e.k==="f"?`${e.c[0]==="t"?"":`<label class="nb"><span class="sr">Nombre d'exemplaires</span><select aria-label="Nombre d'exemplaires ${esc(e.nom)}">${[1,2,3,4,6,10,20,30].map(v=>`<option${v===(e.c[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>`}<button class="p" data-print="${e.c}"${e.c[0]==="t"?' data-n="1"':""}>Imprimer</button>${e.c[0]==="t"?"":`<button class="s" data-addf="${e.c}">Ajouter à ma feuille</button>`}<button class="s" data-see="${e.pg}|p-${e.c}">Voir</button>`
+   :e.k==="m"?`<button class="p" data-see="${e.pg}|p-mix">Choisir les notions</button>`
+   :e.k==="c"?`<a class="p" href="cours/${e.f}.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a><button class="s" data-see="cours|r-cours">Voir</button>`
+   :e.k==="a"?`<button class="p" data-see="troisieme|r-ann">Voir les annales</button>`:`<button class="p" data-see="aide|catalog">Lire</button>`;
+  return`<li class="hit"><div><b>${e.nom}</b><small>${richH(e.ex||"")}${e.ray&&e.k==="f"?" · "+e.ray:""}</small>${lvs(e)}</div><div class="hacts">${act}</div></li>`}).join("")}</ul>`}
+let sT;$("q").addEventListener("input",()=>{clearTimeout(sT);sT=setTimeout(renderSearch,120)});
+$("q").addEventListener("keydown",e=>{if(e.key==="Escape"){$("q").value="";renderSearch()}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus()}});
+$("sres").addEventListener("click",e=>{
+ const pn=e.target.closest("[data-print]");if(pn){const n=nSel(pn),c=pn.dataset.print;pn.disabled=true;savePDF([{code:c,f:range(1,n).map(()=>fiche(c))}],toast).finally(()=>{pn.disabled=false});return}
+ const a=e.target.closest("[data-addf]");if(a){add(a.dataset.addf,nSel(a));return}
+ const v=e.target.closest("[data-see]");if(v){const[pg,id]=v.dataset.see.split("|");$("q").value="";renderSearch();
+  if((location.hash.slice(1)||"")!==pg){location.hash="#"+pg;setTimeout(()=>goTo(id),80)}else goTo(id)}
+});
 renderCatalog();
 renderCart();
 const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});else if(t<20)setTimeout(()=>hook(t+1),300)};
