@@ -409,7 +409,7 @@ const TLV={4:"quatrieme",3:"troisieme",2:"seconde"},TNOM={4:"4e",3:"3e",2:"2nde"
 function testOps(c){const f=c[1],lv=+c[2],o=seeded((f==="A"?101:202)*1000+lv*7919,()=>mixGen(TRAIN[TLV[lv]].th.map(x=>x[0]),30,false));
  o.head={l:"Test "+f+" · "+TNOM[lv],r:"Score : ........ / 30",rc:"Corrigé · test "+f+" · 1 point par réponse juste"};return o}
 function regMix(code){if(code&&code.startsWith("E:")&&!ITEM[code]){const L=code.slice(2).split(".").filter(isEnc);ITEM[code]={nom:"Encadrements mélangés · "+L.map(c=>ENCN[c][2].replace(/\^\{(.*)\}/,(m,e)=>e.replace("–","⁻").replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]))).join(", "),ex:L.map(c=>ENCN[c][1]).join(", "),ray:"Encadrements"}}
- if(code&&code.startsWith("m:")&&!ITEM[code]){const L=code.slice(2).split(".");ITEM[code]={nom:"Révision mélangée · "+plural(L.length,"notion"),ex:L.map(thN).join(", "),ray:"Révision mélangée"}}return code}
+ if(code&&code.startsWith("m:")&&!ITEM[code]){const L=code.slice(2).split(".");ITEM[code]={nom:"Séance mélangée longue · "+plural(L.length,"chapitre"),ex:L.map(thN).join(", "),ray:"Séance mélangée"}}return code}
 for(const lv of[4,3,2])for(const f of["A","B"])ITEM["t"+f+lv]={nom:"Test "+f+" · "+TNOM[lv],ex:f==="A"?"avant l'entraînement":"3 à 4 semaines après",ray:"Tests"};
 /* exemple résolu en haut de fiche (option) : celui de la fiche méthode, sinon une question tirée avec sa réponse */
 let EXON=false;try{EXON=localStorage.getItem("fiches-exemple")==="1"}catch(e){}
@@ -1305,7 +1305,7 @@ const aideHTML=()=>`<div class="aide">
 <section><h2>Élèves : progresser vraiment</h2><ul>
  <li><b>Court et souvent</b> : une fiche de 10 à 15 minutes plusieurs fois par semaine vaut mieux qu'une longue séance la veille du contrôle.</li>
  <li><b>Corriger tout de suite</b> avec le verso, puis suivre « Après la correction » dans le mode d'emploi de la fiche : passer à la suite, refaire, ou revenir en arrière.</li>
- <li><b>Mélanger</b> : une fois les notions vues, la <b>révision mélangée</b> oblige à reconnaître quelle méthode utiliser. C'est plus dur, et c'est pour ça qu'on retient mieux.</li>
+ <li><b>Mélanger</b> : une fois les notions vues, la <b>séance mélangée</b> (en haut des pages 4e, 3e et 2nde) oblige à reconnaître quelle méthode utiliser. C'est plus dur, et c'est pour ça qu'on retient mieux.</li>
  <li><b>Revenir plus tard</b> : le site propose « À refaire aujourd'hui » les fiches imprimées il y a 3 jours, puis 1 semaine, 3 semaines, 2 mois.</li>
  <li><b>Débuter une notion</b> : cocher « Exemple corrigé en haut de chaque fiche », puis le décocher quand la notion est comprise.</li>
  <li><b>Mesurer</b> : test A avant de s'entraîner, test B 3 à 4 semaines après. Le progrès, c'est la différence des scores.</li></ul>
@@ -1377,17 +1377,12 @@ const MODE={
  b2:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées. Corriger avec le corrigé détaillé et son barème.","2 h"],
  b3:["Conditions d'examen : 2 heures. Partie 1 (automatismes) en 20 minutes sans calculatrice, puis ramasser la feuille. Partie 2 avec calculatrice, réponses justifiées, démonstrations rédigées. Corriger avec le corrigé détaillé et son barème.","2 h"]};
 const modeHTML=(c,nb=[])=>{if(!MODE[c])return"";const n=ncol(c)*NL,a=Math.round(n*.1),b=Math.round(n*.3),L=x=>x&&ITEM[x]?`<button class="lk" data-go="p-${x}">${ITEM[x].nom}</button>`:"";
- return`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p>${c[0]==="b"?"":`<p class="apres"><b>Après la correction</b> · 0 à ${a} erreurs : ${nb[1]?"passer à "+L(nb[1]):"passer à la révision mélangée"}. De ${a+1} à ${b} : refaire une fiche du même type, les questions changent. Plus de ${b} : ${nb[0]?"revenir à "+L(nb[0])+" ou ":""}relire la méthode, puis refaire une fiche.</p>`}</details>`};
+ return`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p>${c[0]==="b"?"":`<p class="apres"><b>Après la correction</b> · 0 à ${a} erreurs : ${nb[1]?"passer à "+L(nb[1]):"passer à la <button class=\"lk\" data-go=\"mix\">séance mélangée</button>"}. De ${a+1} à ${b} : refaire une fiche du même type, les questions changent. Plus de ${b} : ${nb[0]?"revenir à "+L(nb[0])+" ou ":""}relire la méthode, puis refaire une fiche.</p>`}</details>`};
 const dueHTML=codes=>{const D=dueList([...new Set(codes)]);if(!D.length)return"";
  return`<section class="due" aria-labelledby="dueh"><h2 id="dueh">À refaire aujourd'hui</h2><p>Refaire une notion quelques jours plus tard aide à la retenir. Ces fiches ont été imprimées sur cet appareil ; rien n'est envoyé.</p><ul>${D.map(([c,d])=>`<li><span><b>${ITEM[c].nom}</b> <small>imprimée il y a ${plural(d,"jour")}</small></span><span class="dact"><button class="pn go" data-print="${c}">Imprimer</button><button class="addf" data-addf="${c}">Ajouter à ma feuille</button><button class="lk" data-forget="${c}">Ne plus proposer</button></span></li>`).join("")}</ul></section>`};
 const MIXPG={quatrieme:4,troisieme:3,seconde:2};
 const mixHTML=pg=>{const lv=MIXPG[pg];if(!lv)return"";const th=TRAIN[TLV[lv]].th,sel=v=>[1,2,3,4,6,10,20,30].map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
- return`<details class="rayon" id="r-mix"${OPEN?" open":""}><summary><h2>Révision mélangée et tests</h2><span class="cnt">3 fiches</span></summary><p>Une fois les notions vues en classe : mélanger pour apprendre à reconnaître quelle méthode utiliser, et mesurer les progrès avec deux tests aux questions réservées.</p><div class="grid">
- <article class="prod mixc" id="p-mix"><h3>Révision mélangée</h3><div class="ex">30 questions de notions différentes, jamais deux de suite sur la même.</div>
-  <fieldset class="nots"><legend>Notions à mélanger (au moins deux)</legend>${th.map(([c,n])=>`<label><input type="checkbox" value="${c}" checked> ${n}</label>`).join("")}</fieldset>
-  <details class="mode"><summary>Mode d'emploi</summary><p>Décocher les notions pas encore vues. Pour chaque question, se demander d'abord de quel type elle est, puis la résoudre. Ce mélange est plus difficile que les fiches d'une seule notion : c'est voulu, on retient mieux. Refaire une révision mélangée chaque semaine ou deux.</p><p class="du">Durée conseillée : 25 min.</p></details>
-  <div class="buy"><label class="nb">Fiches <select aria-label="Nombre de fiches de révision mélangée">${sel(1)}</select></label><button class="pn go" data-mix="print">Imprimer</button></div>
-  <button class="addf" data-mix="add">Ajouter à ma feuille d'entraînement</button></article>
+ return`<details class="rayon" id="r-mix"${OPEN?" open":""}><summary><h2>Tests A et B</h2><span class="cnt">2 tests</span></summary><p>Mesurer les progrès : le test A avant de s'entraîner (par exemple avec la séance mélangée), le test B 3 à 4 semaines après. Leurs questions sont réservées : elles n'apparaissent dans aucune fiche ni séance.</p><div class="grid">
  <article class="prod" id="p-tA${lv}"><h3>Test A · avant</h3><div class="ex">30 questions fixes, sur toutes les notions de ${TNOM[lv]}.</div>
   <details class="mode"><summary>Mode d'emploi</summary><p>À faire avant de commencer l'entraînement, en 30 minutes, sans aide. Noter le score sur la feuille. Ces questions sont réservées : elles n'apparaissent dans aucune autre fiche ni dans l'entraînement en ligne.</p><p class="du">Durée : 30 min.</p></details>
   <div class="buy"><button class="pn go" data-print="tA${lv}" data-n="1">Imprimer le test A</button></div></article>
@@ -1395,7 +1390,7 @@ const mixHTML=pg=>{const lv=MIXPG[pg];if(!lv)return"";const th=TRAIN[TLV[lv]].th
   <details class="mode"><summary>Mode d'emploi</summary><p>3 à 4 semaines plus tard, dans les mêmes conditions que le test A (même durée, même matériel). Progrès = score B – score A. Pour un groupe, comparer les scores des mêmes élèves, sans noms.</p><p class="du">Durée : 30 min.</p></details>
   <div class="buy"><button class="pn go" data-print="tB${lv}" data-n="1">Imprimer le test B</button></div></article></div></details>`};
 const OPEN=!matchMedia("(max-width:720px)").matches; /* sur téléphone, rubriques repliées : on ouvre celle qu'on veut */
-const jumpHTML=(pg,P)=>`<div class="jump"><span>Sur cette page :</span>${COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:""}${MIXPG[pg]?`<button data-go="r-mix">Révision et tests</button>`:""}${P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")}${pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:""}</div>`;
+const jumpHTML=(pg,P)=>`<div class="jump"><span>Sur cette page :</span>${COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:""}${MIXPG[pg]?`<button data-go="mix">Séance mélangée</button><button data-go="r-mix">Tests A et B</button>`:""}${P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")}${pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:""}</div>`;
 const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><label class="exo"><input type="checkbox" id="exon"${EXON?" checked":""}> Exemple corrigé en haut de chaque fiche (pour découvrir une notion ; à enlever ensuite)</label><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
 const encHTML=have=>{const def=have.includes("e1")?"e1":have[0],s=fiche(def);
  return`<article class="prod encc" id="p-enc"><div class="thumb l" aria-hidden="true">${sheetHTML([{code:def,ops:s}],true)}${sheetHTML([{code:def,ops:s}],false)}</div>
@@ -1413,17 +1408,24 @@ const MIX={cls:"troisieme",off:{}};try{Object.assign(MIX,JSON.parse(localStorage
 const BASES={troisieme:["r1","s3","r11","r5"]};
 const mixTh=cls=>(BASES[cls]||[]).map(c=>TRAIN.quatrieme.th.find(t=>t[0]===c)).concat(TRAIN[cls].th);
 const mixCodes=()=>mixTh(MIX.cls).map(t=>t[0]).filter(c=>!MIX.off[MIX.cls+c]);
-function renderMix(pg){const here=pg===""||pg in TRAIN;if(pg in TRAIN)MIX.cls=pg;const A=pg===""?"mix0":"mix",el=$(A);["mix","mix0"].forEach(i=>{$(i).hidden=!(here&&i===A);if(i!==A)$(i).innerHTML=""});if(!here)return;
- const open=!!el.querySelector("details[open]");
- el.innerHTML=`<div class="mc"><h2 id="mixt">Parents, professeurs : la séance mélangée à imprimer</h2>
- <p>12 questions de plusieurs chapitres, 10 à 15 minutes. Corrigé et méthodes au dos de la feuille.</p>
+function renderMix(pg){const here=pg===""||pg in TRAIN;if(pg in TRAIN)MIX.cls=pg;MIX.pg=pg;const A=pg===""?"mix0":"mix",el=$(A);["mix","mix0"].forEach(i=>{$(i).hidden=!(here&&i===A);if(i!==A)$(i).innerHTML=""});if(!here)return;
+ const open=!!el.querySelector("details[open]"),lg=MIX.fmt==="long",sel=[1,2,3,4,6,10,20,30].map(x=>`<option${x===1?" selected":""}>${x}</option>`).join("");
+ el.innerHTML=`<div class="mc"><h2 id="mixt">La séance mélangée à imprimer</h2>
+ <p>Plusieurs chapitres mélangés, jamais deux questions de suite sur le même : avant de calculer, il faut reconnaître la méthode. C'est plus difficile qu'une fiche d'un seul chapitre, et c'est ce qui fait retenir.</p>
  ${pg===""?`<div class="chips" role="group" aria-label="Classe">${Object.entries(TRAIN).map(([k,v])=>`<button data-mcls="${k}" aria-pressed="${k===MIX.cls}">${v.nom}</button>`).join("")}</div>`:""}
- <div class="act"><button class="go2" data-mix="1">Imprimer une séance</button><button class="lk2" data-mix="8">Imprimer 4 semaines (8 séances, 2 par semaine)</button></div>
+ <div class="chips" role="group" aria-label="Longueur"><button data-mfmt="court" aria-pressed="${!lg}">Courte · 12 questions, 10 à 15 min, méthodes au dos</button><button data-mfmt="long" aria-pressed="${lg}">Longue · 30 questions, 25 min</button></div>
+ <div class="act">${lg?`<label class="nb">Fiches <select id="mxn" aria-label="Nombre de séances longues">${sel}</select></label><button class="go2" data-mlong="print">Imprimer</button><button class="lk2" data-mlong="add">Ajouter à ma feuille d'entraînement</button>`
+  :`<button class="go2" data-mix="1">Imprimer une séance</button><button class="lk2" data-mix="8">Imprimer 4 semaines (8 séances, 2 par semaine)</button>`}</div>
+ <p class="hint">${lg?"Format grille, corrigé au dos de la feuille.":"Le programme de 4 semaines revient sur chaque chapitre au moment où il risque d'être oublié."}${MIXPG[pg]?` Pour mesurer les progrès : <button class="lk" data-go="r-mix">tests A et B</button>.`:""}</p>
  <details${open?" open":""}><summary>Un chapitre n'a pas encore été vu en classe ? Décochez-le.</summary><div class="chs">${mixTh(MIX.cls).map(([c,n])=>`<label><input type="checkbox" data-mch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details></div>`}
-["mix","mix0"].forEach(i=>{const garde=()=>{try{localStorage.setItem("fiches-seances",JSON.stringify(MIX))}catch(e){}};
- $(i).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+["mix","mix0"].forEach(i=>{const garde=()=>{try{localStorage.setItem("fiches-seances",JSON.stringify({cls:MIX.cls,off:MIX.off,fmt:MIX.fmt}))}catch(e){}};
+ $(i).addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.go)return;
   if(b.dataset.mcls){MIX.cls=b.dataset.mcls;garde();renderMix("");$(i).querySelector(`[data-mcls="${MIX.cls}"]`).focus();return}
+  if(b.dataset.mfmt){MIX.fmt=b.dataset.mfmt;garde();renderMix(MIX.pg);$(i).querySelector(`[data-mfmt="${MIX.fmt}"]`).focus();return}
   const l=mixCodes();if(l.length<3){toast("Gardez au moins 3 chapitres pour une séance mélangée.");return}
+  if(b.dataset.mlong){const code=regMix("m:"+l.join(".")),n=+($("mxn")||{}).value||1;if(b.dataset.mlong==="add"){add(code,n);return}
+   b.disabled=true;savePDF([{code,f:range(1,n).map(()=>fiche(code))}],toast).finally(()=>{b.disabled=false});return}
+  if(!b.dataset.mix)return;
   b.disabled=true;const n=+b.dataset.mix;savePDF([{code:"seance",f:seances(MIX.cls,n>1?l:shuf(l),n)}],toast).finally(()=>{b.disabled=false})});
  $(i).addEventListener("change",e=>{const c=e.target.dataset.mch;if(c){if(e.target.checked)delete MIX.off[MIX.cls+c];else MIX.off[MIX.cls+c]=1;garde()}})});
 function renderCatalog(){
@@ -1639,7 +1641,7 @@ $("tin").addEventListener("submit",async e=>{
 });
 
 addEventListener("hashchange",()=>{renderCatalog();scrollTo(0,0)});
-const goTo=id=>{const m=/^p-(\w+)$/.exec(id);if(m&&isEnc(m[1])){const card=$("p-enc");if(card){card.querySelectorAll(".nots input").forEach(i=>{i.checked=i.value===m[1]});encSync(card)}id="p-enc"}const el=$(id);if(!el)return;const d=el.closest("details")||(el.tagName==="DETAILS"?el:null);if(d)d.open=true;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")};
+const goTo=id=>{if(id==="mix"&&$("mix").hidden&&$("mix0").hidden){location.hash="#"+MIX.cls;setTimeout(()=>goTo("mix"),80);return}if(id==="mix"&&$("mix").hidden)id="mix0";const m=/^p-(\w+)$/.exec(id);if(m&&isEnc(m[1])){const card=$("p-enc");if(card){card.querySelectorAll(".nots input").forEach(i=>{i.checked=i.value===m[1]});encSync(card)}id="p-enc"}const el=$(id);if(!el)return;const d=el.closest("details")||(el.tagName==="DETAILS"?el:null);if(d)d.open=true;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")};
 const encSync=card=>{const n=card.querySelectorAll(".nots input:checked").length,t=card.querySelector(".enccnt");if(t)t.textContent=n>1?"30 encadrements mélangés":"50 encadrements"};
 document.addEventListener("change",e=>{const card=e.target.closest(".encc");if(card)encSync(card)});
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b){e.preventDefault();goTo(b.dataset.go)}});
@@ -1835,7 +1837,7 @@ function buildIdx(){
  const out=[];
  for(const c in ITEM){if(c.startsWith("m:"))continue;const it=ITEM[c],L=c[0]==="t"?[[0,TNOM[c[2]],TLV[c[2]]]]:lvOf(c);if(!L.length)continue;
   out.push({k:"f",c,nom:it.nom,ex:it.ex,ray:it.ray,lv:L.map(x=>x[1]).filter(Boolean).concat(L.every(x=>!x[1])?["toutes classes"]:[]),pg:L[0][2],a:nrm(it.nom),b:nrm((KW[c]||"")+" "+it.ray+(c[0]==="t"?" test evaluation avant apres progres":"")),z:nrm(it.ex+" "+(MODE[c]?MODE[c][0]:""))})}
- for(const lv of[4,3,2])out.push({k:"m",nom:"Révision mélangée · "+TNOM[lv],ex:"plusieurs notions mélangées",lv:[TNOM[lv]],pg:TLV[lv],a:nrm("revision melangee"),b:nrm("melanger revision entrelacement toutes notions "+TRAIN[TLV[lv]].th.map(x=>x[1]).join(" ")),z:""});
+ for(const lv of[4,3,2])out.push({k:"m",nom:"Séance mélangée · "+TNOM[lv],ex:"12 ou 30 questions de plusieurs chapitres",lv:[TNOM[lv]],pg:TLV[lv],a:nrm("seance melangee revision"),b:nrm("melanger melange espacee planning semaines entrelacement toutes notions "+TRAIN[TLV[lv]].th.map(x=>x[1]).join(" ")),z:""});
  COURS.forEach(c=>out.push({k:"c",f:c.f,nom:"Cours · "+c.t,ex:c.lv,lv:[],a:nrm(c.t+" cours"),b:nrm("cours lecon pdf "+c.fi.map(x=>KW[x]||"").join(" ")),z:nrm(c.d)}));
  out.push({k:"a",nom:"Annales officielles du brevet",ex:"vrais sujets et corrigés en PDF",lv:["3e"],a:nrm("annales officielles brevet"),b:nrm("dnb sujets corriges examen 2025 2026"),z:""});
  out.push({k:"g",nom:"Mode d'emploi du site",ex:"trouver, imprimer, progresser ; parents et enseignants",lv:[],a:nrm("mode emploi"),b:nrm("aide tutoriel comment imprimer recto verso parents enseignants vie privee"),z:""});
@@ -1851,7 +1853,7 @@ function renderSearch(){const q=$("q").value.trim(),box=$("sres");if(!q){box.hid
  box.hidden=false;
  box.innerHTML=`<h2>Recherche : « ${esc(q)} »</h2><p>${H.length?plural(H.length,"résultat"):"Aucune fiche ne correspond. Essayez un mot plus court ou une notion : fractions, équations, pourcentages, Pythagore, tables…"}</p><ul class="hits">${H.map(e=>{
   const act=e.k==="f"?`${e.c[0]==="t"?"":`<label class="nb"><span class="sr">Nombre d'exemplaires</span><select aria-label="Nombre d'exemplaires ${esc(e.nom)}">${[1,2,3,4,6,10,20,30].map(v=>`<option${v===(e.c[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>`}<button class="p" data-print="${e.c}"${e.c[0]==="t"?' data-n="1"':""}>Imprimer</button>${e.c[0]==="t"?"":`<button class="s" data-addf="${e.c}">Ajouter à ma feuille</button>`}<button class="s" data-see="${e.pg}|p-${e.c}">Voir</button>`
-   :e.k==="m"?`<button class="p" data-see="${e.pg}|p-mix">Choisir les notions</button>`
+   :e.k==="m"?`<button class="p" data-see="${e.pg}|mix">Choisir les chapitres</button>`
    :e.k==="c"?`<a class="p" href="cours/${e.f}.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a><button class="s" data-see="cours|r-cours">Voir</button>`
    :e.k==="a"?`<button class="p" data-see="troisieme|r-ann">Voir les annales</button>`:`<button class="p" data-see="aide|catalog">Lire</button>`;
   return`<li class="hit"><div><b>${e.nom}</b><small>${richH(e.ex||"")}${e.ray&&e.k==="f"?" · "+e.ray:""}</small>${lvs(e)}</div><div class="hacts">${act}</div></li>`}).join("")}</ul>`}
