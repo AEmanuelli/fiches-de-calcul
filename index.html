@@ -216,6 +216,8 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .addf{min-height:40px;border:1px dashed light-dark(#8b9ad6,#5a6bb0);border-radius:10px;background:none;cursor:pointer;color:light-dark(#1f3a93,#c7d2ff);font-weight:700;font-size:15px}
 .addf:hover,.addf:focus-visible{border-style:solid}
 .addf .sm{display:none}
+.encc .nots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px}.encc .nots small{color:var(--mut,#667)}
+@media (min-width:721px){.encc{grid-column:span 2}}
 .fbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);color:#fff;box-shadow:0 -8px 24px -12px #0008}
 .fbar .in{max-width:1320px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
 .fbar #ftxt{flex:1 1 260px}.fbar #ftxt b{font-weight:700}
@@ -340,15 +342,18 @@ const CAT3=[
  {k:"3s",nom:"Statistiques, probabilités, pourcentages",d:"Évolutions, moyenne et médiane, dés, urnes, cartes.",items:[["s4","Pourcentages","CM(+5 %), évolutions successives"],["r10","Statistiques","moyenne, médiane, étendue"],["r9","Probabilités","dé, urne, jeu de 32 cartes"]]},
  {k:"3g",nom:"Géométrie",d:"Pythagore, Thalès, trigonométrie (résultats arrondis au dixième ou au degré).",items:[["r5","Pythagore","hypoténuse exacte et arrondie"],["r8","Thalès","(MN) // (BC) : AC, MN, BC"],["r7","Trigonométrie","longueurs et angles"]]}
 ];
+/* encadrements : une seule carte avec choix de la précision, et fiches mélangées (codes E:e1.d2...) */
+const ENC=[["e1000","au millier","10^{3}"],["e100","à la centaine","10^{2}"],["e10","à la dizaine","10^{1}"],["e1","à l'unité","10^{0}"],["d1","au dixième","10^{–1}"],["d2","au centième","10^{–2}"],["d3","au millième","10^{–3}"]];
+const isEnc=c=>/^(e1|e10|e100|e1000|d1|d2|d3)$/.test(c),ENCN=Object.fromEntries(ENC.map(x=>[x[0],x]));
 const ITEM={};[CAT,CAT3,CAT4,CAT2].forEach(K=>K.forEach(c=>c.items.forEach(([code,nom,ex])=>{if(!ITEM[code])ITEM[code]={code,nom,ex,ray:c.nom}})));
-const NL=10,ncol=c=>META[c]?META[c][1]:"mt".includes(c[0])?3:c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
+const NL=10,ncol=c=>META[c]?META[c][1]:"mtE".includes(c[0])?3:c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
 const $=id=>document.getElementById(id);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
-const land=c=>META[c]?!!META[c][0]:"edlpmt".includes(c[0]);
+const land=c=>META[c]?!!META[c][0]:"edlpmtE".includes(c[0]);
 const dec=(v,n)=>n?Math.floor(v/10**n)+","+String(v%10**n).padStart(n,"0"):String(v); /* v entier, n décimales */
 
 /* une opération = jetons : ["n",texte,rôle] ["s",symbole] ["f",num,den,rôle] ; rôle "q" question, "a" réponse */
@@ -379,7 +384,9 @@ function pool(c){
  }
  return P;
 }
-const fiche=c=>c[0]==="b"?brevet(+c[1]):c[0]==="m"?mixOps(c.slice(2).split(".")):c[0]==="t"?testOps(c):shuf(pool(c)).slice(0,ncol(c)*NL);
+function encMix(L){const P=Object.fromEntries(L.map(c=>[c,shuf(pool(c))])),out=[];let bag=[],last="";
+ while(out.length<ncol("E")*NL){if(!bag.length)bag=shuf(L);let c=bag.shift();if(c===last&&bag.length){bag.push(c);c=bag.shift()}last=c;const q=P[c].pop();out.push([["n","à "+ENCN[c][2]+" près","q"],...q])}return out}
+const fiche=c=>c[0]==="b"?brevet(+c[1]):c[0]==="E"?encMix(c.slice(2).split(".")):c[0]==="m"?mixOps(c.slice(2).split(".")):c[0]==="t"?testOps(c):shuf(pool(c)).slice(0,ncol(c)*NL);
 /* ---- révision mélangée (entrelacement) et tests A/B à questions réservées ---- */
 const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function seeded(seed,fn){const R=Math.random;Math.random=mul32(seed);try{return fn()}finally{Math.random=R}}
@@ -394,7 +401,8 @@ const mixOps=codes=>mixGen(codes.filter(c=>S2[c]||EQ[c]),30,true);
 const TLV={4:"quatrieme",3:"troisieme",2:"seconde"},TNOM={4:"4e",3:"3e",2:"2nde"};
 function testOps(c){const f=c[1],lv=+c[2],o=seeded((f==="A"?101:202)*1000+lv*7919,()=>mixGen(TRAIN[TLV[lv]].th.map(x=>x[0]),30,false));
  o.head={l:"Test "+f+" · "+TNOM[lv],r:"Score : ........ / 30",rc:"Corrigé · test "+f+" · 1 point par réponse juste"};return o}
-function regMix(code){if(code&&code.startsWith("m:")&&!ITEM[code]){const L=code.slice(2).split(".");ITEM[code]={nom:"Révision mélangée · "+plural(L.length,"notion"),ex:L.map(thN).join(", "),ray:"Révision mélangée"}}return code}
+function regMix(code){if(code&&code.startsWith("E:")&&!ITEM[code]){const L=code.slice(2).split(".").filter(isEnc);ITEM[code]={nom:"Encadrements mélangés · "+L.map(c=>ENCN[c][2].replace(/\^\{(.*)\}/,(m,e)=>e.replace("–","⁻").replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]))).join(", "),ex:L.map(c=>ENCN[c][1]).join(", "),ray:"Encadrements"}}
+ if(code&&code.startsWith("m:")&&!ITEM[code]){const L=code.slice(2).split(".");ITEM[code]={nom:"Révision mélangée · "+plural(L.length,"notion"),ex:L.map(thN).join(", "),ray:"Révision mélangée"}}return code}
 for(const lv of[4,3,2])for(const f of["A","B"])ITEM["t"+f+lv]={nom:"Test "+f+" · "+TNOM[lv],ex:f==="A"?"avant l'entraînement":"3 à 4 semaines après",ray:"Tests"};
 /* exemple résolu en haut de fiche (option) : celui de la fiche méthode, sinon une question tirée avec sa réponse */
 let EXON=false;try{EXON=localStorage.getItem("fiches-exemple")==="1"}catch(e){}
@@ -1329,6 +1337,16 @@ const mixHTML=pg=>{const lv=MIXPG[pg];if(!lv)return"";const th=TRAIN[TLV[lv]].th
 const OPEN=!matchMedia("(max-width:720px)").matches; /* sur téléphone, rubriques repliées : on ouvre celle qu'on veut */
 const jumpHTML=(pg,P)=>`<div class="jump"><span>Sur cette page :</span>${COURS.some(c=>pg==="cours"||c.pg.includes(pg))&&pg!=="cours"?`<button data-go="r-cours">Cours</button>`:""}${MIXPG[pg]?`<button data-go="r-mix">Révision et tests</button>`:""}${P.K.map(c=>`<button data-go="r-${c.k}">${c.nom}</button>`).join("")}${pg==="troisieme"?`<button data-go="r-ann">Annales officielles</button>`:""}</div>`;
 const fmtHTML=()=>`<div class="fmt"><div class="opt" role="group" aria-label="Format d'impression"><span>Format :</span><button data-pp="2" aria-pressed="${pp===2}">2 fiches par feuille</button><button data-pp="1" aria-pressed="${pp===1}">1 fiche par feuille</button></div><label class="exo"><input type="checkbox" id="exon"${EXON?" checked":""}> Exemple corrigé en haut de chaque fiche (pour découvrir une notion ; à enlever ensuite)</label><p>« Imprimer » donne tout de suite le PDF d'une fiche. Pour en réunir plusieurs dans un même PDF : « Ajouter à ma feuille d'entraînement ». Imprimer en recto-verso, bord long, pour avoir le corrigé au dos.</p></div>`;
+const encHTML=have=>{const def=have.includes("e1")?"e1":have[0],s=fiche(def);
+ return`<article class="prod encc" id="p-enc"><div class="thumb l" aria-hidden="true">${sheetHTML([{code:def,ops:s}],true)}${sheetHTML([{code:def,ops:s}],false)}</div>
+ <h3>Encadrements</h3><div class="ex">Encadrer un nombre entre deux valeurs, du millier (10³) au millième (10⁻³).</div>
+ <fieldset class="nots"><legend>Précision (une ou plusieurs)</legend>${ENC.map(([c,n,p])=>`<label><input type="checkbox" value="${c}"${c===def?" checked":""}> ${n} <small>(${supTxt(p)})</small></label>`).join("")}</fieldset>
+ <div class="tags"><span class="tag enccnt">50 encadrements</span><span class="tag">corrigé au dos</span><span class="tag">paysage</span></div>
+ <details class="mode"><summary>Mode d'emploi</summary><p>Une seule précision cochée : une fiche de 50 encadrements de ce type. Plusieurs : une fiche de 30 encadrements mélangés, la précision est écrite au début de chaque ligne ; c'est plus difficile, et c'est ce qui fait retenir.</p><p>Méthode : écrire à gauche le nombre tronqué à la précision demandée, à droite la valeur suivante (on ajoute une unité de cette précision). Attention aux retenues : 7,998 s'encadre au centième par 7,99 et 8,00 ; 45 978 au millier par 45 000 et 46 000.</p><p>Après la correction : au plus 3 erreurs sur 30, cocher une précision de plus ; au-delà de 9, revenir à une seule précision.</p><p class="du">Durée conseillée : 10 à 15 min.</p></details>
+ <div class="buy"><label class="nb">Fiches <select aria-label="Nombre de fiches d'encadrements">${[1,2,3,4,6,8,10,20,30].map(v=>`<option${v===2?" selected":""}>${v}</option>`).join("")}</select></label><button class="pn go" data-enc="print">Imprimer</button></div>
+ <button class="addf" data-enc="add" aria-label="Ajouter à ma feuille d'entraînement"><span class="lg">Ajouter à ma feuille d'entraînement</span><span class="sm" aria-hidden="true">+ Ma feuille</span></button></article>`};
+const supTxt=p=>p.replace(/\^\{(.*)\}/,(m,e)=>e.replace("–","⁻").replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]));
+const encCode=card=>{const L=[...card.querySelectorAll(".nots input:checked")].map(i=>i.value);return!L.length?null:L.length===1?L[0]:regMix("E:"+L.join("."))};
 function renderCatalog(){
  const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
  $("h1").textContent=P.h;$("hp").textContent=P.p;
@@ -1336,7 +1354,7 @@ function renderCatalog(){
  $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;if(tr){renderTrain();return}
  if(pg==="aide"){$("catalog").innerHTML=aideHTML();return}
  const ALL=P.K.flatMap(c=>c.items.map(i=>i[0])),NB={};ALL.forEach((x,i)=>{NB[x]=[ALL[i-1],ALL[i+1]]});
- $("catalog").innerHTML=dueHTML(pg==="fiches"||pg==="cours"?Object.keys(HIST):ALL)+(P.K.length?jumpHTML(pg,P):"")+coursHTML(pg)+(P.K.length?fmtHTML():"")+mixHTML(pg)+P.K.map(c=>`<details class="rayon" id="r-${c.k}"${OPEN?" open":""}><summary><h2>${c.nom}</h2><span class="cnt">${plural(c.items.length,c.k==="3b"?"sujet":"fiche")}</span></summary><p>${c.d}</p><div class="grid">${c.items.map(([code,nom,ex])=>{const s=[fiche(code)];
+ $("catalog").innerHTML=dueHTML(pg==="fiches"||pg==="cours"?Object.keys(HIST):ALL)+(P.K.length?jumpHTML(pg,P):"")+coursHTML(pg)+(P.K.length?fmtHTML():"")+mixHTML(pg)+P.K.map(c=>`<details class="rayon" id="r-${c.k}"${OPEN?" open":""}><summary><h2>${c.nom}</h2><span class="cnt">${plural(c.items.filter(([x],i,A)=>!isEnc(x)||A.findIndex(y=>isEnc(y[0]))===i).length,c.k==="3b"?"sujet":"fiche")}</span></summary><p>${c.d}</p><div class="grid">${c.items.filter(([code],i,A)=>!isEnc(code)||A.findIndex(x=>isEnc(x[0]))===i).map(([code,nom,ex])=>{if(isEnc(code))return encHTML(c.items.map(x=>x[0]).filter(isEnc));const s=[fiche(code)];
  return `<article class="prod" id="p-${code}"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
  <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
  ${modeHTML(code,NB[code])}
@@ -1542,7 +1560,9 @@ $("tin").addEventListener("submit",async e=>{
 });
 
 addEventListener("hashchange",()=>{renderCatalog();scrollTo(0,0)});
-const goTo=id=>{const el=$(id);if(!el)return;const d=el.closest("details")||(el.tagName==="DETAILS"?el:null);if(d)d.open=true;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")};
+const goTo=id=>{const m=/^p-(\w+)$/.exec(id);if(m&&isEnc(m[1])){const card=$("p-enc");if(card){card.querySelectorAll(".nots input").forEach(i=>{i.checked=i.value===m[1]});encSync(card)}id="p-enc"}const el=$(id);if(!el)return;const d=el.closest("details")||(el.tagName==="DETAILS"?el:null);if(d)d.open=true;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")};
+const encSync=card=>{const n=card.querySelectorAll(".nots input:checked").length,t=card.querySelector(".enccnt");if(t)t.textContent=n>1?"30 encadrements mélangés":"50 encadrements"};
+document.addEventListener("change",e=>{const card=e.target.closest(".encc");if(card)encSync(card)});
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---- impression : une fiche (ou plusieurs exemplaires) par PDF, 2 fiches par feuille A4 par défaut ---- */
@@ -1598,6 +1618,8 @@ $("catalog").addEventListener("click",e=>{
  const pn=e.target.closest("[data-print]");if(pn){const n=nSel(pn),c=pn.dataset.print;pn.disabled=true;
   savePDF([{code:c,f:range(1,n).map(()=>fiche(c))}],toast).finally(()=>{pn.disabled=false});return}
  const a=e.target.closest("[data-addf]");if(a){add(a.dataset.addf,nSel(a));return}
+ const en=e.target.closest("[data-enc]");if(en){const code=encCode(en.closest(".prod")),n=nSel(en);if(!code){toast("Cochez au moins une précision.");return}
+  if(en.dataset.enc==="add")add(code,n);else{en.disabled=true;savePDF([{code,f:range(1,n).map(()=>fiche(code))}],toast).finally(()=>{en.disabled=false})}return}
  const mx=e.target.closest("[data-mix]");if(mx){const card=mx.closest(".prod"),L=[...card.querySelectorAll("input[type=checkbox]:checked")].map(i=>i.value);
   if(L.length<2){toast("Cochez au moins deux notions à mélanger.");return}const code=regMix("m:"+L.join(".")),n=nSel(mx);
   if(mx.dataset.mix==="add")add(code,n);else{mx.disabled=true;savePDF([{code,f:range(1,n).map(()=>fiche(code))}],toast).finally(()=>{mx.disabled=false})}return}
@@ -1710,6 +1732,7 @@ async function savePDF(lines,say){
 const printNow=code=>savePDF([{code,f:[fiche(code)]}],toast);
 /* ---- refaire plus tard : intervalles croissants (3, 7, 21 puis 60 jours), tout reste sur l'appareil ---- */
 let HIST={};try{HIST=JSON.parse(localStorage.getItem("fiches-historique")||"{}")}catch(e){}
+Object.keys(HIST).forEach(regMix);
 const INTV=[3,7,21,60],dayN=d=>Math.floor(Date.parse(d+"T12:00:00")/864e5);
 function logPrint(lines){const t=today();lines.forEach(l=>{if("bmt".includes(l.code[0]))return;const h=HIST[l.code]||{n:0};if(h.last!==t){h.n++;h.last=t}HIST[l.code]=h});try{localStorage.setItem("fiches-historique",JSON.stringify(HIST))}catch(e){}}
 function dueList(codes){const now=dayN(today());return codes.filter(c=>{const h=HIST[c];return h&&!h.off&&ITEM[c]&&now-dayN(h.last)>=INTV[Math.min(h.n,4)-1]}).map(c=>[c,now-dayN(HIST[c].last)])}
