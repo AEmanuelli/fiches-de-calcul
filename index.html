@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches de calcul</title>
-<meta name="claude:search" content="Fiches de calcul à imprimer, corrigé au dos : tables de multiplication de 0 à 12, quotients, encadrements, fractions, équations, automatismes de 4e, de 3e et de seconde (programme 2026), brevets blancs générés et annales officielles. Chaque fiche a son mode d'emploi et se télécharge en PDF recto-verso, deux fiches par feuille. Entraînement en ligne avec test de niveau et parcours de compétences.">
+<meta name="claude:search" content="Fiches de calcul à imprimer, corrigé au dos : tables de multiplication de 0 à 12, quotients, encadrements, fractions, équations, automatismes de 4e, de 3e et de seconde (programme 2026), brevets blancs générés et annales officielles. Chaque fiche a son mode d'emploi et se télécharge en PDF recto-verso, deux fiches par feuille. Entraînement en ligne avec test de niveau et parcours de compétences. À la première visite, un guide mène pas à pas à une première feuille, puis une visite montre le site.">
 <style>
 /* VOICE: un outil d'enseignant clair et chaleureux : pas de gadgets.
    IDEA: la pile de fiches — chaque fiche est posée en pile (recto, corrigé derrière) et s'imprime d'un clic.
@@ -78,12 +78,12 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 <header class="bar">
  <div class="in">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="3" width="18" height="24" rx="2" fill="#8fa8ff"/><rect x="4" y="5" width="18" height="24" rx="2" fill="#fff"/><path d="M8 11h4M8 16h4M8 21h4M15 11h3M15 16h3M15 21h3" stroke="#1b2a6b" stroke-width="2" stroke-linecap="round"/></svg>Fiches de calcul</div>
-  <form class="srch" role="search" id="srch" onsubmit="return false"><label class="sr" for="q">Chercher une fiche ou un cours</label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Chercher : fractions, Pythagore, table de 7…" autocomplete="off" enterkeyhint="search"></form>
+  <form class="srch" role="search" id="srch" onsubmit="return false"><label class="sr" for="q">Chercher une fiche ou un cours</label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Chercher : fractions, Pythagore, table de 7…" autocomplete="off" enterkeyhint="search"></form><button class="skip" data-guide="skip">Passer le guide</button>
  </div>
  <nav class="nav" aria-label="Rubriques" id="nav"></nav>
 </header>
 <section class="sres" id="sres" hidden aria-live="polite"></section>
-<section class="hero"><div class="in">
+<section class="hero" id="hero"><div class="in">
  <h1 id="h1">Composez votre PDF de fiches, corrigé au dos</h1>
  <p id="hp"></p>
 </div></section>
@@ -119,7 +119,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .mode{font-size:15px;border-top:1px solid var(--line);padding-top:8px}.mode summary{cursor:pointer;font-weight:700;color:light-dark(#1f3a93,#c7d2ff);min-height:32px;display:flex;align-items:center}.mode p{margin:6px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}.mode .du{color:var(--soft)}
 .fmt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:26px;font-size:15px}.fmt p{margin:0;flex:1 1 320px;color:var(--soft)}
 .opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.opt button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}.opt button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.pn.go{flex:1;border:0;background:var(--hi);color:var(--deep)}
+.buy{flex-wrap:wrap}.pn.go{flex:1 1 auto;padding:0 12px;border:0;background:var(--hi);color:var(--deep)}
 .pn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;font-weight:700;color:light-dark(#1f3a93,#c7d2ff)}
 </style>
 <style>
@@ -176,9 +176,10 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .rap .f,.reco .f{vertical-align:middle;margin:0 .1em}.rap sup{font-size:.62em;vertical-align:.5em;line-height:0}
 @media(max-width:640px){.tf.row{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.goal{grid-column:1/-1}.nd{--k:.6;transform:translateX(calc(var(--x)*.6))}.prow{grid-template-columns:minmax(0,1fr)}.pf{justify-content:center;text-align:center}}
 </style>
-<section class="mix" id="mix0" hidden aria-labelledby="mixt"></section>
+<section class="guide" id="guide" hidden aria-label="Premiers pas"></section>
+<div class="homew" id="homew"><section class="mix" id="mix0" hidden aria-labelledby="mixt"></section><section class="acc" id="acc" hidden aria-label="Autres façons de travailler"></section></div>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
-<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · test de niveau en une dizaine de questions, parcours de compétences dans l'ordre du programme, corrigé immédiat. Les résultats arrivent chez le professeur.</span></div><a class="go2" href="#">Commencer</a></div>
+<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · test de niveau en une dizaine de questions, parcours de compétences dans l'ordre du programme, corrigé immédiat. Les résultats arrivent chez le professeur.</span></div><a class="go2" href="#entrainement">Commencer</a></div>
 <section class="mix" id="mix" hidden aria-labelledby="mixt"></section>
 <div class="shop">
 <main id="catalog" aria-label="Catalogue"></main>
@@ -283,6 +284,38 @@ body.hasf{padding-bottom:76px}
  .hero{padding-bottom:20px}
 }
 [id^="r-"],[id^="p-"]{scroll-margin-top:170px}
+/* premiers pas : une question à la fois, la vraie feuille à côté */
+.homew{display:flex;flex-direction:column;padding-bottom:40px}.homew.el .acc{order:-1}
+.acc{max-width:1320px;width:100%;margin:0 auto;padding:22px max(4vw,16px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.acc article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.acc h2{font-size:21px}.acc p{margin:0 0 6px;color:var(--soft)}.acc .go2,.acc .lk2{margin-top:auto;display:inline-flex;align-items:center;text-decoration:none;color:inherit}.acc .go2{color:var(--deep);min-height:46px}.acc .lk2{min-height:44px}
+body.guided .srch,body.guided .nav,body.guided .foot,body.guided .fbar{display:none}
+.skip{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid #fff6;border-radius:999px;background:none;color:#fff;cursor:pointer;font-size:15px}body.guided .skip{display:block}body.guided.fini .skip{display:none}.nw{white-space:nowrap}
+.guide{background:var(--deep);color:#fff;min-height:calc(100svh - 68px);overflow:hidden}
+.guide .in{max-width:1240px;margin:0 auto;padding:clamp(18px,4vw,52px) max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,5vw,72px)}
+.guide .q{padding-bottom:40px}.guide h1{font-size:clamp(29px,3.9vw,46px);line-height:1.1;text-wrap:balance;margin:0 0 12px;outline:none}
+.guide .q>p{margin:0 0 16px;max-width:56ch;color:#d5dcf7;font-size:17px}
+.gst{display:flex;align-items:center;gap:12px;margin:0 0 16px;min-height:44px;color:#d5dcf7;font-size:15px}.gst i{display:flex;gap:6px}.gst i b{width:26px;height:6px;border-radius:3px;background:#ffffff38}.gst i b.on{background:var(--hi)}
+.gbk{min-height:44px;padding:0 12px 0 8px;border:0;background:none;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-left:-8px}
+.homew>.mix{width:100%}.gch button:not(:has(.ic)){grid-template-columns:minmax(0,1fr) auto}.gch{display:grid;gap:10px;max-width:560px}.gch button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;min-height:72px;padding:12px 18px;border:0;border-radius:14px;background:#fff;color:#141a33;cursor:pointer;transition:transform .12s}
+.gch button:hover{transform:translateX(4px)}.gch b{display:block;font-size:19px;line-height:1.25}.gch small{display:block;font-size:15px;color:#4d5677;line-height:1.35}.gch svg{color:var(--deep)}.gch .ic{width:42px;height:42px;border-radius:50%;background:var(--hi);display:grid;place-items:center}
+.gchips{display:flex;flex-wrap:wrap;gap:10px}.gchips button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#141a33;font-weight:700;cursor:pointer}.gchips button:hover{background:var(--hi)}
+.guide .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 14px}.gln{min-height:48px;padding:0 20px;border:1px solid #fff8;border-radius:999px;background:none;color:#fff;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.guide .sm{font-size:15px}.guide details{max-width:60ch;margin-top:10px}.guide summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.guide .chs{display:flex;flex-wrap:wrap;gap:2px 18px}.guide .chs label{display:flex;gap:8px;align-items:center;min-height:44px}.guide .chs input{width:20px;height:20px}
+.gini{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:4px 0 8px}.gini label{display:grid;gap:6px;font-size:15px}.gini input{width:130px;min-height:52px;border:0;border-radius:12px;padding:0 14px;font-size:20px;background:#fff;color:#141a33;text-transform:uppercase}.gini input::placeholder{text-transform:none;color:#6b7391}.gerr{color:var(--hi);min-height:1.5em;margin:0}
+.gdo{list-style:none;counter-reset:g;margin:0 0 20px;padding:0;display:grid;gap:14px;max-width:560px}.gdo li{counter-increment:g;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px}.gdo li::before{content:counter(g);grid-row:span 3;width:40px;height:40px;border-radius:50%;background:var(--hi);color:var(--deep);font-weight:700;font-size:19px;display:grid;place-items:center}.gdo b{font-size:19px}.gdo span{color:#d5dcf7}.gdo .gln{justify-self:start;margin-top:6px;min-height:44px}
+.gv{position:relative;align-self:end;height:min(680px,calc(100svh - 110px));min-height:420px}.gv figure{margin:0;height:100%;position:relative}
+.gv .pap{position:absolute;left:4%;right:3%;top:34px;bottom:-30px;background:#fff;border-radius:4px;box-shadow:0 18px 50px -12px #000a;overflow:hidden;transform:rotate(-1.4deg);transform-origin:50% 100%}.gv .pap.bk{background:#dfe5f6;transform:rotate(3.2deg);box-shadow:none}
+.gv .sheet{box-shadow:none}.gv .sheet.docs{padding:7% 0}.gv .docs .dc{font-size:2.75cqi}.gv .drep{border-bottom:1px solid #8a8a8a;height:1.5em;margin:0 0 .5em 1.9em}
+.gv figcaption{position:absolute;top:0;left:0;right:0;font-size:15px;color:#d5dcf7;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2;min-height:30px}
+.gflip{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;cursor:pointer;margin-top:-8px}
+.gqz{background:#fff;color:#141a33;border-radius:16px;padding:22px;margin-top:34px;display:grid;gap:14px;box-shadow:0 18px 50px -12px #000a}.gqz .qb{font:clamp(20px,2.4vw,28px)/1.5 Helvetica,Arial,sans-serif;text-align:center;background:#eef1f8;border-radius:12px;padding:22px 10px}.gqz .fb{margin:0}.gqz .an{font:22px/1.4 Helvetica,Arial,sans-serif;border:1px solid #c3cae0;border-radius:10px;padding:8px 14px}.gqz .f{vertical-align:middle}.gqz sup{font-size:.62em;vertical-align:.5em;line-height:0}
+@media(max-width:860px){.guide .in{grid-template-columns:minmax(0,1fr);gap:0}.guide .q{padding-bottom:22px}.gv{height:400px;min-height:0}.guide .q>p{font-size:16px;margin-bottom:14px}.gch button{min-height:66px;padding:10px 14px}.gst{margin-bottom:8px}}
+.gv.ls{align-self:start;height:auto;min-height:0;padding-bottom:40px}.gv.ls figure{height:auto;padding-top:44px}.gv.ls .pap{position:relative;top:0;bottom:auto;left:0;right:0}.gv.ls .pap.bk{position:absolute;top:48px;bottom:-4px;left:0;right:0}.gv.ls .sheet{padding:3% 0}
+/* visite guidée */
+.tour{position:fixed;inset:0;z-index:70}.spot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--hi),0 0 0 9999px #0a1130bf;transition:top .2s,left .2s,width .2s,height .2s;pointer-events:none}
+.pop{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px 16px;box-shadow:0 20px 50px -10px #000c;outline:none}
+.pop h2{font-size:21px;margin:2px 0 6px}.pop p{margin:0 0 14px}.pop small{color:var(--soft);font-size:14px}.pop .act{display:flex;gap:8px;align-items:center}.pop .go2{min-height:46px;padding:0 20px;font-size:17px;margin-left:auto}.pop .lk2{min-height:44px;margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;box-shadow:0 10px 30px -10px #000a;max-width:92vw}
 .toast.on{transform:translate(-50%,0)}.toast:not(.on){visibility:hidden}
 @media(max-width:960px){.toast{bottom:auto;top:76px;transform:translate(-50%,-180%)}.toast.on{transform:translate(-50%,0)}}
@@ -302,6 +335,7 @@ body.hasf{padding-bottom:76px}
  <h3>Aperçu des pages</h3><p class="fsub" id="prevsum"></p><div class="pages" id="pages"></div>
 </div></dialog>
 <footer class="foot"><a href="#aide">Mode d'emploi du site</a><a href="https://github.com/AEmanuelli/fiches-de-calcul/blob/main/RECHERCHE.md" target="_blank" rel="noopener">Les études sur lesquelles s'appuie le site</a><a href="https://github.com/AEmanuelli/fiches-de-calcul" target="_blank" rel="noopener">Code source</a><span>Aucune publicité, aucun cookie, rien n'est collecté sur les fiches.</span></footer>
+<div class="tour" id="tour" hidden><div class="spot" id="spot"></div><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="lib/jspdf.umd.min.js"></script>
@@ -1216,7 +1250,7 @@ function figSVG(b){
 function docHTML(B){return B.map(b=>{const R=richH;switch(b.t){
  case"title":return`<h3 class="dt">${R(b.s)}</h3>`;case"info":return`<p class="di">${R(b.s)}</p>`;case"part":return`<h4>${R(b.s)}</h4>`;
  case"ex":return`<h5>${R(b.n)}<span>(${pts(b.pts)})</span></h5>`;case"p":return`<p>${R(b.s)}</p>`;
- case"q":return`<p class="dq"><b>${b.n}</b><span>${R(b.s)}</span></p>`;case"m":return`<p class="dm">${R(b.s)}</p>`;
+ case"rep":return`<p class="drep"></p>`;case"q":return`<p class="dq"><b>${b.n}</b><span>${R(b.s)}</span></p>`;case"m":return`<p class="dm">${R(b.s)}</p>`;
  case"tab":return`<table>${b.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${R(c)}</td>`:`<th>${R(c)}</th>`).join("")}</tr>`).join("")}</table>`;
  case"fig":return figSVG(b);case"scratch":return`<div class="scr">${b.lines.map(([c,t])=>`<div class="sb ${c}">${R(t)}</div>`).join("")}</div>`;
  default:return""}}).join("")}
@@ -1265,7 +1299,8 @@ function sheetHTML(items,corr,n=items.length){
 /* ---- catalogue ---- */
 const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos, avec son mode d'emploi."},
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
- "":{K:[],h:"Progresse en maths, à ton rythme",p:"Un test de niveau rapide qui s'adapte à tes réponses, puis un parcours de compétences dans l'ordre du programme de 4e, 3e ou 2nde : leçons de 5 questions corrigées tout de suite, niveaux à faire monter, conseils quand ça coince, et la fiche à imprimer de chaque compétence. Les résultats partent chez le professeur avec les seules initiales."},
+ "":{K:[],h:"Une séance aujourd'hui ?",p:"Une feuille à imprimer ou un entraînement à l'écran : dix à quinze minutes, avec le corrigé."},
+ entrainement:{K:[],h:"Progresse en maths, à ton rythme",p:"Un test rapide pour trouver par où commencer, puis des leçons de 5 questions corrigées tout de suite, dans l'ordre du programme."},
  fiches:{K:CAT,h:"Fiches à imprimer, corrigé au dos",p:"Tables, quotients, encadrements, fractions, équations. Chaque fiche est tirée au hasard, donc jamais deux fois la même. Choisissez le nombre de fiches, puis Imprimer : le PDF alterne exercice et corrigé, à imprimer en recto-verso, bord long."},
  aide:{K:[],h:"Mode d'emploi du site",p:"Trouver une fiche, l'imprimer, s'en servir pour progresser : pour les élèves, les parents et les enseignants."},
  cours:{K:[],h:"Cours et exercices",p:"Des cours rédigés, avec leurs exercices, à imprimer ou à lire à l'écran. Pour chacun, les fiches de calcul qui permettent de s'entraîner ensuite."},
@@ -1299,6 +1334,7 @@ const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if
   <p class="lv" style="margin-top:10px">Pour s'entraîner ensuite, ajouter à ma feuille d'entraînement : ${c.fi.map(x=>`<button class="lk" data-addf="${x}">${ITEM[x].nom}</button>`).join(" · ")}</p></div></article>`).join("")}</div>${pg==="cours"?"</section>":"</details>"}`};
 /* ---- page « Mode d'emploi » ---- */
 const aideHTML=()=>`<div class="aide">
+<section><h2>Découvrir le site pas à pas</h2><p>La visite montre les cinq ou six choses utiles, une par une. Le guide aide à obtenir une première feuille.</p><p><button class="go2" data-guide="tour">Visite guidée</button> <button class="lk2" data-guide="start">Reprendre le guide</button></p></section>
 <section><h2>Imprimer une fiche en 30 secondes</h2><ol>
  <li>Choisir le niveau dans les onglets (4e, 3e, 2nde, toutes les fiches), ou taper une notion dans la recherche en haut : « fractions », « Pythagore », « table de 7 »…</li>
  <li>Sur la fiche, choisir le nombre d'exemplaires puis <b>Imprimer</b>. Chaque exemplaire a d'autres questions.</li>
@@ -1431,10 +1467,11 @@ function renderMix(pg){const here=pg===""||pg in TRAIN;if(pg in TRAIN)MIX.cls=pg
   b.disabled=true;const n=+b.dataset.mix;savePDF([{code:"seance",f:seances(MIX.cls,n>1?l:shuf(l),n)}],toast).finally(()=>{b.disabled=false})});
  $(i).addEventListener("change",e=>{const c=e.target.dataset.mch;if(c){if(e.target.checked)delete MIX.off[MIX.cls+c];else MIX.off[MIX.cls+c]=1;garde()}})});
 function renderCatalog(){
- const h=location.hash.slice(1).replace(/^entrainement$/,""),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="";
+ const h=location.hash.slice(1),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="entrainement",home=pg==="",gd=home&&G.on;
+ document.body.classList.toggle("guided",gd);$("hero").hidden=gd;$("guide").hidden=!gd;$("acc").hidden=!home||gd;$("homew").classList.toggle("el",AC.role==="eleve");
  $("h1").textContent=P.h;$("hp").textContent=P.p;
- $("nav").innerHTML=[["","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"],["aide","Mode d'emploi"]].map(([k,n])=>`<a class="tab${k?"":" hot"}" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("");
- $("promo").hidden=tr;document.querySelector(".shop").hidden=tr;$("train").hidden=!tr;renderMix(pg);if(tr){renderTrain();return}
+ $("nav").innerHTML=[["","Accueil"],["entrainement","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"],["aide","Mode d'emploi"]].map(([k,n])=>`<a class="tab" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("");
+ $("promo").hidden=tr||home;promo();document.querySelector(".shop").hidden=tr||home;$("train").hidden=!tr;renderMix(gd?"-":pg);if(gd){renderGuide();return}if(home){renderAcc();return}if(tr){renderTrain();return}
  if(pg==="aide"){$("catalog").innerHTML=aideHTML();return}
  const ALL=P.K.flatMap(c=>c.items.map(i=>i[0])),NB={};ALL.forEach((x,i)=>{NB[x]=[ALL[i-1],ALL[i+1]]});
  $("catalog").innerHTML=dueHTML(pg==="fiches"||pg==="cours"?Object.keys(HIST):ALL)+(P.K.length?jumpHTML(pg,P):"")+coursHTML(pg)+(P.K.length?fmtHTML():"")+mixHTML(pg)+P.K.map(c=>`<details class="rayon" id="r-${c.k}"${OPEN?" open":""}><summary><h2>${c.nom}</h2><span class="cnt">${plural(c.items.filter(([x],i,A)=>!isEnc(x)||A.findIndex(y=>isEnc(y[0]))===i).length,c.k==="3b"?"sujet":"fiche")}</span></summary><p>${c.d}</p><div class="grid">${c.items.filter(([code],i,A)=>!isEnc(code)||A.findIndex(x=>isEnc(x[0]))===i).map(([code,nom,ex])=>{if(isEnc(code))return encHTML(c.items.map(x=>x[0]).filter(isEnc));const s=[fiche(code)];
@@ -1886,6 +1923,112 @@ $("sres").addEventListener("click",e=>{
  const v=e.target.closest("[data-see]");if(v){const[pg,id]=v.dataset.see.split("|");$("q").value="";renderSearch();
   if((location.hash.slice(1)||"")!==pg){location.hash="#"+pg;setTimeout(()=>goTo(id),80)}else goTo(id)}
 });
+/* ---- premiers pas : qui, quelle classe, quoi, puis une vraie feuille ; ensuite la visite du site ----
+   AC : rôle et classe choisis, gardés sur l'appareil. G : étape en cours. */
+let AC={};try{AC=JSON.parse(localStorage.getItem("fiches-accueil")||"{}")}catch(e){}
+const saveAC=()=>{AC.vu=1;try{localStorage.setItem("fiches-accueil",JSON.stringify(AC))}catch(e){}};
+const G={on:false,step:1,role:"",cls:"",goal:"",chap:"",back:false,L:null,url:""};
+try{G.on=!AC.vu&&!Object.keys(PR.list).length&&!Object.keys(HIST).length&&!cart.length&&!localStorage.getItem("fiches-seances")&&!ASK&&!SHEET}catch(e){G.on=!ASK}
+const FIRST=!AC.vu&&G.on;
+const V=(tu,vous)=>(G.on?G.role:AC.role)==="eleve"?tu:vous;
+const ico=d=>`<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`;
+const IC={eleve:"M4 5h11v15H4zM7 9h5M7 13h3M20 4l-6 9-1 3 3-1.5 6-8.500z",parent:"M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 13a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600zM3 20v-2a5 5 0 0 1 10 0v2M15.500 16.200A4 4 0 0 1 21 19.500V20",prof:"M3 4h18v11H3zM8 20l2-5M16 20l-2-5M7 9l2 2 3-4M14 11h3",
+ feuille:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7",mois:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h2M14 14h2",chap:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",ecran:"M3 5h18v11H3zM9 20h6M12 16v4",classe:"M8 3h11v14H8zM5 7v14h11",test:"M4 20V4M4 20h16M8 16l4-5 3 2 5-7",suivi:"M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"};
+const CLS={quatrieme:["Quatrième","relatifs, fractions, calcul littéral, Pythagore"],troisieme:["Troisième","fonctions, Thalès, trigonométrie, brevet"],seconde:["Seconde","intervalles, vecteurs, droites, inéquations"],avant:["Avant la quatrième","tables, divisions, encadrements, fractions"]};
+const AVANT=[["x7","Tables jusqu'à 7"],["x11","Tables jusqu'à 11"],["q10","Divisions"],["e1","Encadrements"],["f1","Fractions"]];
+const GOALS={feuille:["Une feuille pour aujourd'hui","12 questions de plusieurs chapitres, 10 à 15 minutes"],mois:["Un programme de 4 semaines","8 feuilles, deux par semaine, qui reviennent sur chaque chapitre"],chap:["Un chapitre qui coince","une fiche sur ce seul chapitre"],
+ ecran:["M'entraîner à l'écran","un test pour trouver ton niveau, puis des leçons corrigées tout de suite"],classe:["Une fiche par élève","même chapitre, questions différentes, corrigé au dos de chacune"],test:["Mesurer les progrès","test A maintenant, test B dans 3 à 4 semaines"],suivi:["Suivre l'entraînement en ligne","les résultats arrivent dans votre feuille Google"]};
+const RG={eleve:["ecran","feuille","chap"],parent:["feuille","mois","chap"],prof:["classe","feuille","test","suivi"]};
+const lvOf=cls=>+Object.keys(TLV).find(k=>TLV[k]===cls),pgOf=cls=>cls==="avant"?"fiches":cls||MIX.cls;
+/* la feuille montrée est exactement celle qui sera imprimée */
+function makeSheet(){const g=G.goal;if(G.url)URL.revokeObjectURL(G.url);G.url="";
+ if(G.cls==="avant"&&!g){G.L=[{code:"x7",f:[fiche("x7"),fiche("x7")]}];return}
+ if(g==="chap"||g==="classe"){const n=g==="classe"?30:2;G.L=[{code:G.chap,f:range(1,n).map(()=>fiche(G.chap))}]}
+ else if(g==="test"){const c="tA"+lvOf(G.cls);G.L=[{code:c,f:[fiche(c)]}]}
+ else{const l=mixCodes(),n=g==="mois"?8:1;G.L=[{code:"seance",f:seances(MIX.cls,n>1?l:shuf(l),n)}]}}
+function viewHTML(corr){if(!G.L)makeSheet();const{code,f}=G.L[0];
+ return code==="seance"?sheetHTML([{code,ops:f[0]}],corr):sheetHTML(f.slice(0,land(code)?1:pp).map(ops=>({code,ops})),corr)}
+const figHTML=cap=>{const c=G.back;if(!G.L)makeSheet();const{code,f}=G.L[0],ls=code!=="seance"&&land(code)?" ls":"";return`<div class="gv${ls}"><figure><figcaption><span>${cap||(c?"Au dos : le corrigé":f.length>1&&ls?"La première fiche":"La feuille")}</span>${G.step===4?`<button class="gflip" data-g="flip">${c?"Voir le devant":"Voir le dos"}</button>`:""}</figcaption><div class="pap bk" aria-hidden="true"></div><div class="pap" aria-hidden="true">${viewHTML(c)}</div></figure></div>`};
+const choix=(k,L)=>`<div class="gch">${L.map(([v,t,d,i])=>`<button data-g="${k}" data-v="${v}">${i?ico(IC[i]):""}<span><b>${t}</b><small>${d}</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join("")}</div>`;
+function renderGuide(foc){
+ const n=Math.min(G.step,4),tu=G.role==="eleve",nom=G.cls==="avant"?"":(CLS[G.cls]||[""])[0].toLowerCase(),g=G.goal;let q="",v="";
+ const head=(t,p)=>`<h1 tabindex="-1" id="gh">${t}</h1>${p?`<p>${p}</p>`:""}`;
+ if(G.step===1){q=head("Des exercices de maths tout prêts, corrigé au dos","Trois questions, et la première feuille est prête. C'est gratuit, sans compte et sans publicité.")+choix("role",[["eleve","Je suis élève","pour m'entraîner ou réviser","eleve"],["parent","Je suis parent","pour aider mon enfant","parent"],["prof","J'enseigne","pour préparer des feuilles à mes élèves","prof"]]);v=figHTML(G.cls==="avant"?"Une vraie feuille du site, sur les tables":"Une vraie feuille du site, en "+TRAIN[MIX.cls].nom.toLowerCase())}
+ else if(G.step===2){q=head({eleve:"En quelle classe es-tu ?",parent:"En quelle classe est votre enfant ?",prof:"Quelle classe, pour commencer ?"}[G.role],V("Tu pourras changer à tout moment.","Vous pourrez changer à tout moment."))+choix("cls",Object.entries(CLS).map(([k,[t,d]])=>[k,t,d]));v=figHTML(G.cls==="avant"?"Une vraie feuille du site, sur les tables":"Une vraie feuille du site, en "+TRAIN[MIX.cls].nom.toLowerCase())}
+ else if(G.step===3){const av=G.cls==="avant";
+  if(av||g==="chap"||g==="classe"){const L=av?AVANT:mixTh(G.cls).map(([c,n])=>[c,n]).filter(([c])=>ITEM[c]);q=head(V("Quel chapitre veux-tu travailler ?","Quel chapitre travailler ?"),G.role==="prof"?"Vous obtenez 30 fiches de ce chapitre, toutes différentes.":V("Tu obtiens une feuille avec deux fiches de ce chapitre, à couper en deux.","Vous obtenez une feuille avec deux fiches de ce chapitre, à couper en deux."))+`<div class="gchips">${L.map(([c,n])=>`<button data-g="chap" data-v="${c}">${esc(n)}</button>`).join("")}</div>`}
+  else q=head({eleve:"De quoi as-tu envie ?",parent:"De quoi <span class=\"nw\">avez-vous</span> besoin ?",prof:"De quoi <span class=\"nw\">avez-vous</span> besoin ?"}[G.role])+choix("goal",RG[G.role].map(k=>[k,GOALS[k][0],GOALS[k][1],k]));
+  v=figHTML(G.cls==="avant"?"Une vraie feuille du site, sur les tables":"Une vraie feuille du site, en "+TRAIN[MIX.cls].nom.toLowerCase())}
+ else if(G.step===4&&g==="ecran"){const x=G.q=G.q||mkQ("s4");q=head("Commence par trouver ton niveau","Une dizaine de questions, qui deviennent plus faciles ou plus difficiles selon tes réponses. À la fin, tu sais par quel chapitre commencer.")+`<form class="gini" id="gform" autocomplete="off"><label for="gini">Tes initiales<input id="gini" maxlength="4" placeholder="ex. AB" autocapitalize="characters"></label><button class="go2">Commencer</button></form><p class="gerr" id="gerr" role="alert"></p><p class="sm">Elles servent à retrouver ta progression sur cet appareil. N'écris pas ton nom.</p>`;
+  v=`<div class="gv"><div class="gqz" aria-hidden="true"><div class="qb">${richH(x[0])}</div><div class="an">${richH(x[1])}</div><p class="fb good">Bonne réponse.</p></div></div>`}
+ else if(G.step===4){const it=g==="feuille"||g==="mois"?null:ITEM[G.L[0].code];
+  const t=g==="mois"?V("Tes 8 feuilles sont prêtes","Vos 8 feuilles sont prêtes"):g==="classe"?"Vos 30 fiches sont prêtes":g==="test"?"Votre test A est prêt":V("Ta feuille est prête","Votre feuille est prête");
+  const d=g==="mois"?"Deux feuilles par semaine pendant 4 semaines. La date de chacune est écrite en haut. Chaque chapitre revient plusieurs fois, avant d'être oublié.":g==="feuille"?"12 questions de 6 chapitres de "+nom+", mélangés exprès : il faut reconnaître la méthode avant de calculer. Au dos, le corrigé et les méthodes.":g==="classe"?`${it.nom} : une fiche par élève, avec d'autres questions à chaque fois. Deux fiches par feuille, corrigé au dos.`:g==="test"?`30 questions sur toute l'année de ${nom}, en 30 minutes. Elles sont réservées aux tests : aucune fiche ne les contient.`:`${it.nom} : deux fiches différentes sur la même feuille, une pour aujourd'hui, une pour dans quelques jours. Corrigé au dos.`;
+  q=head(t,d)+`<div class="act"><button class="go2" data-g="print">Imprimer</button></div><p class="sm">Le PDF se télécharge, ${V("tu l'imprimes","vous l'imprimez")} ensuite comme n'importe quel document.</p>${g==="feuille"||g==="mois"?`<details${G.det?" open":""}><summary>Un chapitre n'a pas encore été vu en classe ?</summary><p class="sm">${V("Décoche-le","Décochez-le")}, la feuille change aussitôt.</p><div class="chs">${mixTh(MIX.cls).map(([c,n])=>`<label><input type="checkbox" data-gch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details>`:""}`;v=figHTML()}
+ else{const test=g==="test",li=(b,t,x="")=>`<li><b>${b}</b><span>${t}</span>${x}</li>`;
+  q=head(V("Il te reste trois choses à faire","Il reste trois choses à faire"))+`<ol class="gdo">${li("Imprimer le PDF",`Il est dans ${V("tes","vos")} téléchargements. ${V("Choisis","Choisissez")} recto-verso, bord long : le corrigé tombe au dos.`,G.url?`<a class="gln" href="${G.url}" target="_blank" rel="noopener">Ouvrir le PDF</a>`:"")}${test?li("Faire passer le test","30 minutes, sans aide, dans le calme.")+li("Noter le score sur 30","Dans 3 à 4 semaines, imprimez le test B, sur la même page. Le progrès, c'est la différence."):li(V("Chercher sans regarder le dos","Laisser chercher sans regarder le dos"),`${g==="chap"||g==="classe"?"La durée conseillée est de "+(MODE[G.chap]?MODE[G.chap][1].split(/[,(]/)[0].trim():"15 min"):"Compter 10 à 15 minutes"}.`)+li("Corriger tout de suite",V("Retourne la feuille, et refais chaque question ratée.","Retourner la feuille, et refaire chaque question ratée."))}</ol>${test?"":`<p>${g==="mois"?"La feuille suivante est pour dans 3 jours.":V("Refais une feuille dans 3 jours : y revenir aide à retenir.","Refaire une feuille dans 3 jours : y revenir aide à retenir.")}</p>`}<div class="act"><button class="go2" data-guide="tour">Découvrir le site en 1 minute</button><button class="gln" data-guide="skip">Aller à l'accueil</button></div>`;G.back=true;v=figHTML()}
+ document.body.classList.toggle("fini",G.step===5);$("guide").innerHTML=`<div class="in"><div class="q"><div class="gst">${G.step>1?`<button class="gbk" data-g="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>`:""}${G.step<5?`<i aria-hidden="true">${[1,2,3,4].map(k=>`<b class="${k<=n?"on":""}"></b>`).join("")}</i><span>Étape ${n} sur 4</span>`:""}</div>${q}</div>${v}</div>`;
+ if(foc){scrollTo(0,0);$("gh").focus({preventScroll:true})}
+}
+/* chaque étape est une entrée d'historique : le bouton « retour » du téléphone recule d'une étape */
+const goStep=n=>{G.step=n;try{history.pushState({g:n,s:{role:G.role,cls:G.cls,goal:G.goal,chap:G.chap}},"")}catch(e){}renderGuide(true)};
+addEventListener("popstate",e=>{if(location.hash.slice(1))return;const t=e.state,on=G.on;if(t&&t.g){G.on=true;G.step=t.g;Object.assign(G,t.s);if(t.g<4){G.goal=t.g<3?"":G.goal;G.back=false}}else{if(!on)return;G.step=1;G.goal=G.chap="";G.back=false}if(G.step>3&&G.goal!=="ecran"&&!G.L)makeSheet();if(on)renderGuide(true);else renderCatalog()});
+const setCls=c=>{G.cls=c;if(TRAIN[c]){MIX.cls=c;TS.cls=c;try{localStorage.setItem("fiches-seances",JSON.stringify({cls:MIX.cls,off:MIX.off,fmt:MIX.fmt}))}catch(e){}}};
+const endGuide=()=>{AC.role=G.role||AC.role||"";AC.cls=G.cls||AC.cls||"";saveAC();G.on=false;if(!location.hash.slice(1))try{history.replaceState(null,"")}catch(e){}};
+const openPage=h=>{if(location.hash.slice(1)===h)renderCatalog();else location.hash="#"+h};
+$("guide").addEventListener("click",async e=>{const b=e.target.closest("[data-g]");if(!b)return;const k=b.dataset.g,v=b.dataset.v;
+ if(k==="role"){G.role=v;goStep(2)}
+ else if(k==="cls"){setCls(v);G.L=null;G.goal=G.chap="";makeSheet();goStep(3)}
+ else if(k==="goal"){G.goal=v;G.back=false;
+  if(v==="suivi"){endGuide();openPage("entrainement");setTimeout(()=>{const d=$("tin").querySelector(".teach");if(d){d.open=true;d.scrollIntoView({block:"start"})}},120);return}
+  if(v==="chap"||v==="classe"){goStep(3);return}if(v!=="ecran")makeSheet();goStep(4)}
+ else if(k==="chap"){G.chap=v;if(G.cls==="avant")G.goal=G.role==="prof"?"classe":"chap";G.back=false;makeSheet();goStep(4)}
+ else if(k==="back")history.back();
+ else if(k==="flip"){G.back=!G.back;renderGuide();$("guide").querySelector(".gflip").focus()}
+ else if(k==="print"){b.disabled=true;let ok=false;await savePDF(G.L,t=>{ok=/^PDF/.test(t);if(!ok)toast(t)});b.disabled=false;if(!ok)return;$("toast").classList.remove("on");AC.role=G.role;AC.cls=G.cls;saveAC();
+  try{if(!window.claude)G.url=URL.createObjectURL(buildPDF(G.L))}catch(err){}goStep(5)}
+});
+$("guide").addEventListener("change",e=>{const c=e.target.dataset.gch;if(!c)return;if(e.target.checked)delete MIX.off[MIX.cls+c];else{MIX.off[MIX.cls+c]=1;if(mixCodes().length<3){delete MIX.off[MIX.cls+c];e.target.checked=true;toast(V("Garde au moins 3 chapitres.","Gardez au moins 3 chapitres."));return}}
+ setCls(MIX.cls);G.det=1;makeSheet();renderGuide();$("guide").querySelector(`[data-gch="${c}"]`).focus()});
+$("guide").addEventListener("submit",e=>{e.preventDefault();const i=$("gini").value.trim().toUpperCase();if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(i)){$("gerr").textContent="Écris une à quatre lettres.";$("gini").focus();return}
+ PR.cur=i;PR.list[i]=PR.list[i]||{grp:"",cls:G.cls,xp:0,streak:0,last:"",day:null,sk:{}};PR.list[i].cls=G.cls;saveP();endGuide();startPlace();openPage("entrainement")});
+/* accueil des visites suivantes */
+function renderAcc(){const u=me(),cls=pgOf(AC.cls),nm=cls==="fiches"?"":" de "+TRAIN[cls].nom.toLowerCase();
+ $("acc").innerHTML=`<article><h2>${u?"Continuer le parcours de "+esc(PR.cur):"S'entraîner à l'écran"}</h2><p>${u?plural(weekN(u),"leçon")+" cette semaine.":"Un test de niveau, puis des leçons de 5 questions corrigées tout de suite."}</p><a class="go2" href="#entrainement">${u?"Continuer":"Commencer"}</a></article>
+ <article><h2>Travailler un seul chapitre</h2><p>Toutes les fiches${nm}, chacune avec sa méthode et son corrigé.</p><a class="lk2" href="#${cls}">Voir les fiches</a></article>
+ <article><h2>Découvrir le site</h2><p>Une visite d'une minute, ou le guide pour obtenir une feuille en quelques questions.</p><div class="dact"><button class="lk2" data-guide="tour">Visite guidée</button><button class="lk2" data-guide="start">Reprendre le guide</button></div></article>`}
+/* arrivée directe sur une page de fiches, sans être passé par l'accueil */
+const promoOld=$("promo").innerHTML;
+function promo(){const f=FIRST&&!AC.vu;$("promo").innerHTML=f?`<div><b>Première visite ?</b><span> · Une minute pour découvrir la page, étape par étape.</span></div><button class="go2" data-guide="tour">Visite guidée</button>`:promoOld}
+/* ---- visite guidée : une chose à la fois, sur la vraie page ---- */
+const TR={i:0,L:[],back:null};
+const FX={quatrieme:"r1",troisieme:"r8",seconde:"s7",fiches:"x7"};
+function tourList(pg){const c=FX[pg]||"x7",n=PAGES[pg].h.split(" :")[0];return[
+ ["#nav a[aria-current=page]",pg==="fiches"?"Toutes les fiches":"Une page par classe",pg==="fiches"?"Tables, divisions, encadrements, fractions : tout est ici. Les pages par classe sont à côté.":V(`Tu es sur la page ${n}. Les autres classes sont à côté.`,`Vous êtes sur la page ${n}. Les autres classes sont à côté.`)],
+ ["#mix .act .go2","La feuille à choisir en premier","La séance mélangée réunit plusieurs chapitres. C'est plus difficile qu'une fiche d'un seul chapitre, et on retient mieux."],
+ [`#p-${c} .buy`,"Un chapitre qui coince ?",V("Chaque chapitre a sa fiche. Choisis le nombre, puis Imprimer. Le corrigé est au dos.","Chaque chapitre a sa fiche. Choisissez le nombre, puis Imprimer. Le corrigé est au dos.")],
+ [`#p-${c} .mode`,"La méthode est là","Le mode d'emploi donne la consigne, la durée, et quoi faire après la correction."],
+ [`#p-${c} .addf`,V("Compose ta propre feuille","Composez votre propre feuille"),"Ce bouton réunit plusieurs fiches dans un seul PDF. Une barre apparaît alors en bas de l'écran."],
+ ["#srch",V("Tu cherches un chapitre précis ?","Vous cherchez un chapitre précis ?"),V("Tape","Tapez")+" « fractions », « Thalès » ou « table de 7 » : la recherche trouve la fiche dans toutes les classes."],
+ ["#nav a[href='#aide']",V("Tu sais tout","Vous savez tout"),"Le mode d'emploi reste ici. La visite se relance depuis l'accueil."]]}
+const tEl=()=>TR.L[TR.i]&&document.querySelector(TR.L[TR.i][0]);
+function startTour(){if(G.on)endGuide();else saveAC();const cur=location.hash.slice(1),pg=cur in FX?cur:pgOf(AC.cls);TR.back=document.activeElement;
+ const go=()=>{promo();$("promo").hidden=true;$("catalog").querySelector("#p-"+FX[pg])?.closest("details.rayon")?.setAttribute("open","");TR.L=tourList(pg).filter(x=>{const e=document.querySelector(x[0]);return e&&!e.closest("[hidden]")});TR.i=0;$("toast").classList.remove("on");$("tour").hidden=false;showStop()};
+ if(cur===pg){renderCatalog();go()}else{location.hash="#"+pg;setTimeout(go,120)}}
+function showStop(){const e=tEl();if(!e){endTour();return}const[,t,d]=TR.L[TR.i],n=TR.L.length,z=TR.i===n-1;
+ $("pop").innerHTML=`<small>${TR.i+1} sur ${n}</small><h2 id="popt">${t}</h2><p>${d}</p><div class="act">${z?"":`<button class="lk2" data-t="end">Arrêter</button>`}${TR.i?`<button class="lk2" data-t="prev">Retour</button>`:""}<button class="go2" data-t="next">${z?"Terminer":"Suivant"}</button></div>`;
+ e.scrollIntoView({block:"center",inline:"center",behavior:"instant"});placeStop();requestAnimationFrame(placeStop);$("pop").querySelector('[data-t="next"]').focus({preventScroll:true})}
+function placeStop(){const e=tEl();if($("tour").hidden||!e)return;const r=e.getBoundingClientRect(),m=8,S=$("spot").style,P=$("pop"),W=document.documentElement.clientWidth,H=innerHeight,l=Math.max(4,r.left-m),w=Math.min(W-4,r.right+m)-l;
+ S.left=l+"px";S.top=r.top-m+"px";S.width=w+"px";S.height=r.height+2*m+"px";
+ const h=P.offsetHeight,pw=P.offsetWidth,under=r.bottom+m+14;P.style.left=Math.max(12,Math.min(l,W-pw-12))+"px";P.style.top=Math.max(12,under+h<H-12?under:r.top-m-14-h>12?r.top-m-14-h:H-h-12)+"px"}
+function endTour(){$("tour").hidden=true;scrollTo(0,0);if(TR.back&&TR.back.isConnected&&TR.back!==document.body)TR.back.focus({preventScroll:true});else{$("h1").tabIndex=-1;$("h1").focus({preventScroll:true})}}
+$("pop").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;if(b.dataset.t==="end"||(b.dataset.t==="next"&&TR.i===TR.L.length-1)){endTour();return}TR.i+=b.dataset.t==="next"?1:-1;showStop()});
+$("tour").addEventListener("keydown",e=>{if(e.key==="Escape"){endTour();return}if(e.key==="Tab"){const B=[...$("pop").querySelectorAll("button")],i=B.indexOf(document.activeElement);e.preventDefault();B[(i+(e.shiftKey?-1:1)+B.length)%B.length].focus()}});
+addEventListener("resize",placeStop);addEventListener("scroll",placeStop,{passive:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-guide]");if(!b)return;const k=b.dataset.guide;
+ if(k==="tour")startTour();else if(k==="skip"){endGuide();openPage("");scrollTo(0,0)}
+ else{Object.assign(G,{on:true,step:1,role:"",cls:"",goal:"",chap:"",back:false,L:null,det:0});openPage("");scrollTo(0,0)}});
+if(ASK&&!location.hash.slice(1))try{history.replaceState(null,"","#entrainement")}catch(e){location.hash="#entrainement"} /* lien d'un professeur : la question d'abord */
 renderCatalog();
 renderCart();
 const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});else if(t<20)setTimeout(()=>hook(t+1),300)};
