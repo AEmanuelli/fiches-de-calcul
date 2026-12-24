@@ -28,7 +28,7 @@ L’entrelacement a les preuves les plus nettes au collège ; l’espacement et 
 
 ## Ce qui ne tient pas, et ce que le site évite
 
-Le site n’a ni profil d’apprenant, ni série de jours, ni récompense à collectionner.
+Le site n’a ni profil d’apprenant, ni série de jours, ni classement. Il garde des points (XP) et des étoiles par chapitre : c’est un compromis, car les récompenses annoncées peuvent réduire l’intérêt pour l’activité (Deci, Koestner et Ryan 1999). À réexaminer avec des élèves.
 
 - **Styles d’apprentissage** : [Pashler, McDaniel, Rohrer et Bjork 2008](https://digitalcommons.usf.edu/psy_facpub/1765/) ne trouvent aucune base de preuves suffisante pour adapter l’enseignement à un « style ». Le site ne propose donc pas de questionnaire de style.
 - **Séries de jours** : selon [Silverman et Barasch 2023](https://www.colorado.edu/business/faculty-research/2023/04/19/or-track-how-broken-streaks-affect-consumer-decisions), une série affichée intacte pousse à continuer, mais une série cassée démotive. La série a été remplacée par un simple compte de leçons sur la semaine, qui ne se « casse » pas.
