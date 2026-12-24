@@ -20,7 +20,7 @@ Générateur de fiches de mathématiques à imprimer : « Imprimer » donne tout
 
 ### Comment le test choisit ses questions
 
-Pour chacune des 8 compétences, le test garde la probabilité de chaque niveau (modèle bayésien : un élève réussit 88 % des questions d'une classe acquise, 20 % de celles de la classe suivante). Il pose la question la plus utile, en préférant une question faisable, surtout après des erreurs. Sur des élèves simulés qui suivent ce modèle, il trouve la bonne classe dans 80 à 89 % des cas, et à une classe près dans 97 à 99 % ; avec un élève étourdi (25 % d'erreurs), 59 à 84 % et 85 à 98 %. **Il n'a pas encore été comparé à l'avis de professeurs sur de vrais élèves.**
+Pour chacune des 8 compétences, le test garde la probabilité de chaque niveau (modèle bayésien : un élève réussit 88 % des questions d'une classe acquise, 20 % de celles de la classe suivante). Il pose la question la plus utile, en préférant une question faisable, surtout après des erreurs ; les deux premières sont faciles. Sur des élèves simulés qui suivent ce modèle, il trouve la bonne classe dans 79 à 89 % des cas, et à une classe près dans 96 à 99 % ; avec un élève étourdi (25 % d'erreurs), 57 à 84 % et 84 à 98 %. **Il n'a pas encore été comparé à l'avis de professeurs sur de vrais élèves.**
 
 Impression : recto-verso, bord long.
 

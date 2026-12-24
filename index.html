@@ -1769,7 +1769,7 @@ const aFaire=u=>DOM.map(d=>suite(u,d)).filter(Boolean).sort((a,b)=>a.ci-b.ci);
 
 /* ---- test de niveau : toutes les classes, compétence par compétence ----
    Pour chaque compétence, on garde la vraisemblance de chaque niveau. Chaque réponse la met à jour ; les autres compétences donnent un a priori.
-   On pose la question la plus utile, en préférant une question que l'élève a de bonnes chances de réussir, surtout s'il vient d'en rater. */
+   On pose la question la plus utile, en préférant une question que l'élève a de bonnes chances de réussir, surtout s'il vient d'en rater. Les deux premières sont faciles. */
 const PLT={ok:.88,next:.2,far:.07,max:24,sur:.8,tot0:.62,tot1:.75,moral:.6,doux:.25};
 const pOk=(s,j)=>s>j?PLT.ok:s===j?PLT.next:PLT.far;
 const ciOf=(d,s)=>s?d.R[s-1]:d.R[0]-1;
@@ -1782,9 +1782,9 @@ function fini(P,d){const p=post(P,d),mx=Math.max(...p);n=P.nd[d.k];
  return n>=4||n>=2&&mx>=PLT.sur||d.R[0]>0&&(n?p[0]>=PLT.tot1:p[0]>=PLT.tot0)} /* compétence qui commence plus tard dans la scolarité : inutile d'insister */
 /* prochaine question : {d, j} = compétence et rang de la classe ; null quand le test est fini */
 function choisir(P){if(P.n>=PLT.max)return null;let L=DOM.filter(d=>!fini(P,d));if(!L.length)return null;if(L.length>1)L=L.filter(d=>d.k!==P.last);
- const mn=Math.min(...L.map(d=>P.nd[d.k]));L=L.filter(d=>P.nd[d.k]===mn);let best=null;
+ const fac=o=>Math.abs(o.py-.78),mn=Math.min(...L.map(d=>P.nd[d.k]));L=L.filter(d=>P.nd[d.k]===mn);let best=null;
  for(const d of L){const p=post(P,d),h=ent(p),O=d.R.map((_,j)=>{const py=p.reduce((s,x,i)=>s+x*pOk(i,j),0),a=nrmz(p.map((x,i)=>x*pOk(i,j))),b=nrmz(p.map((x,i)=>x*(1-pOk(i,j))));return{d,j,py,g:h-py*ent(a)-(1-py)*ent(b)}}),mg=Math.max(...O.map(o=>o.g)),
-  o=O.filter(o=>o.g>=mg*(P.ok<P.n*.55?PLT.doux:PLT.moral)).sort((a,b)=>b.py-a.py)[0];if(!best||(P.n?o.g>best.g:o.py>best.py))best=o}
+  o=P.n<2?O.sort((a,b)=>fac(a)-fac(b))[0]:O.filter(o=>o.g>=mg*(P.ok<P.n*.55?PLT.doux:PLT.moral)).sort((a,b)=>b.py-a.py)[0];if(!best||(P.n<2?fac(o)<fac(best):o.g>best.g))best=o}
  return best}
 function noter(P,d,j,ok,skip){P.lk[d.k]=nrmz(P.lk[d.k].map((l,s)=>l*(ok?pOk(s,j):skip?(s>j?.05:s===j?.6:.85):1-pOk(s,j))));P.nd[d.k]++;P.n++;P.last=d.k;if(ok)P.ok++}
 const bilan=P=>Object.fromEntries(DOM.map(d=>{const p=post(P,d),k=p.indexOf(Math.max(...p));return[d.k,{k,sur:p[k]>=.7}]}));
