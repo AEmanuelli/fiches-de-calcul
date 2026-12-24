@@ -16,6 +16,7 @@ Générateur de fiches de mathématiques à imprimer : « Imprimer » donne tout
 - **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : automatismes 6 points sans calculatrice, puis problèmes 14 points, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. Une section « Annales officielles » renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
 - **S'entraîner en ligne** : un test d'une vingtaine de questions, de la 6e à la 2nde quelle que soit la classe de l'élève, situe l'élève **dans chaque compétence** (« Fractions : niveau 5e, Équations : niveau 4e »…) au lieu de lui donner un niveau global. Il se met en pause et se reprend. Ensuite, des leçons de 5 questions ; une compétence gagne une classe quand chaque chapitre de cette classe a deux leçons réussies. La progression est enregistrée sur l'appareil, par initiales ; chaque leçon et chaque test sont envoyés au professeur si l'élève a accepté le lien de sa feuille.
+- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 87 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
 - **Carte des chapitres** : les 51 chapitres de la 6e à la 2nde et leurs liens. Un chapitre touché montre ce qu'il faut savoir avant et ce qu'il ouvre ; après le test, la carte coche les chapitres acquis. Les liens sont décrits dans `PRE` (dans `index.html`) : le premier de chaque liste est le lien principal. Ils ont été établis à partir des programmes et sont à relire par un enseignant.
 
 ### Comment le test choisit ses questions
@@ -24,15 +25,22 @@ Pour chacune des 8 compétences, le test garde la probabilité de chaque niveau 
 
 Impression : recto-verso, bord long.
 
-## Recevoir les résultats de l'entraînement dans une feuille Google
+## Comptes, progressions et résultats dans Google
 
-1. Créez une feuille Google Sheets vide.
-2. Menu **Extensions › Apps Script** : remplacez le code par celui affiché sur la page « S'entraîner en ligne » (rubrique « Enseignant »), puis enregistrez.
-3. **Déployer › Nouveau déploiement**, type « Application Web », exécuter en tant que **moi**, accès **tout le monde**. Autorisez, puis copiez l'URL qui se termine par `/exec`.
-4. Collez-la dans le champ prévu sur la page : vous obtenez un lien du type `https://aemanuelli.github.io/fiches-de-calcul/?feuille=…` à donner aux élèves. Leurs résultats arrivent dans l'onglet « Résultats » de votre feuille (date, initiales, groupe, classe, compétence, score, niveau atteint, XP, durée, erreurs).
+Le site est statique : il n'a pas de serveur. Les comptes et les résultats sont gardés dans **une feuille Google du professeur** (ou du responsable du site), par un script Apps Script que le site fournit.
 
-À l'ouverture du lien, le site demande à l'élève s'il veut envoyer ses résultats à cette feuille, et affiche un code de 6 caractères. Donnez ce code avec le lien (il est écrit sous le lien) : l'élève vérifie ainsi que la feuille est bien la vôtre. Rien ne part avant son accord, et il peut arrêter l'envoi à tout moment.
+1. Ouvrez [un nouveau projet Apps Script](https://script.google.com/create), effacez tout, collez le script affiché en bas de « S'entraîner en ligne » (rubrique « Enseignant »), enregistrez.
+2. **Déployer › Nouveau déploiement**, type « Application Web », exécuter en tant que **moi**, accès **tout le monde**. Autorisez, puis copiez l'adresse qui finit par `/exec`.
+3. Collez-la dans la même rubrique : le site vérifie la liaison et donne le lien des élèves (`…/?feuille=…`), avec un code de 6 caractères à leur transmettre.
 
-Seules les initiales et le groupe identifient l'élève, jamais son nom.
+Le script crée le classeur « Fiches de calcul · progressions » : onglet **Comptes** (une ligne par élève, son niveau dans chaque compétence) et onglet **Résultats** (une ligne par leçon ou test).
+
+**Pour proposer les comptes à tous les visiteurs**, sans lien de professeur, écrivez l'adresse `/exec` dans la constante `BASE` de `index.html`.
+
+- **Compte** : un identifiant (initiales et 3 chiffres) et un code secret de trois mots, fabriqués par le script. Ni nom, ni e-mail. Le code n'est gardé nulle part en clair ; l'appareil ne garde qu'un jeton.
+- **Code perdu** : écrire trois mots dans la colonne « Nouveau code » de l'élève.
+- **Limites** : 8 essais de connexion par 10 minutes, 300 créations par heure, 5 appareils par compte, suppression après 12 mois sans visite.
+- **Accord** : à l'ouverture du lien, l'élève accepte ou refuse la feuille. Il peut arrêter l'envoi, se déconnecter ou supprimer son compte.
+- **Données de mineurs** : même sans nom, un identifiant est une donnée personnelle. Informer les familles et l'établissement, limiter l'accès au classeur, le supprimer en fin d'année.
 
 jsPDF et la police Andika sont servis par le site (dossier `lib/`) ; jsPDF est repris de cdnjs seulement si le fichier local manque.
