@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches de calcul</title>
-<meta name="claude:search" content="Fiches de calcul à imprimer, corrigé au dos : tables de multiplication de 0 à 12, quotients, encadrements, fractions, équations, automatismes de 4e, de 3e et de seconde (programme 2026), brevets blancs générés et annales officielles. Chaque fiche a son mode d'emploi et se télécharge en PDF recto-verso, deux fiches par feuille. Entraînement en ligne avec test de niveau et parcours de compétences. À la première visite, un guide mène pas à pas à une première feuille, puis une visite montre le site.">
+<meta name="claude:search" content="Fiches de calcul à imprimer, corrigé au dos : tables de multiplication de 0 à 12, quotients, encadrements, fractions, équations, chapitres de la 6e à la seconde, brevets blancs générés et annales officielles. Chaque fiche a son mode d'emploi et se télécharge en PDF recto-verso, deux fiches par feuille. Entraînement en ligne : un test situe l'élève dans chaque compétence, de la 6e à la 2nde. Une carte montre les liens entre les chapitres. À la première visite, un guide mène pas à pas à une première feuille, puis une visite montre le site.">
 <style>
 /* VOICE: un outil d'enseignant clair et chaleureux : pas de gadgets.
    IDEA: la pile de fiches — chaque fiche est posée en pile (recto, corrigé derrière) et s'imprime d'un clic.
@@ -179,7 +179,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 <section class="guide" id="guide" hidden aria-label="Premiers pas"></section>
 <div class="homew" id="homew"><section class="mix" id="mix0" hidden aria-labelledby="mixt"></section><section class="acc" id="acc" hidden aria-label="Autres façons de travailler"></section></div>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
-<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · test de niveau en une dizaine de questions, parcours de compétences dans l'ordre du programme, corrigé immédiat. Les résultats arrivent chez le professeur.</span></div><a class="go2" href="#entrainement">Commencer</a></div>
+<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · un test trouve le niveau dans chaque compétence, de la 6e à la 2nde. Puis des leçons courtes, corrigées tout de suite.</span></div><a class="go2" href="#entrainement">Commencer</a></div>
 <section class="mix" id="mix" hidden aria-labelledby="mixt"></section>
 <div class="shop">
 <main id="catalog" aria-label="Catalogue"></main>
@@ -312,6 +312,21 @@ body.guided .srch,body.guided .nav,body.guided .foot,body.guided .fbar{display:n
 .gqz{background:#fff;color:#141a33;border-radius:16px;padding:22px;margin-top:34px;display:grid;gap:14px;box-shadow:0 18px 50px -12px #000a}.gqz .qb{font:clamp(20px,2.4vw,28px)/1.5 Helvetica,Arial,sans-serif;text-align:center;background:#eef1f8;border-radius:12px;padding:22px 10px}.gqz .fb{margin:0}.gqz .an{font:22px/1.4 Helvetica,Arial,sans-serif;border:1px solid #c3cae0;border-radius:10px;padding:8px 14px}.gqz .f{vertical-align:middle}.gqz sup{font-size:.62em;vertical-align:.5em;line-height:0}
 @media(max-width:860px){.guide .in{grid-template-columns:minmax(0,1fr);gap:0}.guide .q{padding-bottom:22px}.gv{height:400px;min-height:0}.guide .q>p{font-size:16px;margin-bottom:14px}.gch button{min-height:66px;padding:10px 14px}.gst{margin-bottom:8px}}
 .gv.ls{align-self:start;height:auto;min-height:0;padding-bottom:40px}.gv.ls figure{height:auto;padding-top:44px}.gv.ls .pap{position:relative;top:0;bottom:auto;left:0;right:0}.gv.ls .pap.bk{position:absolute;top:48px;bottom:-4px;left:0;right:0}.gv.ls .sheet{padding:3% 0}
+.nv{display:grid;gap:2px;margin:6px 0 16px}.nvr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(150px,1fr) minmax(0,1.05fr);gap:6px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.nvh{border:0;padding:0;font-size:14px;color:var(--soft)}
+.nvn b{display:block;line-height:1.25}.nvn small{color:var(--soft);font-size:14px}.nvc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.nvc i{font-style:normal;text-align:center;height:22px;border-radius:6px;background:light-dark(#e4e8f3,#263163)}.nvh .nvc i{background:none;height:auto}
+.nvc .ok{background:light-dark(#2f8f55,#46b374)}.nvc .go{background:var(--hi)}.nvc .no{background:none;border:1px dashed var(--line)}.nvr .lk2{margin:0;text-align:left;padding:6px 14px;line-height:1.25}.nvf{line-height:1.3;color:var(--soft);font-size:15px}.lka{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+@media(max-width:640px){.nvr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nvn{grid-column:1/-1}.nvh>span:first-child,.nvh>span:last-child{display:none}.nvr .lk2{font-size:15px;padding:6px 12px}}
+/* carte des chapitres : une colonne par classe, une bande par compétence, un trait par lien */
+.kart{display:grid;gap:14px}.klg{margin:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--soft)}.klg i{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-4px;margin-right:6px}.klg .a{background:light-dark(#2f8f55,#46b374)}.klg .t{height:0;border-radius:0;border-top:3px solid light-dark(#4a62b8,#8ea2ea);width:28px;vertical-align:4px}.klg .d{border-top:2px dashed}.klg .n{border:3px solid var(--hi)}
+.kw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}.kg{position:relative;min-width:960px;padding:0 26px 18px 46px}.kg>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.kc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 44px}.kh{position:sticky;top:0;background:var(--card);padding:12px 0 6px;font-weight:700;font-size:19px;text-align:center}
+.kb{border-top:1px solid var(--line);padding:8px 0 12px}.kb h2{font-size:15px;position:sticky;left:14px;width:max-content;margin-bottom:6px;z-index:2;background:var(--card);padding-right:8px;color:light-dark(hsl(var(--h) 60% 32%),hsl(var(--h) 70% 78%))}.kcell{display:grid;gap:8px;align-content:center}
+.kn{position:relative;z-index:2;min-height:44px;padding:7px 12px;border:3px solid transparent;border-radius:12px;background:light-dark(hsl(var(--h) 75% 91%),hsl(var(--h) 34% 27%));color:inherit;font-size:15px;line-height:1.2;cursor:pointer;text-align:center;transition:opacity .15s}
+.kn:hover{border-color:hsl(var(--h) 60% 55%)}.kn.acq::after{content:"✓";position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:light-dark(#2f8f55,#46b374);color:#fff;font-size:14px;line-height:22px;font-weight:700}.kn.nxt{border-color:var(--hi)}
+.kg path{fill:none;stroke-width:3;opacity:.75;transition:opacity .15s}.kg path.s{stroke-width:1.500;opacity:.3;stroke-dasharray:5 5}.kg.sel path{opacity:.07}.kg.sel path.on{opacity:1;stroke-width:3.500;stroke-dasharray:none}.kg.sel .kn{opacity:.28}.kg.sel .kn.on{opacity:1}.kn.me{outline:4px solid var(--deep);outline-offset:1px}:root[data-theme=dark] .kn.me{outline-color:#fff}@media(prefers-color-scheme:dark){.kn.me{outline-color:#fff}}
+.kd{position:sticky;bottom:10px;z-index:5;background:var(--deep);color:#fff;border-radius:16px;padding:14px 18px;display:grid;gap:8px;box-shadow:0 14px 36px -12px #000a}body.hasf .kd{bottom:86px}.kd h3{font-size:20px}.kd p{margin:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.kd p>span{color:#d5dcf7;font-size:15px;min-width:118px}
+.kd .kl{min-height:36px;padding:0 12px;border:1px solid #fff6;border-radius:999px;background:none;color:#fff;cursor:pointer;font-size:15px}.kd .act{display:flex;flex-wrap:wrap;gap:8px}.kd .go2{min-height:44px;font-size:16px;padding:0 18px}.kd .gln{min-height:44px}.kd:empty{display:none}
+@media(max-width:640px){.kd{padding:12px 14px;gap:6px}.kd h3{font-size:18px}.kd p{flex-wrap:nowrap;overflow-x:auto}.kd p>span{min-width:0;flex:none}.kd .kl{flex:none}.kd .nb0{display:none}.kd .act{flex-wrap:nowrap}.kd .go2,.kd .gln{font-size:15px;padding:0 13px}}
 /* visite guidée */
 .tour{position:fixed;inset:0;z-index:70}.spot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--hi),0 0 0 9999px #0a1130bf;transition:top .2s,left .2s,width .2s,height .2s;pointer-events:none}
 .pop{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px 16px;box-shadow:0 20px 50px -10px #000c;outline:none}
@@ -388,7 +403,19 @@ const CAT3=[
 /* encadrements : une seule carte avec choix de la précision, et fiches mélangées (codes E:e1.d2...) */
 const ENC=[["e1000","au millier","10^{3}"],["e100","à la centaine","10^{2}"],["e10","à la dizaine","10^{1}"],["e1","à l'unité","10^{0}"],["d1","au dixième","10^{–1}"],["d2","au centième","10^{–2}"],["d3","au millième","10^{–3}"]];
 const isEnc=c=>/^(e1|e10|e100|e1000|d1|d2|d3)$/.test(c),ENCN=Object.fromEntries(ENC.map(x=>[x[0],x]));
-const ITEM={};[CAT,CAT3,CAT4,CAT2].forEach(K=>K.forEach(c=>c.items.forEach(([code,nom,ex])=>{if(!ITEM[code])ITEM[code]={code,nom,ex,ray:c.nom}})));
+const CAT6=[
+ {k:"6n",nom:"Nombres décimaux et opérations",d:"Écrire, additionner, multiplier et diviser des nombres décimaux.",items:[["a1","Écrire un nombre décimal","4 + 3/10 + 7/1 000 = 4,307"],["a2","Additionner et soustraire","3,7 + 12,45 ; 8 – 2,35"],["a3","Multiplier et diviser par 10, 100, 1 000","4,7 × 100 ; 35 ÷ 1 000 ; 52 × 0,1"],["a4","Multiplier des décimaux","2,5 × 4 ; 0,6 × 0,7"],["a5","Diviser","47 par 5 : quotient et reste ; 7,2 ÷ 4"],["e1","À l'unité · 10⁰","3 < 3,7 < 4"],["d1","Au dixième · 10⁻¹","34,7 < 34,72 < 34,8"],["d2","Au centième · 10⁻²","3,47 < 3,472 < 3,48"]]},
+ {k:"6t",nom:"Tables",d:"À savoir par cœur : tout le reste devient plus facile.",items:[["x11","Tables jusqu'à 11","11 × 6 = …"],["x12","Tables jusqu'à 12","12 × 9 = …"],["q10","Quotients jusqu'à 10","56 ÷ 7 = …"]]},
+ {k:"6f",nom:"Fractions, pourcentages, proportionnalité",d:"Le sens des fractions, puis leurs usages.",items:[["a6","Fractions : premiers calculs","1/2 + 1/4 ; 1 – 3/8 ; 5 × 2/3"],["a7","Fraction d'une quantité","2/3 de 12"],["a8","Pourcentages simples","25 % de 80 ; 12 sur 50 en %"],["a9","Proportionnalité","prix, recettes, retour à l'unité"]]},
+ {k:"6g",nom:"Mesures et hasard",d:"Périmètres, aires, durées, premières probabilités.",items:[["a10","Périmètres et aires","carré, rectangle, cercle"],["a11","Durées","2 h 15 min = 135 min"],["a12","Premières probabilités","pièce, dé, urne, roue"]]}
+];
+const CAT5=[
+ {k:"5n",nom:"Nombres et calculs",d:"Priorités, nombres négatifs, nombres premiers, fractions, carrés et cubes.",items:[["c1","Priorités opératoires","7 + 3 × 5 ; 3 × (4 + 5)"],["c2","Nombres relatifs : ajouter, soustraire","–7 + 4 ; 3 – (–6)"],["c3","Nombres premiers","84 = 2² × 3 × 7"],["c4","Ajouter et soustraire des fractions","2/3 + 1/4 ; 3 – 2/5"],["c5","Carrés et cubes","7² ; 5² + 3 × 2"],["f1","Simplifier une fraction","12/18 = 2/3"]]},
+ {k:"5l",nom:"Calcul littéral et équations",d:"Les premières lettres : réduire, développer, factoriser, trouver l'inconnue.",items:[["c6","Premier calcul littéral","3x + 5x ; 4(x + 3) ; 3x + 2 pour x = 5"],["c7","Premières équations","x + 7 = 12 ; 3x = 21"]]},
+ {k:"5p",nom:"Proportionnalité et données",d:"Prix, échelles, ratios, pourcentages, moyennes et fréquences.",items:[["c8","Proportionnalité et ratios","4 L coûtent 10 € ; partager 40 € selon 2:3"],["c11","Moyenne et fréquence","moyenne de 8 ; 12 ; 13"]]},
+ {k:"5g",nom:"Géométrie",d:"Angles d'un triangle, aires et volumes.",items:[["c9","Angles d'un triangle","A = 50°, B = 60° : C = ?"],["c10","Aires et volumes","triangle, disque, pavé, prisme"]]}
+];
+const ITEM={};[CAT,CAT3,CAT4,CAT2,CAT6,CAT5].forEach(K=>K.forEach(c=>c.items.forEach(([code,nom,ex])=>{if(!ITEM[code])ITEM[code]={code,nom,ex,ray:c.nom}})));
 const NL=10,ncol=c=>META[c]?META[c][1]:"mtE".includes(c[0])?3:c[0]==="p"?4:5,PT=.3528,GAP=.3,PAD=.3,MAXF=120;
 const $=id=>document.getElementById(id);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -433,7 +460,7 @@ const fiche=c=>c[0]==="b"?brevet(+c[1]):c[0]==="E"?encMix(c.slice(2).split("."))
 /* ---- révision mélangée (entrelacement) et tests A/B à questions réservées ---- */
 const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function seeded(seed,fn){const R=Math.random;Math.random=mul32(seed);try{return fn()}finally{Math.random=R}}
-const PREFM={s7:"Développer : ",s8:"Factoriser : ",r4:"Réduire : ",r6:"Décomposer : ",s10:"Résoudre : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
+const PREFM={c7:"Résoudre : ",s7:"Développer : ",s8:"Factoriser : ",r4:"Réduire : ",r6:"Décomposer : ",s10:"Résoudre : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
 let RES=new Set();
 function mixQ(c,res){for(let k=0;k<300;k++){const q=pool1(c);if(!q||(res&&RES.has(q[0])))continue;const t=PREFM[c]?PREFM[c]+q[0].replace(/ [:=]$/,""):q[0];if(em(t)>16)continue;return[t,q[1],q[0]]}return null}
 function mixGen(codes,n,res){const out=[],raw=[],seen=new Set();let bag=[],last="",g=0;
@@ -441,12 +468,12 @@ function mixGen(codes,n,res){const out=[],raw=[],seen=new Set();let bag=[],last=
   const q=mixQ(c,res);if(!q||seen.has(q[2]))continue;seen.add(q[2]);last=c;raw.push(q[2]);out.push([["n",q[0],"q"],["n",q[1],"a"]])}
  out.raw=raw;return out}
 const mixOps=codes=>mixGen(codes.filter(c=>S2[c]||EQ[c]),30,true);
-const TLV={4:"quatrieme",3:"troisieme",2:"seconde"},TNOM={4:"4e",3:"3e",2:"2nde"};
+const TLV={6:"sixieme",5:"cinquieme",4:"quatrieme",3:"troisieme",2:"seconde"},TNOM={6:"6e",5:"5e",4:"4e",3:"3e",2:"2nde"};
 function testOps(c){const f=c[1],lv=+c[2],o=seeded((f==="A"?101:202)*1000+lv*7919,()=>mixGen(TRAIN[TLV[lv]].th.map(x=>x[0]),30,false));
  o.head={l:"Test "+f+" · "+TNOM[lv],r:"Score : ........ / 30",rc:"Corrigé · test "+f+" · 1 point par réponse juste"};return o}
 function regMix(code){if(code&&code.startsWith("E:")&&!ITEM[code]){const L=code.slice(2).split(".").filter(isEnc);ITEM[code]={nom:"Encadrements mélangés · "+L.map(c=>ENCN[c][2].replace(/\^\{(.*)\}/,(m,e)=>e.replace("–","⁻").replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]))).join(", "),ex:L.map(c=>ENCN[c][1]).join(", "),ray:"Encadrements"}}
  if(code&&code.startsWith("m:")&&!ITEM[code]){const L=code.slice(2).split(".");ITEM[code]={nom:"Séance mélangée longue · "+plural(L.length,"chapitre"),ex:L.map(thN).join(", "),ray:"Séance mélangée"}}return code}
-for(const lv of[4,3,2])for(const f of["A","B"])ITEM["t"+f+lv]={nom:"Test "+f+" · "+TNOM[lv],ex:f==="A"?"avant l'entraînement":"3 à 4 semaines après",ray:"Tests"};
+for(const lv of[6,5,4,3,2])for(const f of["A","B"])ITEM["t"+f+lv]={nom:"Test "+f+" · "+TNOM[lv],ex:f==="A"?"avant l'entraînement":"3 à 4 semaines après",ray:"Tests"};
 /* exemple résolu en haut de fiche (option) : celui de la fiche méthode, sinon une question tirée avec sa réponse */
 let EXON=false;try{EXON=localStorage.getItem("fiches-exemple")==="1"}catch(e){}
 function exOf(c){if(RAP[c])return RAP[c][1];const P=pool(c);if(!P.length)return"";const o=P[Math.floor(Math.random()*P.length)];
@@ -831,6 +858,109 @@ function rFP(){
  if(f.length<2||n<12||n>5000)return null;
  return[fr(n)+" =",f.map(([p,e])=>e===1?""+p:p+"^{"+e+"}").join(" × ")];
 }
+/* ---- 6e (programme du BO n° 16 du 17 avril 2025) et 5e (BO n° 10 du 5 mars 2026) ---- */
+const un=(k,w)=>k+" "+w+(k>1?"s":"");
+function aDec(){
+ const u=Math.random();
+ if(u<.35){const e=rnd(0,29),d=rnd(0,9),c=rnd(0,9),m=Math.random()<.4?rnd(1,9):0;if(!(d||c||m)||[d,c,m].filter(Boolean).length>2)return null;
+  return[[e||"",d?"{"+d+"/10}":"",c?"{"+c+"/100}":"",m?"{"+m+"/1 000}":""].filter(Boolean).join(" + ")+" =",numF(e+d/10+c/100+m/1000)]}
+ if(u<.55){const k=pick([10,100,1000]),n=rnd(k/10+1,k===10?299:k*9);if(n%10===0)return null;return["{"+fr(n)+"/"+fr(k)+"} =",numF(n/k)]}
+ if(u<.65){const[n,d,v]=pick([[1,2,.5],[1,4,.25],[3,4,.75],[3,2,1.5],[5,2,2.5],[1,5,.2],[2,5,.4],[3,5,.6],[4,5,.8],[5,4,1.25],[7,2,3.5],[1,8,.125]]);return["{"+n+"/"+d+"} =",numF(v)]}
+ if(u<.8){const e=rnd(1,49),[w,k]=pick([["dixième",10],["centième",100],["millième",1000]]),n=rnd(1,9);return[un(e,"unité")+" et "+un(n,w)+" =",numF(e+n/k)]}
+ const p=pick([1,2]),v=rnd(1000,99999);if(v%10===0||v%10===5&&p===2)return null;const x=v/1000,q=Math.round(x*10**p+1e-9)/10**p;
+ return[numF(x)+" arrondi au "+(p===1?"dixième":"centième")+" =",numF(q)];
+}
+function aAdd(){const x=()=>rnd(1,2)===1?rnd(1,199)/10:rnd(11,1999)/100,a=Math.random()<.2?rnd(2,30):x(),b=x();if(Number.isInteger(a)&&Number.isInteger(b))return null;
+ if(Math.random()<.5)return[numF(a)+" + "+numF(b)+" =",numF(a+b)];return a>b?[numF(a)+" – "+numF(b)+" =",numF(a-b)]:null}
+function aDix(){const x=pick([rnd(2,99),rnd(11,999)/10,rnd(101,9999)/100,rnd(1,99)/10]),k=pick([10,100,1000]),u=Math.random();
+ if(u<.4)return[numF(x)+" × "+fr(k)+" =",numF(x*k)];if(u<.75){if(!isDec(x/k,5))return null;return[numF(x)+" ÷ "+fr(k)+" =",numF(x/k)]}
+ const[t,v]=pick([["0,1",.1],["0,01",.01],["0,001",.001]]);return isDec(x*v,5)?[numF(x)+" × "+t+" =",numF(x*v)]:null}
+function aMul(){const u=Math.random();
+ if(u<.35)return[numF(rnd(2,9)/pick([10,100]))+" × "+rnd(2,12)+" ="].map(q=>[q,numF(q.split(" × ").map(z=>+z.replace(" =","").replace(",",".")).reduce((a,b)=>a*b))])[0];
+ if(u<.65){const a=rnd(2,9)/10,b=rnd(2,12)/10;return Number.isInteger(b)?null:[numF(a)+" × "+numF(b)+" =",numF(a*b)]}
+ if(u<.85){const a=rnd(11,99)/10,b=rnd(2,9);return Number.isInteger(a)?null:[numF(a)+" × "+b+" =",numF(a*b)]}
+ const a=rnd(2,9)*10,b=rnd(2,9)/100;return[a+" × "+numF(b)+" =",numF(a*b)]}
+function aDiv(){const u=Math.random();
+ if(u<.6){const d=rnd(3,u<.45?9:25),q=rnd(2,12),r=rnd(1,d-1),n=d*q+r;return Math.random()<.5?[n+" divisé par "+d+" : reste =",""+r]:[n+" divisé par "+d+" : quotient entier =",""+q]}
+ const d=rnd(2,9),q=rnd(11,99)/10;if(Number.isInteger(q))return null;return[numF(d*q)+" ÷ "+d+" =",numF(q)]}
+function aFra(){const u=Math.random();
+ if(u<.25){const d=rnd(3,12),a=rnd(1,d-1),b=rnd(1,d-1);return["{"+a+"/"+d+"} + {"+b+"/"+d+"} =",FRn(Q(a+b,d))]}
+ if(u<.5){const d=pick([2,3,4,5]),k=pick([2,3,4]),e=d*k,a=rnd(1,d-1),b=rnd(1,e-1),m=Math.random()<.35&&a*k>b;if(e>16||gcd(b,e)>1)return null;return["{"+a+"/"+d+"} "+(m?"–":"+")+" {"+b+"/"+e+"} =",FRn(Q(m?a*k-b:a*k+b,e))]}
+ if(u<.65){const d=rnd(3,12),a=rnd(1,d-1);if(gcd(a,d)>1)return null;return["1 – {"+a+"/"+d+"} =",FRn(Q(d-a,d))]}
+ if(u<.82){const d=rnd(3,11),a=rnd(1,d-1),k=rnd(2,9);if(gcd(a,d)>1)return null;return[k+" × {"+a+"/"+d+"} =",FRn(Q(k*a,d))]}
+ const d=rnd(2,9),a=rnd(1,d-1),k=rnd(2,6);if(gcd(a,d)>1)return null;return["{"+a+"/"+d+"} = {?/"+d*k+"} : ? =",""+a*k]}
+function aFde(){const d=rnd(2,10),a=rnd(1,d+(Math.random()<.15?3:-1)),n=d*rnd(2,12);if(gcd(a,d)>1||a===d||a<1)return null;return["{"+a+"/"+d+"} de "+n+" =",numF(a*n/d)]}
+function aPct(){const u=Math.random();
+ if(u<.65){const t=pick([1,5,10,10,20,25,25,50,50,75,30]),n=pick([rnd(2,30)*10,rnd(1,20)*20,rnd(1,12)*100,rnd(2,40)*2]),v=t*n/100;return isDec(v,1)?[t+" % de "+fr(n)+" =",numF(v)]:null}
+ const b=pick([10,20,25,50,100,200,4,5]),a=rnd(1,b-1),v=a/b*100;return isDec(v,1)?[a+" sur "+b+", en % =",numF(v)+" %"]:null}
+function aPro(){const u=Math.random();
+ if(u<.4){const n=rnd(2,6),p=rnd(3,30)/2,k=pick([2,3,4,5,.5]),m=n*k;if(!Number.isInteger(m)||m===1)return null;return[n+" kg coûtent "+eur(p)+" ; "+m+" kg :",eur(p*k)]}
+ if(u<.65){const p=rnd(4,40)/2,k=pick([3,5,7,2.5,1.5,10,.5]);return["1 kg coûte "+eur(p)+" ; "+numF(k)+" kg :",eur(p*k)]}
+ if(u<.85){const p=pick([2,4,6,8]),q=pick([2,3,4,6,8,10,12]),e=rnd(1,3)*p/2;if(p===q||!Number.isInteger(e*q/p))return null;return[p+" personnes : "+un(e,"œuf")+" ; "+q+" personnes :",""+e*q/p]}
+ const n=rnd(2,5),c=rnd(2,9)*n,m=rnd(2,12);if(m===n)return null;return[n+" cahiers coûtent "+eur(c)+" ; "+m+" cahiers :",eur(c/n*m)]}
+function aAir(){const u=Math.random(),c=rnd(2,15),l=rnd(2,12),L=l+rnd(1,9);
+ if(u<.12)return["carré de côté "+c+" cm : périmètre =",4*c+" cm"];if(u<.24)return["carré de côté "+c+" cm : aire =",c*c+" cm²"];
+ if(u<.42)return["rectangle "+L+" cm × "+l+" cm : périmètre =",2*(L+l)+" cm"];if(u<.6)return["rectangle "+L+" cm × "+l+" cm : aire =",L*l+" cm²"];
+ if(u<.72)return["carré de périmètre "+4*c+" cm : côté =",c+" cm"];if(u<.86)return["rectangle : aire "+L*l+" cm², longueur "+L+" cm ; largeur =",l+" cm"];
+ const d=pick([10,20,5,2,3,4,6,100]);return["cercle de diamètre "+d+" cm (π ≈ 3,14) : périmètre =",numF(3.14*d)+" cm"]}
+function aDur(){const u=Math.random(),h=rnd(1,5),m=rnd(1,11)*5;
+ if(u<.3)return[h+" h "+m+" min, en min =",h*60+m+" min"];if(u<.45){const s=rnd(1,9),t=rnd(1,11)*5;return[s+" min "+t+" s, en s =",s*60+t+" s"]}
+ if(u<.65){const[a,b]=pick([["une demi-heure",30],["un quart d'heure",15],["trois quarts d'heure",45],["1 h et demie",90],["2 h et quart",135],["1,5 h",90],["0,5 h",30],["2,5 h",150],["0,25 h",15],["0,1 h",6]]);return[a+", en min =",b+" min"]}
+ const H=rnd(7,19),a=H*60+rnd(1,11)*5,d=rnd(4,30)*5,e=a+d,f=t=>Math.floor(t/60)+" h"+(t%60?" "+String(t%60).padStart(2,"0"):"");return["de "+f(a)+" à "+f(e)+", en min :",d+" min"]}
+function aPrb(){const u=Math.random();
+ if(u<.12)return pick([["pièce équilibrée, P(pile) =","{1/2}"],["dé à 6 faces, P(obtenir 7) =","0"],["dé à 6 faces, P(moins de 7) =","1"]]);
+ if(u<.3)return["dé à 6 faces, P(obtenir "+rnd(1,6)+") =","{1/6}"];
+ if(u<.65){const a=rnd(1,9),b=rnd(1,9);return["urne : "+un(a,"rouge")+", "+un(b,"bleue")+" : P(rouge) =",FRn(Q(a,a+b))]}
+ if(u<.88){const n=pick([4,5,6,8,10,12,20]),g=rnd(1,n-1);return["roue de "+n+" parts, "+un(g,"gagnante")+" : P(gagner) =",FRn(Q(g,n))]}
+ const n=pick([2,4,5,10,20,100]);return["1 chance sur "+n+", en % =",100/n+" %"]}
+function cPri(){const u=Math.random(),a=rnd(2,20),b=rnd(2,9),c=rnd(2,9),d=rnd(2,9);
+ if(u<.16)return[a+" + "+b+" × "+c+" =",""+(a+b*c)];if(u<.32){const t=b*c+rnd(1,20);return[t+" – "+b+" × "+c+" =",""+(t-b*c)]}
+ if(u<.46)return[b+" × ("+c+" + "+d+") =",""+b*(c+d)];if(u<.58){const q=rnd(2,9),t=b*q+c;return["("+t+" – "+c+") ÷ "+b+" =",""+q]}
+ if(u<.7)return[b*c+" ÷ "+b+" + "+d+" × "+a+" =",""+(c+d*a)];if(u<.82){const t=(b+c)*d+rnd(1,15);return[t+" – ("+b+" + "+c+") × "+d+" =",""+(t-(b+c)*d)]}
+ if(u<.92){const t=rnd(15,40);return b+c<t?[t+" – ("+b+" + "+c+") =",""+(t-b-c)]:null}
+ const x=rnd(1,9)/10;return[a+" + "+numF(x)+" × "+b+" =",numF(a+x*b)]}
+function cRel(){const u=Math.random(),n=()=>nz(-15,15),a=n(),b=n(),c=n(),W=x=>x<0?"("+sg(x)+")":""+x;
+ if(u<.38)return a>0&&b>0?null:[sg(a)+" + "+W(b)+" =",sg(a+b)];if(u<.72)return a>b&&b>0?null:[sg(a)+" – "+W(b)+" =",sg(a-b)];
+ if(u<.86)return[sg(a)+" + "+W(b)+" – "+W(c)+" =",sg(a+b-c)];
+ const x=nz(-60,60)/10,y=nz(-60,60)/10;return x>0&&y>0?null:[numF(x)+" + "+(y<0?"("+numF(y)+")":numF(y))+" =",numF(x+y)]}
+function cPre(){const pr=[2,3,5,7,11,13];let n=1,f=[];for(const p of pr){const e=p===2?rnd(0,3):p===3?rnd(0,2):p===5?rnd(0,1):Math.random()<.2?1:0;if(e){f.push([p,e]);n*=p**e}}
+ if(Math.random()<.2){const P=[2,3,5,7,11,13,17,19,23,29],i=rnd(0,8);return["premier nombre premier après "+P[i]+" =",""+P[i+1]]}
+ if(f.length<2||n>180)return null;return["décomposer "+n+" en facteurs premiers :",f.map(([p,e])=>e===1?""+p:p+"^{"+e+"}").join(" × ")]}
+function cFra(){const u=Math.random(),F=()=>{const d=rnd(2,10),a=rnd(1,d+2);return gcd(a,d)>1?null:[a,d]};
+ const x=F(),y=F();if(!x||!y)return null;if(u<.2){const k=rnd(1,5),m=Math.random()<.5;if(m&&k*x[1]<=x[0])return null;return[k+(m?" – ":" + ")+"{"+x[0]+"/"+x[1]+"} =",FRn(Q(k*x[1]+(m?-1:1)*x[0],x[1]))]}
+ if(x[1]===y[1]||x[1]*y[1]>72)return null;const m=u<.6,N=x[0]*y[1]+(m?-1:1)*y[0]*x[1];if(N<=0)return null;return["{"+x[0]+"/"+x[1]+"} "+(m?"–":"+")+" {"+y[0]+"/"+y[1]+"} =",FRn(Q(N,x[1]*y[1]))]}
+function cCar(){const u=Math.random(),a=rnd(2,12),b=rnd(2,9),c=rnd(2,9),q=rnd(2,5);
+ if(u<.22)return[a+"² =",""+a*a];if(u<.36){const k=pick([2,3,4,5,10]);return[k+"³ =",""+fr(k**3)]}
+ if(u<.52)return[b+"² + "+c+" × "+q+" =",""+(b*b+c*q)];if(u<.66)return[c+" × "+q+"² =",""+c*q*q];if(u<.78)return b+c>12?null:["("+b+" + "+c+")² =",""+(b+c)**2];
+ if(u<.9){const h=Math.max(b,c)+1,l=Math.min(b,c);return[h+"² – "+l+"² =",""+(h*h-l*l)]}const t=pick([2,3]);return[t+"³ + "+c+" =",""+(t**3+c)]}
+function cLit(){const u=Math.random(),a=rnd(2,9),b=rnd(2,9),k=rnd(2,9),x=rnd(2,10);
+ if(u<.2)return["réduire "+a+"x + "+b+"x :",a+b+"x"];if(u<.34)return a===b?null:["réduire "+Math.max(a,b)+"x – "+Math.min(a,b)+"x :",(ab(a-b)===1?"":ab(a-b))+"x"];
+ if(u<.58){const m=Math.random()<.4,p=pick([1,1,2,3]);return["développer "+k+"("+(p>1?p:"")+"x "+(m?"–":"+")+" "+b+") :",k*p+"x "+(m?"–":"+")+" "+k*b]}
+ if(u<.76){const m=Math.random()<.4,p=pick([1,1,2,3]);if(gcd(p,b)>1)return null;return["factoriser "+k*p+"x "+(m?"–":"+")+" "+k*b+" :",k+"("+(p>1?p:"")+"x "+(m?"–":"+")+" "+b+")"]}
+ const m=Math.random()<.4&&a*x>b;return[a+"x "+(m?"–":"+")+" "+b+" pour x = "+x+" :",""+(m?a*x-b:a*x+b)]}
+function cEqu(){const u=Math.random(),x=rnd(2,15),b=rnd(2,20),a=rnd(2,9);
+ if(u<.25)return["x + "+b+" = "+(x+b)+" :",""+x];if(u<.4)return["x – "+b+" = "+x+" :",""+(x+b)];if(u<.5)return[x+b+" = "+b+" + x :",""+x];
+ if(u<.72)return[a+"x = "+a*x+" :",""+x];if(u<.86){const c=rnd(2,30);return c%a?[a+"x = "+c+" :",FRn(Q(c,a))]:null}
+ const k=rnd(1,30)/10,c=rnd(31,99)/10;return["x + "+numF(k)+" = "+numF(c)+" :",numF(c-k)]}
+function cPrp(){const u=Math.random();
+ if(u<.35){const n=rnd(2,8),p=rnd(2,16)/2,m=rnd(2,12);return m===n?null:[n+" L coûtent "+eur(p*n)+" ; "+m+" L :",eur(p*m)]}
+ if(u<.6){const[a,b]=pick([[1,2],[2,3],[1,3],[3,4],[1,4],[3,5],[2,5],[3,7]]),k=rnd(2,12);return["partager "+(a+b)*k+" € selon le ratio "+a+":"+b+", petite part :",a*k+" €"]}
+ if(u<.75){const e=pick([1000,10000,50000,25000]),c=rnd(2,12);return["échelle 1/"+fr(e)+", "+c+" cm sur le plan, en m :",numF(c*e/100)+" m"]}
+ if(u<.9){const t=pick([15,30,35,40,60,70,80,12,45]),n=pick([20,40,60,80,150,200,250,300]),v=t*n/100;return isDec(v,1)?[t+" % de "+n+" =",numF(v)]:null}
+ const b=pick([20,25,40,50,80,125]),a=rnd(2,b-1),v=a/b*100;return isDec(v,1)?[a+" sur "+b+", en % =",numF(v)+" %"]:null}
+function cAng(){const[A,B,C]=pick([["A","B","C"],["R","S","T"],["E","F","G"],["K","L","M"]]),T=A+B+C,u=Math.random();
+ if(u<.45){const a=rnd(20,110),b=rnd(20,150-a);return b<15?null:["triangle "+T+", "+A+" = "+a+"°, "+B+" = "+b+"° : "+C+" =",180-a-b+"°"]}
+ if(u<.65){const b=rnd(12,78);return[T+" rectangle en "+A+", "+B+" = "+b+"° : "+C+" =",90-b+"°"]}
+ if(u<.82){const a=rnd(10,75)*2;return[T+" isocèle en "+A+", "+A+" = "+a+"° : "+B+" =",(180-a)/2+"°"]}
+ const b=rnd(20,80);return[T+" isocèle en "+A+", "+B+" = "+b+"° : "+A+" =",180-2*b+"°"]}
+function cVol(){const u=Math.random(),b=rnd(3,14),h=rnd(2,12),c=rnd(2,6);
+ if(u<.24)return b*h%2?null:["triangle, base "+b+" cm, hauteur "+h+" cm : aire =",b*h/2+" cm²"];if(u<.4)return["parallélogramme, base "+b+" cm, hauteur "+h+" cm : aire =",b*h+" cm²"];
+ if(u<.6)return["pavé "+b+" cm × "+c+" cm × "+h+" cm : volume =",b*c*h+" cm³"];if(u<.68){const a=pick([2,3,4,5,10]);return["cube d'arête "+a+" cm : volume =",fr(a**3)+" cm³"]}
+ if(u<.84)return["prisme, base "+b*2+" cm², hauteur "+h+" cm : volume =",fr(b*2*h)+" cm³"];const R=pick([1,2,3,4,5,10,20]);return["disque de rayon "+R+" cm (π ≈ 3,14) : aire =",numF(3.14*R*R)+" cm²"]}
+function cMoy(){const u=Math.random();
+ if(u<.55){const n=rnd(3,5),L=Array.from({length:n},()=>rnd(2,20)),m=L.reduce((a,b)=>a+b)/n;return isDec(m,1)?["moyenne de "+L.join(" ; ")+" =",numF(m)]:null}
+ if(u<.85){const b=pick([10,20,25,30,40,50,24]),a=rnd(1,b-1),v=a/b*100;return isDec(v,0)?[un(a,"élève")+" sur "+b+", fréquence en % =",numF(v)+" %"]:null}
+ const b=pick([20,40,50,200]),t=pick([5,10,20,25,30,40,60]);return isDec(b*t/100,0)?["fréquence "+t+" % sur "+b+" élèves : effectif =",numF(b*t/100)]:null}
 const DEG=Math.PI/180;
 function rTrig(){
  const[A,B,C]=pick(LET3),u=Math.random(),r1=x=>numF(Math.round(x*10)/10);
@@ -878,6 +1008,8 @@ function rAff(){
 Object.assign(S2,{r1:rRel,r2:rPrio,r3:rP10,r4:rRed,r5:rPyth,r6:rFP,r7:rTrig,r8:rThales,r9:rProba,r10:rStat,r11:rProp,r12:rAff});
 Object.assign(META,{r1:[0,4],r2:[0,3],r3:[0,3],r4:[1,4],r5:[1,3],r6:[0,3],r7:[1,3],r8:[1,3],r9:[1,3],r10:[1,3],r11:[1,3],r12:[1,3]});
 Object.assign(CAPS,{r5:17,r7:22,r8:20,r9:19,r10:16,r11:18,r12:17});
+Object.assign(S2,{a1:aDec,a2:aAdd,a3:aDix,a4:aMul,a5:aDiv,a6:aFra,a7:aFde,a8:aPct,a9:aPro,a10:aAir,a11:aDur,a12:aPrb,c1:cPri,c2:cRel,c3:cPre,c4:cFra,c5:cCar,c6:cLit,c7:cEqu,c8:cPrp,c9:cAng,c10:cVol,c11:cMoy});
+Object.assign(META,{a1:[1,3],a2:[0,3],a3:[0,3],a4:[0,4],a5:[1,3],a6:[0,3],a7:[0,4],a8:[0,3],a9:[1,3],a10:[1,2],a11:[1,3],a12:[1,3],c1:[0,3],c2:[0,3],c3:[1,3],c4:[0,4],c5:[0,4],c6:[1,3],c7:[0,3],c8:[1,2],c9:[1,3],c10:[1,2],c11:[1,3]});
 
 /* ---- entraînement en ligne : lecture et comparaison des réponses saisies ---- */
 /* valeur d'essai d'une lettre (k = 0 ou 1) : x négatif au second essai, les autres positives et croissantes (√(c² – b²) reste défini) */
@@ -901,13 +1033,22 @@ const plainA=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"($1)/($2)").replace(/\^\{
 const num=t=>{try{const f=mathParse(plainA(t));return[f(0),f(1)]}catch(e){return null}};
 const same=(u,v)=>u&&v&&u.every((x,k)=>isFinite(x)&&isFinite(v[k])&&Math.abs(x-v[k])<=1e-6*(1+Math.abs(x)+Math.abs(v[k])));
 const FORMULE=/[b-wzA-WYZ]/; /* la réponse attendue est une formule avec d'autres lettres que x, y et a */
+/* l'unité peut être écrite ou non : « 40 » et « 40 cm² » valent pareil si l'unité est la bonne */
+const UNI=/^(.*\d)\s*(cm|dm|mm|m|min|h|s|L|kg|g|€)([²³23]?)\s*$/;
+function sansU(exp,g){if(!/x/.test(exp))g=g.replace(/([\d)²³])\s*[xX]\s*(?=[\d(√])/g,"$1 × ");
+ const e=/^(–?[\d ]+(?:,\d+)?)(?: (cm|m|min|s)([²³]?))?$/.exec(exp);if(!e)return[exp,g,0];const H=(e[2]==="min"?/^(\d+)\s*h\s*(\d*)\s*(min)?\s*$/:e[2]==="s"?/^(\d+)\s*min\s*(\d*)\s*s?\s*$/:/^$a/).exec(g.trim());if(H)return[e[1],String(+H[1]*60+ +H[2]),2]; /* « 1 h 25 min » pour 85 min */
+ const m=UNI.exec(g);if(!m)return[e[1],g,0];
+ return[e[1],m[1],!!e[2]&&(m[2]!==e[2]||m[3].replace("2","²").replace("3","³")!==e[3])]}
+const DECI={a1:1,a2:1,a3:1,a4:1,a5:1};
 function check(exp,given){
+ [exp,given]=sansU(exp,given);
  if(!/aucune|tout x|km|g$/.test(exp)&&FORMULE.test(exp)){const v=given.replace(/^\s*[a-zA-Z]\s*=/,"");return[v,v.replace(/\/([a-zA-Z]{2,})/g,"/($1)")].some(g=>same(num(exp),num(g)))}
  return check1(exp,given)||(/^\s*A/.test(given)&&check1(exp,given.replace(/A/g,"a")));
 }
 /* la valeur est juste, mais est-ce la forme demandée ? Renvoie "" ou le conseil à afficher : l'élève corrige, rien n'est compté faux.
    Sans ce contrôle, recopier l'énoncé (« (–9) × (–2) ») était accepté comme réponse. */
-function forme(exp,given){
+function forme(exp,given,code){
+ const U=sansU(exp,given);[exp,given]=U;if(U[2]===2)return"La durée est juste. Écris-la dans l'unité demandée.";if(U[2])return"Le nombre est juste, mais vérifie l'unité.";if(DECI[code]&&/[\/÷]/.test(given)&&!/[+×*–-]/.test(given.trim().slice(1)))return"La valeur est juste, mais on demande l'écriture à virgule.";
  if(/^[\[\]]|aucune|tout x|≈/.test(exp)||(FORMULE.test(exp)&&!/ (km|g)$/.test(exp)))return"";
  const FINI="La valeur est juste, mais le calcul n'est pas terminé. Donne le résultat le plus simple.";
  const nor=t=>{let u=plainA(t).replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/(km|g|€|%|°)$/,"").replace(/,/g,".").replace(/×|·/g,"*").replace(/÷|:/g,"/").replace(/²/g,"^2").replace(/³/g,"^3").replace(/r/g,"√").replace(/[A-Z]/g,c=>c.toLowerCase());
@@ -949,6 +1090,8 @@ function check1(exp,given){
 /* parcours dans l'ordre des programmes : 4e et 3e, programme du cycle 4 (BO n° 31 du 30 juillet 2020, en vigueur en 2026-2027) ;
    seconde, programme de seconde générale et technologique (BO n° 14 du 2 avril 2026) */
 const TRAIN={
+ sixieme:{nom:"Sixième",th:[["a1","Écrire un nombre décimal"],["a2","Additionner et soustraire"],["a3","Multiplier, diviser par 10, 100"],["a4","Multiplier des décimaux"],["a5","Diviser"],["a6","Premières fractions"],["a7","Fraction d'une quantité"],["a8","Pourcentages simples"],["a9","Prix et recettes"],["a10","Périmètres et aires"],["a11","Durées"],["a12","Premières probabilités"]]},
+ cinquieme:{nom:"Cinquième",th:[["c1","Priorités de calcul"],["c2","Relatifs : ajouter, soustraire"],["c3","Nombres premiers"],["c4","Ajouter des fractions"],["c5","Carrés et cubes"],["c6","Premier calcul littéral"],["c7","Premières équations"],["c8","Proportionnalité et ratios"],["c9","Angles d'un triangle"],["c10","Aires et volumes"],["c11","Moyenne et fréquence"]]},
  quatrieme:{nom:"Quatrième",th:[["r1","Nombres relatifs"],["r2","Priorités opératoires"],["s3","Fractions"],["r3","Puissances de 10"],["r4","Calcul littéral"],["l1","Équations"],["r11","Proportionnalité"],["s4","Pourcentages"],["r10","Statistiques"],["r9","Probabilités"],["r5","Pythagore"]]},
  troisieme:{nom:"Troisième",th:[["r6","Facteurs premiers"],["r3","Notation scientifique"],["s7","Développer"],["s8","Factoriser"],["l2","Équations"],["p2","Produit nul"],["r12","Fonctions affines"],["s4","Pourcentages"],["r10","Statistiques"],["r9","Probabilités"],["r8","Thalès"],["r7","Trigonométrie"]]},
  seconde:{nom:"Seconde",th:[["s5","Intervalles et valeur absolue"],["s1","Puissances"],["s2","Racines carrées"],["s3","Fractions"],["s7","Développer"],["s8","Factoriser"],["s9","Isoler une variable"],["l2","Équations"],["p1","x² = a"],["p2","Produit nul"],["s10","Inéquations"],["s11","Repère et vecteurs"],["s12","Droites et systèmes"],["s13","Images"],["s4","Pourcentages et évolutions"]]}
@@ -1297,12 +1440,15 @@ function sheetHTML(items,corr,n=items.length){
 }
 
 /* ---- catalogue ---- */
-const PAGES={quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos, avec son mode d'emploi."},
+const PAGES={sixieme:{K:CAT6,h:"Sixième : les bases du calcul",p:"Nombres décimaux, opérations, premières fractions, pourcentages, aires et durées, d'après le programme de 2025. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos."},
+ cinquieme:{K:CAT5,h:"Cinquième : négatifs, fractions, premières lettres",p:"Priorités, nombres relatifs, fractions, calcul littéral, aires et volumes, d'après le programme de 5e en vigueur depuis la rentrée 2026. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos."},
+ quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos, avec son mode d'emploi."},
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour chaque automatisme du programme, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
  "":{K:[],h:"Une séance aujourd'hui ?",p:"Une feuille à imprimer ou un entraînement à l'écran : dix à quinze minutes, avec le corrigé."},
- entrainement:{K:[],h:"Progresse en maths, à ton rythme",p:"Un test rapide pour trouver par où commencer, puis des leçons de 5 questions corrigées tout de suite, dans l'ordre du programme."},
+ entrainement:{K:[],h:"Progresse en maths, à ton rythme",p:"Un test pour trouver ton niveau dans chaque compétence, de la 6e à la 2nde, puis des leçons de 5 questions corrigées tout de suite."},
  fiches:{K:CAT,h:"Fiches à imprimer, corrigé au dos",p:"Tables, quotients, encadrements, fractions, équations. Chaque fiche est tirée au hasard, donc jamais deux fois la même. Choisissez le nombre de fiches, puis Imprimer : le PDF alterne exercice et corrigé, à imprimer en recto-verso, bord long."},
  aide:{K:[],h:"Mode d'emploi du site",p:"Trouver une fiche, l'imprimer, s'en servir pour progresser : pour les élèves, les parents et les enseignants."},
+ carte:{K:[],h:"La carte des chapitres",p:"De la 6e à la 2nde, chaque chapitre s'appuie sur d'autres. Touchez-en un : son chemin s'allume, ce qu'il faut savoir avant et ce qu'il ouvre ensuite."},
  cours:{K:[],h:"Cours et exercices",p:"Des cours rédigés, avec leurs exercices, à imprimer ou à lire à l'écran. Pour chacun, les fiches de calcul qui permettent de s'entraîner ensuite."},
  seconde:{K:CAT2,h:"Seconde : les automatismes du programme",p:"Des fiches alignées sur le programme officiel de mathématiques de seconde, en vigueur depuis la rentrée 2026 (BO du 2 avril 2026), celui que suivent les lycées et les cours du CNED. Même principe : PDF recto-verso, corrigé au dos, mode d'emploi sur chaque fiche."}};
 /* ---- annales officielles : liens vers les PDF publiés, rien n'est recopié ---- */
@@ -1336,14 +1482,14 @@ const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if
 const aideHTML=()=>`<div class="aide">
 <section><h2>Découvrir le site pas à pas</h2><p>La visite montre les cinq ou six choses utiles, une par une. Le guide aide à obtenir une première feuille.</p><p><button class="go2" data-guide="tour">Visite guidée</button> <button class="lk2" data-guide="start">Reprendre le guide</button></p></section>
 <section><h2>Imprimer une fiche en 30 secondes</h2><ol>
- <li>Choisir le niveau dans les onglets (4e, 3e, 2nde, toutes les fiches), ou taper une notion dans la recherche en haut : « fractions », « Pythagore », « table de 7 »…</li>
+ <li>Choisir la classe dans les onglets (de la 6e à la 2nde, ou toutes les fiches), ou taper une notion dans la recherche en haut : « fractions », « Pythagore », « table de 7 »…</li>
  <li>Sur la fiche, choisir le nombre d'exemplaires puis <b>Imprimer</b>. Chaque exemplaire a d'autres questions.</li>
  <li>Imprimer le PDF en <b>recto-verso, bord long</b> : le corrigé tombe au dos. Avec 2 fiches par feuille, couper la feuille en deux sur le pointillé.</li></ol>
  <p>Pour réunir plusieurs fiches dans un même PDF : <b>Ajouter à ma feuille d'entraînement</b> sur chacune, puis la barre en bas de l'écran (<b>Voir et modifier</b>, <b>Imprimer ma feuille</b>).</p></section>
 <section><h2>Élèves : progresser vraiment</h2><ul>
  <li><b>Court et souvent</b> : une fiche de 10 à 15 minutes plusieurs fois par semaine vaut mieux qu'une longue séance la veille du contrôle.</li>
  <li><b>Corriger tout de suite</b> avec le verso, puis suivre « Après la correction » dans le mode d'emploi de la fiche : passer à la suite, refaire, ou revenir en arrière.</li>
- <li><b>Mélanger</b> : une fois les notions vues, la <b>séance mélangée</b> (en haut des pages 4e, 3e et 2nde) oblige à reconnaître quelle méthode utiliser. C'est plus dur, et c'est pour ça qu'on retient mieux.</li>
+ <li><b>Mélanger</b> : une fois les notions vues, la <b>séance mélangée</b> (en haut de la page de chaque classe) oblige à reconnaître quelle méthode utiliser. C'est plus dur, et c'est pour ça qu'on retient mieux.</li>
  <li><b>Revenir plus tard</b> : le site propose « À refaire aujourd'hui » les fiches imprimées il y a 3 jours, puis 1 semaine, 3 semaines, 2 mois.</li>
  <li><b>Débuter une notion</b> : cocher « Exemple corrigé en haut de chaque fiche », puis le décocher quand la notion est comprise.</li>
  <li><b>Mesurer</b> : test A avant de s'entraîner, test B 3 à 4 semaines après. Le progrès, c'est la différence des scores.</li></ul>
@@ -1354,8 +1500,9 @@ const aideHTML=()=>`<div class="aide">
  <li>Un moment court et agréable autour des maths, à deux, compte plus que la longueur de la séance.</li></ul></section>
 <section><h2>Enseignants</h2><ul>
  <li>30 exemplaires d'une fiche = 30 fiches différentes, chacune avec son corrigé : pas de copie possible entre voisins.</li>
+ <li>La <a href="#carte">carte des chapitres</a> montre ce qu'il faut reprendre quand un chapitre bloque.</li>
  <li>Tests A et B par niveau, aux questions réservées, pour mesurer les progrès d'une classe sans aucune donnée nominative.</li>
- <li>L'onglet « S'entraîner en ligne » propose un test de niveau et un parcours ; les résultats peuvent arriver dans votre feuille Google, avec les seules initiales.</li></ul></section>
+ <li>L'onglet « S'entraîner en ligne » situe chaque élève dans chaque compétence, de la 6e à la 2nde, puis propose des leçons ; les résultats peuvent arriver dans votre feuille Google, avec les seules initiales.</li></ul></section>
 <section><h2>Vie privée</h2><p>Aucune publicité, aucun cookie, aucun compte. La feuille d'entraînement, l'historique d'impression et la progression en ligne restent dans le navigateur de l'appareil. Rien n'est envoyé, sauf les résultats de l'entraînement en ligne, et seulement si l'élève accepte le lien donné par son professeur. Il peut arrêter l'envoi à tout moment. La police et le générateur de PDF sont servis par le site lui-même.</p></section>
 <section><h2>Sur quoi s'appuie le site</h2><ul>
  <li>Mélanger les types d'exercices : essais randomisés en classe de 5e (Rohrer et coll., 2014, 2020).</li>
@@ -1368,6 +1515,29 @@ const aideHTML=()=>`<div class="aide">
 </div>`;
 /* ---- mode d'emploi de chaque fiche : [consigne et conseils, durée conseillée] ---- */
 const MODE={
+ a1:["Écrire chaque nombre avec une virgule. Dixièmes : 1er chiffre après la virgule ; centièmes : 2e ; millièmes : 3e. Mettre des zéros aux places vides.","15 min"],
+ a2:["Poser l'opération si besoin, virgule sous virgule. Compléter avec des zéros : 8 – 2,35, c'est 8,00 – 2,35.","15 min"],
+ a3:["Multiplier par 10, 100, 1 000 : chaque chiffre prend une valeur 10, 100, 1 000 fois plus grande. Multiplier par 0,1, c'est diviser par 10.","10 min"],
+ a4:["Multiplier d'abord sans les virgules, puis placer la virgule. Vérifier avec un ordre de grandeur : 0,6 × 0,7 est plus petit que 1.","15 min"],
+ a5:["Division avec reste : chercher combien de fois le diviseur entre dans le nombre. Le reste est toujours plus petit que le diviseur.","20 min"],
+ a6:["Même dénominateur : ajouter seulement les numérateurs. Sinon, réécrire l'une des fractions. Simplifier le résultat.","20 min"],
+ a7:["Diviser par le dénominateur, puis multiplier par le numérateur.","10 min"],
+ a8:["50 %, c'est la moitié ; 25 %, le quart ; 10 %, le dixième. Les autres s'en déduisent : 30 %, c'est 3 fois 10 %.","15 min"],
+ a9:["Chercher un lien simple (2 fois plus, 3 fois moins), sinon passer par le prix ou la quantité pour 1.","20 min"],
+ a10:["Périmètre : longueur du tour, en cm. Aire : surface à l'intérieur, en cm². Écrire l'unité à chaque fois.","20 min"],
+ a11:["1 h = 60 min et 1 min = 60 s. Pour une durée entre deux heures, avancer par étapes jusqu'à l'heure ronde.","15 min"],
+ a12:["Probabilité : nombre de cas gagnants sur nombre total de cas, en fraction simplifiée. Toujours entre 0 et 1.","15 min"],
+ c1:["Parenthèses d'abord, puis × et ÷, enfin + et –. Écrire les étapes, une par ligne.","15 min"],
+ c2:["Même signe : ajouter et garder le signe. Signes contraires : soustraire et garder le signe du plus éloigné de zéro. Soustraire, c'est ajouter l'opposé.","20 min"],
+ c3:["Diviser par 2 tant que c'est possible, puis par 3, 5, 7… Finir quand il ne reste que des nombres premiers.","20 min"],
+ c4:["Mettre au même dénominateur avant d'ajouter ou de soustraire. Simplifier à la fin.","20 min"],
+ c5:["7², c'est 7 × 7 ; 2³, c'est 2 × 2 × 2. Les puissances se calculent avant les multiplications.","15 min"],
+ c6:["Réduire : compter les x ensemble. Développer : k(a + b) = ka + kb. Factoriser : le chemin inverse.","20 min"],
+ c7:["Trouver le nombre caché derrière x par l'opération inverse, puis vérifier en remplaçant x.","15 min"],
+ c8:["Passer par la valeur pour 1. Ratio 2:3 : 2 parts pour l'un, 3 pour l'autre, donc 5 parts en tout.","25 min"],
+ c9:["Dans tout triangle, les trois angles font 180° en tout. Isocèle : les deux angles à la base sont égaux.","15 min"],
+ c10:["Triangle : base × hauteur ÷ 2. Pavé : longueur × largeur × hauteur. Prisme : aire de la base × hauteur. Disque : π × rayon × rayon.","25 min"],
+ c11:["Moyenne : tout ajouter, puis diviser par le nombre de valeurs. Fréquence : la partie divisée par le total.","15 min"],
  x7:["Écrire le résultat de chaque produit, de tête, sans poser l'opération. Chronométrer, puis refaire une autre fiche pour battre son temps. Après la correction, recopier trois fois chaque produit raté.","5 min (objectif : 3 min)"],
  x11:["Même principe que les tables jusqu'à 7, avec les tables de 8 à 11 en plus. Astuce pour 11 : 11 × n, c'est 10 × n + n.","6 min (objectif : 4 min)"],
  x12:["Toutes les tables de 0 à 12. Astuce pour 12 : 12 × n, c'est 10 × n + 2 × n.","6 min (objectif : 4 min)"],
@@ -1418,7 +1588,7 @@ const modeHTML=(c,nb=[])=>{if(!MODE[c])return"";const n=ncol(c)*NL,a=Math.round(
  return`<details class="mode"><summary>Mode d'emploi</summary><p>${MODE[c][0]}</p><p class="du">Durée conseillée : ${MODE[c][1]}.</p>${c[0]==="b"?"":`<p class="apres"><b>Après la correction</b> · 0 à ${a} erreurs : ${nb[1]?"passer à "+L(nb[1]):"passer à la <button class=\"lk\" data-go=\"mix\">séance mélangée</button>"}. De ${a+1} à ${b} : refaire une fiche du même type, les questions changent. Plus de ${b} : ${nb[0]?"revenir à "+L(nb[0])+" ou ":""}relire la méthode, puis refaire une fiche.</p>`}</details>`};
 const dueHTML=codes=>{const D=dueList([...new Set(codes)]);if(!D.length)return"";
  return`<section class="due" aria-labelledby="dueh"><h2 id="dueh">À refaire aujourd'hui</h2><p>Refaire une notion quelques jours plus tard aide à la retenir. Ces fiches ont été imprimées sur cet appareil ; rien n'est envoyé.</p><ul>${D.map(([c,d])=>`<li><span><b>${ITEM[c].nom}</b> <small>imprimée il y a ${plural(d,"jour")}</small></span><span class="dact"><button class="pn go" data-print="${c}">Imprimer</button><button class="addf" data-addf="${c}">Ajouter à ma feuille</button><button class="lk" data-forget="${c}">Ne plus proposer</button></span></li>`).join("")}</ul></section>`};
-const MIXPG={quatrieme:4,troisieme:3,seconde:2};
+const MIXPG={sixieme:6,cinquieme:5,quatrieme:4,troisieme:3,seconde:2};
 const mixHTML=pg=>{const lv=MIXPG[pg];if(!lv)return"";const th=TRAIN[TLV[lv]].th,sel=v=>[1,2,3,4,6,10,20,30].map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
  return`<details class="rayon" id="r-mix"${OPEN?" open":""}><summary><h2>Tests A et B</h2><span class="cnt">2 tests</span></summary><p>Mesurer les progrès : le test A avant de s'entraîner (par exemple avec la séance mélangée), le test B 3 à 4 semaines après. Leurs questions sont réservées : elles n'apparaissent dans aucune fiche ni séance.</p><div class="grid">
  <article class="prod" id="p-tA${lv}"><h3>Test A · avant</h3><div class="ex">30 questions fixes, sur toutes les notions de ${TNOM[lv]}.</div>
@@ -1470,13 +1640,14 @@ function renderCatalog(){
  const h=location.hash.slice(1),pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="entrainement",home=pg==="",gd=home&&G.on;
  document.body.classList.toggle("guided",gd);$("hero").hidden=gd;$("guide").hidden=!gd;$("acc").hidden=!home||gd;$("homew").classList.toggle("el",AC.role==="eleve");
  $("h1").textContent=P.h;$("hp").textContent=P.p;
- $("nav").innerHTML=[["","Accueil"],["entrainement","S'entraîner en ligne"],["quatrieme","Fiches 4e"],["troisieme","Fiches 3e et brevets"],["seconde","Fiches 2nde"],["fiches","Toutes les fiches"],["cours","Cours"],["aide","Mode d'emploi"]].map(([k,n])=>`<a class="tab" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("");
- $("promo").hidden=tr||home;promo();document.querySelector(".shop").hidden=tr||home;$("train").hidden=!tr;renderMix(gd?"-":pg);if(gd){renderGuide();return}if(home){renderAcc();return}if(tr){renderTrain();return}
+ $("nav").innerHTML=[["","Accueil"],["entrainement","S'entraîner en ligne"],["sixieme","6e"],["cinquieme","5e"],["quatrieme","4e"],["troisieme","3e et brevet"],["seconde","2nde"],["fiches","Toutes les fiches"],["carte","Carte des chapitres"],["cours","Cours"],["aide","Mode d'emploi"]].map(([k,n])=>`<a class="tab" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("");
+ $("promo").hidden=tr||home||pg==="carte";promo();document.querySelector(".shop").hidden=tr||home;$("train").hidden=!tr;renderMix(gd?"-":pg);if(gd){renderGuide();return}if(home){renderAcc();return}if(tr){renderTrain();return}
+ if(pg==="carte"){renderCarte();return}
  if(pg==="aide"){$("catalog").innerHTML=aideHTML();return}
  const ALL=P.K.flatMap(c=>c.items.map(i=>i[0])),NB={};ALL.forEach((x,i)=>{NB[x]=[ALL[i-1],ALL[i+1]]});
  $("catalog").innerHTML=dueHTML(pg==="fiches"||pg==="cours"?Object.keys(HIST):ALL)+(P.K.length?jumpHTML(pg,P):"")+coursHTML(pg)+(P.K.length?fmtHTML():"")+mixHTML(pg)+P.K.map(c=>`<details class="rayon" id="r-${c.k}"${OPEN?" open":""}><summary><h2>${c.nom}</h2><span class="cnt">${plural(c.items.filter(([x],i,A)=>!isEnc(x)||A.findIndex(y=>isEnc(y[0]))===i).length,c.k==="3b"?"sujet":"fiche")}</span></summary><p>${c.d}</p><div class="grid">${c.items.filter(([code],i,A)=>!isEnc(code)||A.findIndex(x=>isEnc(x[0]))===i).map(([code,nom,ex])=>{if(isEnc(code))return encHTML(c.items.map(x=>x[0]).filter(isEnc));const s=[fiche(code)];
  return `<article class="prod" id="p-${code}"><div class="thumb${land(code)?" l":""}" aria-hidden="true">${sheetHTML([{code,ops:s[0]}],true)}${sheetHTML([{code,ops:s[0]}],false)}</div>
- <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"sr".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
+ <h3>${nom}</h3><div class="ex">${ex}</div><div class="tags">${code[0]==="b"?'<span class="tag">2 h · sur 20</span><span class="tag">corrigé détaillé</span>':`<span class="tag">${ncol(code)*NL} ${"lp".includes(code[0])?"équations":"srac".includes(code[0])?"questions":"opérations"}</span><span class="tag">corrigé au dos</span>`}${land(code)?'<span class="tag">paysage</span>':""}</div>
  ${modeHTML(code,NB[code])}
  <div class="buy"><label class="nb">${code[0]==="b"?"Sujets":"Fiches"} <select aria-label="Nombre de ${code[0]==="b"?"sujets":"fiches"} ${nom}">${[1,2,3,4,6,8,10,20,30].map(v=>`<option${v===(code[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>
  <button class="pn go" data-print="${code}">Imprimer</button></div>
@@ -1510,9 +1681,32 @@ function sheetHTMLask(){
  return SHEET?`<p class="sheeton">Tes résultats partent à la feuille du professeur, code <b>${esc(codeF(SHEET))}</b>. <button class="lk" id="askoff">Ne plus envoyer</button></p>`:""}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plainT=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1/$2").replace(/\^\{([^}]*)\}/g,"^$1").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"vecteur $1");
-const PREF={s7:"Développer et réduire : ",s8:"Factoriser : ",r4:"Réduire ou développer : ",r6:"Décomposer en facteurs premiers : ",s10:"Résoudre (solution sous forme d'intervalle) : ",s5:"Écrire sous forme d'intervalle ou calculer : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
+const PREF={c7:"Résoudre : ",s7:"Développer et réduire : ",s8:"Factoriser : ",r4:"Réduire ou développer : ",r6:"Décomposer en facteurs premiers : ",s10:"Résoudre (solution sous forme d'intervalle) : ",s5:"Écrire sous forme d'intervalle ou calculer : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
 /* fiches méthode : [règle, exemple] */
 const RAP={
+ a1:["Le 1er chiffre après la virgule compte les dixièmes, le 2e les centièmes, le 3e les millièmes. On met un zéro à chaque place vide.","4 + {3/10} + {7/1 000} = 4,307"],
+ a2:["On aligne les virgules et on complète avec des zéros.","8 – 2,35 = 8,00 – 2,35 = 5,65"],
+ a3:["Multiplier par 100 rend chaque chiffre 100 fois plus grand ; diviser par 100, 100 fois plus petit. Multiplier par 0,01, c'est diviser par 100.","4,7 × 100 = 470 ; 35 ÷ 1 000 = 0,035"],
+ a4:["On multiplie sans les virgules, puis on compte les chiffres après la virgule dans les deux nombres.","0,6 × 0,7 : 6 × 7 = 42, donc 0,42"],
+ a5:["On cherche combien de fois le diviseur entre dans le nombre : c'est le quotient. Ce qui reste est plus petit que le diviseur.","47 = 5 × 9 + 2 : quotient 9, reste 2"],
+ a6:["Pour ajouter des fractions, il faut le même dénominateur. On ajoute alors les numérateurs.","{1/2} + {1/4} = {2/4} + {1/4} = {3/4}"],
+ a7:["Prendre les {2/3} d'un nombre : on le partage en 3, puis on prend 2 parts.","{2/3} de 12 : 12 ÷ 3 = 4 et 4 × 2 = 8"],
+ a8:["t %, c'est t pour 100. 10 % : on divise par 10 ; 25 % : par 4 ; 50 % : par 2.","30 % de 80 : 10 % font 8, donc 30 % font 24"],
+ a9:["Si on achète 3 fois plus, on paie 3 fois plus. Sinon, on cherche le prix pour 1.","2 kg coûtent 5 € : 1 kg coûte 2,50 € et 6 kg 15 €"],
+ a10:["Rectangle : périmètre 2 × (L + l), aire L × l. Carré : 4 × c et c × c. Cercle : périmètre π × diamètre.","rectangle 8 cm sur 5 cm : périmètre 26 cm, aire 40 cm²"],
+ a11:["1 h = 60 min : on multiplie les heures par 60, puis on ajoute les minutes.","2 h 15 min = 120 + 15 = 135 min"],
+ a12:["Probabilité = nombre de cas gagnants ÷ nombre total de cas.","urne de 3 rouges et 5 bleues : P(rouge) = {3/8}"],
+ c1:["On calcule d'abord les parenthèses, puis × et ÷, enfin + et –.","7 + 3 × 5 = 7 + 15 = 22"],
+ c2:["Même signe : on ajoute et on garde le signe. Signes contraires : on soustrait et on garde le signe du plus éloigné de zéro. Soustraire, c'est ajouter l'opposé.","–7 + 4 = –3 ; 3 – (–6) = 3 + 6 = 9"],
+ c3:["Un nombre premier n'a que deux diviseurs : 1 et lui-même. Pour décomposer, on divise par 2, puis 3, 5, 7…","84 = 2 × 2 × 3 × 7 = 2^{2} × 3 × 7"],
+ c4:["On met les deux fractions au même dénominateur, puis on ajoute ou on soustrait les numérateurs.","{2/3} + {1/4} = {8/12} + {3/12} = {11/12}"],
+ c5:["Le carré de a est a × a ; le cube de a est a × a × a. Les puissances passent avant les multiplications.","5² + 3 × 2 = 25 + 6 = 31"],
+ c6:["Réduire : on ajoute les x entre eux. Développer : k(a + b) = ka + kb. Factoriser : ka + kb = k(a + b).","3x + 5x = 8x ; 4(x + 3) = 4x + 12"],
+ c7:["On fait l'opération inverse : pour x + b = c, on soustrait b ; pour ax = c, on divise par a.","x + 7 = 12 : x = 12 – 7 = 5 ; 3x = 21 : x = 21 ÷ 3 = 7"],
+ c8:["On cherche la valeur pour 1. Pour un ratio a:b, on partage en a + b parts égales.","40 € selon 2:3 : 5 parts de 8 €, donc 16 € et 24 €"],
+ c9:["La somme des angles d'un triangle vaut 180°.","A = 50° et B = 60° : C = 180 – 110 = 70°"],
+ c10:["Triangle : base × hauteur ÷ 2. Pavé : L × l × h. Prisme : aire de la base × hauteur. Disque : π × rayon².","triangle de base 8 cm et de hauteur 5 cm : 8 × 5 ÷ 2 = 20 cm²"],
+ c11:["Moyenne = somme des valeurs ÷ nombre de valeurs. Fréquence = effectif ÷ effectif total.","moyenne de 8 ; 12 ; 13 : 33 ÷ 3 = 11"],
  r1:["Même signe : on ajoute les distances à zéro et on garde le signe. Signes contraires : on soustrait et on prend le signe du nombre le plus éloigné de zéro. Soustraire, c'est ajouter l'opposé. Produit ou quotient : signes identiques donnent un résultat positif, signes contraires un résultat négatif.","–7 + 3 = –4 ; 5 – (–2) = 5 + 2 = 7 ; (–4) × (–6) = 24"],
  r2:["On calcule d'abord ce qui est entre parenthèses, puis les multiplications et divisions de gauche à droite, enfin les additions et soustractions.","3 + 4 × (–5) = 3 + (–20) = –17"],
  s3:["Addition, soustraction : même dénominateur d'abord. Multiplication : numérateurs entre eux, dénominateurs entre eux. Division : on multiplie par l'inverse. On simplifie à la fin.","{2/3} + {1/4} = {8/12} + {3/12} = {11/12} ; {5/6} ÷ {10/3} = {5/6} × {3/10} = {1/4}"],
@@ -1541,7 +1735,59 @@ const RAP={
  s12:["Pente m = (yB – yA) ÷ (xB – xA), puis p = yA – m × xA, et y = mx + p. Système : substitution ou combinaison.","A(1 ; 5), B(–1 ; 1) : m = 2, p = 3, y = 2x + 3"],
  s13:["On remplace x par la valeur, en mettant des parenthèses autour des nombres négatifs, puis on respecte les priorités.","f(x) = 2x² – 3x + 1 : f(–2) = 2 × (–2)² – 3 × (–2) + 1 = 15"]
 };
-const PREREQ={r2:"r1",r4:"r2",l2:"l1",s8:"s7",p2:"s8",p1:"s2",s10:"l2",r7:"r5",r12:"l1",s12:"s11",s13:"r2",r8:"s3"};
+/* ---- les chapitres de la 6e à la 2nde : compétences et liens (sert au test, aux conseils et à la carte) ----
+   r : chapitres de chaque classe (0 = 6e … 4 = 2nde) ; t : questions du test quand il faut trier celles du chapitre. */
+const CN=["6e","5e","4e","3e","2nde"],CK=["sixieme","cinquieme","quatrieme","troisieme","seconde"];
+const DOM=[
+ {k:"nb",nom:"Nombres et calculs",r:{0:["a1","a2","a3","a4","a5"],1:["c1","c2","c5","c3"],2:["r1","r2","r3"],3:["r6"],4:["s1","s2","s5"]},t:{0:[["a2"],["a4"],["a5"]],1:[["c1"],["c2"],["c5"]],2:[["r1",q=>/×|÷/.test(q[0])],["r2"],["r3",q=>/^10\^.* [×÷] 10/.test(q[0])]],4:[["s1"],["s2"]]}},
+ {k:"fr",nom:"Fractions",r:{0:["a6","a7"],1:["c4"],2:["s3"]},t:{2:[["s3",q=>/×|÷|\(/.test(q[0])]]}},
+ {k:"pr",nom:"Proportionnalité et pourcentages",r:{0:["a9","a8"],1:["c8"],2:["r11","s4"],3:["s4"],4:["s4"]},t:{2:[["r11",q=>/km|échelle/.test(q[0])],["s4",q=>/augment|diminu/.test(q[0])]],3:[["s4",q=>/^(CM|taux)/.test(q[0])]],4:[["s4",q=>/puis|réciproque/.test(q[0])]]}},
+ {k:"do",nom:"Données et probabilités",r:{0:["a12"],1:["c11"],2:["r10","r9"]},t:{2:[["r10",q=>/médiane/.test(q[0])],["r9",q=>/pas|ou |carte|multiple|premier/.test(q[0])]]}},
+ {k:"li",nom:"Calcul littéral",r:{1:["c6"],2:["r4"],3:["s7","s8"],4:["s9"]},t:{2:[["r4",q=>/–|²/.test(q[0])]]}},
+ {k:"eq",nom:"Équations",r:{1:["c7"],2:["l1"],3:["l2","p2"],4:["p1","s10"]},t:{2:[["l1",q=>/[+–] \d/.test(q[0])&&/\dx|\/\d/.test(q[0])]]}},
+ {k:"fo",nom:"Fonctions",r:{3:["r12"],4:["s13","s12"]}},
+ {k:"ge",nom:"Grandeurs et géométrie",r:{0:["a10","a11"],1:["c10","c9"],2:["r5"],3:["r8","r7"],4:["s11"]},t:{2:[["r5",q=>!/≈/.test(q[1])]],3:[["r8"]]}}
+];
+DOM.forEach(d=>{d.R=Object.keys(d.r).map(Number).sort()});
+/* ce qu'il faut savoir avant chaque chapitre ; le premier est le plus important */
+const PRE={a2:["a1"],a3:["a1"],a4:["a3"],a5:["a3"],a6:["a5"],a7:["a6"],a8:["a7","a3"],a9:["a5","a4"],a10:["a4"],a11:["a2"],a12:["a6"],
+ c1:["a4"],c2:["a2"],c3:["a5"],c4:["a6","c3"],c5:["a4"],c6:["c1","c5"],c7:["c6","a5"],c8:["a9","a8"],c9:["a2"],c10:["a10","c5"],c11:["a8","a5"],
+ r1:["c2"],r2:["c1","r1"],s3:["c4","r1"],r3:["c5","a3"],r4:["c6","r1"],l1:["c7","r1"],r11:["c8"],s4:["c8"],r10:["c11"],r9:["a12"],r5:["c5","c10"],
+ r6:["c3","r3"],s7:["r4"],s8:["s7"],l2:["l1","r4"],p2:["l2","s8"],r12:["r2","l1"],r8:["r11","l1"],r7:["r5","r11"],
+ s1:["r3"],s2:["r5"],s5:["r1"],s9:["l2"],p1:["s2","l2"],s10:["l2","s5"],s11:["r5","r1"],s12:["r12","s11"],s13:["r12"]};
+const PREREQ=Object.fromEntries(Object.entries(PRE).map(([k,v])=>[k,v[0]]));
+const POS={};DOM.forEach(d=>d.R.forEach(ci=>d.r[ci].forEach(c=>{if(!POS[c])POS[c]={d,ci}})));
+/* niveau atteint : celui du test, puis +1 classe quand chaque chapitre de la classe suivante a deux leçons réussies */
+const need=(d,ci,c)=>2*d.R.filter(x=>x<=ci&&x>=2&&d.r[x].includes(c)).length||2;
+const rung=(u,d)=>{let k=((u.niv||{})[d.k])||0;while(k<d.R.length&&d.r[d.R[k]].every(c=>((u.sk[c]||{}).p||0)>=need(d,d.R[k],c)))k++;return k}; /* nombre de classes acquises */
+const nivCi=(u,d)=>{const k=rung(u,d);return k?d.R[k-1]:-1};
+const suite=(u,d)=>{const k=rung(u,d);if(k>=d.R.length)return null;const ci=d.R[k],c=d.r[ci].find(c=>((u.sk[c]||{}).p||0)<need(d,ci,c));return{d,ci,c}};
+const acquis=(u,c)=>POS[c].ci<=nivCi(u,POS[c].d);
+const manque=(u,S)=>rung(u,S.d)?null:(PRE[S.c]||[]).find(c=>POS[c].d!==S.d&&!acquis(u,c)); /* compétence pas commencée : une base d'une autre compétence manque-t-elle ? */
+/* par où avancer : la classe la plus basse d'abord, car le reste s'appuie dessus */
+const aFaire=u=>DOM.map(d=>suite(u,d)).filter(Boolean).sort((a,b)=>a.ci-b.ci);
+
+/* ---- test de niveau : toutes les classes, compétence par compétence ----
+   Pour chaque compétence, on garde la vraisemblance de chaque niveau. Chaque réponse la met à jour ; les autres compétences donnent un a priori.
+   On pose la question la plus utile, en préférant une question que l'élève a de bonnes chances de réussir, surtout s'il vient d'en rater. */
+const PLT={ok:.88,next:.2,far:.07,max:24,sur:.8,tot0:.62,tot1:.75,moral:.6,doux:.25};
+const pOk=(s,j)=>s>j?PLT.ok:s===j?PLT.next:PLT.far;
+const ciOf=(d,s)=>s?d.R[s-1]:d.R[0]-1;
+const nrmz=a=>{const t=a.reduce((x,y)=>x+y,0);return a.map(x=>x/t)};
+const newTest=ci=>({c0:ci,lk:Object.fromEntries(DOM.map(d=>[d.k,Array(d.R.length+1).fill(1)])),nd:Object.fromEntries(DOM.map(d=>[d.k,0])),n:0,ok:0,log:[],vus:{},last:""});
+function post(P,d){let m=0,w=0;for(const o of DOM){if(o===d||!P.nd[o.k])continue;const p=nrmz(P.lk[o.k]),e=p.reduce((s,x,i)=>s+x*ciOf(o,i),0),v=P.nd[o.k];m+=e*v;w+=v}
+ m=(m+P.c0*2)/(w+2);const sd=w?1.25:1.5;return nrmz(P.lk[d.k].map((l,s)=>l*Math.exp(-((ciOf(d,s)-m)**2)/(2*sd*sd))))}
+const ent=p=>-p.reduce((s,x)=>s+(x>0?x*Math.log(x):0),0);
+function fini(P,d){const p=post(P,d),mx=Math.max(...p);n=P.nd[d.k];
+ return n>=4||n>=2&&mx>=PLT.sur||d.R[0]>0&&(n?p[0]>=PLT.tot1:p[0]>=PLT.tot0)} /* compétence qui commence plus tard dans la scolarité : inutile d'insister */
+/* prochaine question : {d, j} = compétence et rang de la classe ; null quand le test est fini */
+function choisir(P){if(P.n>=PLT.max)return null;let L=DOM.filter(d=>!fini(P,d));if(!L.length)return null;if(L.length>1)L=L.filter(d=>d.k!==P.last);
+ const mn=Math.min(...L.map(d=>P.nd[d.k]));L=L.filter(d=>P.nd[d.k]===mn);let best=null;
+ for(const d of L){const p=post(P,d),h=ent(p),O=d.R.map((_,j)=>{const py=p.reduce((s,x,i)=>s+x*pOk(i,j),0),a=nrmz(p.map((x,i)=>x*pOk(i,j))),b=nrmz(p.map((x,i)=>x*(1-pOk(i,j))));return{d,j,py,g:h-py*ent(a)-(1-py)*ent(b)}}),mg=Math.max(...O.map(o=>o.g)),
+  o=O.filter(o=>o.g>=mg*(P.ok<P.n*.55?PLT.doux:PLT.moral)).sort((a,b)=>b.py-a.py)[0];if(!best||(P.n?o.g>best.g:o.py>best.py))best=o}
+ return best}
+function noter(P,d,j,ok,skip){P.lk[d.k]=nrmz(P.lk[d.k].map((l,s)=>l*(ok?pOk(s,j):skip?(s>j?.05:s===j?.6:.85):1-pOk(s,j))));P.nd[d.k]++;P.n++;P.last=d.k;if(ok)P.ok++}
+const bilan=P=>Object.fromEntries(DOM.map(d=>{const p=post(P,d),k=p.indexOf(Math.max(...p));return[d.k,{k,sur:p[k]>=.7}]}));
 const thN=c=>{for(const k in TRAIN){const t=TRAIN[k].th.find(x=>x[0]===c);if(t)return t[1]}return c};
 /* progression enregistrée sur l'appareil, par élève (initiales) */
 let PR={cur:"",list:{}};try{PR=Object.assign(PR,JSON.parse(localStorage.getItem("fiches-progres")||"{}"))}catch(e){}
@@ -1551,13 +1797,14 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 const skill=c=>{const u=me();u.sk[c]=u.sk[c]||{lvl:0,h:[]};return u.sk[c]};
 const acc=c=>{const h=skill(c).h;return h.length?h.filter(Boolean).length/h.length:null};
 const weak=c=>{const h=skill(c).h;return h.length>=5&&acc(c)<.6};
-const unlocked=(cls,i)=>i===0||skill(TRAIN[cls].th[i-1][0]).lvl>=1;
+const unlocked=(cls,i)=>{const th=TRAIN[cls].th,c=th[i][0],P=POS[c];return i===0||skill(c).lvl>=1||skill(th[i-1][0]).lvl>=1||!!me().niv&&P.ci<=(suite(me(),P.d)||{ci:9}).ci};
 const GOAL=30,LESSON=5;
 const TS={view:"path",open:null,les:null,msg:""};
 function weekN(u){const D=u.days||{},now=dayN(today());return Object.entries(D).reduce((s,[d,n])=>s+(now-dayN(d)<7?n:0),0)}
 function reco(u){
  const th=TRAIN[u.cls].th,w=th.filter(([c],i)=>unlocked(u.cls,i)&&weak(c)).sort((a,b)=>acc(a[0])-acc(b[0]));
- if(w.length){const[c]=w[0],pq=PREREQ[c];return{c,t:`Tu as ${Math.round(acc(c)*100)} % de réussite en ${thN(c)}. Veux-tu revoir la méthode puis refaire une leçon ?`,pre:pq&&th.some(x=>x[0]===pq)?pq:null}}
+ if(w.length){const[c]=w[0],pq=PREREQ[c];return{c,t:`Tu as ${Math.round(acc(c)*100)} % de réussite en ${thN(c)}. Veux-tu revoir la méthode puis refaire une leçon ?`,pre:pq||null}}
+ if(u.niv){const A=aFaire(u)[0];return A?{c:A.c,t:`Prochaine étape : ${thN(A.c)} (${CN[A.ci]}). C'est le chapitre qui te fait avancer en « ${A.d.nom} ».`,next:1}:{c:null,t:"Tu as tout acquis, de la 6e à la 2nde. Bravo ! La révision mixte garde tout en mémoire."}}
  const i=th.findIndex(([c],k)=>unlocked(u.cls,k)&&skill(c).lvl<5&&(k===th.length-1||!unlocked(u.cls,k+1)||skill(c).lvl===0));
  const j=i>=0?i:th.findIndex(([c],k)=>unlocked(u.cls,k)&&skill(c).lvl<5);
  return j>=0?{c:th[j][0],t:`Prochaine étape : ${th[j][1]} (niveau ${skill(th[j][0]).lvl} sur 5).`,next:1}:{c:null,t:"Toutes les compétences sont au niveau maximal. Bravo ! La révision mixte garde tout en mémoire."};
@@ -1576,7 +1823,7 @@ const lock=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="
 function rapHTML(c){const r=RAP[c];return r?`<div class="rap"><h3>Méthode · ${esc(thN(c))}</h3><p>${richH(r[0])}</p><p class="rex"><b>Exemple</b> ${richH(r[1])}</p></div>`:""}
 function renderTrain(){
  const u=me();let h="";
- if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">D'abord un test de niveau d'une dizaine de questions, qui s'adapte à tes réponses. Ensuite, des leçons de 5 questions, des compétences à faire monter jusqu'au niveau 5, le nombre de leçons de la semaine. Ta progression est enregistrée sur cet appareil.</p>
+ if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">D'abord un test d'une vingtaine de questions, de la 6e à la 2nde : il trouve ton niveau dans chaque compétence. Ensuite, des leçons de 5 questions pour gagner la classe suivante. Ta progression est enregistrée sur cet appareil.</p>
   <div class="tf"><span class="lab2">Classe</span><div class="chips" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===(TS.cls||"troisieme")}">${v.nom}</button>`).join("")}</div></div>
   <div class="tf row"><label>Initiales<input id="tini" maxlength="4" autocomplete="off" placeholder="ex. AB"></label><label>Groupe (facultatif)<input id="tgrp" maxlength="12" autocomplete="off" placeholder="ex. 3B"></label></div>
   <p class="note2">N'écris jamais ton nom complet.${Object.keys(PR.list).length?` Déjà enregistrés ici : ${Object.keys(PR.list).map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join("")}`:""}</p>
@@ -1585,73 +1832,83 @@ function renderTrain(){
   h=`<div class="tcard prof"><div class="who"><b>${esc(PR.cur)}</b>${u.grp?" · "+esc(u.grp):""}<div class="chips sm" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===u.cls}">${v.nom}</button>`).join("")}</div><button class="lk2" id="tswitch">Changer d'élève</button></div>
    <div class="stats"><div><span>XP</span><b>${u.xp}</b></div><div><span>Cette semaine</span><b>${plural(weekN(u),"leçon")}</b></div><div class="goal"><span>Objectif du jour · ${Math.min(dx,GOAL)} / ${GOAL} XP</span><i><em style="width:${Math.min(100,dx/GOAL*100)}%"></em></i></div></div></div>
   ${TS.msg?`<p class="fb good">${esc(TS.msg)}</p>`:""}
-  ${u.pl&&u.pl[u.cls]?"":`<div class="tcard hero2"><span class="lab2">Pour commencer</span><h3>Test de niveau · ${esc(TRAIN[u.cls].nom)}</h3><p>Une dizaine de questions qui s'adaptent à tes réponses. Le test repère ce que tu maîtrises déjà, débloque les compétences correspondantes et te dit par où commencer.</p><button class="go2" id="tplace">Faire le test de niveau</button></div>`}
+  ${u.niv?`<div class="tcard"><h2>Ton niveau, compétence par compétence</h2><p class="lead">Le jaune montre la prochaine classe à gagner : deux leçons réussies par chapitre. <a href="#carte">Voir la carte des chapitres</a></p>${nivHTML(u)}</div>`:`<div class="tcard hero2"><h3>Trouve ton niveau dans chaque compétence</h3><p>Une vingtaine de questions, de la 6e à la 2nde, quelle que soit ta classe. On peut être très à l'aise dans un domaine et moins dans un autre : le test le montre, et te dit par quoi continuer.</p><button class="go2" id="tplace">${u.enc?`Reprendre le test (${plural(u.enc.n,"question")} déjà faite${u.enc.n>1?"s":""})`:"Faire le test"}</button></div>`}
   <div class="tcard reco"><span class="lab2">Recommandé pour toi</span><p>${esc(R.t)}</p>${R.c?(R.next?`<button class="go2" data-les="${R.c}">Continuer</button>`:`<button class="go2" data-rap="${R.c}">Revoir la méthode</button> <button class="lk2" data-les="${R.c}">Refaire une leçon</button>${R.pre?` <button class="lk2" data-rap="${R.pre}">Revoir d'abord ${esc(thN(R.pre))}</button>`:""}`):""}</div>
   ${TS.open?`<div class="tcard sk">${rapHTML(TS.open)}<button class="go2" data-les="${TS.open}">Commencer une leçon</button> <button class="lk2" id="tclose">Fermer</button></div>`:""}
-  <div class="path"><p class="note2 pord">Dans l'ordre du programme${u.cls==="seconde"?" de seconde (BO du 2 avril 2026)":" du cycle 4 (BO du 30 juillet 2020, en vigueur cette année en 4e et en 3e)"}. À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
+  <div class="path"><p class="note2 pord">Le programme de ${TRAIN[u.cls].nom.toLowerCase()} (${{sixieme:"BO du 17 avril 2025",cinquieme:"BO du 5 mars 2026",seconde:"BO du 2 avril 2026"}[u.cls]||"BO du 30 juillet 2020, encore en vigueur cette année"}). À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, niveau ${s.lvl} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
    <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button><button class="lk2" data-addf="${pc}">Ajouter à ma feuille d'entraînement</button></div></div>`).join("")}</div></div>`}).join("")}</div>
-  <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.pl&&u.pl[u.cls]?` <button class="lk2" id="tplace">Refaire le test de niveau</button>`:""}</div>${teacherPanel()}`}
- else if(TS.view==="pl"){const P=TS.pl,X=P,q=P.q,fb=P.fb;
-  h=`<div class="tcard"><div class="prog"><span>Test de niveau · ${esc(TRAIN[u.cls].nom)} · question ${P.n+(fb?0:1)}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/11*100)}%"></i></div>
-  <p class="note2">Le test s'adapte à tes réponses : il monte quand tu réussis, redescend quand tu bloques. Environ 10 questions.</p>
+  <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.niv?` <button class="lk2" id="tplace">${u.enc?"Reprendre le test de niveau":"Refaire le test de niveau"}</button>`:""}</div>${teacherPanel()}`}
+ else if(TS.view==="pl"){const P=TS.pl,X={hint:P.hint,last:P.last_},q=P.q,fb=P.fb,nq=P.n+(fb?0:1);
+  h=`<div class="tcard"><div class="prog"><span>${DOM.find(d=>d.k===P.dk).nom} · question ${nq}</span><button class="lk2" id="tquit">Faire une pause</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/PLT.max*100)}%"></i></div>
+  <p class="note2">Une vingtaine de questions, de la 6e à la 2nde. Certaines ne sont pas de ta classe : ne pas savoir est normal, dis-le et passe à la suite.</p>
   <div class="qbox">${richH(q[0])}</div>
   <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div><button class="lk2" id="tskip">Je ne sais pas</button>`}</div>`}
- else if(TS.view==="plend"){const P=TS.pl,th=TRAIN[u.cls].th,f=P.ans+1;
-  h=`<div class="tcard"><h2>Ton niveau</h2><p class="score">${f} / ${th.length}</p><p class="lead">${f===0?"On commence au début du parcours, tranquillement.":f===th.length?"Tu maîtrises tout le parcours de "+esc(TRAIN[u.cls].nom)+". Monte les compétences au niveau 5 !":(f===1?"Tu maîtrises la première compétence du parcours.":"Tu maîtrises les "+f+" premières compétences du parcours.")+" On te propose de commencer par "+esc(th[f][1])+"."}</p><p class="note2">${esc(P.sent||"")}</p>
-  <ul class="plist">${th.map(([c,n],i)=>`<li class="${P.res[i]===true||i<=P.ans?"ok":i===f?"go":""}"><b>${i+1}. ${esc(n)}</b><span>${P.res[i]===true?"acquis (testé)":P.res[i]===false?"à travailler (testé)":i<=P.ans?"acquis d'après le test":i===f?"à travailler : c'est ton point de départ":"à travailler"}</span></li>`).join("")}</ul>
-  ${f<th.length?`<button class="go2" data-les="${th[f][0]}">Commencer : ${esc(th[f][1])}</button> `:""}<button class="lk2" id="tpath">Voir mon parcours</button></div>`}
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse.":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}${touches(q[2])}<button class="lk2" id="tskip">Je ne sais pas</button>`}<p class="hint">${aideS(q[2])}</p></div>`}
+ else if(TS.view==="plend"){const P=TS.pl,T=DOM.map(d=>[d,nivCi(u,d)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]),F=T.filter(x=>x[1]===T[0][1]).slice(0,3),A=aFaire(u)[0];
+  h=`<div class="tcard"><h2>${T.length?"Voici ce que tu sais déjà":"Le point de départ est trouvé"}</h2><p class="lead">${T.length?`Tes points forts : ${F.map(x=>`<b>${x[0].nom}</b>`).join(", ").replace(/, ([^,]*)$/," et $1")}, au niveau ${CN[F[0][1]]}.`:"On reprend les bases de 6e, un chapitre à la fois. Chaque leçon réussie se verra ici."} Une case se remplit à chaque classe acquise.</p>${nivHTML(u)}
+  <p class="note2">Ce test dit où reprendre, pas ce que tu vaux. Il peut se tromper d'une classe, surtout sur les lignes « à confirmer » : les leçons corrigent vite.</p>
+  <div class="dact">${A?`<button class="go2" data-les="${A.c}">Commencer : ${esc(thN(A.c))}</button>`:""}<button class="lk2" id="tpath">Voir mon parcours</button><a class="lk2 lka" href="#carte">Voir la carte des chapitres</a></div><p class="note2">${esc(P.sent||"")}</p></div>`}
  else if(TS.view==="les"){const L=TS.les,X=L,q=L.qs[L.i],fb=L.fb;
   h=`<div class="tcard"><div class="prog"><span>${esc(L.title)} · question ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
   <div class="qbox">${richH(q[0])}</div>
   <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
-  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}<div class="keys">${["–","/","√","²","x","(",")",";","[","]","∞","%","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`}
+  ${fb?`<p class="fb ${fb.ok?"good":"bad"}">${fb.ok?"Bonne réponse. +10 XP":"Réponse attendue : "+richH(q[1])}</p>`:`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}${touches(q[2])}`}
   ${L.ask?`<div class="tcard reco"><p>Deux erreurs en ${esc(thN(L.ask))}. Veux-tu revoir la méthode avant de continuer ?</p>${L.showRap?rapHTML(L.ask):`<button class="go2" id="trap">Revoir la méthode</button> <button class="lk2" id="tnorap">Non, continuer</button>`}</div>`:""}
-  <p class="hint">Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparées par « ; ». Intervalle : ]–∞ ; 4].</p></div>`}
+  <p class="hint">${aideS(q[2])}</p></div>`}
  else{const L=TS.les,er=L.log.filter(l=>!l.ok);
   h=`<div class="tcard"><h2>${L.ok===L.qs.length?"Sans faute !":L.pass?"Leçon réussie":"Leçon terminée"}</h2><p class="score">${L.ok} / ${L.qs.length}</p>
-  <p class="lead">+${L.xp} XP${L.up?` · ${esc(L.title)} passe au niveau ${L.up} sur 5`:""}${L.unl?` · Nouvelle compétence débloquée : ${esc(thN(L.unl))}`:""}</p><p class="note2">${esc(L.sent||"")}</p>
+  ${L.cls?`<p class="fb good"><b>${L.cls[0]} : niveau ${L.cls[1]} acquis !</b></p>`:""}<p class="lead">+${L.xp} XP${L.up?` · ${esc(L.title)} passe au niveau ${L.up} sur 5`:""}${L.unl?` · Nouvelle compétence débloquée : ${esc(thN(L.unl))}`:""}</p><p class="note2">${esc(L.sent||"")}</p>
   ${L.rec?`<div class="tcard reco"><p>${esc(L.rec.t)}</p><button class="go2" data-rap="${L.rec.c}">Revoir la méthode</button>${L.rec.pre?` <button class="lk2" data-rap="${L.rec.pre}">Revoir d'abord ${esc(thN(L.rec.pre))}</button>`:""}</div>`:""}
   ${er.length?`<h3>À revoir</h3><ul class="errs">${er.map(l=>`<li>${richH(l.q)}<br>Ta réponse : ${esc(l.g)||"(vide)"} · attendu : <b>${richH(l.a)}</b></li>`).join("")}</ul>`:""}
   <button class="go2" id="tpath">Retour au parcours</button> ${L.code?`<button class="lk2" data-les="${L.code}">Refaire une leçon</button>`:""}</div>`}
  $("tin").innerHTML=(!u||TS.view==="path"?sheetHTMLask():"")+h;
  if(TS.view==="les")setTimeout(()=>{const i=$("tans");if(i&&!i.disabled)i.focus();else{const b=document.querySelector("#tform button");b&&b.focus()}},0);
 }
-/* test de niveau adaptatif : recherche dichotomique le long du parcours ; 2 questions par compétence sondée, une 3e en cas de désaccord */
-function startPlace(){const u=me(),N=TRAIN[u.cls].th.length;TS.pl={lo:0,hi:N-1,ans:-1,m:0,tries:[],n:0,ok:0,res:{},log:[],fb:null,q:null,t0:Date.now()};TS.view="pl";plNext()}
-function plNext(){const P=TS.pl,u=me(),th=TRAIN[u.cls].th;
- if(P.lo>P.hi||P.n>=14){endPlace();return}
- if(!P.tries.length)P.m=Math.floor((P.lo+P.hi+1)/2);
- P.q=mkQ(th[P.m][0])||mkQ(th[P.m][0]);P.fb=null;renderTrain();}
-async function endPlace(){const P=TS.pl,u=me(),th=TRAIN[u.cls].th;
- th.forEach(([c],i)=>{const s=skill(c);if(i<=P.ans)s.lvl=Math.max(s.lvl,P.res[i]===true?2:1)});
- u.pl=u.pl||{};u.pl[u.cls]={d:today(),f:P.ans+1};saveP();TS.view="plend";
- const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:"Test de niveau",score:P.ok,total:P.n,niveau:(P.ans+1)+" / "+th.length,xp:u.xp,duree:Math.round((Date.now()-P.t0)/1000),erreurs:P.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
+const enHaut=()=>scrollTo(0,Math.max(0,$("train").offsetTop-document.querySelector(".bar").offsetHeight));
+/* déroulé du test ; il se met en pause et reprend plus tard (u.enc) */
+function startPlace(){const u=me(),e=u.enc;TS.pl=Object.assign(newTest(CK.indexOf(u.cls)-.6),e?JSON.parse(JSON.stringify(e)):{},{fb:null,q:null,hint:"",t0:Date.now()});TS.view="pl";plNext();enHaut()}
+function plNext(){const P=TS.pl,o=choisir(P);if(!o){endPlace();return}
+ const ci=o.d.R[o.j],T=(o.d.t&&o.d.t[ci])||o.d.r[ci].map(c=>[c]),t=shuf(T).sort((a,b)=>(P.vus[a[0]]||0)-(P.vus[b[0]]||0))[0];let q=null;
+ for(let k=0;k<400&&!q;k++){const x=mkQ(t[0]);if(x&&(!t[1]||t[1](x)||k>390)&&!P.log.some(l=>l.q===x[0]))q=x}
+ P.vus[t[0]]=(P.vus[t[0]]||0)+1;P.q=q;P.dk=o.d.k;P.j=o.j;P.fb=null;P.hint="";renderTrain()}
+const nivTxt=u=>DOM.map(d=>{const k=rung(u,d);return d.nom+" : "+(k?CN[d.R[k-1]]:d.R[0]?"pas commencé":"6e en cours")}).join(" ; ");
+async function endPlace(){const P=TS.pl,u=me(),B=bilan(P);u.niv={};u.sur={};for(const d of DOM){u.niv[d.k]=B[d.k].k;u.sur[d.k]=P.nd[d.k]?B[d.k].sur?1:0:2}
+ for(const c in u.sk)delete u.sk[c].p;DOM.forEach(d=>d.R.slice(0,u.niv[d.k]).forEach(ci=>d.r[ci].forEach(c=>{const s=skill(c);s.lvl=Math.max(s.lvl,1)})));
+ u.nivD=today();delete u.enc;saveP();TS.view="plend";renderTrain();enHaut();
+ const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:"Test de niveau",score:P.ok,total:P.n,niveau:nivTxt(u),xp:u.xp,duree:Math.round((Date.now()-P.t0)/1000),erreurs:P.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
  if(!SHEET)P.sent=noSheet();
  else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});P.sent=sentTxt()}catch(e){P.sent="L'envoi n'a pas abouti."}}
  renderTrain();}
-function plAnswer(g,skip){const P=TS.pl,q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]);P.hint=ok?forme(q[1],g):"";P.last=g;if(P.hint){renderTrain();return}P.fb={ok,g:skip?"(je ne sais pas)":g};P.n++;if(ok)P.ok++;P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);
- P.tries.push(ok);const t=P.tries,k=t.filter(Boolean).length;let dec=null;
- if(t.length===2&&t[0]===t[1])dec=t[0];else if(t.length===3)dec=k>=2;else if(skip&&t.length===1)dec=false;
- if(dec!==null){P.res[P.m]=dec;if(dec){P.ans=Math.max(P.ans,P.m);P.lo=P.m+1}else P.hi=P.m-1;P.tries=[]}
- saveP();renderTrain();}
+function plAnswer(g,skip){const P=TS.pl,u=me(),q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]),d=DOM.find(x=>x.k===P.dk);P.hint=ok?forme(q[1],g,q[2]):"";P.last_=g;if(P.hint){renderTrain();return}
+ P.fb={ok,g:skip?"(je ne sais pas)":g};P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);noter(P,d,P.j,ok,skip);
+ u.enc={c0:P.c0,lk:P.lk,nd:P.nd,n:P.n,ok:P.ok,log:P.log,vus:P.vus,last:P.last};saveP();renderTrain();}
+/* touches utiles au chapitre, pas plus */
+const TOUCH={a:["/","%"],c:["–","/"],c3:["×","²","³"],c6:["x","–","(",")"],r1:["–"],r2:["–"],r3:["×","^","–"],r4:["x","²","–"],r5:["√"],r6:["×","²","³","^"],r7:["°"],r8:["/"],r9:["/"],r10:["/"],r11:["/"],r12:["–","/","x"],s3:["–","/"],s4:["–","%"],l1:["–","/"],l2:["–","/"],s7:["x","²","–"],s8:["x","²","–","(",")"]};
+const touches=c=>`<div class="keys">${(TOUCH[c]||TOUCH[c[0]]||["–","/","√","²","x","(",")",";","[","]","∞","="]).map(k=>`<button type="button" data-k="${k}" aria-label="insérer ${k}">${k}</button>`).join("")}</div>`;
+const aideS=c=>/^(a|c[^3])/.test(c)?/^(a6|a7|a12|c4|c7)$/.test(c)?"Une fraction s'écrit 3/4.":"":/^(c3|r6)$/.test(c)?"Exemple d'écriture : 2² × 3 × 7.":"Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparées par « ; ». Intervalle : ]–∞ ; 4].";
+/* niveau par compétence : une ligne par compétence, une case par classe */
+function nivHTML(u){return`<div class="nv"><div class="nvr nvh" aria-hidden="true"><span></span><span class="nvc">${CN.map(c=>`<i>${c}</i>`).join("")}</span><span></span></div>${DOM.map(d=>{const k=rung(u,d),ci=nivCi(u,d),S=suite(u,d),mq=S&&d.R[0]&&manque(u,S),sur=(u.sur||{})[d.k];
+ return`<div class="nvr"><span class="nvn"><b>${d.nom}</b><small>${k?`Niveau ${CN[ci]} acquis`:d.R[0]?`Ça commence en ${CN[d.R[0]]}`:"6e en cours"}${sur===0&&k===(u.niv||{})[d.k]?" · à confirmer":""}</small></span>
+  <span class="nvc" role="img" aria-label="${k?"acquis jusqu'en "+CN[ci]:"rien d'acquis pour l'instant"}">${CN.map((_,i)=>`<i class="${!d.R.includes(i)?"no":i<=ci?"ok":S&&!mq&&S.ci===i?"go":""}"></i>`).join("")}</span>
+  ${mq?`<span class="nvf">Plus tard, après « ${POS[mq].d.nom} »</span>`:S?`<button class="lk2" data-les="${S.c}">${esc(thN(S.c))}</button>`:`<span class="nvf">Tout est acquis</span>`}</div>`}).join("")}</div>`}
 function mkQ(c){const q=trainQ(c);return q?[(PREF[c]||"")+(PREF[c]?q[0].replace(/ [:=]$/,""):q[0]),q[1],c]:null}
 function startLesson(code){
  const u=me(),qs=[],seen=new Set();let k=0;
  if(code){while(qs.length<LESSON&&k++<200){const q=mkQ(code);if(q&&!seen.has(q[0])){seen.add(q[0]);qs.push(q)}}}
  else{const th=TRAIN[u.cls].th.filter((_,i)=>unlocked(u.cls,i)).map(t=>t[0]),wt=th.map(c=>(1-(acc(c)??.5))+.15);
   while(qs.length<10&&k++<400){let r=Math.random()*wt.reduce((a,b)=>a+b,0),j=0;while(r>wt[j]){r-=wt[j];j++}const q=mkQ(th[Math.min(j,th.length-1)]);if(q&&!seen.has(q[0])){seen.add(q[0]);qs.push(q)}}}
- TS.les={code,title:code?thN(code):"Révision mixte",qs,i:0,ok:0,log:[],fb:null,err:{},ask:null,asked:{},t0:Date.now()};TS.view="les";TS.open=null;TS.msg="";renderTrain();scrollTo(0,$("train").offsetTop-90);
+ TS.les={code,title:code?thN(code):"Révision mixte",qs,i:0,ok:0,log:[],fb:null,err:{},ask:null,asked:{},t0:Date.now()};TS.view="les";TS.open=null;TS.msg="";renderTrain();enHaut();
 }
 async function endLesson(){
  const u=me(),L=TS.les,lvl0=L.code?skill(L.code).lvl:0;L.xp=L.ok*10+(L.ok===L.qs.length?5:0);u.xp+=L.xp;
  const t=today(),y=new Date(Date.now()-864e5),yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
  u.last=t;u.days=u.days||{};u.days[t]=(u.days[t]||0)+1;const now=dayN(t);for(const d in u.days)if(now-dayN(d)>14)delete u.days[d];
  u.day=u.day&&u.day.d===t?{d:t,xp:u.day.xp+L.xp}:{d:t,xp:L.xp};
- if(L.code){L.pass=L.ok>=LESSON-1;if(L.pass&&lvl0<5){skill(L.code).lvl=lvl0+1;L.up=lvl0+1;
+ if(L.code){L.pass=L.ok>=LESSON-1;if(L.pass){const R0=DOM.map(d=>rung(u,d));skill(L.code).p=(skill(L.code).p||0)+1;const g=u.niv?DOM.findIndex((d,i)=>rung(u,d)>R0[i]):-1;if(g>=0)L.cls=[DOM[g].nom,CN[nivCi(u,DOM[g])]]}
+  if(L.pass&&lvl0<5){skill(L.code).lvl=lvl0+1;L.up=lvl0+1;
    const th=TRAIN[u.cls].th,i=th.findIndex(x=>x[0]===L.code);if(lvl0===0&&i>=0&&th[i+1])L.unl=th[i+1][0]}}
  const bad=Object.entries(L.err).sort((a,b)=>b[1]-a[1])[0];
- if(bad&&(L.code?L.ok<=LESSON-3:bad[1]>=2)){const c=bad[0],pq=PREREQ[c];L.rec={c,t:L.code?`Ça coince sur ${thN(c)}. Revois la méthode, puis refais une leçon.`:`${bad[1]} erreurs en ${thN(c)} : un petit rappel de méthode ?`,pre:pq&&TRAIN[u.cls].th.some(x=>x[0]===pq)?pq:null}}
+ if(bad&&(L.code?L.ok<=LESSON-3:bad[1]>=2)){const c=bad[0],pq=PREREQ[c];L.rec={c,t:L.code?`Ça coince sur ${thN(c)}. Revois la méthode, puis refais une leçon.`:`${bad[1]} erreurs en ${thN(c)} : un petit rappel de méthode ?`,pre:pq||null}}
  saveP();TS.view="end";
  const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:L.title,score:L.ok,total:L.qs.length,niveau:L.code?skill(L.code).lvl:"",xp:u.xp,duree:Math.round((Date.now()-L.t0)/1000),
   erreurs:L.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
@@ -1673,7 +1930,7 @@ $("tin").addEventListener("click",async e=>{
  if(b.dataset.rap){TS.open=b.dataset.rap;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
  if(b.id==="tstart"){const ini=($("tini").value||"").trim().toUpperCase(),grp=($("tgrp").value||"").trim().replace(/[^\w À-ÿ-]/g,"").slice(0,12);
   if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(ini)){$("terr").textContent="Indique tes initiales (1 à 4 lettres).";return}
-  PR.cur=ini;PR.list[ini]=PR.list[ini]||{grp,cls:TS.cls||"troisieme",xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[ini].grp=grp;saveP();const u2=me();if(!(u2.pl&&u2.pl[u2.cls]))startPlace();else{TS.view="path";renderTrain()}return}
+  PR.cur=ini;PR.list[ini]=PR.list[ini]||{grp,cls:TS.cls||"troisieme",xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[ini].grp=grp;saveP();const u2=me();if(!u2.niv)startPlace();else{TS.view="path";renderTrain()}return}
  if(b.id==="tswitch"){PR.cur="";saveP();renderTrain();return}
  if(b.id==="tclose"){TS.open=null;renderTrain();return}
  if(b.id==="tmix"){startLesson(null);return}
@@ -1691,7 +1948,7 @@ $("tin").addEventListener("submit",async e=>{
  e.preventDefault();
  if(TS.view==="pl"){if(!TS.pl.fb)plAnswer($("tans").value);else plNext();return}
  if(TS.view!=="les")return;const L=TS.les,q=L.qs[L.i];
- if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.hint=ok?forme(q[1],g):"";L.last=g;if(L.hint){renderTrain();return}L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
+ if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.hint=ok?forme(q[1],g,q[2]):"";L.last=g;if(L.hint){renderTrain();return}L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
   if(ok)L.ok++;else{L.err[q[2]]=(L.err[q[2]]||0)+1;if(L.err[q[2]]===2&&!L.asked[q[2]]&&RAP[q[2]]){L.ask=q[2];L.asked[q[2]]=1;L.showRap=0}}
   saveP();renderTrain();return}
  L.fb=null;L.ask=null;L.i++;if(L.i>=L.qs.length){await endLesson();return}renderTrain();
@@ -1876,10 +2133,12 @@ function logPrint(lines){const t=today();lines.forEach(l=>{if("bmt".includes(l.c
 function dueList(codes){const now=dayN(today());return codes.filter(c=>{const h=HIST[c];return h&&!h.off&&ITEM[c]&&now-dayN(h.last)>=INTV[Math.min(h.n,4)-1]}).map(c=>[c,now-dayN(HIST[c].last)])}
 
 
-for(const lv of[4,3,2])for(const f of["A","B"])testOps("t"+f+lv).raw.forEach(q=>RES.add(q));
+for(const lv of[6,5,4,3,2])for(const f of["A","B"])testOps("t"+f+lv).raw.forEach(q=>RES.add(q));
 
 /* ---- recherche : fiches, cours, annales, tests, mode d'emploi ---- */
-const KW={x7:"multiplication multiplier fois produit tables",x11:"multiplication multiplier fois produit tables",x12:"multiplication multiplier fois produit tables",q10:"division diviser quotient tables",
+const KW={a1:"decimaux virgule dixieme centieme fraction decimale arrondi",a2:"addition soustraction decimaux poser",a3:"multiplier diviser 10 100 1000 virgule",a4:"multiplication decimaux virgule",a5:"division euclidienne reste quotient decimale",a6:"fractions addition egales",a7:"fraction quantite prendre",a8:"pourcentages",a9:"proportionnalite prix recette",a10:"perimetre aire carre rectangle cercle geometrie",a11:"durees heures minutes temps horaires",a12:"probabilites hasard de piece urne roue",
+ c1:"priorites operatoires parentheses calcul",c2:"relatifs negatifs signes addition soustraction",c3:"premiers decomposition facteurs diviseurs multiples arithmetique",c4:"fractions addition soustraction denominateur",c5:"carre cube puissances",c6:"calcul litteral reduire developper factoriser distributivite",c7:"equations resoudre inconnue",c8:"proportionnalite ratio echelle prix pourcentages",c9:"angles triangle somme isocele geometrie",c10:"aires volumes triangle parallelogramme disque pave prisme geometrie",c11:"moyenne frequence statistiques",
+ x7:"multiplication multiplier fois produit tables",x11:"multiplication multiplier fois produit tables",x12:"multiplication multiplier fois produit tables",q10:"division diviser quotient tables",
  e1:"encadrer encadrement entier unite arrondi",e10:"encadrer encadrement dizaine",e100:"encadrer encadrement centaine",e1000:"encadrer encadrement millier",d1:"encadrer encadrement dixieme decimaux virgule",d2:"encadrer encadrement centieme decimaux virgule",d3:"encadrer encadrement millieme decimaux virgule",
  f1:"fractions simplifier irreductible",f2:"fractions simplifier irreductible",l1:"equations premier degre resoudre inconnue",l2:"equations premier degre resoudre inconnue parentheses",p1:"equations second degre carre racine",p2:"equations produit nul second degre factoriser",p3:"equations second degre discriminant",
  r1:"relatifs negatifs signes addition soustraction",r2:"priorites operatoires parentheses calcul",r3:"puissances de 10 notation scientifique",r4:"calcul litteral reduire developper",r5:"pythagore triangle rectangle hypotenuse geometrie",r6:"decomposition facteurs premiers arithmetique diviseurs",r7:"trigonometrie cosinus sinus tangente angle geometrie",r8:"thales triangles paralleles geometrie",r9:"probabilites hasard de urne cartes",r10:"statistiques moyenne mediane etendue",r11:"proportionnalite prix vitesse echelle recette produit en croix",r12:"fonctions affines image antecedent",
@@ -1890,13 +2149,14 @@ const SYN={trigo:"trigonometrie",thales:"thales",proba:"probabilites",stat:"stat
 const nrm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1 $2").replace(/[^a-z0-9%²]+/g," ").trim();
 let IDX=null;
 function buildIdx(){
- const lvOf=c=>[[CAT4,"4e","quatrieme"],[CAT3,"3e","troisieme"],[CAT2,"2nde","seconde"],[CAT,"","fiches"]].filter(([K])=>K.some(r=>r.items.some(i=>i[0]===c)));
+ const lvOf=c=>[[CAT6,"6e","sixieme"],[CAT5,"5e","cinquieme"],[CAT4,"4e","quatrieme"],[CAT3,"3e","troisieme"],[CAT2,"2nde","seconde"],[CAT,"","fiches"]].filter(([K])=>K.some(r=>r.items.some(i=>i[0]===c)));
  const out=[];
  for(const c in ITEM){if(c.startsWith("m:"))continue;const it=ITEM[c],L=c[0]==="t"?[[0,TNOM[c[2]],TLV[c[2]]]]:lvOf(c);if(!L.length)continue;
   out.push({k:"f",c,nom:it.nom,ex:it.ex,ray:it.ray,lv:L.map(x=>x[1]).filter(Boolean).concat(L.every(x=>!x[1])?["toutes classes"]:[]),pg:L[0][2],a:nrm(it.nom),b:nrm((KW[c]||"")+" "+it.ray+(c[0]==="t"?" test evaluation avant apres progres":"")),z:nrm(it.ex+" "+(MODE[c]?MODE[c][0]:""))})}
- for(const lv of[4,3,2])out.push({k:"m",nom:"Séance mélangée · "+TNOM[lv],ex:"12 ou 30 questions de plusieurs chapitres",lv:[TNOM[lv]],pg:TLV[lv],a:nrm("seance melangee revision"),b:nrm("melanger melange espacee planning semaines entrelacement toutes notions "+TRAIN[TLV[lv]].th.map(x=>x[1]).join(" ")),z:""});
+ for(const lv of[6,5,4,3,2])out.push({k:"m",nom:"Séance mélangée · "+TNOM[lv],ex:"12 ou 30 questions de plusieurs chapitres",lv:[TNOM[lv]],pg:TLV[lv],a:nrm("seance melangee revision"),b:nrm("melanger melange espacee planning semaines entrelacement toutes notions "+TRAIN[TLV[lv]].th.map(x=>x[1]).join(" ")),z:""});
  COURS.forEach(c=>out.push({k:"c",f:c.f,nom:"Cours · "+c.t,ex:c.lv,lv:[],a:nrm(c.t+" cours"),b:nrm("cours lecon pdf "+c.fi.map(x=>KW[x]||"").join(" ")),z:nrm(c.d)}));
  out.push({k:"a",nom:"Annales officielles du brevet",ex:"vrais sujets et corrigés en PDF",lv:["3e"],a:nrm("annales officielles brevet"),b:nrm("dnb sujets corriges examen 2025 2026"),z:""});
+ out.push({k:"k",nom:"Carte des chapitres",ex:"comment les chapitres se suivent, de la 6e à la 2nde",lv:[],a:nrm("carte des chapitres arborescence"),b:nrm("arbre carte mentale liens connaissances prerequis progression"),z:""});
  out.push({k:"g",nom:"Mode d'emploi du site",ex:"trouver, imprimer, progresser ; parents et enseignants",lv:[],a:nrm("mode emploi"),b:nrm("aide tutoriel comment imprimer recto verso parents enseignants vie privee"),z:""});
  return out;
 }
@@ -1912,7 +2172,7 @@ function renderSearch(){const q=$("q").value.trim(),box=$("sres");if(!q){box.hid
   const act=e.k==="f"?`${e.c[0]==="t"?"":`<label class="nb"><span class="sr">Nombre d'exemplaires</span><select aria-label="Nombre d'exemplaires ${esc(e.nom)}">${[1,2,3,4,6,10,20,30].map(v=>`<option${v===(e.c[0]==="b"?1:2)?" selected":""}>${v}</option>`).join("")}</select></label>`}<button class="p" data-print="${e.c}"${e.c[0]==="t"?' data-n="1"':""}>Imprimer</button>${e.c[0]==="t"?"":`<button class="s" data-addf="${e.c}">Ajouter à ma feuille</button>`}<button class="s" data-see="${e.pg}|p-${e.c}">Voir</button>`
    :e.k==="m"?`<button class="p" data-see="${e.pg}|mix">Choisir les chapitres</button>`
    :e.k==="c"?`<a class="p" href="cours/${e.f}.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a><button class="s" data-see="cours|r-cours">Voir</button>`
-   :e.k==="a"?`<button class="p" data-see="troisieme|r-ann">Voir les annales</button>`:`<button class="p" data-see="aide|catalog">Lire</button>`;
+   :e.k==="a"?`<button class="p" data-see="troisieme|r-ann">Voir les annales</button>`:e.k==="k"?`<button class="p" data-see="carte|catalog">Ouvrir</button>`:`<button class="p" data-see="aide|catalog">Lire</button>`;
   return`<li class="hit"><div><b>${e.nom}</b><small>${richH(e.ex||"")}${e.ray&&e.k==="f"?" · "+e.ray:""}</small>${lvs(e)}</div><div class="hacts">${act}</div></li>`}).join("")}</ul>`}
 let sT;$("q").addEventListener("input",()=>{clearTimeout(sT);sT=setTimeout(renderSearch,120)});
 $("q").addEventListener("keydown",e=>{if(e.key==="Escape"){$("q").value="";renderSearch()}});
@@ -1934,10 +2194,10 @@ const V=(tu,vous)=>(G.on?G.role:AC.role)==="eleve"?tu:vous;
 const ico=d=>`<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`;
 const IC={eleve:"M4 5h11v15H4zM7 9h5M7 13h3M20 4l-6 9-1 3 3-1.5 6-8.500z",parent:"M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 13a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600zM3 20v-2a5 5 0 0 1 10 0v2M15.500 16.200A4 4 0 0 1 21 19.500V20",prof:"M3 4h18v11H3zM8 20l2-5M16 20l-2-5M7 9l2 2 3-4M14 11h3",
  feuille:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7",mois:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h2M14 14h2",chap:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",ecran:"M3 5h18v11H3zM9 20h6M12 16v4",classe:"M8 3h11v14H8zM5 7v14h11",test:"M4 20V4M4 20h16M8 16l4-5 3 2 5-7",suivi:"M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"};
-const CLS={quatrieme:["Quatrième","relatifs, fractions, calcul littéral, Pythagore"],troisieme:["Troisième","fonctions, Thalès, trigonométrie, brevet"],seconde:["Seconde","intervalles, vecteurs, droites, inéquations"],avant:["Avant la quatrième","tables, divisions, encadrements, fractions"]};
-const AVANT=[["x7","Tables jusqu'à 7"],["x11","Tables jusqu'à 11"],["q10","Divisions"],["e1","Encadrements"],["f1","Fractions"]];
+const CLS={sixieme:["Sixième","décimaux, fractions simples, aires, durées"],cinquieme:["Cinquième","nombres négatifs, fractions, premières lettres"],quatrieme:["Quatrième","relatifs, fractions, calcul littéral, Pythagore"],troisieme:["Troisième","fonctions, Thalès, trigonométrie, brevet"],seconde:["Seconde","intervalles, vecteurs, droites, inéquations"],avant:["Avant la sixième","tables, divisions, encadrements"]};
+const AVANT=[["x7","Tables jusqu'à 7"],["x11","Tables jusqu'à 11"],["q10","Divisions"],["e1","Encadrements"]];
 const GOALS={feuille:["Une feuille pour aujourd'hui","12 questions de plusieurs chapitres, 10 à 15 minutes"],mois:["Un programme de 4 semaines","8 feuilles, deux par semaine, qui reviennent sur chaque chapitre"],chap:["Un chapitre qui coince","une fiche sur ce seul chapitre"],
- ecran:["M'entraîner à l'écran","un test pour trouver ton niveau, puis des leçons corrigées tout de suite"],classe:["Une fiche par élève","même chapitre, questions différentes, corrigé au dos de chacune"],test:["Mesurer les progrès","test A maintenant, test B dans 3 à 4 semaines"],suivi:["Suivre l'entraînement en ligne","les résultats arrivent dans votre feuille Google"]};
+ ecran:["M'entraîner à l'écran","trouver ton niveau dans chaque compétence, puis des leçons corrigées"],classe:["Une fiche par élève","même chapitre, questions différentes, corrigé au dos de chacune"],test:["Mesurer les progrès","test A maintenant, test B dans 3 à 4 semaines"],suivi:["Suivre l'entraînement en ligne","les résultats arrivent dans votre feuille Google"]};
 const RG={eleve:["ecran","feuille","chap"],parent:["feuille","mois","chap"],prof:["classe","feuille","test","suivi"]};
 const lvOf=cls=>+Object.keys(TLV).find(k=>TLV[k]===cls),pgOf=cls=>cls==="avant"?"fiches":cls||MIX.cls;
 /* la feuille montrée est exactement celle qui sera imprimée */
@@ -1959,7 +2219,7 @@ function renderGuide(foc){
   if(av||g==="chap"||g==="classe"){const L=av?AVANT:mixTh(G.cls).map(([c,n])=>[c,n]).filter(([c])=>ITEM[c]);q=head(V("Quel chapitre veux-tu travailler ?","Quel chapitre travailler ?"),G.role==="prof"?"Vous obtenez 30 fiches de ce chapitre, toutes différentes.":V("Tu obtiens une feuille avec deux fiches de ce chapitre, à couper en deux.","Vous obtenez une feuille avec deux fiches de ce chapitre, à couper en deux."))+`<div class="gchips">${L.map(([c,n])=>`<button data-g="chap" data-v="${c}">${esc(n)}</button>`).join("")}</div>`}
   else q=head({eleve:"De quoi as-tu envie ?",parent:"De quoi <span class=\"nw\">avez-vous</span> besoin ?",prof:"De quoi <span class=\"nw\">avez-vous</span> besoin ?"}[G.role])+choix("goal",RG[G.role].map(k=>[k,GOALS[k][0],GOALS[k][1],k]));
   v=figHTML(G.cls==="avant"?"Une vraie feuille du site, sur les tables":"Une vraie feuille du site, en "+TRAIN[MIX.cls].nom.toLowerCase())}
- else if(G.step===4&&g==="ecran"){const x=G.q=G.q||mkQ("s4");q=head("Commence par trouver ton niveau","Une dizaine de questions, qui deviennent plus faciles ou plus difficiles selon tes réponses. À la fin, tu sais par quel chapitre commencer.")+`<form class="gini" id="gform" autocomplete="off"><label for="gini">Tes initiales<input id="gini" maxlength="4" placeholder="ex. AB" autocapitalize="characters"></label><button class="go2">Commencer</button></form><p class="gerr" id="gerr" role="alert"></p><p class="sm">Elles servent à retrouver ta progression sur cet appareil. N'écris pas ton nom.</p>`;
+ else if(G.step===4&&g==="ecran"){const x=G.q=G.q||mkQ("s4");q=head("Commence par trouver ton niveau","Une vingtaine de questions, de la 6e à la 2nde. À la fin, tu vois ton niveau dans chaque compétence, et par quoi continuer.")+`<form class="gini" id="gform" autocomplete="off"><label for="gini">Tes initiales<input id="gini" maxlength="4" placeholder="ex. AB" autocapitalize="characters"></label><button class="go2">Commencer</button></form><p class="gerr" id="gerr" role="alert"></p><p class="sm">Elles servent à retrouver ta progression sur cet appareil. N'écris pas ton nom.</p>`;
   v=`<div class="gv"><div class="gqz" aria-hidden="true"><div class="qb">${richH(x[0])}</div><div class="an">${richH(x[1])}</div><p class="fb good">Bonne réponse.</p></div></div>`}
  else if(G.step===4){const it=g==="feuille"||g==="mois"?null:ITEM[G.L[0].code];
   const t=g==="mois"?V("Tes 8 feuilles sont prêtes","Vos 8 feuilles sont prêtes"):g==="classe"?"Vos 30 fiches sont prêtes":g==="test"?"Votre test A est prêt":V("Ta feuille est prête","Votre feuille est prête");
@@ -1992,6 +2252,29 @@ $("guide").addEventListener("change",e=>{const c=e.target.dataset.gch;if(!c)retu
  setCls(MIX.cls);G.det=1;makeSheet();renderGuide();$("guide").querySelector(`[data-gch="${c}"]`).focus()});
 $("guide").addEventListener("submit",e=>{e.preventDefault();const i=$("gini").value.trim().toUpperCase();if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(i)){$("gerr").textContent="Écris une à quatre lettres.";$("gini").focus();return}
  PR.cur=i;PR.list[i]=PR.list[i]||{grp:"",cls:G.cls,xp:0,streak:0,last:"",day:null,sk:{}};PR.list[i].cls=G.cls;saveP();endGuide();startPlace();openPage("entrainement")});
+/* ---- carte des chapitres ---- */
+const KO=["ge","do","pr","fr","nb","li","eq","fo"].map(k=>DOM.find(d=>d.k===k)); /* ordre des bandes : celles qui se parlent sont voisines */
+const HUE={nb:222,fr:330,pr:28,do:188,li:268,eq:2,fo:95,ge:152};
+let KS="";
+const amont=(c,A=new Set())=>{(PRE[c]||[]).forEach(p=>{if(!A.has(p)){A.add(p);amont(p,A)}});return A};
+const aval=c=>Object.keys(PRE).filter(x=>PRE[x].includes(c));
+function renderCarte(){const u=me(),N=u&&u.niv;
+ $("catalog").innerHTML=`<div class="kart"><p class="klg"><span><i class="t"></i>Lien principal</span><span><i class="t d"></i>Aide aussi</span>${N?`<span><i class="a"></i>Acquis par ${esc(PR.cur)}</span><span><i class="n"></i>Prochain chapitre</span>`:""}</p><div class="kw" tabindex="0" role="region" aria-label="Carte des chapitres, défile sur le côté"><div class="kg" id="kg"><svg aria-hidden="true"></svg><div class="kc kh">${CN.map(c=>`<span>${c}</span>`).join("")}</div>${KO.map(d=>`<section class="kb" style="--h:${HUE[d.k]}"><h2>${d.nom}</h2><div class="kc">${CN.map((_,ci)=>`<div class="kcell">${(d.r[ci]||[]).filter(c=>POS[c].d===d&&POS[c].ci===ci).map(c=>{const ac=N&&ci<=nivCi(u,d),S0=N&&suite(u,d),S=S0&&!manque(u,S0)?S0:null;return`<button class="kn${ac?" acq":""}${S&&S.c===c?" nxt":""}" data-kn="${c}" aria-pressed="false">${esc(thN(c))}${ac?'<span class="sr"> (acquis)</span>':""}</button>`}).join("")}</div>`).join("")}</div></section>`).join("")}</div></div><div class="kd" id="kd" aria-live="polite"></div></div>`;
+ KS="";carteSel("");carteLines();if(document.fonts)document.fonts.ready.then(carteLines)}
+function carteLines(){const g=$("kg");if(!g)return;const B=c=>{const e=g.querySelector(`[data-kn="${c}"]`);let x=0,y=0,n=e;while(n&&n!==g){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{l:x,r:x+e.offsetWidth,y:y+e.offsetHeight/2}};
+ g.querySelector("svg").innerHTML=Object.entries(PRE).flatMap(([c,L])=>L.map((p,i)=>{const a=B(p),b=B(c),h=HUE[POS[p].d.k];let d;
+  if(b.l>a.r){const k=Math.max(26,(b.l-a.r)/2);d=`M${a.r} ${a.y}C${a.r+k} ${a.y} ${b.l-k} ${b.y} ${b.l} ${b.y}`}else{const k=14+Math.min(30,Math.abs(b.y-a.y)/12);d=`M${a.l} ${a.y}C${a.l-k} ${a.y} ${b.l-k} ${b.y} ${b.l} ${b.y}`}
+  return`<path d="${d}"${i?` class="s"`:""} data-a="${p}" data-b="${c}" stroke="hsl(${h} 55% 52%)"/>`})).join("");carteOn()}
+function carteOn(){const g=$("kg");if(!g)return;const c=KS,A=c?amont(c):new Set(),D=new Set(c?aval(c):[]);g.classList.toggle("sel",!!c);
+ g.querySelectorAll(".kn").forEach(b=>{const k=b.dataset.kn;b.classList.toggle("on",k===c||A.has(k)||D.has(k));b.classList.toggle("me",k===c);b.setAttribute("aria-pressed",k===c)});
+ g.querySelectorAll("path").forEach(p=>{const a=p.dataset.a,b=p.dataset.b;p.classList.toggle("on",!!c&&((b===c||A.has(b))&&A.has(a)||a===c))})}
+function carteSel(c){KS=c===KS?"":c;carteOn();const kd=$("kd"),chip=L=>L.map(x=>`<button class="kl" data-kn="${x}">${esc(thN(x))} · ${CN[POS[x].ci]}</button>`).join("");c=KS;
+ if(!c){kd.innerHTML="";return}
+ const P=PRE[c]||[],D=aval(c),n=amont(c).size;
+ kd.innerHTML=`<h3>${esc(thN(c))} · ${CN[POS[c].ci]}</h3>${P.length?`<p><span>À savoir avant</span>${chip(P)}</p>`:`<p><span>Point de départ : rien à savoir avant.</span></p>`}${D.length?`<p><span>Ouvre sur</span>${chip(D)}</p>`:""}${n>P.length?`<p class="nb0"><span>${n} chapitres y mènent en tout.</span></p>`:""}<div class="act"><button class="go2" data-print="${c}">Imprimer la fiche</button><button class="gln" data-kles="${c}">S'entraîner</button></div>`}
+$("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-kn]");if(b){const c=b.dataset.kn,inD=!!b.closest(".kd");if(inD)KS="";carteSel(c);if(inD){const n=$("kg").querySelector(`[data-kn="${c}"]`);n.scrollIntoView({block:"center",inline:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});n.focus({preventScroll:true})}return}
+ const l=e.target.closest("[data-kles]");if(l){if(me())startLesson(l.dataset.kles);location.hash="#entrainement"}});
+addEventListener("resize",carteLines);
 /* accueil des visites suivantes */
 function renderAcc(){const u=me(),cls=pgOf(AC.cls),nm=cls==="fiches"?"":" de "+TRAIN[cls].nom.toLowerCase();
  $("acc").innerHTML=`<article><h2>${u?"Continuer le parcours de "+esc(PR.cur):"S'entraîner à l'écran"}</h2><p>${u?plural(weekN(u),"leçon")+" cette semaine.":"Un test de niveau, puis des leçons de 5 questions corrigées tout de suite."}</p><a class="go2" href="#entrainement">${u?"Continuer":"Commencer"}</a></article>
@@ -2002,7 +2285,7 @@ const promoOld=$("promo").innerHTML;
 function promo(){const f=FIRST&&!AC.vu;$("promo").innerHTML=f?`<div><b>Première visite ?</b><span> · Une minute pour découvrir la page, étape par étape.</span></div><button class="go2" data-guide="tour">Visite guidée</button>`:promoOld}
 /* ---- visite guidée : une chose à la fois, sur la vraie page ---- */
 const TR={i:0,L:[],back:null};
-const FX={quatrieme:"r1",troisieme:"r8",seconde:"s7",fiches:"x7"};
+const FX={sixieme:"a2",cinquieme:"c2",quatrieme:"r1",troisieme:"r8",seconde:"s7",fiches:"x7"};
 function tourList(pg){const c=FX[pg]||"x7",n=PAGES[pg].h.split(" :")[0];return[
  ["#nav a[aria-current=page]",pg==="fiches"?"Toutes les fiches":"Une page par classe",pg==="fiches"?"Tables, divisions, encadrements, fractions : tout est ici. Les pages par classe sont à côté.":V(`Tu es sur la page ${n}. Les autres classes sont à côté.`,`Vous êtes sur la page ${n}. Les autres classes sont à côté.`)],
  ["#mix .act .go2","La feuille à choisir en premier","La séance mélangée réunit plusieurs chapitres. C'est plus difficile qu'une fiche d'un seul chapitre, et on retient mieux."],
