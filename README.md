@@ -9,7 +9,7 @@ Générateur de fiches de mathématiques à imprimer : « Imprimer » donne tout
 - **Quatrième** : relatifs, priorités, fractions, puissances de 10, réduire et développer, équations, Pythagore, proportionnalité, statistiques, pourcentages.
 - **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : automatismes 6 points sans calculatrice, puis problèmes 14 points, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. Une section « Annales officielles » renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
-- **S'entraîner en ligne** (page d'accueil) : un test de niveau adaptatif d'une dizaine de questions (il sonde le parcours par dichotomie et s'arrête dès que le niveau est situé), qui débloque les compétences déjà acquises et indique le point de départ. Puis un parcours façon Duolingo dans l'ordre du programme (4e et 3e : programme du cycle 4 du BO du 30 juillet 2020, en vigueur en 2026-2027 ; 2nde : BO du 2 avril 2026) : leçons de 5 questions, niveaux 1 à 5 (la compétence suivante se débloque au niveau 1), XP, série de jours, révision mixte, rappels de méthode et recommandations. À côté de chaque compétence, la fiche à imprimer avec « Imprimer la fiche » et « Ajouter à ma feuille d'entraînement ». La progression est enregistrée sur l'appareil, par initiales ; chaque leçon et chaque test sont envoyés au professeur.
+- **S'entraîner en ligne** (page d'accueil) : un test de niveau adaptatif d'une dizaine de questions (il sonde le parcours par dichotomie et s'arrête dès que le niveau est situé), qui débloque les compétences déjà acquises et indique le point de départ. Puis un parcours façon Duolingo dans l'ordre du programme (4e et 3e : programme du cycle 4 du BO du 30 juillet 2020, en vigueur en 2026-2027 ; 2nde : BO du 2 avril 2026) : leçons de 5 questions, niveaux 1 à 5 (la compétence suivante se débloque au niveau 1), XP, série de jours, révision mixte, rappels de méthode et recommandations. À côté de chaque compétence, la fiche à imprimer avec « Imprimer la fiche » et « Ajouter à ma feuille d'entraînement ». La progression est enregistrée sur l'appareil, par initiales ; chaque leçon et chaque test sont envoyés au professeur si l'élève a accepté le lien de sa feuille.
 
 Impression : recto-verso, bord long.
 
@@ -20,6 +20,8 @@ Impression : recto-verso, bord long.
 3. **Déployer › Nouveau déploiement**, type « Application Web », exécuter en tant que **moi**, accès **tout le monde**. Autorisez, puis copiez l'URL qui se termine par `/exec`.
 4. Collez-la dans le champ prévu sur la page : vous obtenez un lien du type `https://aemanuelli.github.io/fiches-de-calcul/?feuille=…` à donner aux élèves. Leurs résultats arrivent dans l'onglet « Résultats » de votre feuille (date, initiales, groupe, classe, compétence, score, niveau atteint, XP, durée, erreurs).
 
-Seules les initiales et le groupe sont envoyés, jamais de nom.
+À l'ouverture du lien, le site demande à l'élève s'il veut envoyer ses résultats à cette feuille, et affiche un code de 6 caractères. Donnez ce code avec le lien (il est écrit sous le lien) : l'élève vérifie ainsi que la feuille est bien la vôtre. Rien ne part avant son accord, et il peut arrêter l'envoi à tout moment.
 
-Bibliothèques chargées : jsPDF (cdnjs) et la police Andika (Google Fonts).
+Seules les initiales et le groupe identifient l'élève, jamais son nom.
+
+jsPDF et la police Andika sont servis par le site (dossier `lib/`) ; jsPDF est repris de cdnjs seulement si le fichier local manque.

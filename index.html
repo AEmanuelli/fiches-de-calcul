@@ -149,6 +149,8 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .hint{font-size:13px;color:var(--soft)}
 .score{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
 .errs{list-style:none;padding:0;margin:12px 0}.errs li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ask{border:2px solid var(--hi)}.ask p{margin:8px 0}.ask .askc{font-size:18px}.ask .askc b{font:700 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.ask .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.sheeton{font-size:15px;color:var(--soft);margin:0 0 14px}
 .teach summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .teach pre{background:var(--bg);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px}
 .lk2{border:1px solid var(--line);background:none;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;margin:4px 4px 4px 0}
@@ -1318,7 +1320,7 @@ const aideHTML=()=>`<div class="aide">
  <li>30 exemplaires d'une fiche = 30 fiches différentes, chacune avec son corrigé : pas de copie possible entre voisins.</li>
  <li>Tests A et B par niveau, aux questions réservées, pour mesurer les progrès d'une classe sans aucune donnée nominative.</li>
  <li>L'onglet « S'entraîner en ligne » propose un test de niveau et un parcours ; les résultats peuvent arriver dans votre feuille Google, avec les seules initiales.</li></ul></section>
-<section><h2>Vie privée</h2><p>Aucune publicité, aucun cookie, aucun compte. La feuille d'entraînement, l'historique d'impression et la progression en ligne restent dans le navigateur de l'appareil. Rien n'est envoyé, sauf les résultats de l'entraînement en ligne si un enseignant a donné le lien de sa feuille. La police et le générateur de PDF sont servis par le site lui-même.</p></section>
+<section><h2>Vie privée</h2><p>Aucune publicité, aucun cookie, aucun compte. La feuille d'entraînement, l'historique d'impression et la progression en ligne restent dans le navigateur de l'appareil. Rien n'est envoyé, sauf les résultats de l'entraînement en ligne, et seulement si l'élève accepte le lien donné par son professeur. Il peut arrêter l'envoi à tout moment. La police et le générateur de PDF sont servis par le site lui-même.</p></section>
 <section><h2>Sur quoi s'appuie le site</h2><ul>
  <li>Mélanger les types d'exercices : essais randomisés en classe de 5e (Rohrer et coll., 2014, 2020).</li>
  <li>Espacer les révisions : méta-analyse sur les maths (Murray, Horner et Göbel, 2025).</li>
@@ -1453,7 +1455,22 @@ const GAS=`function doPost(e) {
   return ContentService.createTextOutput("ok");
 }`;
 const okURL=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||"");
-let SHEET="";try{const q=new URLSearchParams(location.search).get("feuille");if(okURL(q)){localStorage.setItem("fiches-feuille",q);SHEET=q}else SHEET=localStorage.getItem("fiches-feuille")||""}catch(e){}
+/* SHEET : feuille acceptée sur cet appareil ; ASK : feuille proposée par un lien, rien n'y part avant un « oui ».
+   Avant, un lien suffisait à relier l'appareil : une feuille enregistrée sans accord (clé fiches-feuille-ok absente) est donc redemandée une fois. */
+let SHEET="",ASK="";try{const q=new URLSearchParams(location.search).get("feuille"),o=localStorage.getItem("fiches-feuille")||"",ok=okURL(o)&&localStorage.getItem("fiches-feuille-ok")===o;
+ if(ok)SHEET=o;else if(okURL(o))ASK=o;if(okURL(q)&&q!==SHEET)ASK=q}catch(e){const q=new URLSearchParams(location.search).get("feuille");if(okURL(q))ASK=q}
+const codeF=u=>u.split("/").slice(-2)[0].slice(-6);
+const setSheet=v=>{SHEET=v;ASK="";try{if(v){localStorage.setItem("fiches-feuille",v);localStorage.setItem("fiches-feuille-ok",v)}else{localStorage.removeItem("fiches-feuille");localStorage.removeItem("fiches-feuille-ok")}}catch(e){}dropQ()};
+const dropQ=()=>{if(/[?&]feuille=/.test(location.search))history.replaceState(history.state,"",location.pathname+location.hash)};
+const sentTxt=()=>`Résultat envoyé à la feuille du professeur (code ${codeF(SHEET)}).`;
+const noSheet=()=>ASK?"Résultat non envoyé : réponds d'abord à la question sur la feuille du professeur, en haut du parcours.":"Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
+function sheetHTMLask(){
+ if(ASK)return`<section class="tcard ask" aria-labelledby="askh"><h2 id="askh">Envoyer tes résultats à cette feuille ?</h2>
+ <p>Ce lien propose d'envoyer tes résultats à une feuille Google. Accepte seulement si c'est ton professeur qui te l'a donné.</p>
+ <p class="askc">Code de la feuille : <b>${esc(codeF(ASK))}</b></p><p class="note2">Ton professeur voit le même code sur sa page : en cas de doute, demande-lui.${SHEET?` Cet appareil envoie déjà les résultats à la feuille ${esc(codeF(SHEET))} : accepter la remplacera.`:""}</p>
+ <p>À la fin de chaque leçon et de chaque test, la feuille reçoit : initiales, groupe, classe, score, durée et erreurs. Jamais ton nom.</p>
+ <div class="act"><button class="go2" id="askok">Oui, c'est mon professeur</button><button class="lk2" id="askno">Non, ne rien envoyer</button></div></section>`;
+ return SHEET?`<p class="sheeton">Tes résultats partent à la feuille du professeur, code <b>${esc(codeF(SHEET))}</b>. <button class="lk" id="askoff">Ne plus envoyer</button></p>`:""}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plainT=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1/$2").replace(/\^\{([^}]*)\}/g,"^$1").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"vecteur $1");
 const PREF={s7:"Développer et réduire : ",s8:"Factoriser : ",r4:"Réduire ou développer : ",r6:"Décomposer en facteurs premiers : ",s10:"Résoudre (solution sous forme d'intervalle) : ",s5:"Écrire sous forme d'intervalle ou calculer : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
@@ -1514,7 +1531,7 @@ function teacherPanel(){return`<details class="teach tcard"><summary>Enseignant 
  <ol start="3"><li><b>Déployer › Nouveau déploiement</b>, type « Application Web ». Exécuter en tant que : <b>moi</b>. Qui a accès : <b>tout le monde</b>. Autorisez, puis copiez l'URL qui se termine par /exec.</li><li>Collez-la ici. Vous obtenez le lien à donner aux élèves : chaque leçon terminée ajoute une ligne dans l'onglet « Résultats » de votre feuille.</li></ol>
  <div class="tf"><input id="turl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SHEET)}" aria-label="URL de l'application Web"></div><button class="lk2" id="tsave">Relier cette feuille</button>
  <p id="tlink">${SHEET?linkHTML():""}</p><p class="note2">Seules les initiales et le groupe sont envoyés, jamais de nom. La progression de chaque élève reste enregistrée sur l'appareil utilisé. L'envoi fonctionne depuis le site publié (par exemple sur GitHub Pages), pas depuis l'aperçu dans Claude.</p></details>`}
-function linkHTML(){const L=location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement";return`Lien pour les élèves : <a href="${esc(L)}">${esc(L)}</a> <button class="lk2" id="clink">Copier le lien</button>`}
+function linkHTML(){const L=location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement";return`Lien pour les élèves : <a href="${esc(L)}">${esc(L)}</a> <button class="lk2" id="clink">Copier le lien</button><br>Code de votre feuille : <b>${esc(codeF(SHEET))}</b>. Donnez-le aux élèves avec le lien : le site le leur montre avant d'accepter l'envoi.`}
 const OFF=[0,28,44,28,0,-28,-44,-28];
 const PRINT={s3:["s3","f1"],r6:["r6","f2"],s5:["s5","d2"]};
 const printsOf=c=>(PRINT[c]||[c]).filter(x=>ITEM[x]);
@@ -1560,7 +1577,7 @@ function renderTrain(){
   ${L.rec?`<div class="tcard reco"><p>${esc(L.rec.t)}</p><button class="go2" data-rap="${L.rec.c}">Revoir la méthode</button>${L.rec.pre?` <button class="lk2" data-rap="${L.rec.pre}">Revoir d'abord ${esc(thN(L.rec.pre))}</button>`:""}</div>`:""}
   ${er.length?`<h3>À revoir</h3><ul class="errs">${er.map(l=>`<li>${richH(l.q)}<br>Ta réponse : ${esc(l.g)||"(vide)"} · attendu : <b>${richH(l.a)}</b></li>`).join("")}</ul>`:""}
   <button class="go2" id="tpath">Retour au parcours</button> ${L.code?`<button class="lk2" data-les="${L.code}">Refaire une leçon</button>`:""}</div>`}
- $("tin").innerHTML=h;
+ $("tin").innerHTML=(!u||TS.view==="path"?sheetHTMLask():"")+h;
  if(TS.view==="les")setTimeout(()=>{const i=$("tans");if(i&&!i.disabled)i.focus();else{const b=document.querySelector("#tform button");b&&b.focus()}},0);
 }
 /* test de niveau adaptatif : recherche dichotomique le long du parcours ; 2 questions par compétence sondée, une 3e en cas de désaccord */
@@ -1573,8 +1590,8 @@ async function endPlace(){const P=TS.pl,u=me(),th=TRAIN[u.cls].th;
  th.forEach(([c],i)=>{const s=skill(c);if(i<=P.ans)s.lvl=Math.max(s.lvl,P.res[i]===true?2:1)});
  u.pl=u.pl||{};u.pl[u.cls]={d:today(),f:P.ans+1};saveP();TS.view="plend";
  const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:"Test de niveau",score:P.ok,total:P.n,niveau:(P.ans+1)+" / "+th.length,xp:u.xp,duree:Math.round((Date.now()-P.t0)/1000),erreurs:P.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
- if(!SHEET)P.sent="Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
- else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});P.sent="Résultat envoyé au professeur."}catch(e){P.sent="L'envoi n'a pas abouti."}}
+ if(!SHEET)P.sent=noSheet();
+ else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});P.sent=sentTxt()}catch(e){P.sent="L'envoi n'a pas abouti."}}
  renderTrain();}
 function plAnswer(g,skip){const P=TS.pl,q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]);P.hint=ok?forme(q[1],g):"";P.last=g;if(P.hint){renderTrain();return}P.fb={ok,g:skip?"(je ne sais pas)":g};P.n++;if(ok)P.ok++;P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});s.h=[...s.h,ok].slice(-20);
  P.tries.push(ok);const t=P.tries,k=t.filter(Boolean).length;let dec=null;
@@ -1601,8 +1618,8 @@ async function endLesson(){
  saveP();TS.view="end";
  const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:L.title,score:L.ok,total:L.qs.length,niveau:L.code?skill(L.code).lvl:"",xp:u.xp,duree:Math.round((Date.now()-L.t0)/1000),
   erreurs:L.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
- if(!SHEET)L.sent="Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
- else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});L.sent="Résultat envoyé au professeur."}catch(e){L.sent="L'envoi n'a pas abouti (connexion, ou page ouverte hors du site publié)."}}
+ if(!SHEET)L.sent=noSheet();
+ else{try{await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});L.sent=sentTxt()}catch(e){L.sent="L'envoi n'a pas abouti (connexion, ou page ouverte hors du site publié)."}}
  renderTrain();
 }
 $("tin").addEventListener("click",async e=>{
@@ -1628,7 +1645,10 @@ $("tin").addEventListener("click",async e=>{
  if(b.id==="tnorap"){TS.les.ask=null;renderTrain();return}
  if(b.id==="cgas"||b.id==="clink"){try{await navigator.clipboard.writeText(b.id==="cgas"?GAS:location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement");b.textContent="Copié"}catch(err){b.textContent="Copie impossible : sélectionnez le texte"}}
  if(b.id==="tsave"){const v=$("turl").value.trim();if(!okURL(v)){$("tlink").textContent="Cette adresse ne ressemble pas à une URL d'application Web Apps Script (…/macros/s/…/exec).";return}
-  SHEET=v;try{localStorage.setItem("fiches-feuille",v)}catch(err){}$("tlink").innerHTML=linkHTML()}
+  setSheet(v);$("tlink").innerHTML=linkHTML();return}
+ if(b.id==="askok"){setSheet(ASK);renderTrain();toast("C'est noté : tes résultats partiront à cette feuille.");return}
+ if(b.id==="askno"){if(SHEET){ASK="";dropQ()}else setSheet("");renderTrain();toast("Rien ne sera envoyé à cette feuille.");return}
+ if(b.id==="askoff"){setSheet("");renderTrain();toast("Plus aucun résultat ne sera envoyé.");return}
 });
 $("tin").addEventListener("submit",async e=>{
  e.preventDefault();
