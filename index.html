@@ -2060,7 +2060,7 @@ async function endLesson(){
 }
 $("tin").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;const u=me();
- if(b.closest("#tcls")){if(u){u.cls=b.dataset.v;saveP();TS.open=null}else TS.cls=b.dataset.v;const vi=$("tini")&&$("tini").value,vg=$("tgrp")&&$("tgrp").value,vc=$("c15")&&$("c15").checked;renderTrain();if(vi&&$("tini"))$("tini").value=vi;if(vg&&$("tgrp"))$("tgrp").value=vg;if(vc&&$("c15"))$("c15").checked=true;return}
+ if(b.closest("#tcls")){if(u){u.cls=b.dataset.v;saveP();TS.open=null;garde()}else TS.cls=b.dataset.v;const vi=$("tini")&&$("tini").value,vg=$("tgrp")&&$("tgrp").value,vc=$("c15")&&$("c15").checked;renderTrain();if(vi&&$("tini"))$("tini").value=vi;if(vg&&$("tgrp"))$("tgrp").value=vg;if(vc&&$("c15"))$("c15").checked=true;return}
  if(b.dataset.prof){PR.cur=b.dataset.prof;saveP();TS.view="path";renderTrain();return}
  if(b.dataset.k){const i=$("tans");const k=b.dataset.k,st=i.selectionStart??i.value.length;i.value=i.value.slice(0,st)+k+i.value.slice(i.selectionEnd??st);i.focus();i.setSelectionRange(st+k.length,st+k.length);return}
  if(b.dataset.node){if(b.dataset.ok!=="1"){toast("Réussis d'abord une leçon du chapitre précédent.");return}TS.open=b.dataset.node;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
@@ -2355,7 +2355,7 @@ function propre(d){d=d&&typeof d==="object"?d:{};const o={grp:String(d.grp||"").
  if(d.day&&J.test(d.day.d))o.day={d:d.day.d,xp:borne(d.day.xp,0,1e5)};o.days={};for(const k in d.days||{})if(J.test(k))o.days[k]=borne(d.days[k],0,500);
  for(const c in d.sk||{})if(aCle(POS,c)&&d.sk[c]){const s=d.sk[c];o.sk[c]={lvl:borne(s.lvl,0,5),h:[...(Array.isArray(s.h)?s.h:String(s.h||"")).slice(-20)].map(x=>x===true||x==="1")};if(s.p)o.sk[c].p=borne(s.p,0,99);if(J.test(s.pd))o.sk[c].pd=s.pd;if(s.v)o.sk[c].v=1}
  if(d.niv&&typeof d.niv==="object"){o.niv={};o.sur={};DOM.forEach(x=>{o.niv[x.k]=borne(d.niv[x.k],0,x.R.length);o.sur[x.k]=borne((d.sur||{})[x.k],0,2)});o.nivD=J.test(d.nivD)?d.nivD:today()}
- const e=d.enc;if(e&&e.lk&&DOM.every(x=>Array.isArray(e.lk[x.k])&&e.lk[x.k].length===x.R.length+1&&e.lk[x.k].every(isFinite)))o.enc={c0:+e.c0||0,lk:e.lk,nd:Object.fromEntries(DOM.map(x=>[x.k,borne((e.nd||{})[x.k],0,9)])),n:borne(e.n,0,99),ok:borne(e.ok,0,99),log:(Array.isArray(e.log)?e.log:[]).slice(-40).map(l=>({q:String(l.q),a:String(l.a),g:String(l.g),ok:!!l.ok})),vus:{},last:String(e.last||"")};
+ const e=d.enc;if(e&&e.lk&&DOM.every(x=>Array.isArray(e.lk[x.k])&&e.lk[x.k].length===x.R.length+1&&e.lk[x.k].every(isFinite)))o.enc={c0:+e.c0||0,haut:borne(e.haut,0,99),lk:e.lk,nd:Object.fromEntries(DOM.map(x=>[x.k,borne((e.nd||{})[x.k],0,9)])),n:borne(e.n,0,99),ok:borne(e.ok,0,99),log:(Array.isArray(e.log)?e.log:[]).slice(-40).map(l=>({q:String(l.q),a:String(l.a),g:String(l.g),ok:!!l.ok})),vus:{},last:String(e.last||"")};
  return o}
 /* deux appareils : on garde le meilleur des deux, rien ne se perd */
 function fusion(a,b){a=propre(a);b=propre(b);const n=(a.nivD||"")>(b.nivD||"")?a:b,v=n===a?b:a,o=propre(n);o.xp=Math.max(a.xp,b.xp);o.last=a.last>b.last?a.last:b.last;
@@ -2382,6 +2382,8 @@ async function creerCompte(ini,grp,cls){const R=await poste({action:"creer",init
 async function entrerCompte(id,code){const R=await poste({action:"entrer",id,code});if(!R.ok)return R;let d=null;try{d=R.data?JSON.parse(R.data):null}catch(e){}
  PR.list[R.id]=PR.list[R.id]?fusion(PR.list[R.id],d||{}):propre(d||{});PR.cur=R.id;saveP();setCpt({url:DB(),id:R.id,jeton:R.jeton,rev:R.rev||""});SY.lu=true;garde();return R}
 const oubli=()=>{const id=PR.cur;delete PR.list[id];PR.cur="";saveP();setCpt(null);SY.lu=false;SY.sale=false;SY.txt="";TS.vc="entrer";TS.carte=null};
+/* essais sans compte déjà faits sur cet appareil : des initiales seules, alors qu'un identifiant de compte a des chiffres */
+const essaisIci=()=>Object.keys(PR.list).filter(k=>!/\d/.test(k));
 /* écrans */
 function carteCompte(){const c=TS.carte;return`<section class="tcard ask"><h2>Ton compte est prêt</h2><p>Avec ces deux informations, tu retrouves ta progression sur n'importe quel appareil.</p>
  <dl class="cid"><dt>Identifiant</dt><dd>${esc(c.id)}</dd><dt>Code secret</dt><dd>${esc(c.code)}</dd></dl><p><b>Note-les maintenant.</b> Le code ne sera plus affiché.</p>
@@ -2392,6 +2394,7 @@ function compteHTML(){if(TS.vc==="sans")return"";const E=TS.vc==="entrer",cl=TS.
  :`<h2>Un compte pour garder ta progression</h2><p class="lead">Ni nom, ni e-mail. Le site te donne un identifiant et un code secret de trois mots.</p><form id="fccre" autocomplete="off"><div class="tf"><span class="lab2">Classe</span><div class="chips" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${k===cl}">${v.nom}</button>`).join("")}</div></div>
  <div class="tf row"><label>Initiales<input id="tini" maxlength="4" placeholder="ex. AB"></label><label>Groupe (facultatif)<input id="tgrp" maxlength="12" placeholder="ex. 3B"></label></div>
  ${SHEET?"":`<label class="acc15"><input type="checkbox" id="c15"> J'ai 15 ans ou plus, ou un de mes parents est d'accord.</label>`}<button class="go2">Créer mon compte</button></form><p class="note2">Ce qui est gardé dans la feuille Google ${SHEET?"de ton professeur":"du site"} : identifiant, groupe, classe, niveaux et leçons. Tu peux tout supprimer quand tu veux ; un compte sans visite pendant 12 mois est effacé.</p>`}
+ ${!E&&essaisIci().length?`<p class="note2">Déjà commencé sans compte sur cet appareil ? Touche tes initiales, puis crée ton compte : ta progression est gardée. ${essaisIci().map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join(" ")}</p>`:""}
  <p class="terr" id="terr" role="alert"></p><button class="lk" data-vc="sans">Essayer sans compte</button></section>`}
 function compteLigne(){const c=cpt(),u=me();if(!u||!DB())return"";if(c)return`<div class="tcard cpl"><p><b>Compte ${esc(c.id)}</b> <span id="sytxt" role="status">${esc(SY.txt||"Connexion…")}</span></p><div class="dact">${SY.ko==="compte"?`<button class="go2" id="cprec">Me reconnecter</button>`:SY.ko?`<button class="lk2" id="cpsav">Réessayer</button>`:""}<button class="lk2" id="cpout">Me déconnecter</button><button class="lk2" id="cpdel">${TS.del?"Confirmer : tout supprimer":"Supprimer mon compte"}</button></div></div>`;
  return baseV()===2?`<section class="tcard ask"><h2>Garde ta progression</h2><p>Pour l'instant, elle n'existe que sur cet appareil. Avec un compte, tu la retrouves partout. Ni nom, ni e-mail.</p>${SHEET?"":`<label class="acc15"><input type="checkbox" id="c15"> J'ai 15 ans ou plus, ou un de mes parents est d'accord.</label>`}<div class="act"><button class="go2" id="cpup">Créer mon compte</button></div><p class="terr" id="terr" role="alert"></p></section>`:""}
@@ -2399,7 +2402,7 @@ function cartePDF(c){const d=new jspdf.jsPDF({unit:"mm",format:"a4"});d.setLineW
 const occupe=async(b,f)=>{b.disabled=true;const t=b.textContent;b.textContent="Un instant…";try{return await f()}finally{b.disabled=false;b.textContent=t}};
 $("tin").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.vc){TS.vc=b.dataset.vc;renderTrain();return}
- if(b.id==="cpok"){TS.carte=null;const u=me();if(!u.niv&&!u.enc)startPlace();else{TS.view="path";renderTrain()}return}
+ if(b.id==="cpok"){TS.carte=null;const u=me();if(!u.niv&&!u.enc&&!u.xp)startPlace();else{TS.view="path";renderTrain()}return}
  if(b.id==="cppdf"){cartePDF(TS.carte);toast("Carte téléchargée.");return}
  if(b.id==="cpcop"){try{await navigator.clipboard.writeText("Fiches de calcul · identifiant "+TS.carte.id+" · code "+TS.carte.code);b.textContent="Copié"}catch(x){b.textContent="Copie impossible : note-les"}return}
  if(b.id==="cpup"){if($("c15")&&!$("c15").checked){$("terr").textContent="Coche la case pour continuer.";return}const u=me(),ini=nrm(PR.cur).replace(/[^a-z]/g,"").toUpperCase().slice(0,4)||"X",R=await occupe(b,()=>creerCompte(ini,u.grp||"",u.cls));if(R.ok){renderTrain();enHaut()}else if($("terr"))$("terr").textContent=err(R);return}
@@ -2411,7 +2414,8 @@ $("tin").addEventListener("click",async e=>{const b=e.target.closest("button");i
 $("tin").addEventListener("submit",async e=>{const f=e.target.id;if(f!=="fccre"&&f!=="fcent")return;e.preventDefault();e.stopImmediatePropagation();const b=e.target.querySelector(".go2:not([type=button])"),dit=t=>{$("terr").textContent=t};
  if(f==="fcent"){const id=$("cid").value.trim(),c=$("ccode").value.trim();if(!id||!c){dit("Remplis les deux cases.");return}const R=await occupe(b,()=>entrerCompte(id,c));if(!R.ok){dit(err(R));return}TS.view="path";renderTrain();enHaut();toast("Bonjour "+R.id+". Ta progression est là.");return}
  const ini=$("tini").value.trim(),grp=$("tgrp").value.trim().replace(/[^\w À-ÿ-]/g,"").slice(0,12);if(!/^[A-Za-zÀ-ÿ]{1,4}$/.test(ini)){dit("Indique tes initiales, 1 à 4 lettres.");return}if($("c15")&&!$("c15").checked){dit("Coche la case pour continuer.");return}
- PR.cur="";const R=await occupe(b,()=>creerCompte(ini,grp,TS.cls||"troisieme"));if(!R.ok){dit(err(R));return}renderTrain();enHaut()},true);
+ const deja=ini.toUpperCase();if(PR.list[deja]&&TS.deja!==deja){TS.deja=deja;dit("« "+deja+" » a déjà une progression sur cet appareil. C'est toi ? Touche le bouton « "+deja+" » juste au-dessus. Sinon, touche encore « Créer mon compte ».");return}
+ TS.deja="";PR.cur="";const R=await occupe(b,()=>creerCompte(ini,grp,TS.cls||"troisieme"));if(!R.ok){dit(err(R));return}renderTrain();enHaut()},true);
 /* tout effacer sur cet appareil (mode d'emploi) */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-raz]");if(!b)return;if(b.dataset.raz!=="2"){b.dataset.raz="2";b.textContent="Confirmer : tout effacer sur cet appareil";setTimeout(()=>{if(b.isConnected){b.dataset.raz="1";b.textContent="Effacer ce que cet appareil a gardé"}},8000);return}
  try{Object.keys(localStorage).filter(k=>k.startsWith("fiches-")).forEach(k=>localStorage.removeItem(k))}catch(x){}location.hash="";location.reload()});

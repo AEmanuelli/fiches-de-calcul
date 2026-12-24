@@ -44,3 +44,7 @@ Le script crée le classeur « Fiches de calcul · progressions » : onglet **Co
 - **Données de mineurs** : même sans nom, un identifiant est une donnée personnelle. Dans un établissement, l'accord du chef d'établissement et l'inscription au registre des traitements sont nécessaires ; consulter le délégué à la protection des données. Informer les familles, limiter l'accès au classeur, le supprimer en fin d'année.
 
 jsPDF et la police Andika sont servis par le site (dossier `lib/`) ; jsPDF est repris de cdnjs seulement si le fichier local manque.
+
+## Test automatique
+
+`node tests/essai-sans-compte.js` (avec Playwright et Chromium) joue le trajet d'un élève : lien du professeur, essai sans compte, retour un autre jour, création du compte, autre appareil. Le script Google fourni par le site est exécuté sur place, dans un faux Google : rien n'est envoyé. L'option `--en-ligne` fait le même essai sur le site publié.
