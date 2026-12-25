@@ -15,6 +15,10 @@ function fauxOnglet() {
   return {
     lignes: L,
     getLastRow: () => L.length,
+    getMaxRows: () => 1e4,
+    insertRowsAfter() {},
+    clearContents() { L.length = 0; },
+    setConditionalFormatRules() {},
     appendRow(r) { const l = L.length + 1; r.forEach((v, i) => met(l, i + 1, v)); },
     setFrozenRows() {},
     deleteRow(l) { L.splice(l - 1, 1); },
@@ -37,7 +41,7 @@ function googleSimule(html) {
       DigestAlgorithm: { SHA_256: 1 }, Charset: { UTF_8: 1 }, getUuid: () => crypto.randomUUID(),
       computeDigest: (_, t) => crypto.createHash("sha256").update(t, "utf8").digest(), base64Encode: b => Buffer.from(b).toString("base64")
     },
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => onglets[n] || null, insertSheet: n => (onglets[n] = fauxOnglet()) }) }
+    SpreadsheetApp: { newConditionalFormatRule: () => { const o = {}; for (const k of ["setRanges", "setBackground", "whenNumberBetween", "build"]) o[k] = () => o; return o; }, getActiveSpreadsheet: () => ({ getSheetByName: n => onglets[n] || null, insertSheet: n => (onglets[n] = fauxOnglet()) }) }
   };
   vm.createContext(monde);
   vm.runInContext(lireGAS(html), monde);

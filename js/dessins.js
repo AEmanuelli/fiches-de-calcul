@@ -2,6 +2,7 @@
 
    Dessins.enonce(énoncé, chapitre) → un SVG à montrer avec la question, ou "" ; il ne donne jamais la réponse.
    Dessins.solution(énoncé, réponse, chapitre) → un SVG à montrer avec la solution, ou "".
+   Dessins.schema(description) → le schéma d'un problème de js/problemes.js, avec « ? » à la place de ce qu'on cherche.
    Chaque dessin porte une description (aria-label) pour les lecteurs d'écran. Les couleurs viennent de la page
    (classes .ds dans index.html). Aucune image décorative : elles gênent les élèves en difficulté
    (Cooper, Sidney et Alibali 2018, doi 10.1002/acp.3371). Ce fichier ne dépend de rien. */
@@ -189,10 +190,13 @@ function axe(a, b, pas, lab, y, x0, x1) {
 }
 const echelle = d => (d <= 2.5 ? [.1, .5] : d <= 5 ? [.5, 1] : d <= 14 ? [1, 1] : d <= 24 ? [1, 5] : d <= 60 ? [5, 10] : d <= 130 ? [10, 20] : [20, 40]);
 function sauts(a, S, alt) { /* part de a, ajoute chaque terme de S */
-  const P = [a]; S.forEach(s => P.push(P[P.length - 1] + s)); const lo = Math.min(0, ...P), hi = Math.max(0, ...P), d = hi - lo, m = Math.max(1, d * .06), [p, l] = echelle(d + 2 * m), A = axe(lo - m, hi + m, p, l, 62);
-  let c = A.c; S.forEach((s, i) => { c += bond(A.X(P[i]), A.X(P[i + 1]), 58, borne(abs(A.X(P[i + 1]) - A.X(P[i])) / 5, 10, 20), (s < 0 ? "– " : "+ ") + nf(abs(s))); });
-  c += rond(A.X(a), 62, 5, "dep") + rond(A.X(P[P.length - 1]), 62, 5.5, "arr");
-  return svg(320, 88, c, alt || `Droite graduée. On part de ${nf(a)}${S.map(s => (s < 0 ? ", on recule de " : ", on avance de ") + nf(abs(s))).join("")} : on arrive à ${nf(P[P.length - 1])}.`);
+  const L = [a]; S.forEach(s => L.push(L[L.length - 1] + s)); const lo = Math.min(0, ...L), hi = Math.max(0, ...L), d = hi - lo, m = Math.max(1, d * .06), [p, l] = echelle(d + 2 * m);
+  /* deux bonds qui se recouvrent : le second passe nettement au-dessus */
+  const X0 = v => (v - lo + m) / (d + 2 * m) * 288, mi = i => X0((L[i] + L[i + 1]) / 2), monte = S.map((_, i) => i > 0 && abs(mi(i) - mi(i - 1)) < 34), H = monte.includes(true) ? 16 : 0;
+  const A = axe(lo - m, hi + m, p, l, 62 + H); let c = A.c;
+  S.forEach((s, i) => { const x = A.X(L[i]), y = A.X(L[i + 1]); c += bond(x, y, 58 + H, monte[i] ? 45 : borne(abs(y - x) / 5, 10, 20), (s < 0 ? "– " : "+ ") + nf(abs(s))); });
+  c += rond(A.X(a), 62 + H, 5, "dep") + rond(A.X(L[L.length - 1]), 62 + H, 5.5, "arr");
+  return svg(320, 88 + H, c, alt || `Droite graduée. On part de ${nf(a)}${S.map(s => (s < 0 ? ", on recule de " : ", on avance de ") + nf(abs(s))).join("")} : on arrive à ${nf(L[L.length - 1])}.`);
 }
 function relatifs(q) {
   const t = q.replace(/ =$/, "").replace(/\(\+([\d,]+)\)/g, "$1"), N = "(\\(–[\\d,]+\\)|[\\d,]+)", m = new RegExp("^(–?[\\d,]+) ([+–]) " + N + "$").exec(t), g = x => pn(x.replace(/[()]/g, ""));
@@ -331,6 +335,53 @@ function repere(q, rep) {
   return svg(320, y0 + H + 10, c, u ? "Les deux vecteurs dans un repère." : `Repère avec les points A(${m[1]} ; ${m[2]}) et B(${m[3]} ; ${m[4]}).${quoi === "milieu" ? " I est le milieu : " + rep + "." : ""}`);
 }
 
+/* ---------- schémas des problèmes (js/problemes.js) : ce qu'on cherche est un « ? » jaune ---------- */
+/* largeur des cases : proportionnelle, mais jamais plus petite que l'étiquette */
+function largeurs(C, W) {
+  const min = C.map(p => Math.max(14, larg(p[1]) * .86 + 10)), S = C.reduce((s, p) => s + p[0], 0); let w = C.map(p => W * p[0] / S);
+  for (let k = 0; k < 5; k++) { const court = w.map((x, i) => x < min[i] - .01), pris = w.reduce((s, x, i) => s + (court[i] ? min[i] : 0), 0), reste = w.reduce((s, x, i) => s + (court[i] ? 0 : x), 0); if (!reste || !court.includes(true)) break; w = w.map((x, i) => (court[i] ? min[i] : x * (W - pris) / reste)); }
+  return w;
+}
+const accolade = (a, b, y, s, cherche) => chemin(`M${r1(a)} ${y + 7}V${y}H${r1(b)}V${y + 7}`, "f") + etiq((a + b) / 2, y - 7, s, cherche);
+const sous = (a, b, y, s) => chemin(`M${r1(a)} ${y - 6}V${y}H${r1(b)}V${y - 6}`, "f") + etiq((a + b) / 2, y + 19, s, s === "?");
+function rangee(x, y, W, h, C, k0) {
+  let c = ""; largeurs(C, W).forEach((w, i) => { const [, q, k] = C[i], z = q === "?"; c += rect(x, y, w, h, "t1 " + (z ? "cle" : k || (k0 || (i % 2 ? "c3" : "c1")))) + (q ? txt(x + w / 2, y + h / 2 + 5, q, "middle", z ? "ck" : "") : ""); x += w; }); return c;
+}
+const dit = C => C.filter(p => p[1]).map(p => (p[1] === "?" ? "ce qu'on cherche" : p[1])).join(", ");
+const SCHEMA = {
+  barre: (tout, C) => { const z = /\?$/.test(tout); return svg(320, 74, accolade(12, 308, 26, tout, z) + rangee(12, 34, 296, 34, C), `Schéma en barre. En tout : ${tout}. Parties : ${dit(C)}.`); },
+  lignes: (L, note) => {
+    const x0 = Math.max(...L.map(l => larg(l[0]))) + 18, M = Math.max(...L.map(l => l[1].reduce((s, p) => s + p[0], 0))), W = 308 - x0; let c = "";
+    L.forEach(([nom, C], i) => { c += txt(x0 - 8, 31 + i * 42, nom, "end") + rangee(x0, 10 + i * 42, W * C.reduce((s, p) => s + p[0], 0) / M, 32, C, i ? "c3" : "c1"); });
+    const h = 10 + L.length * 42; return svg(320, h + (note ? 20 : 0), c + (note ? txt(160, h + 13, note, "middle", "b") : ""), `Schéma : ${L.map(([n, C]) => n + ", " + (dit(C) || C.length + " parts")).join(" ; ")}.${note ? " " + note + "." : ""}`);
+  },
+  parts: (tout, n, a, A, B) => { const w = 296 / n; let c = accolade(12, 308, 26, tout); for (let i = 0; i < n; i++) c += rect(12 + i * w, 34, w, 30, "t1 " + (i < a ? "c1" : "vide")); return svg(320, 100, c + sous(13, 11 + a * w, 73, A) + sous(13 + a * w, 307, 73, B), `Barre de ${tout}, partagée en ${n} parts égales : ${a} pour « ${A} », ${n - a} pour « ${B === "?" ? "ce qu'on cherche" : B} ».`); },
+  grad: (tout, D, C) => {
+    const w = 296 / D; let c = accolade(12, 308, 26, tout), i = 0, t = ""; const serre = C.some(p => larg(p[1]) > p[0] * w - 4);
+    C.forEach(([k, q], j) => { for (let z = 0; z < k; z++) c += rect(12 + (i + z) * w, 34, w, 30, "t1 " + (q === "?" ? "cle" : q === "vide" ? "vide" : j % 2 ? "c3" : "c1")); const a = 12 + i * w, b = a + k * w, y = 73 + (serre && j % 2 ? 22 : 0); t += chemin(`M${r1(a + 1)} 67V${y}H${r1(b - 1)}V67`, "f") + etiq(borne((a + b) / 2, larg(q) / 2 + 2, 318 - larg(q) / 2), y + 18, q, q === "?"); i += k; });
+    return svg(320, serre ? 118 : 98, c + t, `${tout}, partagé en ${D} parts : ${C.map(([k, q]) => k + " pour « " + (q === "?" ? "ce qu'on cherche" : q) + " »").join(", ")}.`);
+  },
+  rect: (L, l, dedans, tour) => svg(320, 142, rect(50, 14, 190, 96, tour ? "tour" : "t z2") + etiq(145, 131, L, L === "?") + etiq(247 + larg(l) / 2, 67, l, l === "?") + (dedans ? etiq(145, 68, dedans, /\?/.test(dedans)) : ""), `Rectangle. Longueur : ${L}. Largeur : ${l}.${dedans ? " " + dedans + "." : ""}`),
+  tri: (b, h, hyp, ang) => {
+    const A = [92, 142], B = [232, 142], C = [92, 32], G = [140, 105], t = (p, q, s) => (s ? cote(p, q, G, s, s === "?") : ""); let c = poly([A, B, C], "t z") + angleDroit(A, B, C) + t(A, B, b) + t(A, C, h) + t(B, C, hyp);
+    if (ang) c += arc(B, A, C, 30) + txt(180, 134, ang); return svg(320, 170, c, `Triangle rectangle. ${[["base", b], ["hauteur", h], ["hypoténuse", hyp], ["angle avec le sol", ang]].filter(z => z[1]).map(z => z[0] + " : " + (z[1] === "?" ? "ce qu'on cherche" : z[1])).join(", ")}.`);
+  },
+  temps: (T, S) => { const n = S.length, X = i => 34 + i * 252 / n; let c = ligne([20, 58], [300, 58], "f"); T.forEach((t, i) => { c += ligne([X(i), 52], [X(i), 64], "f") + etiq(X(i), 82, t, t === "?"); if (i) c += bond(X(i - 1), X(i), 54, 16, S[i - 1]); }); return svg(320, 92, c, `Ligne du temps : départ à ${T[0]}, puis on ajoute ${S.join(", ")}.`); },
+  pave: (a, b, c) => plan(`pavé ${a} cm × ${b} cm × ${c} cm : volume =`),
+  c9: q => angles(q),
+  sauts: (a, S) => sauts(a, S),
+  tableau: (L1, L2, A, noms, tetes) => { const t = tableau(L1, L2, A, noms, `Tableau : ${noms[0]} ${L1.filter(Boolean).join(", ")} ; ${noms[1]} ${L2.filter(Boolean).join(", ").replace("*?", "ce qu'on cherche")}.`); if (!tetes) return t; const x0 = Math.max(...noms.map(larg)) > 74 ? 98 : 84, w = (320 - x0 - 8) / L1.length; return t.replace("</svg>", tetes.map((s, i) => txt(x0 + w * (i + .5), 32, s, "middle", "g")).join("") + "</svg>"); },
+  pct: (t, p, n) => { const X = 12 + 296 * t / 100; return svg(320, 88, rect(12, 28, 296, 30, "t1 vide") + rect(12, 28, X - 12, 30, "t1 c1") + txt(X, 20, t + " %", "middle", "b") + txt(306, 20, "100 %", "end") + txt(X, 79, p, "middle", "b") + etiq(294, 79, n, n === "?"), `Barre de pourcentage : ${t} %, c'est ${p}. On cherche ce que représente 100 %.`); },
+  ombres: (b, o, O) => {
+    const S = 128, p = [[30, S], [78, S], [30, S - 36]], g = [[138, S], [286, S], [138, S - 104]];
+    return svg(320, 156, ligne([12, S], [308, S], "f") + ligne(p[0], p[2], "a2") + ligne(p[2], p[1], "d") + ligne(g[0], g[2], "a2") + ligne(g[2], g[1], "d") + txt(24, S - 44, b, "start") + txt(56, S + 20, o) + cle(118, S - 48, "?") + txt(214, S + 20, O), `Un bâton de ${b} et son ombre de ${o}. À côté, un arbre de hauteur inconnue et son ombre de ${O}.`);
+  },
+  lampe: (h, o, D, k) => { const S = 132, x0 = 24, x2 = 250, x1 = x0 + (x2 - x0) / k, H = 100; return svg(320, 162, poly([[x0, S], [x2, S], [x2, S - H]], "f") + ligne([x2, S], [x2, S - H], "a2") + ligne([x1, S], [x1, S - H / k], "a2") + txt(x1 + 7, S - H / k / 2 + 6, h, "start") + txt((x0 + x1) / 2, S + 20, o) + txt((x1 + x2) / 2, S + 20, D) + ligne([x1, S], [x1, S + 8], "f") + cle(x2 + 24, S - H / 2, "?"), `Triangle : l'ombre mesure ${o}, l'enfant ${h}, et le lampadaire est à ${D} de l'enfant. On cherche la hauteur du lampadaire.`); },
+  carres: k => { const x = 88, y = 14, a = 92, b = 34, t = k + " cm"; return svg(320, 168, rect(x, y, a, a, "t z2") + rect(x + a, y, b, a, "t c1") + rect(x, y + a, a, b, "t c1") + rect(x + a, y + a, b, b, "t c2") + txt(x + a / 2, y + a / 2 + 5, "x²") + txt(x - 10, y + a / 2 + 5, "x", "end", "b") + txt(x - 8, y + a + b / 2 + 5, t, "end") + txt(x + a / 2, y + a + b + 19, "x", "middle", "b") + txt(x + a + b / 2, y + a + b + 19, t), `Un carré de côté x, agrandi de ${k} centimètres : l'aire gagnée est faite de deux rectangles et d'un petit carré.`); },
+  ecart: (c, d) => svg(320, 92, ligne([20, 58], [300, 58], "f") + [70, 160, 250].map(x => ligne([x, 52], [x, 64], "f")).join("") + bond(160, 70, 54, 16, "– " + d) + bond(160, 250, 54, 16, "+ " + d) + txt(160, 82, c, "middle", "b") + cle(70, 82, "?") + cle(250, 82, "?"), `Droite graduée : ${c} au milieu, un écart de ${d} de chaque côté.`)
+};
+function schema(d) { const f = d && SCHEMA[d[0]]; if (!f) return ""; try { return f(...d.slice(1)) || ""; } catch (x) { return ""; } }
+
 /* ---------- ce que le site appelle ---------- */
 const QUESTION = { r5: triRect, r7: triRect, r17: triRect, r8: thales, c9: angles, a10: plan, c10: plan, a12: hasard, c12: hasard, r9: hasard };
 const SOLUTION = {
@@ -341,5 +392,5 @@ const SOLUTION = {
 };
 function enonce(q, code) { const f = QUESTION[code]; if (!f) return ""; try { return f(q) || ""; } catch (x) { return ""; } }
 function solution(q, rep, code) { const f = SOLUTION[code] || QUESTION[code]; if (!f) return ""; try { return f(q, rep) || ""; } catch (x) { return ""; } }
-return { enonce, solution, codes: Object.keys(Object.assign({}, QUESTION, SOLUTION)) };
+return { enonce, solution, schema, codes: Object.keys(Object.assign({}, QUESTION, SOLUTION)) };
 });
