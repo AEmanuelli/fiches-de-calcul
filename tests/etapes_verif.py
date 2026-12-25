@@ -400,6 +400,11 @@ def verifie(code, q, a, S):
                         if piece[7:] != a:
                             pb.append(("fonction", piece))
                         continue
+                    m = re.match(r"^f\((–?\d+)\) = (–?\d+)$", piece)
+                    if m:  # image donnée directement : on la recalcule avec la fonction de l'énoncé
+                        if not fonction or valeur(fonction[1], {"x": valeur(m[1], {})}) != valeur(m[2], {}):
+                            pb.append(("image fausse", piece))
+                        continue
                     if fonction and "x" in piece:  # antécédent : même équation
                         y = re.search(r"antécédent de (–?\d+)", q)[1]
                         for x in ESSAIS + [valeur(a, {})]:

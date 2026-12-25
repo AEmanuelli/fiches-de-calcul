@@ -1,6 +1,7 @@
 /* Fiches de calcul : la solution pas à pas de chaque question.
 
    Etapes.etapes(énoncé, réponse, chapitre) → [{t: phrase, c: calcul}, …] ou null si la forme n'est pas reconnue.
+   Etapes.aFinir(énoncé, réponse, chapitre) → les mêmes étapes, arrêtées à la réponse, qui est remplacée par « ? ».
    Etapes.durete(énoncé, réponse, chapitre) → un nombre : plus il est grand, plus la question demande de travail.
 
    L'énoncé est celui des générateurs de index.html (sans « Résoudre : » devant). Écriture : « – » pour moins,
@@ -288,7 +289,6 @@ function simplRac(n) {
 
 /* ---------- puissances ---------- */
 const ex = n => "^{" + nf(n) + "}";
-const pw = (b, n) => (n === 0 ? "1" : n === 1 ? b : b + ex(n));
 /* décale la virgule d'un nombre écrit en français, sans perte de chiffres */
 function decale(t, n) {
   const neg = /^–/.test(t), [i, d] = t.replace(/[–\s]/g, "").split(","), c = i + (d || ""); let p = i.length + n, s = c;
@@ -382,7 +382,6 @@ function trigo(q, A) {
 }
 
 /* ---------- comparer ---------- */
-const MOT = { "<": "plus petit que", ">": "plus grand que", "=": "égal à" };
 function comparer(q, A) {
   const m = /^(.*) … (.*) : < , > ou =$/.exec(q); let x = m[1], y = m[2];
   if (/\{/.test(q)) {
@@ -510,8 +509,7 @@ const FORM = {
 /* ---------- repérage ---------- */
 const PT = "\\((–?[\\d,]+) ; (–?[\\d,]+)\\)";
 const xy = (m, i) => [pn(m[i]), pn(m[i + 1])];
-/* y = mx + p */
-function droite(m, p) { const a = m[0] === 0 ? "" : m[1] === 1 ? (m[0] === 1 ? "x" : m[0] === -1 ? "–x" : nf(m[0]) + "x") : fq(m) + "x"; return "y = " + (a ? a + (p[0] ? (p[0] < 0 ? " – " : " + ") + fq([abs(p[0]), p[1]]) : "") : fq(p)); }
+/* lire « y = mx + p » */
 const lireDroite = t => { const m = /^y = (?:(–?)(?:\{(\d+)\/(\d+)\}|(\d*))x)?(?:( ?[+–] ?|)(\d+))?$/.exec(t); if (!m) return null; const a = /x/.test(t) ? [(m[1] ? -1 : 1) * (m[2] ? +m[2] : m[4] ? +m[4] : 1), m[3] ? +m[3] : 1] : zero; return [a, m[6] ? [(/–/.test(m[5]) ? -1 : 1) * +m[6], 1] : zero]; };
 
 /* ---------- un chapitre, une fonction ---------- */
@@ -752,7 +750,13 @@ const CH = {
     }
     m = /^f\(x\) = (.*) ; (?:f\((–?\d+)\) =|antécédent de (–?\d+) :)$/.exec(q); if (!m) return null;
     const p = lirePol(m[1]), a = k(p, 1)[0], b = k(p, 0)[0];
-    if (m[2] !== undefined) { const x = pn(m[2]), v = a * x, S = [e("On remplace x par " + nf(x) + ".", P(a) + " × " + P(x) + " = " + nf(v))]; if (b) S.push(ajoute(v, b)); return S; }
+    if (m[2] !== undefined) {
+      const x = pn(m[2]), v = a * x, D = "On remplace x par " + nf(x) + ".";
+      if (a === 1) return [b ? ajoute(x, b, D) : e(D, A)];
+      const S = [a === -1 ? e(D + " Le signe – devant donne l'opposé.", x < 0 ? M + P(x) + " = " + nf(v) : "") : e(D, P(a) + " × " + P(x) + " = " + nf(v))];
+      if (b) S.push(ajoute(v, b)); else if (!S[0].c) S[0].c = "f(" + nf(x) + ") = " + nf(v);
+      return S;
+    }
     return [e("On cherche x pour que f(x) = " + m[3] + ".", m[1] + " = " + m[3])].concat(lineaire(m[1] + " = " + m[3]));
   },
   r13(q, A) { return pourcents(q, A, true); },
@@ -1037,7 +1041,33 @@ function etapes(enonce, reponse, code) {
 function durete(enonce, reponse, code) {
   const S = etapes(enonce, reponse, code) || [], t = enonce + " " + reponse;
   const chiffres = (enonce.match(/\d/g) || []).length, neg = (enonce.match(/\(–|^–/g) || []).length, virg = (t.match(/\d,\d/g) || []).length;
-  return 3 * S.length + .6 * chiffres + 1.5 * neg + virg + (/\{|\/|√/.test(reponse) ? 2 : 0);
+  return 3 * S.length + .6 * chiffres + 1.5 * neg + virg + (/\{|\/|√/.test(reponse) ? 2 : 0) + (/aucune|tout|±/.test(reponse) ? 12 : 0);
 }
-return { etapes, durete, nf, chapitres: Object.keys(CH) };
+/* l'exemple à finir : les étapes jusqu'à la réponse, puis « ? » à la place de la réponse */
+const simple = t => String(t).replace(/\{([^{}\/]+)\/([^{}]+)\}/g, "$1/$2").replace(/[{}]/g, "");
+const colle = t => simple(t).replace(/\s/g, "");
+function aFinir(enonce, reponse, code) {
+  const S = etapes(enonce, reponse, code);
+  if (!S) return null;
+  if (/quotient entier/.test(enonce)) return [e(S[0].t, S[0].c.replace(/× [\d ]+ =/, "× ? ="))];
+  if (/^[ac]13$/.test(code)) return S.slice(0, -1).concat(e(S[S.length - 1].t, "?")); /* comparer : la réponse est un signe */
+  const A = colle(reponse).replace(/^x=/, ""), deux = /[(\[\]]/.test(A) ? [] : A.split(";");
+  const fin = c => {
+    const n = colle(c), g = n.split("=")[0];
+    if (!/x/.test(A) && /x/.test(g) && g !== "x") return false; /* « 2x = 4 » n'est pas encore la réponse */
+    return n === A || n.endsWith("=" + A) || n.endsWith("≈" + A) || (deux.length > 1 && deux.every(z => n.includes("=" + z)));
+  };
+  /* la réponse dite dans une phrase : « … = 8 », « … est 0 » */
+  const dit = /aucune|tout/.test(reponse) ? /aucune solution|tous les nombres/ : new RegExp("(=|≈|est|vaut|reste|donc|:|il y a) " + simple(reponse).replace(/^x = /, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\d,/]*\\d)");
+  let k = S.findIndex(x => x.c && fin(x.c));
+  if (k < 0) { k = S.findIndex(x => dit.test(simple(x.t))); if (k < 0) k = S.length - 1; }
+  const c = S[k].c, phrases = S[k].t.replace(/\.$/, "").split(/\. (?=[A-ZÀ-Ý«])/).filter(p => !dit.test(simple(p)));
+  const cache = !c ? "?" : / ou /.test(c) && /x = /.test(c) ? c.replace(/x = .*?(?= ou |$)/g, "x = ?")
+    : /, donc [^=≈]*$/.test(c) ? c.replace(/, donc [^=≈]*$/, ", donc ?")
+    : /[=≈]/.test(c) && !/^[\[\]]/.test(c) ? c.replace(/([=≈]) [^=≈]*$/, "$1 ?").replace(/= (–?\d[\d ]*,\d*0|\{0\/\d+\}) = \?$/, "= ?") : "?";
+  return S.slice(0, k).concat(e(phrases.length ? phrases.join(". ") + (/[:?!]$/.test(phrases[phrases.length - 1]) ? "" : ".") : "À toi de conclure.", cache));
+}
+/* questions trop particulières pour servir d'exemple : multiplier par 1, ajouter 0… */
+const banal = t => /(^|[^\d,])[01] [×÷]|[×÷] \(?–?[01]\)?(?![\d,])|[+–] 0(?![\d,])|= 1(?![\d,])|f\([01]\)/.test(t);
+return { etapes, aFinir, banal, durete, nf, chapitres: Object.keys(CH) };
 });

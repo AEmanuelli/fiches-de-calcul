@@ -121,7 +121,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .ann-b{display:flex;flex-wrap:wrap;gap:8px}.ann-b a{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;flex:1 1 auto}
 .mode{font-size:15px;border-top:1px solid var(--line);padding-top:8px}.mode summary{cursor:pointer;font-weight:700;color:var(--lien);min-height:32px;display:flex;align-items:center}.mode p{margin:6px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}.mode .du{color:var(--soft)}
 .fmt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:26px;font-size:15px}.fmt p{margin:0;flex:1 1 320px;color:var(--soft)}
-.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.opt button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}.opt button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.opt button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}.opt button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .buy{flex-wrap:wrap}.pn.go{flex:1 1 auto;padding:0 12px;border:0;background:var(--hi);color:var(--deep)}
 .pn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;font-weight:700;color:var(--lien)}
 </style>
@@ -135,23 +135,23 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .tf{margin:14px 0}.lab2{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .tf.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tf label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
 .tf input,.tf select,#tans,#turl{min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:17px;background:var(--bg);color:var(--ink)}
 .go2{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;font-size:18px;cursor:pointer}
 .note2{font-size:14px;color:var(--soft)}
-.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
-.bar2{height:6px;border-radius:3px;background:var(--line);margin:8px 0 18px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--deep)}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}.prog .lk2{margin:0}
+.bar2{height:6px;border-radius:3px;background:var(--line);margin:8px 0 18px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--da)}
 .qbox{font:clamp(24px,4.4vw,36px)/1.5 Helvetica,Arial,sans-serif;text-align:center;padding:20px 8px;background:var(--bg);border-radius:12px;margin-bottom:16px}
 .qbox sup,.errs sup,.fb sup{font-size:.62em;vertical-align:.5em;line-height:0}
 .qbox .f,.errs .f,.fb .f,.docs .f{vertical-align:middle;margin:0 .1em}
 #tform{display:flex;gap:10px}#tans{flex:1;font-size:22px}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .keys button{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;font-size:18px;cursor:pointer}
-.fb{font-size:18px;padding:12px 14px;border-radius:10px}.fb.good{background:#dff5e3;color:#1d5b2b}.fb.bad{background:#fde3e1;color:#8a1f17}.fb.form{background:#fff3c2;color:#4a3b00}.fb.neu{background:var(--vide);color:var(--ink)}.fb p{margin:6px 0 0}.fb+.rap{margin-top:10px}#tform+.fb{margin-top:12px}
+.fb{font-size:18px;padding:12px 14px;border-radius:10px}.fb.good{background:var(--vert1)}.fb.bad,.fb.form{background:var(--jaune1)}.fb.neu{background:var(--vide);color:var(--ink)}.fb p{margin:6px 0 0}.fb+.rap{margin-top:10px}#tform+.fb{margin-top:12px}
 .hint{font-size:13px;color:var(--soft)}
-.score{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
+.score{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1;margin:14px 0 6px}
 .errs{list-style:none;padding:0;margin:12px 0}.errs li{padding:10px 0;border-bottom:1px solid var(--line)}
 .ask{border:2px solid var(--hi)}.ask p{margin:8px 0}.ask .askc{font-size:18px}.ask .askc b{font:700 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.ask .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .sheeton{font-size:15px;color:var(--soft);margin:0 0 14px}
@@ -185,7 +185,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 <section class="guide" id="guide" hidden aria-label="Premiers pas"></section>
 <div class="homew" id="homew"><section class="mix" id="mix0" hidden aria-labelledby="mixt"></section><section class="acc" id="acc" hidden aria-label="Autres façons de travailler"></section></div>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
-<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · un test trouve le niveau dans chaque compétence, de la 6e à la 2nde. Puis des leçons courtes, corrigées tout de suite.</span></div><a class="go2" href="#entrainement">Commencer</a></div>
+<div class="promo" id="promo" hidden><div><b>S'entraîner en ligne</b><span> · un test trouve le niveau dans chaque compétence, de la 6e à la 2nde. Puis une séance courte chaque jour, corrigée pas à pas.</span></div><a class="go2" href="#entrainement">Commencer</a></div>
 <section class="mix" id="mix" hidden aria-labelledby="mixt"></section>
 <div class="shop">
 <main id="catalog" aria-label="Catalogue"></main>
@@ -288,8 +288,9 @@ body.hasf{padding-bottom:76px}
  .mixc{display:flex}
  .promo>div{font-size:15px}.promo>div b~*{display:none}
  .hero p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
- .hero{padding-bottom:20px}
+ .hero{padding-bottom:20px}.hero.court{padding:4px max(4vw,16px) 14px}.hero.court h1{font-size:25px;margin:0}
 }
+.hero.court{padding-bottom:20px}.hero.court p{display:none}
 [id^="r-"],[id^="p-"]{scroll-margin-top:170px}@media(max-width:600px){[id^="r-"],[id^="p-"],.asec{scroll-margin-top:14px!important}}
 /* premiers pas : une question à la fois, la vraie feuille à côté */
 .homew{display:flex;flex-direction:column;padding-bottom:40px}.homew.el .acc{order:-1}
@@ -335,8 +336,37 @@ body.guided .srch,body.guided .nav,body.guided .foot,body.guided .fbar{display:n
 .kd .kl{min-height:36px;padding:0 12px;border:1px solid #fff6;border-radius:999px;background:none;color:#fff;cursor:pointer;font-size:15px}.kd .act{display:flex;flex-wrap:wrap;gap:8px}.kd .go2{min-height:44px;font-size:16px;padding:0 18px}.kd .gln{min-height:44px}.kd:empty{display:none}
 @media(max-width:640px){.kd{padding:12px 14px;gap:6px}.kd h3{font-size:18px}.kd p{flex-wrap:nowrap;overflow-x:auto}.kd p>span{min-width:0;flex:none}.kd .kl{flex:none}.kd .nb0{display:none}.kd .act{flex-wrap:nowrap}.kd .go2,.kd .gln{font-size:15px;padding:0 13px}}
 .cid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:14px 0;padding:16px 18px;background:var(--bg);border-radius:12px;align-items:baseline}.cid dt{color:var(--soft)}.cid dd{margin:0;font-size:24px;font-weight:700;overflow-wrap:anywhere}
-.cpl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:14px 20px}.cpl p{margin:0}.cpl span{color:var(--soft)}.acc15{display:flex;gap:10px;align-items:center;margin:0 0 14px;min-height:44px}.acc15 input{width:22px;height:22px;flex:none}.terr{color:var(--rouge);min-height:1.5em;margin:8px 0}.cpt .tf.row{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.cpt .tf.row{grid-template-columns:minmax(0,1fr)}}.cpt>.chips{margin-bottom:18px}
+.cpl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.chips+.cpl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cpl p{margin:0}.cpl span{color:var(--soft)}.acc15{display:flex;gap:10px;align-items:center;margin:0 0 14px;min-height:44px}.acc15 input{width:22px;height:22px;flex:none}.terr{color:var(--rouge);min-height:1.5em;margin:8px 0}.cpt .tf.row{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.cpt .tf.row{grid-template-columns:minmax(0,1fr)}}.cpt>.chips{margin-bottom:18px}
 .non{margin:0 0 18px;color:var(--soft)}.non summary{cursor:pointer;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.non p{margin:4px 0;max-width:75ch}
+/* leçon : une chose à la fois, le reste de la page s'efface */
+body.lecon .srch,body.lecon .nav,body.lecon .hero{display:none}body.lecon .train{padding-top:18px}
+.kq{margin:0 0 10px;color:var(--soft)}.kq b{color:var(--ink)}.idee{margin:0 0 14px;padding:12px 16px;border-left:5px solid var(--hi);background:var(--bg);border-radius:0 12px 12px 0}
+.qbox.long{font-size:clamp(19px,3.2vw,26px)}.qbox.gros,.gros{font-size:clamp(34px,8vw,52px)}.fb .gros{display:block;font-size:30px;font-family:Helvetica,Arial,sans-serif}
+.tarep{margin:0 0 8px;color:var(--soft)}.tarep b{color:var(--ink);font:700 1.1em Helvetica,Arial,sans-serif}.cf{font-size:18px;margin:18px 0 8px}
+.et{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;gap:14px}.et li{counter-increment:e;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;align-items:start}.et li::before{content:counter(e);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--hi);color:var(--deep);font-weight:700;font-size:15px;display:grid;place-items:center}.et span{line-height:1.4;padding-top:2px}.et li>b{grid-column:2;font:700 19px/1.6 Helvetica,Arial,sans-serif;overflow-wrap:anywhere}.et .f,.voir .f,.vi .f,.idee .f,.bl .f{vertical-align:middle;margin:0 .1em}.et sup,.idee sup,.voir sup,.vi sup,.bl sup{font-size:.62em;vertical-align:.5em;line-height:0}
+.les .sol{margin-bottom:16px}.suite{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:14px 0 4px;background:linear-gradient(to top,var(--card) 72%,transparent)}.suite .go2{min-width:180px}.suite#tform{gap:0}
+.voir{margin:14px 0 0}.voir>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;color:var(--soft)}.voir[open]>summary{margin-bottom:8px}
+.les .dact{margin-top:10px}
+/* parcours */
+.jour h2{font-size:28px}.pj{margin:10px 0 18px;padding-left:24px;display:grid;gap:8px}.pj li::marker{font-weight:700}.dur{margin-left:8px;white-space:nowrap}
+.pg{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.pg li{color:var(--soft);line-height:1.3}.pg b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
+.vi{list-style:none;margin:0;padding:0}.vi li{padding:10px 0;border-top:1px solid var(--line)}.vi small{display:block;color:var(--soft);font-size:14px}.viq{font-family:Helvetica,Arial,sans-serif}
+.lch{list-style:none;margin:14px 0 0;padding:0}.lch li{border-top:1px solid var(--line)}.chb{width:100%;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer;font-size:17px}.chb:hover span{text-decoration:underline;text-underline-offset:3px}.chb small{flex:none;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--vide)}.chb .e-ok{background:var(--ok);color:#fff}.chb .e-rv{background:var(--hi);color:var(--deep)}.chb .e-un{background:var(--vert1)}.chp{padding:2px 0 16px}
+.bl{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}.bl li{padding:12px 14px;border-radius:12px;background:var(--bg)}.bl li.ok{background:var(--vert1)}.bl li b{margin-right:4px}
+/* tables */
+.gb{display:block}.gb i{background:var(--ok)}.tb{border-collapse:separate;border-spacing:4px;width:100%;max-width:420px;table-layout:fixed;margin:0 0 8px -4px;font-family:Helvetica,Arial,sans-serif}.tb th{font-size:15px;color:var(--soft);height:30px}.tb td{height:34px;border-radius:7px;text-align:center;font-size:15px;background:var(--vide)}.tb .t1,.tbl .t1{background:var(--jaune1)}.tb .t2,.tbl .t2{background:var(--vert1)}.tb .t3,.tbl .t3{background:var(--ok);color:#fff}.tbl{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft)}.tbl i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+.pts{display:block;height:auto;max-width:100%;margin:4px 0 12px;fill:var(--da)}.dfg{display:flex;align-items:flex-end;gap:6px;height:130px;margin:22px 0 8px}.dfg i{flex:0 1 34px;background:var(--d1);border-radius:6px 6px 0 0;position:relative;font-style:normal;min-height:4px}.dfg i:last-child{background:var(--da)}.dfg b{position:absolute;top:-21px;left:0;right:0;text-align:center;font-size:14px}
+/* dessins (js/dessins.js) */
+.ds{display:block;width:100%;max-width:360px;height:auto;margin:8px auto 12px;overflow:visible;font-family:FichesAndika,Andika,"Trebuchet MS",sans-serif;font-size:15px}
+.ds text{fill:currentColor}.ds .b{font-weight:700}.ds .g{fill:var(--soft)}.ds .pt{font-size:11.5px;fill:var(--soft)}.ds .gr{font-size:20px}
+.ds .t{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.ds .z{fill:var(--dz)}.ds .z2{fill:var(--d1)}
+.ds .f{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}.ds .d{stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 4;fill:none}.ds .fp,.ds .p{fill:currentColor;stroke:none}
+.ds .a{fill:none;stroke:var(--da);stroke-width:2.6;stroke-linecap:round}.ds .a2,.ds .sol{stroke:var(--da);stroke-width:3.4;stroke-linecap:round}.ds .sol{stroke-width:6;stroke-linecap:butt}.ds .cr{fill:none;stroke:var(--da);stroke-width:3.2}.ds .ap{fill:var(--da)}.ds .a3{stroke:var(--db);stroke-width:2.6;stroke-linecap:round}.ds .a3p{fill:var(--db)}
+.ds .tour{fill:none;stroke:var(--da);stroke-width:5;stroke-linejoin:round}
+.ds .t1{stroke:currentColor;stroke-width:1.2;fill:none}.ds .vide{fill:none}.ds .c1{fill:var(--d1)}.ds .c2{fill:var(--d2)}.ds .ote{fill:none;stroke-dasharray:3 3}.ds .ent{fill:var(--dz)}
+.ds .cle{fill:#ffd23f;stroke:none}.ds .t1.cle{stroke:currentColor}.ds .ck{fill:#141a33;font-weight:700}.ds .gag{fill:#ffd23f}.ds .pn{fill:#141a33}
+.ds .dep{fill:var(--card);stroke:var(--da);stroke-width:3}.ds .arr{fill:var(--da)}.ds .gr0{stroke:var(--line);stroke-width:1}
+.ds .bo0{fill:#c9302c}.ds .bo1{fill:#2b59c3}.ds .bo2{fill:#1f7a43}.ds .vu{stroke:#ffd23f;stroke-width:4}.ds text.bl{fill:#fff;font-weight:700;font-size:13px}
 /* mode d'emploi et sources */
 .asec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 20px 14px;scroll-margin-top:170px}section.asec{padding-top:18px}.asec:not([open]):not(section){padding-bottom:6px}.asec summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;list-style:none}.asec summary::-webkit-details-marker{display:none}.asec summary h2{margin:0}.asec summary::after{content:"";width:9px;height:9px;border-right:3px solid;border-bottom:3px solid;transform:rotate(45deg);margin-left:auto;opacity:.6;flex:none}.asec[open] summary::after{transform:rotate(-135deg)}.asec .cnt{color:var(--soft);font-size:15px}
 .asec h3{font-size:18px;margin:16px 0 4px}.asec .lead{margin:0 0 10px}.asec kbd{font:15px/1.3 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}.aqui{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:4px 0 12px}.aqui h3{margin-top:0}.aqui .go2,.asec p>.go2{display:inline-flex;align-items:center;text-decoration:none;color:var(--deep);min-height:46px;font-size:16px;padding:0 20px}
@@ -369,6 +399,9 @@ body.guided .srch,body.guided .nav,body.guided .foot,body.guided .fbar{display:n
 <div class="tour" id="tour" hidden><div class="spot" id="spot"></div><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status"></div><div class="sr" id="live" role="status"></div>
 
+<script src="js/etapes.js?v=1"></script>
+<script src="js/dessins.js?v=1"></script>
+<script src="js/memoire.js?v=1"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script>/* repli si le fichier local manque : la même version depuis cdnjs */if(!window.jspdf)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>')</script>
 <script>
@@ -478,11 +511,6 @@ const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math
 function seeded(seed,fn){const R=Math.random;Math.random=mul32(seed);try{return fn()}finally{Math.random=R}}
 const PREFM={r16:"Factoriser : ",c7:"Résoudre : ",s7:"Développer : ",s8:"Factoriser : ",r4:"Réduire : ",r6:"Décomposer : ",s10:"Résoudre : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
 let RES=new Set();
-function mixQ(c,res){for(let k=0;k<300;k++){const q=pool1(c);if(!q||(res&&RES.has(q[0])))continue;const t=PREFM[c]?PREFM[c]+q[0].replace(/ [:=]$/,""):q[0];if(em(t)>16)continue;return[t,q[1],q[0]]}return null}
-function mixGen(codes,n,res){const out=[],raw=[],seen=new Set();let bag=[],last="",g=0;
- while(out.length<n&&g++<4000){if(!bag.length)bag=shuf(codes);let c=bag.shift();if(c===last&&bag.length){bag.push(c);c=bag.shift()}
-  const q=mixQ(c,res);if(!q||seen.has(q[2]))continue;seen.add(q[2]);last=c;raw.push(q[2]);out.push([["n",q[0],"q"],["n",q[1],"a"]])}
- out.raw=raw;return out}
 /* 30 questions sur une page, réponse en bout de ligne ; apart : corrigé sur une autre feuille */
 function doc30(titre,note,Q,apart){const qs=Q.map(q=>[(PREFM[q[2]]||"")+(PREFM[q[2]]?q[0].replace(/ [:=]$/,""):q[0]),q[1],q[2]]);let o;
  for(let sz=10.5;sz>=8;sz-=.5){o={doc:true,rv:!apart,sujet:[{t:"title",s:titre},{t:"info",s:"Prénom ou code : ……………………………     Date : ……………………     Score : ……… / "+qs.length},{t:"p",sz:9.5,s:note},...qs.map((q,i)=>({t:"q",sz,n:(i+1)+".",s:enonce(q)+"  …………………………"}))],
@@ -1557,7 +1585,7 @@ const PAGES={sixieme:{K:CAT6,h:"Sixième : les bases du calcul",p:"Nombres déci
  quatrieme:{K:CAT4,h:"Quatrième : les automatismes de l'année",p:"Relatifs, fractions, puissances de 10, calcul littéral, Pythagore, proportionnalité. Chaque fiche s'imprime en PDF recto-verso, corrigé au dos, avec son mode d'emploi."},
  troisieme:{K:CAT3,h:"Troisième : automatismes et brevets blancs",p:"Des fiches pour les principaux automatismes, et des brevets blancs d'entraînement générés au format 2026, classés en trois niveaux de difficulté, avec corrigé détaillé, et les annales officielles en PDF."},
  "":{K:[],h:"Une séance aujourd'hui ?",p:"Une feuille à imprimer ou un entraînement à l'écran : dix à quinze minutes, avec le corrigé."},
- entrainement:{K:[],h:"Progresse en maths, à ton rythme",p:"Un test pour trouver ton niveau dans chaque compétence, de la 6e à la 2nde, puis des leçons de 5 questions corrigées tout de suite."},
+ entrainement:{K:[],h:"Progresse en maths, à ton rythme",p:"Un test pour trouver ton niveau dans chaque compétence, de la 6e à la 2nde. Puis une séance courte chaque jour, préparée pour toi."},
  fiches:{K:CAT,h:"Fiches à imprimer, corrigé au dos",p:"Tables, quotients, encadrements, fractions, équations. Chaque fiche est tirée au hasard, donc jamais deux fois la même. Choisissez le nombre de fiches, puis Imprimer : le PDF alterne exercice et corrigé, à imprimer en recto-verso, bord long."},
  aide:{K:[],h:"Mode d'emploi du site",p:"Tout ce que le site sait faire, expliqué pas à pas : pour les élèves, les parents et les enseignants."},
  sources:{K:[],h:"Les sources",p:"Les programmes, les études, les règles et les outils sur lesquels s'appuie le site."},
@@ -1594,7 +1622,7 @@ const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if
 /* ---- page « Mode d'emploi » ---- */
 /* ---- mode d'emploi : une rubrique par question ; sur téléphone, on ouvre celle qu'on veut ---- */
 const AIDE=[
- ["debut","Par où commencer","Trois façons d'entrer, selon qui vous êtes.",()=>`<div class="aqui"><div><h3>Je suis élève</h3><p>Fais le test : il trouve ton niveau dans chaque compétence. Ensuite, une leçon de 5 questions par jour suffit.</p><a class="go2" href="#entrainement">Faire le test</a></div><div><h3>Je suis parent</h3><p>Imprimez une séance mélangée : 12 questions, 10 à 15 minutes, corrigé et méthodes au dos.</p><button class="go2" data-go="mix">Imprimer une séance</button></div><div><h3>J'enseigne</h3><p>Imprimez 30 fiches différentes du même chapitre, ou suivez l'entraînement de la classe en ligne.</p><button class="go2" data-go="a-prof">Voir la partie enseignants</button></div></div><p>Vous préférez être guidé ? <button class="lk" data-guide="start">Reprendre le guide</button> ou <button class="lk" data-guide="tour">faire la visite d'une minute</button>.</p>`],
+ ["debut","Par où commencer","Trois façons d'entrer, selon qui vous êtes.",()=>`<div class="aqui"><div><h3>Je suis élève</h3><p>Fais le test : il trouve ton niveau dans chaque compétence. Ensuite, touche « Commencer » : la séance du jour est prête, elle dure 5 à 10 minutes.</p><a class="go2" href="#entrainement">Faire le test</a></div><div><h3>Je suis parent</h3><p>Imprimez une séance mélangée : 12 questions, 10 à 15 minutes, corrigé et méthodes au dos.</p><button class="go2" data-go="mix">Imprimer une séance</button></div><div><h3>J'enseigne</h3><p>Imprimez 30 fiches différentes du même chapitre, ou suivez l'entraînement de la classe en ligne.</p><button class="go2" data-go="a-prof">Voir la partie enseignants</button></div></div><p>Vous préférez être guidé ? <button class="lk" data-guide="start">Reprendre le guide</button> ou <button class="lk" data-guide="tour">faire la visite d'une minute</button>.</p>`],
  ["impr","Trouver et imprimer une fiche","",()=>`<ol><li>Ouvrez la classe dans les onglets, ou tapez un chapitre dans la recherche : « fractions », « Thalès », « table de 7 ».</li><li>Choisissez le nombre d'exemplaires, puis <b>Imprimer</b>. Chaque exemplaire a d'autres questions.</li><li>Ouvrez le PDF téléchargé et imprimez-le en <b>recto-verso, bord long</b> : le corrigé tombe au dos.</li></ol>
  <h3>Les réglages</h3><ul><li><b>2 fiches par feuille</b> (réglage de départ) : coupez la feuille sur le pointillé. <b>1 fiche par feuille</b> : tout est écrit plus grand.</li><li><b>Exemple corrigé en haut de chaque fiche</b> : utile pour découvrir un chapitre. À enlever quand il est compris.</li><li><b>Ajouter à ma feuille d'entraînement</b> : réunit plusieurs fiches dans un seul PDF. La barre du bas permet de changer l'ordre, le nombre et les questions, puis d'imprimer.</li></ul>
  <h3>Sur téléphone</h3><p>Le PDF arrive dans les téléchargements. Ouvrez-le, puis touchez Partager et Imprimer. Vous pouvez aussi l'envoyer vers un ordinateur.</p>`],
@@ -1602,7 +1630,12 @@ const AIDE=[
  ["corr","Corriger, puis choisir la suite","",()=>`<p>Corriger tout de suite, avec le dos de la feuille. Refaire chaque question ratée sans regarder la réponse.</p><table class="atab"><thead><tr><th>Erreurs</th><th>Que faire ensuite</th></tr></thead><tbody><tr><td>Moins d'une question sur dix</td><td>Passer au chapitre suivant, ou à la séance mélangée.</td></tr><tr><td>Entre une et trois sur dix</td><td>Refaire une fiche du même chapitre : les questions changent.</td></tr><tr><td>Plus de trois sur dix</td><td>Relire la méthode, ou revenir au chapitre d'avant. La <a href="#carte">carte</a> dit lequel.</td></tr></tbody></table><p><b>Revenir plus tard</b> : le site propose « À refaire aujourd'hui » les fiches imprimées il y a 3 jours, puis 1 semaine, 3 semaines et 2 mois. C'est ce retour qui évite d'oublier.</p>`],
  ["test","Élèves : le test de niveau","",()=>`<ul><li>Il pose une vingtaine de questions, <b>de la 6e à la 2nde</b>, quelle que soit ta classe.</li><li>Tu ne sais pas ? Touche <b>Je ne sais pas</b>. C'est normal : le test va chercher plus haut que ce que tu as appris.</li><li><b>Faire une pause</b> garde tes réponses. Tu reprends quand tu veux.</li></ul>
  <h3>Lire le résultat</h3><p>Il y a une ligne par compétence et une case par classe.</p><ul class="aleg"><li><i class="ok"></i>Classe estimée ou gagnée</li><li><i class="go"></i>La prochaine à gagner</li><li><i></i>Pour plus tard</li><li><i class="no"></i>Pas de chapitre de cette compétence dans cette classe</li></ul><p>On peut être en 3e pour les équations et en 5e pour les fractions : c'est courant. « À confirmer » veut dire que le test a eu peu de réponses pour décider. Il peut se tromper d'une classe ; les leçons corrigent.</p>`],
- ["lec","Élèves : les leçons","",()=>`<ul><li>Une leçon, c'est <b>5 questions</b> sur un chapitre, corrigées une par une. Elle est réussie à partir de 4 bonnes réponses.</li><li><b>Gagner une classe</b> : réussis deux leçons dans chaque chapitre de la case jaune, à deux jours différents. Revenir plus tard fait retenir.</li><li><b>Après une erreur</b> : le site montre la réponse, la méthode et, quand il la reconnaît, l'erreur que tu as faite.</li><li><b>Les étoiles</b> comptent les leçons réussies dans un chapitre, jusqu'à 5.</li><li><b>La révision mixte</b> mélange 10 questions, surtout sur ce que tu réussis le moins.</li><li>« La valeur est juste, mais… » n'est pas une faute : corrige l'écriture et valide encore.</li></ul>`],
+ ["lec","Élèves : la séance du jour","Un seul bouton : « Commencer ». Le site choisit pour toi.",()=>`<h3>Ce qu'il y a dedans</h3><ol><li><b>Retenter</b> : une ou deux questions que tu avais ratées.</li><li><b>Ne pas oublier</b> : une question sur les chapitres que tu risques d'oublier. Le site calcule le bon moment.</li><li><b>Découvrir</b> ou <b>avancer</b> : le prochain chapitre.</li></ol>
+ <h3>Un nouveau chapitre</h3><p>Tu lis d'abord un exemple, puis tu en finis un, puis tu essaies seul. Les questions vont de la plus simple à la plus difficile.</p>
+ <h3>Quand tu bloques</h3><ul><li><b>Je ne sais pas</b> : c'est une vraie réponse. Le site montre comment faire, étape par étape, avec un dessin quand il aide.</li><li><b>Voir la méthode</b> : elle s'ouvre sous la question, sans rien compter de faux.</li><li><b>Après une erreur</b>, tu refais une question du même genre avant la fin. Elle reviendra aussi un autre jour.</li><li>« La valeur est juste, mais… » n'est pas une faute : corrige l'écriture et valide encore.</li></ul>
+ <h3>Valider un chapitre</h3><p>Il faut 4 bonnes réponses sur 5, <b>à deux jours différents</b>. Le même jour, ça ne compte qu'une fois : c'est en revenant qu'on retient. Quand tous les chapitres d'une classe sont validés, tu gagnes la case.</p>
+ <h3>Choisir toi-même</h3><p>« Choisir un chapitre » ouvre les 60 chapitres, de la 6e à la 2nde. La <b>séance mélangée</b> pose 10 questions sur ce que tu as déjà travaillé : c'est elle qui prépare le mieux aux contrôles.</p>`],
+ ["tab","Élèves : les tables","",()=>`<ul><li>Il y a <b>36 produits</b> à savoir, de 2 × 2 à 9 × 9. Les autres s'en déduisent : 8 × 7, c'est 7 × 8.</li><li>Une série dure 2 à 3 minutes, avec 5 produits nouveaux au plus. Chacun revient juste avant que tu l'oublies.</li><li><b>Après une erreur</b>, le site donne un moyen de retrouver le résultat, puis tu l'écris.</li><li><b>La carte</b> se remplit : jaune, tu apprends ; vert clair, tu sais ; vert foncé, c'est bien ancré.</li><li><b>Le défi d'une minute</b> apparaît quand tu sais 24 produits. Tu te mesures à toi, pas aux autres.</li></ul>`],
  ["ecr","Élèves : écrire une réponse","Le site comprend plusieurs écritures.",()=>`<table class="atab"><thead><tr><th>Pour écrire</th><th>Tape</th></tr></thead><tbody><tr><td>Une fraction</td><td><kbd>3/4</kbd> et, si elle est négative, <kbd>-3/4</kbd></td></tr><tr><td>Un nombre à virgule</td><td><kbd>2,5</kbd> ou <kbd>2.5</kbd></td></tr><tr><td>Un carré, une puissance</td><td><kbd>x²</kbd> ou <kbd>x^2</kbd> ; <kbd>10^-3</kbd></td></tr><tr><td>Une racine</td><td><kbd>√5</kbd> ou <kbd>r5</kbd> ; <kbd>3√2</kbd></td></tr><tr><td>Un produit de facteurs</td><td><kbd>2² × 3</kbd>, <kbd>2^2*3</kbd> ou <kbd>2 x 2 x 3</kbd></td></tr><tr><td>Deux solutions</td><td><kbd>-3 ; 3</kbd></td></tr><tr><td>Un intervalle</td><td><kbd>[-2 ; 5[</kbd> ; l'infini est dans les touches</td></tr><tr><td>Pas de solution</td><td><kbd>aucune</kbd></td></tr><tr><td>Une unité</td><td>Facultative : <kbd>40</kbd> ou <kbd>40 cm²</kbd>. Si tu l'écris, elle doit être juste.</td></tr></tbody></table>`],
  ["cpte","Élèves : ton compte","",()=>`<p>Le compte garde ta progression et te la rend sur n'importe quel appareil. Il ne demande <b>ni nom, ni e-mail</b>.</p><ol><li>Choisis ta classe et écris tes initiales.</li><li>Le site te donne un <b>identifiant</b> (par exemple AB417) et un <b>code secret</b> de trois mots. Note-les, ou télécharge ta carte.</li><li>Sur un autre appareil : <b>J'ai déjà un compte</b>, puis l'identifiant et les trois mots.</li></ol><ul><li><b>Code perdu</b> : demande un nouveau code à ton professeur.</li><li><b>Appareil partagé</b> : touche <b>Me déconnecter</b> en partant. Rien ne reste dessus.</li><li><b>Tout supprimer</b> : le bouton est au même endroit. C'est immédiat.</li></ul><p>${DB()?"":"Les comptes ne sont pas encore ouverts à tous : il faut pour l'instant le lien d'un professeur. "}Sans compte, l'entraînement marche aussi, mais la progression reste sur l'appareil.</p>`],
  ["cart","La carte des chapitres","",()=>`<p>Elle montre les ${Object.keys(POS).length} chapitres, de la 6e à la 2nde. Touchez un chapitre : ce qu'il faut savoir avant et ce qu'il ouvre ensuite s'allument. Quand un chapitre bloque, la cause est souvent un peu plus à gauche.</p><p>Après le test, une coche marque les chapitres vérifiés, un contour vert pointillé ceux que le test estime acquis, un contour jaune les prochains.</p><p><b>Copier le lien</b> donne une adresse qui ouvre directement ce chapitre : utile pour le donner à un élève.</p><p><a class="go2" href="#carte">Ouvrir la carte</a></p>`],
@@ -1614,7 +1647,7 @@ const AIDE=[
  <h3>Un élève a perdu son code</h3><p>Écrivez trois mots dans la colonne « Nouveau code » de sa ligne et donnez-les-lui. Ils remplacent l'ancien code à sa prochaine connexion.</p>
  <h3>Vos obligations</h3><p>Même sans nom, ce sont des données d'élèves mineurs, hébergées par Google. Dans un établissement, demandez d'abord l'accord du chef d'établissement : il est responsable du traitement, qui doit figurer au registre. Le délégué à la protection des données de votre académie peut vous dire si cet usage est permis. Informez les familles, limitez l'accès au classeur et supprimez-le en fin d'année.</p>`],
  ["vie","Vie privée","",()=>`<ul><li><b>Imprimer ne demande rien</b> : aucun compte, aucune publicité, aucun cookie, aucune mesure d'audience.</li><li><b>Sur cet appareil</b> sont gardés vos réglages, vos impressions et la progression en ligne.</li><li><b>Dans une feuille Google</b>, seulement si l'élève crée un compte ou accepte le lien de son professeur : identifiant ou initiales, groupe, classe, niveaux, scores et erreurs. Jamais de nom ni d'e-mail. Supprimer le compte supprime tout.</li><li><b>Le code secret</b> n'est gardé nulle part en clair.</li><li><b>Un compte sans visite pendant 12 mois</b> est effacé.</li></ul><p><button class="lk2" data-raz="1">Effacer ce que cet appareil a gardé</button></p><p class="note2">Ce bouton n'efface pas un compte. Pour cela, connectez-vous et touchez « Supprimer mon compte ».</p>`],
- ["pb","En cas de problème","",()=>`<dl class="afaq"><dt>Le corrigé n'est pas au dos de la bonne fiche.</dt><dd>Dans la fenêtre d'impression, choisissez recto-verso et « bord long », et une seule page par feuille.</dd><dt>Mon imprimante ne fait pas le recto-verso.</dt><dd>Imprimez les pages impaires, remettez les feuilles dans le bac, puis imprimez les pages paires.</dd><dt>Le texte est trop petit.</dt><dd>Choisissez « 1 fiche par feuille ».</dd><dt>Le PDF ne s'ouvre pas.</dt><dd>Cherchez « fiches-de-calcul » dans vos téléchargements. Dans une application comme Instagram, ouvrez d'abord le site dans Safari ou Chrome.</dd><dt>Ma réponse est juste et le site dit non.</dt><dd>Regardez l'écriture attendue, au-dessus. Si vous êtes sûr de vous, notez la question et <a href="https://github.com/AEmanuelli/fiches-de-calcul/issues" target="_blank" rel="noopener">signalez-la</a>, sans nom d'élève.</dd><dt>Ma progression a disparu.</dt><dd>Sans compte, elle reste sur l'appareil et le navigateur où tu as travaillé. Avec un compte, reconnecte-toi.</dd><dt>Le professeur ne reçoit rien.</dt><dd>L'élève doit avoir accepté le lien. Dans Apps Script, l'accès doit être « tout le monde ». Après un changement du script, il faut déployer une nouvelle version.</dd></dl>`]
+ ["pb","En cas de problème","",()=>`<dl class="afaq"><dt>Le corrigé n'est pas au dos de la bonne fiche.</dt><dd>Dans la fenêtre d'impression, choisissez recto-verso et « bord long », et une seule page par feuille.</dd><dt>Le site dit que le navigateur est trop ancien.</dt><dd>Mettez l'appareil à jour. Sur iPhone et iPad, il faut iOS 15 ou plus récent ; changer de navigateur n'y change rien. Sur un ordinateur, installez la dernière version de Firefox ou de Chrome.</dd><dt>Mon imprimante ne fait pas le recto-verso.</dt><dd>Imprimez les pages impaires, remettez les feuilles dans le bac, puis imprimez les pages paires.</dd><dt>Le texte est trop petit.</dt><dd>Choisissez « 1 fiche par feuille ».</dd><dt>Le PDF ne s'ouvre pas.</dt><dd>Cherchez « fiches-de-calcul » dans vos téléchargements. Dans une application comme Instagram, ouvrez d'abord le site dans Safari ou Chrome.</dd><dt>Ma réponse est juste et le site dit non.</dt><dd>Regardez l'écriture attendue, au-dessus. Si vous êtes sûr de vous, notez la question et <a href="https://github.com/AEmanuelli/fiches-de-calcul/issues" target="_blank" rel="noopener">signalez-la</a>, sans nom d'élève.</dd><dt>Ma progression a disparu.</dt><dd>Sans compte, elle reste sur l'appareil et le navigateur où tu as travaillé. Avec un compte, reconnecte-toi.</dd><dt>Le professeur ne reçoit rien.</dt><dd>L'élève doit avoir accepté le lien. Dans Apps Script, l'accès doit être « tout le monde ». Après un changement du script, il faut déployer une nouvelle version.</dd></dl>`]
 ];
 /* espaces insécables avant « : ; ? ! » et dans les guillemets */
 const insec=h=>h.replace(/ (?=[:;?!»](?:[\s<,.)]|$))/g,"\u00a0").replace(/« /g,"«\u00a0");
@@ -1762,8 +1795,8 @@ function renderMix(pg){const here=pg===""||pg in TRAIN;if(pg in TRAIN)MIX.cls=pg
  $(i).addEventListener("change",e=>{const c=e.target.dataset.mch;if(c){if(e.target.checked)delete MIX.off[MIX.cls+c];else MIX.off[MIX.cls+c]=1;garde()}})});
 function renderCatalog(){
  const h0=location.hash.slice(1),mk=/^carte-(\w+)$/.exec(h0),h=mk?"carte":h0,pg=h in PAGES?h:"",P=PAGES[pg],tr=pg==="entrainement",home=pg==="",gd=home&&G.on;
- document.body.classList.toggle("guided",gd);$("hero").hidden=gd;$("guide").hidden=!gd;$("acc").hidden=!home||gd;$("homew").classList.toggle("el",AC.role==="eleve");
- $("h1").textContent=insec(P.h);$("hp").textContent=insec(P.p);
+ document.body.classList.toggle("guided",gd);if(!tr)document.body.classList.remove("lecon");$("hero").hidden=gd;$("guide").hidden=!gd;$("acc").hidden=!home||gd;$("homew").hidden=!home;$("homew").classList.toggle("el",AC.role==="eleve");
+ $("h1").textContent=insec(P.h);$("hp").textContent=insec(P.p);$("hero").classList.remove("court");
  $("nav").innerHTML=[["","Accueil"],["entrainement","S'entraîner en ligne"],["sixieme","6e"],["cinquieme","5e"],["quatrieme","4e"],["troisieme","3e et brevet"],["seconde","2nde"],["fiches","Toutes les fiches"],["carte","Carte des chapitres"],["cours","Cours"],["aide","Mode d'emploi"]].map(([k,n])=>`<a class="tab" href="#${k}" ${k===pg?'aria-current="page"':""}>${n}</a>`).join("");
  $("promo").hidden=tr||home||/^(carte|aide|sources|cours)$/.test(pg);{const a=$("nav").querySelector("[aria-current]");if(a)$("nav").scrollLeft=a.offsetLeft-($("nav").clientWidth-a.offsetWidth)/2}promo();document.querySelector(".shop").hidden=tr||home;$("train").hidden=!tr;renderMix(gd?"-":pg);if(gd){renderGuide();return}if(home){renderAcc();return}if(tr){renderTrain();return}
  if(pg==="carte"){renderCarte();if(mk&&POS[mk[1]]){carteSel(mk[1]);const e=$("kg").querySelector(`[data-kn="${mk[1]}"]`);if(e)setTimeout(()=>e.scrollIntoView({block:"center",inline:"center"}),60)}return}
@@ -1892,8 +1925,6 @@ const nivCi=(u,d)=>{const k=rung(u,d);return k?d.R[k-1]:-1};
 const suite=(u,d)=>{const k=rung(u,d);if(k>=d.R.length)return null;const ci=d.R[k],c=d.r[ci].find(c=>((u.sk[c]||{}).p||0)<need(d,ci,c));return{d,ci,c}};
 const acquis=(u,c)=>POS[c].ci<=nivCi(u,POS[c].d);
 const manque=(u,S)=>rung(u,S.d)?null:(PRE[S.c]||[]).find(c=>POS[c].d!==S.d&&!acquis(u,c)); /* compétence pas commencée : une base d'une autre compétence manque-t-elle ? */
-/* par où avancer : la classe la plus basse d'abord, car le reste s'appuie dessus */
-const aFaire=u=>DOM.map(d=>suite(u,d)).filter(Boolean).sort((a,b)=>a.ci-b.ci);
 
 /* ---- test de niveau : toutes les classes, compétence par compétence ----
    Pour chaque compétence, on garde la vraisemblance de chaque niveau. Chaque réponse la met à jour ; les autres compétences donnent un a priori.
@@ -1906,7 +1937,7 @@ const newTest=ci=>({c0:ci,haut:0,lk:Object.fromEntries(DOM.map(d=>[d.k,Array(d.R
 function post(P,d){let m=0,w=0;for(const o of DOM){if(o===d||!P.nd[o.k])continue;const p=nrmz(P.lk[o.k]),e=p.reduce((s,x,i)=>s+x*ciOf(o,i),0),v=P.nd[o.k];m+=e*v;w+=v}
  m=(m+P.c0*2)/(w+2);const sd=w?1.25:1.5;return nrmz(P.lk[d.k].map((l,s)=>l*Math.exp(-((ciOf(d,s)-m)**2)/(2*sd*sd))))}
 const ent=p=>-p.reduce((s,x)=>s+(x>0?x*Math.log(x):0),0);
-function fini(P,d){const p=post(P,d),mx=Math.max(...p);n=P.nd[d.k];
+function fini(P,d){const p=post(P,d),mx=Math.max(...p),n=P.nd[d.k];
  return n>=4||n>=2&&mx>=PLT.sur||d.R[0]>0&&(n?p[0]>=PLT.tot1:p[0]>=PLT.tot0)} /* compétence qui commence plus tard dans la scolarité : inutile d'insister */
 /* prochaine question : {d, j} = compétence et rang de la classe ; null quand le test est fini */
 function choisir(P){if(P.n>=PLT.max)return null;let L=DOM.filter(d=>!fini(P,d));if(!L.length)return null;if(L.length>1)L=L.filter(d=>d.k!==P.last);
@@ -1924,19 +1955,37 @@ const me=()=>PR.list[PR.cur];
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const skill=c=>{const u=me();u.sk[c]=u.sk[c]||{lvl:0,h:[]};return u.sk[c]};
 const acc=c=>{const h=skill(c).h;return h.length?h.filter(Boolean).length/h.length:null};
-const weak=c=>{const h=skill(c).h;return h.length>=5&&acc(c)<.6};
-const unlocked=()=>true; /* tous les chapitres sont ouverts : l'élève travaille ce que sa classe étudie */
-const GOAL=30,LESSON=5;
-const TS={view:"path",open:null,les:null,msg:""};
-function weekN(u){const D=u.days||{},now=dayN(today());return Object.entries(D).reduce((s,[d,n])=>s+(now-dayN(d)<7?n:0),0)}
-function reco(u){
- const th=TRAIN[u.cls].th,w=th.filter(([c],i)=>unlocked(u.cls,i)&&weak(c)).sort((a,b)=>acc(a[0])-acc(b[0]));
- if(w.length){const[c]=w[0],pq=PREREQ[c];return{c,t:`Tu as ${Math.round(acc(c)*100)} % de réussite en ${thN(c)}. Veux-tu revoir la méthode puis refaire une leçon ?`,pre:pq&&!(me().niv?acquis(me(),pq):skill(pq).lvl>0)?pq:null}}
- if(u.niv){const A=aFaire(u)[0];return A?{c:A.c,t:`Prochaine étape : ${thN(A.c)} (${CN[A.ci]}). C'est le chapitre qui te fait avancer en « ${A.d.nom} ».`,next:1}:{c:null,t:"Tu as tout acquis, de la 6e à la 2nde. Bravo ! La révision mixte garde tout en mémoire."}}
- const i=th.findIndex(([c],k)=>unlocked(u.cls,k)&&skill(c).lvl<5&&(k===th.length-1||!unlocked(u.cls,k+1)||skill(c).lvl===0));
- const j=i>=0?i:th.findIndex(([c],k)=>unlocked(u.cls,k)&&skill(c).lvl<5);
- return j>=0?{c:th[j][0],t:`Prochaine étape : ${th[j][1]} (${plural(skill(th[j][0]).lvl,"étoile")} sur 5).`,next:1}:{c:null,t:"Tous les chapitres ont leurs 5 étoiles. Bravo ! La révision mixte garde tout en mémoire."};
-}
+const LESSON=5,RAP_MAX=30; /* un chapitre réussi revient au plus tard au bout de 30 jours */
+const TS={view:"path",open:null,les:null,msg:"",ch:null};
+const jour=()=>dayN(today());
+const nbVi=u=>Math.max(u.vn||0,(u.vi||[]).length); /* erreurs rattrapées : on garde le compte, et le détail des 30 dernières */
+const nbOk=u=>Math.round((u.xp||0)/10); /* 10 points par réponse juste : on montre le nombre de réponses justes, pas des points */
+const dateFr=d=>{const[,m,j]=d.split("-").map(Number);return(j===1?"1er":j)+" "+["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][m-1]};
+const dansJ=n=>n<=0?"aujourd'hui":n===1?"demain":n<14?`dans ${n} jours`:`dans ${Math.round(n/7)} semaines`;
+/* solutions pas à pas, dessins et mémoire : dossier js/ ; si un fichier manque, le site marche sans lui */
+const ET=window.Etapes||{etapes:()=>null,aFinir:()=>null,banal:()=>false,durete:()=>0},DS=window.Dessins||{enonce:()=>"",solution:()=>""},
+ ME=window.Memoire||{passe:(e,n,j)=>({S:n>1?4:1,D:5,j}),aRevoir:(e,j)=>!!e&&j-e.j>=e.S,rendezVous:e=>e.j+Math.ceil(e.S),menaces:(T,j)=>Object.keys(T).filter(k=>j-T[k].j>=T[k].S),PRODUITS:[],facteurs:k=>k.split("x").map(Number),astuce:()=>["",""],noteTable:ok=>ok?3:1,etatProduit:()=>0,seanceTables:()=>[]};
+const richE=t=>richH(String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"));
+/* ---- mémoire des chapitres ---- */
+const memoriser=(c,note)=>{const s=skill(c),e=ME.passe(s.S?{S:s.S,D:s.D,j:s.j}:null,note,jour());s.S=+e.S.toFixed(3);s.D=+e.D.toFixed(3);s.j=e.j};
+/* seulement les chapitres déjà réussis une fois : un chapitre jamais su n'est pas « à ne pas oublier » */
+const etatsCh=u=>Object.fromEntries(Object.entries(u.sk).filter(([c,s])=>POS[c]&&s.S>0&&s.lvl>0).map(([c,s])=>[c,{S:s.S,D:s.D,j:s.j}]));
+/* progressions d'avant les révisions en ligne : la date de la dernière réussite sert de point de départ */
+function ancienne(u){for(const c in u.sk){const s=u.sk[c];if(!s.S&&s.p&&s.pd){s.S=s.p>1?10:2.3;s.D=5;s.j=dayN(s.pd)}}}
+function weekN(u){const D=u.days||{},now=jour();return Object.entries(D).reduce((s,[d,n])=>s+(now-dayN(d)<7?n:0),0)}
+/* chapitre à travailler ensuite : finir ce qui est commencé, puis la classe la plus basse ; jamais deux fois le même jour.
+   Un chapitre raté deux jours de suite se repose trois jours, pour ne pas rester bloqué dessus, sauf s'il n'y a rien d'autre à faire. */
+function prochain(u){return prochainSi(u,1)||prochainSi(u,0)}
+function prochainSi(u,repos){const t=today(),j=jour(),sk=c=>u.sk[c]||{},libre=c=>sk(c).pd!==t&&sk(c).ko!==t&&!(repos&&sk(c).kn>1&&j-dayN(sk(c).ko)<4);
+ if(u.niv){const L=DOM.map(d=>{const k=rung(u,d);if(k>=d.R.length)return null;const ci=d.R[k],c=d.r[ci].find(c=>(sk(c).p||0)<need(d,ci,c)&&libre(c));return c?{d,ci,c}:null}).filter(Boolean);
+  L.sort((a,b)=>(sk(b.c).p?1:0)-(sk(a.c).p?1:0)||(manque(u,a)?1:0)-(manque(u,b)?1:0)||a.ci-b.ci);return L.length?L[0].c:null}
+ const th=TRAIN[u.cls].th.map(x=>x[0]);return th.find(c=>sk(c).p===1&&libre(c))||th.find(c=>!sk(c).p&&libre(c))||th.find(c=>(sk(c).p||0)<2&&libre(c))||null}
+const aDecouvrir=(u,c)=>{const s=u.sk[c];return !s||!s.v&&!s.p||s.h.length>=4&&s.h.slice(-5).filter(Boolean).length<3};
+/* la séance du jour : ce qui a été raté, ce qui risque d'être oublié, puis la suite */
+function planJour(u){const t=today(),c=prochain(u),er=(u.er||[]).filter(x=>POS[x.c]&&x.d<t).slice(0,2),rv=ME.menaces(etatsCh(u),jour(),RAP_MAX).filter(x=>x!==c&&!er.some(y=>y.c===x)).slice(0,4-er.length);
+ return{er,rv,c,fait:u.sj===t}}
+/* prochain jour où quelque chose sera à revoir */
+function rdv(u){const J=Object.values(etatsCh(u)).map(e=>ME.rendezVous(e,RAP_MAX)-jour());return J.length?Math.max(1,Math.min(...J)):null}
 function teacherPanel(){return`<details class="teach tcard"><summary>Enseignant : comptes et résultats dans une feuille Google</summary>
  <ol><li>Ouvrez <a href="https://script.google.com/create" target="_blank" rel="noopener">un nouveau projet Apps Script</a>, effacez tout et collez ce script. Enregistrez.</li></ol>
  <pre tabindex="0">${esc(GAS)}</pre><button class="lk2" id="cgas">Copier le script</button>
@@ -1944,59 +1993,99 @@ function teacherPanel(){return`<details class="teach tcard"><summary>Enseignant 
  <div class="tf"><input id="turl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SHEET)}" aria-label="Adresse de l'application Web"></div><button class="lk2" id="tsave">Relier cette feuille</button>
  <p id="tlink" role="status">${SHEET?linkHTML():""}</p><p class="note2">Aucun nom ni e-mail d'élève n'est demandé. Ce sont quand même des données de mineurs : informez les familles et votre établissement. <button class="lk" data-aide="feu">Mode d'emploi complet</button></p></details>`}
 function linkHTML(){const L=location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement";return`Lien pour les élèves : <a href="${esc(L)}">${esc(L)}</a> <button class="lk2" id="clink">Copier le lien</button><br>Code de votre feuille : <b>${esc(codeF(SHEET))}</b>. Donnez-le aux élèves avec le lien : le site le leur montre avant d'accepter l'envoi.<br><span id="tetat">${{2:"Liaison vérifiée : les comptes et les résultats fonctionnent.",0:"La feuille ne répond pas comme prévu. Vérifiez que l'accès est « tout le monde » et que le script est la dernière version, puis déployez une nouvelle version."}[DBV.url===SHEET?DBV.v:null]||"Vérification de la liaison…"}</span>`}
-const OFF=[0,28,44,28,0,-28,-44,-28];
 const PRINT={s3:["s3","f1"],r6:["r6","f2"],s5:["s5","d2"]};
 const printsOf=c=>(PRINT[c]||[c]).filter(x=>ITEM[x]);
-const lock=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
-function rapHTML(c){const r=RAP[c];return r?`<div class="rap"><h3>Méthode · ${esc(thN(c))}</h3><p>${richH(r[0])}</p><p class="rex"><b>Exemple</b> ${richH(r[1])}</p></div>`:""}
+function rapHTML(c){const r=RAP[c];return r?`<div class="rap"><h3>Méthode · ${esc(thN(c))}</h3><p>${richE(r[0])}</p><p class="rex"><b>Exemple</b> ${richE(r[1])}</p></div>`:""}
+/* ---- écrans ---- */
+const eHTML=S=>`<ol class="et">${S.map(e=>`<li>${e.t?`<span>${richE(e.t)}</span>`:""}${e.c?`<b>${richE(e.c)}</b>`:""}</li>`).join("")}</ol>`;
+function solHTML(q){const S=ET.etapes(q[3],q[1],q[2]),d=DS.solution(q[3],q[1],q[2]);return S||d?`<div class="sol">${d}${S?eHTML(S):""}</div>`:RAP[q[2]]?`<div class="rap"><p><b>Méthode.</b> ${richE(RAP[q[2]][0])}</p><p class="rex"><b>Exemple</b> ${richE(RAP[q[2]][1])}</p></div>`:""}
+const qHTML=q=>{const t=enonce(q),d=DS.enonce(q[3],q[2]);return`<div class="qbox${plainT(t).length>44?" long":""}" id="qb">${richE(t)}</div>${d}`};
+const RAPPEL={ex:()=>`<p class="kq"><b>Un exemple d'abord</b></p>`,co:()=>`<p class="kq"><b>À toi de finir.</b> Le début est fait.</p>`,rev:x=>`<p class="kq"><b>Tu t'en souviens ?</b> ${esc(thN(x[2]))}${x.x.j>0?`, vu il y a ${plural(x.x.j,"jour")}`:""}.</p>`,er:x=>`<p class="kq"><b>Nouvel essai.</b> Tu avais raté cette question le ${dateFr(x.x.d)}.</p>`,ju:()=>`<p class="kq"><b>On reprend.</b> Une question du même genre que celle que tu as ratée.</p>`};
+const retour=(q,fb,test)=>{const v=q.k==="er"&&fb.ok?q.x:null;
+ if(fb.ok)return`<div class="fb good"><b>${v?"Rattrapée !":"Bonne réponse."}</b>${v?` Le ${dateFr(v.d)}, tu avais répondu « ${esc(v.g)||"rien"} ».`:""}</div>${test?"":`<details class="voir"><summary>Voir une façon de faire</summary>${solHTML(q)}</details>`}`;
+ const p=fb.nsp||test?"":piste(q,fb.g);
+ return`<div class="fb ${fb.nsp||test?"neu":"bad"}">La réponse : <b>${richE(q[1])}</b>${p?`<p>${p}</p>`:""}</div>${test?"":`<h3 class="cf">Comment faire</h3>${solHTML(q)}`}`};
+/* où en est un chapitre : un mot, pas une note */
+function etatCh(u,c){const s=u.sk[c]||{},e=s.S?{S:s.S,D:s.D,j:s.j}:null;
+ if(e&&s.lvl>0&&ME.aRevoir(e,jour(),RAP_MAX))return["rv","à revoir"];if((s.p||0)>=2)return["ok","validé"];if(s.p===1)return["un","réussi une fois"];if(s.h&&s.h.length&&!s.v)return["ec","commencé"];if(u.niv&&POS[c]&&acquis(u,c))return["es","su, d'après le test"];return["",""]}
+function carteJour(u){const P=planJour(u),n=P.er.length+P.rv.length,L=[],s=P.c?u.sk[P.c]||{}:{};
+ if(P.er.length)L.push(`<b>Retenter</b> ${P.er.length>1?"deux questions ratées":"une question ratée"} : ${[...new Set(P.er.map(x=>thN(x.c)))].map(esc).join(", ")}`);
+ if(P.rv.length)L.push(`<b>Ne pas oublier</b> : ${P.rv.map(c=>esc(thN(c))).join(", ")}`);
+ if(P.c)L.push(`<b>${aDecouvrir(u,P.c)?"Découvrir":s.p===1?"Valider":"Avancer"}</b> : ${esc(thN(P.c))}${s.p===1?", deuxième leçon":""}`);
+ const r=rdv(u),mn=n+(P.c?6:0);
+ if(!L.length)return`<div class="tcard hero2 jour"><h2>Rien à revoir aujourd'hui</h2><p>Tu as travaillé tout ce qui était prévu.${r?` Prochaine révision ${dansJ(r)}.`:""}</p><button class="go2" id="tmix">Séance mélangée</button></div>`;
+ return`<div class="tcard jour${u.niv||P.fait||n?" hero2":""}"><h2>${P.fait?"Séance du jour faite":!u.niv&&!n&&!nbOk(u)?"Ou commence tout de suite":"Ta séance du jour"}</h2>${P.fait?`<p>Tu peux t'arrêter là : c'est en revenant un autre jour qu'on retient. Si tu veux continuer, voici la suite.</p>`:""}<ol class="pj">${L.map(x=>`<li>${x}</li>`).join("")}</ol><button class="${P.fait?"lk2":"go2"}" id="tjour">${P.fait?"Continuer quand même":"Commencer"}</button>${P.fait?"":` <span class="note2 dur">environ ${mn>8?"10":"5"} minutes</span>`}</div>`}
+/* carte des tables : une case par produit, qui se remplit */
+const TBN=["pas encore vu","en cours","su","bien ancré"];
+const tbE=(u,k)=>{const t=(u.tb||{})[k];return t?{S:t[0],D:t[1],j:t[2]}:null};
+const tbT=u=>Object.fromEntries(Object.keys(u.tb||{}).map(k=>[k,tbE(u,k)]));
+const tbN=(u,m)=>ME.PRODUITS.filter(k=>ME.etatProduit(tbE(u,k))>=m).length;
+function tablesHTML(u){const R=[2,3,4,5,6,7,8,9];return`<table class="tb" aria-label="Carte des tables : ${tbN(u,2)} produits sus sur 36"><tr><th aria-hidden="true">×</th>${R.map(b=>`<th scope="col">${b}</th>`).join("")}</tr>${R.map(a=>`<tr><th scope="row">${a}</th>${R.map(b=>{const n=ME.etatProduit(tbE(u,Math.min(a,b)+"x"+Math.max(a,b)));return`<td class="t${n}" title="${a} × ${b} : ${TBN[n]}">${n>1?a*b:""}<span class="sr">${TBN[n]}</span></td>`}).join("")}</tr>`).join("")}</table><p class="tbl"><span><i class="t1"></i>en cours</span><span><i class="t2"></i>su</span><span><i class="t3"></i>bien ancré</span></p>`}
+function carteTables(u){if(!ME.PRODUITS.length)return"";const n=tbN(u,2),d=ME.menaces(tbT(u),jour()).length,vu=Object.keys(u.tb||{}).length;
+ return`<div class="tcard"><h2>Les tables</h2><p class="lead">${vu?`<b>${n} sur 36</b> ${n>1?"produits sus":"produit su"}.${d?` ${plural(d,"produit")} à revoir aujourd'hui.`:""}`:"Savoir ses tables par cœur libère la tête pour tout le reste. On commence par celles de 2 et de 5, puis chaque produit revient juste avant d'être oublié."}</p><i class="bar2 gb"><i style="width:${n/36*100}%"></i></i><button class="${d||!vu?"go2":"lk2"}" id="ttab">${vu?"Réviser mes tables":"Commencer les tables"}</button>${n>=24?` <button class="lk2" id="tdefi">Défi d'une minute${(u.df||[]).length?` · record ${Math.max(...u.df.map(x=>x[1]))}`:""}</button>`:""}${vu?`<details class="voir"><summary>Voir ma carte des tables</summary>${tablesHTML(u)}</details>`:""}</div>`}
+function progresHTML(u){const V=(u.vi||[]).slice(-12).reverse(),val=Object.keys(u.sk).filter(c=>(u.sk[c].p||0)>=2).length,n=nbOk(u),w=weekN(u);
+ if(!n&&!u.niv)return"";
+ return`<div class="tcard"><h2>Tes progrès</h2><ul class="pg"><li><b>${fr(n)}</b> ${n>1?"réponses justes":"réponse juste"}</li><li><b>${val}</b> ${val>1?"chapitres validés":"chapitre validé"}</li><li><b>${nbVi(u)}</b> ${nbVi(u)>1?"erreurs rattrapées":"erreur rattrapée"}</li>${w?`<li><b>${w}</b> ${w>1?"séances":"séance"} en 7 jours</li>`:""}</ul>
+ ${V.length?`<details class="voir"><summary>Ce que je ne savais pas, et que je sais</summary><ul class="vi">${V.map(x=>`<li><span class="viq">${richE(enonceB(x.q,x.c))} <b>${richE(x.a)}</b></span><small>Le ${dateFr(x.d)} : « ${esc(x.g)||"rien"} ». Le ${dateFr(x.r)} : juste.</small></li>`).join("")}</ul></details>`:""}
+ ${u.niv?`<details class="voir" id="dniv"${innerWidth>720?" open":""}><summary>Mon niveau, compétence par compétence</summary><p class="note2">Le jaune montre la prochaine classe à gagner : deux leçons réussies par chapitre, à deux jours différents. <a href="#carte">Voir la carte des chapitres</a></p>${nivHTML(u)}</details>`:""}</div>`}
+/* un chapitre au choix, dans toutes les classes */
+function chapitresHTML(u){const cl=TS.ccl||u.cls,th=TRAIN[cl].th;
+ return`<div class="tcard" id="tch"><h2>Choisir un chapitre</h2><div class="chips sm" id="tccl" role="group" aria-label="Classe">${Object.entries(TRAIN).map(([k,v])=>`<button data-ccl="${k}" aria-pressed="${k===cl}">${v.nom}</button>`).join("")}</div><ul class="lch">${th.map(([c,n])=>{const[k,t]=etatCh(u,c),o=TS.open===c;return`<li><button class="chb" data-node="${c}" aria-expanded="${o}"><span>${esc(n)}</span>${t?`<small class="e-${k}">${t}</small>`:""}</button>${o?`<div class="chp">${rapHTML(c)}<div class="dact"><button class="go2" data-les="${c}">${aDecouvrir(u,c)?"Découvrir ce chapitre":"Faire une leçon"}</button>${printsOf(c).map(pc=>`<button class="lk2" data-print="${pc}">Imprimer ${printsOf(c).length>1?`« ${esc(ITEM[pc].nom)} »`:"la fiche"}</button>`).join("")}<button class="lk2" data-addf="${c}">Ajouter à ma feuille</button></div></div>`:""}</li>`}).join("")}</ul></div>`}
 function renderTrain(){
- const u=me();let h="";
+ const u=me();let h="";if(u)ancienne(u);
+ $("h1").textContent=u?"Ton parcours":PAGES.entrainement.h;$("hero").classList.toggle("court",!!u);
  const V2=DB()?baseV():0;
  if(!u&&V2===null)h=`<div class="tcard"><p class="lead" role="status">Connexion à la feuille…</p></div>`;
  else if(!u&&V2===2&&TS.vc!=="sans")h=compteHTML()+teacherPanel();
  else if(u&&TS.carte)h=carteCompte();
- else if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">D'abord un test d'une vingtaine de questions, de la 6e à la 2nde : il trouve ton niveau dans chaque compétence. Ensuite, des leçons de 5 questions pour gagner la classe suivante. Ta progression est enregistrée sur cet appareil.</p>
+ else if(!u){h=`<div class="tcard"><h2>Ton parcours de maths</h2><p class="lead">D'abord un test d'une vingtaine de questions, de la 6e à la 2nde : il trouve ton point de départ. Ensuite, 5 à 10 minutes par jour : un exemple, des questions corrigées pas à pas, et ce que tu as appris revient avant que tu l'oublies.</p>
   <div class="tf"><span class="lab2">Classe</span><div class="chips" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===(TS.cls||"troisieme")}">${v.nom}</button>`).join("")}</div></div>
   <div class="tf row"><label>Initiales<input id="tini" maxlength="4" autocomplete="off" placeholder="ex. AB"></label><label>Groupe (facultatif)<input id="tgrp" maxlength="12" autocomplete="off" placeholder="ex. 3B"></label></div>
-  <p class="note2">N'écris jamais ton nom complet.${Object.keys(PR.list).length?` Déjà enregistrés ici : ${Object.keys(PR.list).map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join("")}`:""}</p>
+  <p class="note2">N'écris jamais ton nom complet. Ta progression reste sur cet appareil.${Object.keys(PR.list).length?` Déjà enregistrés ici : ${Object.keys(PR.list).map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join("")}`:""}</p>
   <button class="go2" id="tstart">Commencer par le test de niveau</button><p class="note2" id="terr"></p></div>${teacherPanel()}`}
- else if(TS.view==="path"){const th=TRAIN[u.cls].th,R=reco(u),dx=u.day&&u.day.d===today()?u.day.xp:0;
-  h=`<div class="tcard prof"><div class="who"><b>${esc(PR.cur)}</b>${u.grp?" · "+esc(u.grp):""}<div class="chips sm" id="tcls">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===u.cls}">${v.nom}</button>`).join("")}</div>${cpt()?"":`<button class="lk2" id="tswitch">Changer d'élève</button>`}</div>
-   <div class="stats"><div><span>XP</span><b>${u.xp}</b></div><div><span>Cette semaine</span><b>${plural(weekN(u),"leçon")}</b></div><div class="goal"><span>Objectif du jour · ${Math.min(dx,GOAL)} / ${GOAL} XP</span><i><em style="width:${Math.min(100,dx/GOAL*100)}%"></em></i></div></div></div>
-  ${TS.msg?`<p class="fb good">${esc(TS.msg)}</p>`:""}
-  ${u.niv?`<div class="tcard"><h2>Ton niveau, compétence par compétence</h2><p class="lead">Le jaune montre la prochaine classe à gagner : deux leçons réussies par chapitre, à deux jours différents. <a href="#carte">Voir la carte des chapitres</a></p>${nivHTML(u)}</div>`:`<div class="tcard hero2"><h3>Trouve ton niveau dans chaque compétence</h3><p>Une vingtaine de questions, de la 6e à la 2nde, quelle que soit ta classe. On peut être très à l'aise dans un domaine et moins dans un autre : le test le montre, et te dit par quoi continuer.</p><button class="go2" id="tplace">${u.enc?`Reprendre le test (${plural(u.enc.n,"question")} déjà faite${u.enc.n>1?"s":""})`:"Faire le test"}</button></div>`}
-  <div class="tcard reco"><span class="lab2">Recommandé pour toi</span><p>${esc(R.t)}</p>${R.c?(R.next?`<button class="go2" data-les="${R.c}">Continuer</button>`:`<button class="go2" data-rap="${R.c}">Revoir la méthode</button> <button class="lk2" data-les="${R.c}">Refaire une leçon</button>${R.pre?` <button class="lk2" data-rap="${R.pre}">Revoir d'abord ${esc(thN(R.pre))}</button>`:""}`):""}</div>
-  ${TS.open?`<div class="tcard sk">${rapHTML(TS.open)}<button class="go2" data-les="${TS.open}">Commencer une leçon</button> <button class="lk2" id="tclose">Fermer</button></div>`:""}
-  <div class="path"><p class="note2 pord">Le programme de ${TRAIN[u.cls].nom.toLowerCase()} (${{sixieme:"BO du 17 avril 2025",cinquieme:"BO du 5 mars 2026",seconde:"BO du 2 avril 2026"}[u.cls]||"BO du 30 juillet 2020, encore en vigueur cette année"}). À côté de chaque compétence, la fiche correspondante à imprimer.</p>${th.map(([c,n],i)=>{const s=skill(c),ok=unlocked(u.cls,i),a=acc(c);return`<div class="prow"><div class="nd" style="--x:${OFF[i%8]}px"><button class="node${ok?"":" lock"}${weak(c)?" wk":""}${s.lvl>=5?" gold":""}" data-node="${c}" data-ok="${ok?1:0}" style="--p:${s.lvl/5}" aria-label="${esc(n)}, ${plural(s.lvl,"étoile")} sur 5${ok?"":", verrouillé"}"><span class="in">${ok?`<b>${s.lvl}</b>`:lock}</span></button><span class="nm">${i+1}. ${esc(n)}</span><span class="st">${ok?"★".repeat(s.lvl)+"☆".repeat(5-s.lvl):"à débloquer"}${a!==null&&ok?` · ${Math.round(a*100)} %`:""}</span></div>
-   <div class="pr">${printsOf(c).map(pc=>`<div class="pf"><span>Fiche « ${esc(ITEM[pc].nom)} »</span><div><button class="lk2" data-print="${pc}">Imprimer la fiche</button><button class="lk2" data-addf="${pc}">Ajouter à ma feuille d'entraînement</button></div></div>`).join("")}</div></div>`}).join("")}</div>
-  <div class="tcard"><span class="lab2">Révision mixte</span><p>10 questions tirées en priorité dans tes compétences les plus fragiles.</p><button class="go2" id="tmix">Réviser</button>${u.niv?` <button class="lk2" id="tplace">${u.enc?"Reprendre le test de niveau":"Refaire le test de niveau"}</button>`:""}</div>${teacherPanel()}`}
+ else if(TS.view==="path"){
+  h=`${TS.msg?`<p class="fb good">${esc(TS.msg)}</p>`:""}
+  ${u.niv?"":`<div class="tcard hero2"><h2>Trouve ton point de départ</h2><p>Une vingtaine de questions, de la 6e à la 2nde. On peut être très à l'aise dans un domaine et moins dans un autre : le test le montre, et te dit par quoi continuer.</p><button class="go2" id="tplace">${u.enc?`Reprendre le test (${plural(u.enc.n,"question")} déjà faite${u.enc.n>1?"s":""})`:"Faire le test"}</button></div>`}
+  ${carteJour(u)}${compteInvite()}${progresHTML(u)}${carteTables(u)}${chapitresHTML(u)}
+  <div class="tcard"><h2>S'entraîner autrement</h2><p class="lead">La séance mélangée pose 10 questions sur les chapitres déjà travaillés : il faut reconnaître la méthode, et c'est ce qui prépare aux contrôles.</p><button class="lk2" id="tmix">Séance mélangée</button>${u.niv?` <button class="lk2" id="tplace">${u.enc?"Reprendre le test de niveau":"Refaire le test de niveau"}</button>`:""} <a class="lk2 lka" href="#carte">Carte des chapitres</a></div>
+  <div class="tcard"><h2>${cpt()?"Ma classe et mon compte":"Ma classe"}</h2><div class="chips sm" id="tcls" role="group" aria-label="Ma classe">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===u.cls}">${v.nom}</button>`).join("")}</div>${compteLigne()||`<div class="cpl"><p><b>${esc(PR.cur)}</b>${u.grp?" · "+esc(u.grp):""} <span>Ta progression reste sur cet appareil.</span></p><button class="lk2" id="tswitch">Changer d'élève</button></div>`}</div>${teacherPanel()}`}
  else if(TS.view==="pl"){const P=TS.pl,X={hint:P.hint,last:P.last_},q=P.q,fb=P.fb,nq=P.n+(fb?0:1);
   h=`<div class="tcard"><div class="prog"><span>${DOM.find(d=>d.k===P.dk).nom} · question ${nq}</span><button class="lk2" id="tquit">Faire une pause</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/PLT.max*100)}%"></i></div>
-  <p class="note2">Une vingtaine de questions, de la 6e à la 2nde. Certaines ne sont pas de ta classe : ne pas savoir est normal, dis-le et passe à la suite.</p>
-  <div class="qbox" id="qb">${richH(enonce(q))}</div>
+  ${P.n>=12?`<p class="note2">Tu as déjà un point de départ. Continuer le rend plus sûr. <button class="lk" id="tstop">Arrêter là et voir mon résultat</button></p>`:`<p class="note2">Une vingtaine de questions, de la 6e à la 2nde. Certaines ne sont pas de ta classe : ne pas savoir est normal, dis-le et passe à la suite.</p>`}
+  ${qHTML(q)}
   <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
   ${fb?retour(q,fb,1):`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}${touches(q[2])}<button class="lk2" id="tskip">Je ne sais pas</button>`}<p class="hint">${aideS(q[2])}</p></div>`}
- else if(TS.view==="plend"){const P=TS.pl,T=DOM.map(d=>[d,nivCi(u,d)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]),F=T.filter(x=>x[1]===T[0][1]).slice(0,3),A=aFaire(u)[0];
+ else if(TS.view==="plend"){const P=TS.pl,T=DOM.map(d=>[d,nivCi(u,d)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]),F=T.filter(x=>x[1]===T[0][1]).slice(0,3),c=prochain(u);
   h=`<div class="tcard"><h2>${T.length?"Voici ce que tu sais déjà":"Le point de départ est trouvé"}</h2><p class="lead">${T.length?`Tes points forts : ${F.map(x=>`<b>${x[0].nom}</b>`).join(", ").replace(/, ([^,]*)$/," et $1")}, au niveau ${CN[F[0][1]]}.`:"On reprend les bases de 6e, un chapitre à la fois. Chaque leçon réussie se verra ici."} Une case se remplit à chaque classe gagnée.</p>${nivHTML(u)}
   <p class="note2">Ce test est une estimation : il dit où reprendre, pas ce que tu vaux. Il se trompe parfois d'une classe, surtout sur les lignes « à confirmer ». Les leçons corrigent vite.</p>
-  <div class="dact">${A?`<button class="go2" data-les="${A.c}">Commencer : ${esc(thN(A.c))}</button>`:""}<button class="lk2" id="tpath">Voir mon parcours</button><a class="lk2 lka" href="#carte">Voir la carte des chapitres</a></div><p class="note2">${esc(P.sent||"")}</p></div>`}
- else if(TS.view==="les"){const L=TS.les,X=L,q=L.qs[L.i],fb=L.fb;
-  h=`<div class="tcard"><div class="prog"><span>${esc(L.title)} · question ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
-  <div class="qbox" id="qb">${richH(enonce(q))}</div>
-  <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?(L.i+1<L.qs.length?"Suivant":"Voir le résultat"):"Valider"}</button></form>
-  ${fb?retour(q,fb):`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}${touches(q[2])}`}
-  <p class="hint">${aideS(q[2])}</p></div>`}
- else{const L=TS.les,er=L.log.filter(l=>!l.ok);
-  h=`<div class="tcard"><h2>${L.ok===L.qs.length?"Sans faute !":L.pass?"Leçon réussie":"Leçon terminée"}</h2><p class="score">${L.ok} / ${L.qs.length}</p>
-  ${L.rev&&!L.cls&&L.pass?`<p class="fb neu">Pour valider ce chapitre, refais une leçon un autre jour : c'est ce retour qui fait retenir.</p>`:""}${L.cls?`<p class="fb good"><b>${L.cls[0]} : niveau ${L.cls[1]} acquis !</b></p>`:""}<p class="lead">+${L.xp} XP${L.up?` · ${esc(L.title)} ${plural(L.up,"étoile")} sur 5`:""}${L.unl?` · Nouveau chapitre ouvert : ${esc(thN(L.unl))}`:""}</p><p class="note2">${esc(L.sent||"")}</p>
-  ${L.rec?`<div class="tcard reco"><p>${esc(L.rec.t)}</p><button class="go2" data-rap="${L.rec.c}">Revoir la méthode</button>${L.rec.pre?` <button class="lk2" data-rap="${L.rec.pre}">Revoir d'abord ${esc(thN(L.rec.pre))}</button>`:""}</div>`:""}
-  ${er.length?`<h3>À revoir</h3><ul class="errs">${er.map(l=>`<li>${richH(l.q)}<br>Ta réponse : ${esc(l.g)||"(vide)"} · attendu : <b>${richH(l.a)}</b></li>`).join("")}</ul>`:""}
-  <button class="go2" id="tpath">Retour au parcours</button> ${L.code?`<button class="lk2" data-les="${L.code}">Refaire une leçon</button>`:""}</div>`}
- $("tin").innerHTML=(!u||TS.view==="path"?sheetHTMLask():"")+(u&&TS.view==="path"&&!TS.carte?compteLigne():"")+h;
- {const X=TS.view==="les"?TS.les:TS.view==="pl"?TS.pl:null,q=X&&(X.qs?X.qs[X.i]:X.q);$("live").textContent=!X?"":X.fb?(X.fb.ok?"Bonne réponse.":"Réponse attendue : "+plainT(q[1])+". "+(X.fb.nsp||X===TS.pl?"":piste(q,X.fb.g))):X.hint||""}
- if(TS.view==="les"||TS.view==="pl")setTimeout(()=>{const i=$("tans");if(i&&!i.disabled)i.focus();else{const b=document.querySelector("#tform button");b&&b.focus()}},0);
+  <div class="dact">${c?`<button class="go2" data-les="${c}">Commencer : ${esc(thN(c))}</button>`:""}<button class="lk2" id="tpath">Voir mon parcours</button><a class="lk2 lka" href="#carte">Voir la carte des chapitres</a></div><p class="note2">${esc(P.sent||"")}</p></div>`}
+ else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb,k=q.k||"",ex=k==="ex",fin=L.i+1>=L.qs.length,S=k==="co"&&!fb?ET.aFinir(q[3],q[1],q[2]):null;
+  h=`<div class="tcard les"><div class="prog"><span>${esc(ex||k==="co"||!L.jour?thN(q[2]):L.title)} · ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
+  ${(RAPPEL[k]||(()=>""))(q)}${ex&&RAP[q[2]]?`<p class="idee">${richE(RAP[q[2]][0])}</p>`:""}
+  ${qHTML(q)}
+  ${ex?`${solHTML(q)}<form id="tform" class="suite"><button class="go2">J'ai compris, à moi</button></form>`
+  :fb?`<p class="tarep">Ta réponse : <b id="tarep">${esc(fb.g)||"(vide)"}</b></p>${retour(q,fb)}<form id="tform" class="suite"><button class="go2">${fin?"Voir le bilan":"Suivant"}</button></form>`
+  :`${S?`<div class="sol">${eHTML(S)}</div>`:""}<form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" value="${esc(L.hint?L.last:L.br||"")}"><button class="go2">Valider</button></form>
+   ${L.hint?`<p class="fb form" role="status">${L.hint}</p>`:""}${touches(q[2])}<div class="dact"><button class="lk2" id="tskip">Je ne sais pas</button>${k==="co"||L.aide===L.i?"":`<button class="lk2" id="taide">Voir la méthode</button>`}</div>${L.aide===L.i?rapHTML(q[2]):""}
+   <p class="hint">${aideS(q[2])}</p>`}</div>`}
+ else if(TS.view==="tab")h=ecranTable();
+ else if(TS.view==="tabend")h=bilanTables(u);
+ else h=bilanLecon(u);
+ $("tin").innerHTML=(!u||TS.view==="path"?sheetHTMLask():"")+(u&&TS.view==="path"&&!TS.carte&&SY.ko?compteSouci():"")+h;
+ document.body.classList.toggle("lecon",!!u&&!$("train").hidden&&/^(les|pl|tab)$/.test(TS.view));
+ {const X=TS.view==="les"?TS.les:TS.view==="pl"?TS.pl:null,q=X&&(X.qs?X.qs[X.i]:X.q);$("live").textContent=!X?(TS.view==="tab"&&!TS.tab.defi?(TS.tab.fb?"La réponse : "+TS.tab.q.join(" "):TS.tab.q[0]):""):X.fb?(X.fb.ok?"Bonne réponse.":"La réponse : "+plainT(q[1])+". "+(X.fb.nsp||X===TS.pl?"":piste(q,X.fb.g))):X.hint||""}
+ if(/^(les|pl|tab)$/.test(TS.view))setTimeout(()=>{const i=$("tans"),b=document.querySelector("#tform .go2"),e=i&&!i.disabled?i:b;if(e)e.focus({preventScroll:true})},0);
 }
 const enHaut=()=>{const b=document.querySelector(".bar");scrollTo(0,Math.max(0,$("train").offsetTop-(getComputedStyle(b).position==="sticky"?b.offsetHeight:0)))};
+/* ---- bilan d'une séance ---- */
+function bilanLecon(u){const L=TS.les,er=L.log.filter(l=>!l.ok&&l.k!=="ju"),n=L.log.filter(l=>l.k!=="ju").length,B=L.bl||[],r=rdv(u),rv=L.log.filter(l=>l.k==="rev"&&l.ok);
+ return`<div class="tcard"><h2>${!er.length&&n?"Tout juste du premier coup":L.jour?"Séance terminée":B.some(x=>x.ok)?"Leçon réussie":"Leçon terminée"}</h2><p class="score">${L.ok} / ${n}</p>${er.length?`<p class="lead">du premier coup${L.rat?`, et ${plural(L.rat,"erreur")} déjà ${L.rat>1?"reprises":"reprise"}`:""}.</p>`:""}
+ <ul class="bl">${B.map(x=>`<li class="${x.ok?"ok":""}"><b>${esc(thN(x.c))}</b> ${x.gagne?`Niveau ${x.gagne} gagné en « ${esc(POS[x.c].d.nom)} ».`:x.ok?(x.p>=2?"Validé : deux réussites, deux jours différents.":"Réussi une fois. Refais une leçon un autre jour pour valider : c'est ce retour qui fait retenir."):`${x.n} sur ${x.t}. ${skill(x.c).kn>1?"On laisse ce chapitre se reposer trois jours, et on avance ailleurs.":"Ce chapitre reviendra demain, à tête reposée."}${x.pre?` En attendant, revoir « ${esc(thN(x.pre))} » peut aider.`:""}`}</li>`).join("")}
+ ${rv.length?`<li class="ok"><b>Toujours su</b> ${[...new Set(rv.map(l=>thN(l.c)))].map(esc).join(", ")}.</li>`:""}${(L.vi||[]).map(x=>`<li class="ok"><b>Rattrapée</b> ${richE(enonceB(x.q,x.c))} ${richE(x.a)}, ratée le ${dateFr(x.d)}.</li>`).join("")}</ul>
+ ${r?`<p class="note2">Prochaine révision ${dansJ(r)}.${er.length?" Les questions ratées reviendront aussi, un autre jour.":""}</p>`:""}
+ <div class="dact"><button class="go2" id="tpath">Terminer</button>${B.filter(x=>x.pre).slice(0,1).map(x=>`<button class="lk2" data-les="${x.pre}">Revoir ${esc(thN(x.pre))}</button>`).join("")}${L.code?`<button class="lk2" data-les="${L.code}">Refaire une leçon</button>`:""}</div>
+ ${er.length?`<h3 class="cf">À relire</h3><ul class="errs">${er.map(l=>`<li>${richE(l.t)}<br>Ta réponse : ${esc(l.g)||"(vide)"} · la réponse : <b>${richE(l.a)}</b><details class="voir"><summary>Comment faire</summary>${solHTML([l.t,l.a,l.c,l.r])}</details></li>`).join("")}</ul>`:""}
+ <p class="note2">${esc(L.sent||"")}</p></div>`}
 /* déroulé du test ; il se met en pause et reprend plus tard (u.enc) */
 function startPlace(){const u=me(),e=u.enc;TS.pl=Object.assign(newTest(CK.indexOf(u.cls)-.6),e?JSON.parse(JSON.stringify(e)):{},{fb:null,q:null,hint:"",t0:Date.now()});TS.view="pl";plNext();enHaut()}
 function plNext(){const P=TS.pl,o=choisir(P);if(!o){endPlace();return}
@@ -2011,13 +2100,20 @@ async function endPlace(){const P=TS.pl,u=me(),B=bilan(P);u.niv={};u.sur={};for(
  if(!SHEET)P.sent=noSheet();
  else P.sent=RES_OK(await poste(p,SHEET));
  renderTrain();}
-function plAnswer(g,skip){const P=TS.pl,u=me(),q=P.q,ok=!skip&&check(q[1],g),s=skill(q[2]),d=DOM.find(x=>x.k===P.dk);P.hint=ok?forme(q[1],g,q[2]):"";P.last_=g;if(P.hint){renderTrain();return}
+function plAnswer(g,skip){const P=TS.pl,u=me(),q=P.q;if(!skip&&!g.trim()){P.hint=VIDE;P.last_="";renderTrain();return}const ok=!skip&&check(q[1],g),s=skill(q[2]),d=DOM.find(x=>x.k===P.dk);P.hint=ok?forme(q[1],g,q[2]):"";P.last_=g;if(P.hint){renderTrain();return}
  P.fb={ok,nsp:!!skip,g:skip?"(je ne sais pas)":g};P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});if(ok)s.v=1;s.h=[...s.h,ok].slice(-20);noter(P,d,P.j,ok,skip);
  u.enc={c0:P.c0,haut:P.haut,lk:P.lk,nd:P.nd,n:P.n,ok:P.ok,log:P.log,vus:P.vus,last:P.last};saveP();renderTrain();}
 /* touches utiles au chapitre, pas plus */
 const TOUCH={a13:["<",">","="],c13:["<",">","="],r14:["%",","],r13:["%"],r15:["/"],r16:["x","²","–","(",")"],r17:["°"],c12:["/","%"],a:["/","%"],c:["–","/"],c3:["×","²","³"],c6:["x","–","(",")"],r1:["–"],r2:["–"],r3:["×","^","–"],r4:["x","²","–"],r5:["√"],r6:["×","²","³","^"],r7:["°"],r8:["/"],r9:["/"],r10:["/"],r11:["/"],r12:["–","/","x"],s3:["–","/"],s4:["–","%"],l1:["–","/"],l2:["–","/"],s7:["x","²","–"],s8:["x","²","–","(",")"]};
 const touches=c=>`<div class="keys">${(TOUCH[c]||TOUCH[c[0]]||["–","/","√","²","x","(",")",";","[","]","∞","="]).map(k=>`<button type="button" data-k="${k}" aria-label="insérer ${k}">${k}</button>`).join("")}</div>`;
-const aideS=c=>/^(a|c[^3])/.test(c)?/^(a6|a7|a12|c4|c7)$/.test(c)?"Une fraction s'écrit 3/4.":"":/^(c3|r6)$/.test(c)?"Exemple d'écriture : 2² × 3 × 7.":"Fraction : 3/4. Racine : √ ou r. Puissance : ^ (2^3) ou ². Plusieurs solutions : séparées par « ; ». Intervalle : ]–∞ ; 4].";
+/* comment écrire une réponse, chapitre par chapitre */
+const AIDS={a6:"Une fraction s'écrit 3/4.",a7:"",a12:"Une fraction s'écrit 3/4. Un pourcentage est accepté.",c4:"Une fraction s'écrit 3/4.",c7:"Une fraction s'écrit 3/4.",s3:"Une fraction s'écrit 3/4.",c12:"Une fraction s'écrit 3/4. Un pourcentage est accepté.",r9:"Une fraction s'écrit 3/4. Un pourcentage est accepté.",
+ c3:"Exemple d'écriture : 2² × 3 × 7.",r6:"Exemple d'écriture : 2² × 3 × 7.",a10:"Tu peux écrire l'unité, ou seulement le nombre.",c10:"Tu peux écrire l'unité, ou seulement le nombre.",a13:"Écris <, > ou =.",c13:"Écris <, > ou =.",
+ r3:"Exemples : 10^5, 10^–3, 4,2 × 10^6.",s1:"Exemples : 2^5, 10^–3, 4,2 × 10^6.",r4:"Exemple : 3x – 5. Le carré : x² ou x^2.",s7:"Exemple : x² + 6x + 9. Le carré : x² ou x^2.",r16:"Exemple : 3(x + 2).",s8:"Exemple : (x – 3)(x + 3).",
+ r5:"Si le résultat ne tombe pas juste : √85, ou 9,2 arrondi au dixième.",r7:"Arrondis au dixième, ou au degré pour un angle.",r17:"Arrondis au dixième, ou au degré pour un angle.",l1:"Une fraction s'écrit 3/4.",
+ l2:"Une fraction s'écrit 3/4. S'il n'y a pas de solution : aucune. Si tout marche : tout x.",p1:"Deux solutions : –3 ; 3. Racine : √5. Pas de solution : aucune.",p2:"Deux solutions : 0 ; 5/2.",r12:"Une fraction s'écrit 3/4.",
+ s2:"Racine : √5, ou r5 au clavier.",s5:"Intervalle : [2 ; 5[ ou ]–∞ ; 4].",s10:"Intervalle : [2 ; +∞[ ou ]–∞ ; 3/4[.",s9:"Une fraction s'écrit U/I.",s11:"Coordonnées : (2 ; –3). Racine : √13.",s12:"Exemples : y = 2x – 1 ; (2 ; –3) pour un point.",s13:"Une fraction s'écrit 3/4.",r14:"Une hausse s'écrit +5 %, une baisse –5 %.",s4:"Une hausse s'écrit +5 %, une baisse –5 %."};
+const aideS=c=>esc(AIDS[c]||"");
 /* erreurs fréquentes, reconnues par des règles : renvoie un conseil ou "" */
 function piste(q,g){let[E,G]=sansU(q[1],g);const e=num(E),v=num(G),t=plainT(q[0]).replace(/ (?=\d{3}(?!\d))/g,"");if(!e||!v||!isFinite(v[0]))return"";const a=e[0],b=v[0],k=e[0]===e[1],eq=(x,y)=>ab(x-y)<1e-6*(1+ab(x)),c=q[2],N=(t.match(/\d+(?:,\d+)?/g)||[]).map(x=>+x.replace(",","."));
  if(!k)return eq(e[0],-v[0])&&eq(e[1],-v[1])?"Les termes sont bons, mais pas les signes.":"";
@@ -2033,59 +2129,115 @@ function piste(q,g){let[E,G]=sansU(q[1],g);const e=num(E),v=num(G),t=plainT(q[0]
  if(a!==0&&eq(-a,b))return"Le nombre est bon, mais pas le signe.";
  if(a!==0)for(const f of[10,100,1000,.1,.01,.001])if(eq(a*f,b))return"Les chiffres sont bons. Regarde la place de la virgule ou le nombre de zéros.";
  return""}
-const retour=(q,fb,test)=>fb.ok?`<p class="fb good">Bonne réponse.${test?"":" +10 XP"}</p>`:`<div class="fb ${fb.nsp?"neu":"bad"}">${fb.nsp?"Réponse : ":"Réponse attendue : "}<b>${richH(q[1])}</b>${test||fb.nsp?"":(p=>p?`<p>${p}</p>`:"")(piste(q,fb.g))}</div>${test||!RAP[q[2]]?"":`<div class="rap"><p><b>Méthode.</b> ${richH(RAP[q[2]][0])}</p><p class="rex"><b>Exemple</b> ${richH(RAP[q[2]][1])}</p></div>`}`;
 /* niveau par compétence : une ligne par compétence, une case par classe */
 function nivHTML(u){return`<div class="nv"><div class="nvr nvh" aria-hidden="true"><span></span><span class="nvc">${CN.map(c=>`<i>${c}</i>`).join("")}</span><span></span></div>${DOM.map(d=>{const k=rung(u,d),ci=nivCi(u,d),S=suite(u,d),mq=S&&d.R[0]&&manque(u,S),sur=(u.sur||{})[d.k];
  return`<div class="nvr"><span class="nvn"><b>${d.nom}</b><small>${k?`Niveau ${CN[ci]} ${k>((u.niv||{})[d.k]||0)?"acquis":"estimé"}`:d.R[0]?`Ça commence en ${CN[d.R[0]]}`:"6e en cours"}${sur===0&&k===(u.niv||{})[d.k]?" · à confirmer":""}</small></span>
   <span class="nvc" role="img" aria-label="${k?"jusqu'en "+CN[ci]:"rien pour l'instant"}">${CN.map((_,i)=>`<i class="${!d.R.includes(i)?"no":i<=ci?"ok":S&&!mq&&S.ci===i?"go":""}"></i>`).join("")}</span>
   ${mq?`<span class="nvf">Plus tard, après « ${POS[mq].d.nom} »</span>`:S?`<button class="lk2" data-les="${S.c}">${esc(thN(S.c))}</button>`:`<span class="nvf">Tout est acquis</span>`}</div>`}).join("")}</div>`}
-function mkQ(c){const q=trainQ(c);return q?[(PREF[c]||"")+(PREF[c]?q[0].replace(/ [:=]$/,""):q[0]),q[1],c]:null}
-function startLesson(code){
- const u=me(),qs=[],seen=new Set();let k=0;
- if(code){while(qs.length<LESSON&&k++<200){const q=mkQ(code);if(q&&!seen.has(q[0])){seen.add(q[0]);qs.push(q)}}}
- else{let th=[...new Set([...TRAIN[u.cls].th.map(t=>t[0]),...Object.keys(u.sk)])].filter(c=>POS[c]&&u.sk[c]&&(u.sk[c].lvl||u.sk[c].h.length));if(th.length<3)th=TRAIN[u.cls].th.slice(0,4).map(t=>t[0]);const wt=th.map(c=>(1-(acc(c)??.5))+.15);
-  while(qs.length<10&&k++<400){let r=Math.random()*wt.reduce((a,b)=>a+b,0),j=0;while(r>wt[j]){r-=wt[j];j++}const q=mkQ(th[Math.min(j,th.length-1)]);if(q&&!seen.has(q[0])){seen.add(q[0]);qs.push(q)}}}
- TS.les={code,title:code?thN(code):"Révision mixte",qs,i:0,ok:0,log:[],fb:null,err:{},ask:null,asked:{},t0:Date.now()};TS.view="les";TS.open=null;TS.msg="";renderTrain();enHaut();
-}
+/* ---- préparer les questions ---- */
+/* une question : [énoncé affiché, réponse, chapitre, énoncé brut] */
+const avecPref=(t,c)=>(PREF[c]||"")+(PREF[c]?t.replace(/ [:=]$/,""):t);
+function mkQ(c,x){const q=x||trainQ(c);return q?[avecPref(q[0],c),q[1],c,q[0]]:null}
+const enonceB=(t,c)=>enonce([avecPref(t,c),"",c]);
+const genre=(q,k,x)=>{q.k=k;q.x=x||{};return q};
+/* n questions du plus simple au plus difficile ; plus le chapitre est avancé, plus on va loin ; énoncés variés */
+const PALIER=[[.03,.14,.26,.38,.5],[.1,.28,.45,.62,.78],[.15,.4,.6,.8,.95]];
+function lot(c,n,lvl,vus){const L=[],S=new Set(vus||[]);for(let k=0;k<260&&L.length<48;k++){const q=mkQ(c);if(!q||S.has(q[3])||/^x = –?\d+$/.test(q[3]))continue;S.add(q[3]);L.push([ET.durete(q[3],q[1],c),q])}
+ L.sort((a,b)=>a[0]-b[0]);const P=PALIER[Math.min(lvl||0,2)],F=new Set(),pris=new Set(),out=[];
+ for(let i=0;i<n&&pris.size<L.length;i++){const a=n===1?P[1]+Math.random()*.4:P[Math.round(i*(P.length-1)/(n-1))],z=Math.floor(a*(L.length-1));let b=-1;
+  for(const neuf of[1,0]){for(let d=0;d<L.length&&b<0;d++)for(const j of[z+d,z-d])if(b<0&&L[j]&&!pris.has(j)&&(!neuf||d<9&&!F.has(forme2(L[j][1][3]))))b=j;if(b>=0)break}
+  if(b<0)break;pris.add(b);F.add(forme2(L[b][1][3]));out.push(L[b][1])}
+ return out.sort((a,b)=>ET.durete(a[3],a[1],c)-ET.durete(b[3],b[1],c))}
+/* une question jumelle : même forme, autres nombres, et la difficulté la plus proche */
+function jumelle(q){const f=forme2(q[3]),D=x=>ET.durete(x[3],x[1],x[2]),d=D(q),C=[],N=[],vu=new Set([q[3]]);
+ for(let k=0;k<700&&C.length<8;k++){const x=mkQ(q[2]);if(!x||vu.has(x[3])||/^x = –?\d+$/.test(x[3]))continue;vu.add(x[3]);(forme2(x[3])===f?C:N).push([ab(D(x)-d)+(ET.banal(x[3])?20:0),x])}
+ const L=C.length?C:N;return L.length?L.sort((a,b)=>a[0]-b[0])[0][1]:null}
+/* un exemple à lire : plutôt simple, avec au moins deux étapes */
+function exemple(c){let L=[];for(let k=0;k<160&&L.length<48;k++){const q=mkQ(c),S=q&&ET.etapes(q[3],q[1],c);if(S)L.push([ET.durete(q[3],q[1],c),S.length,q])}if(!L.length)return null;{const N=L.filter(x=>!ET.banal(x[2][3]));if(N.length)L=N}
+ L.sort((a,b)=>a[0]-b[0]);const M=L.slice(0,Math.ceil(L.length*.55)),B=M.filter(x=>x[1]>=2);return pick(B.length?B.slice(0,4):M.slice(0,4))[2]}
+/* une leçon : exemple, exemple à finir puis questions si le chapitre est nouveau ; sinon cinq questions */
+function bloc(u,c){const lvl=(u.sk[c]||{}).lvl||0;if(aDecouvrir(u,c)){const a=exemple(c),b=a&&jumelle(a);if(b)return[genre(a,"ex"),genre(b,"co"),...lot(c,LESSON-1,0,[a[3],b[3]]).map(q=>genre(q,"q"))]}
+ return lot(c,LESSON,Math.max(1,lvl)).map(q=>genre(q,"q"))}
+const ouvrir=(L)=>{TS.les=Object.assign({i:0,ok:0,rat:0,log:[],fb:null,ch:{},vi:[],hint:"",aide:-1,t0:Date.now()},L);TS.view="les";TS.msg="";renderTrain();enHaut()};
+function startJour(){const u=me(),P=planJour(u),j=jour(),qs=[...P.er.map(x=>genre([avecPref(x.q,x.c),x.a,x.c,x.q],"er",{d:x.d,g:x.g})),...P.rv.map(c=>genre(lot(c,1,1)[0],"rev",{j:j-u.sk[c].j}))];if(P.c)qs.push(...bloc(u,P.c));
+ if(!qs.length){startLesson(null);return}ouvrir({code:null,jour:1,title:"Séance du jour",qs})}
+/* séance mélangée : les chapitres déjà travaillés, les plus fragiles et les plus anciens d'abord, jamais deux fois de suite le même */
+function startLesson(code){const u=me();if(code){ouvrir({code,title:thN(code),qs:bloc(u,code)});return}
+ let th=Object.keys(u.sk).filter(c=>POS[c]&&(u.sk[c].lvl||u.sk[c].h.length));if(th.length<3)th=[...new Set([...th,...TRAIN[u.cls].th.slice(0,4).map(t=>t[0])])];
+ const E=etatsCh(u),j=jour(),poids=c=>(E[c]?1-ME.rappel(E[c],j):.15)*2+(1-(acc(c)??.5))+.1,C=th.map(c=>[poids(c)*(.7+Math.random()*.6),c]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1]),qs=[],vus=[];
+ for(let k=0;qs.length<10&&k<60;k++){const c=C[k%C.length],q=lot(c,1,1,vus)[0];if(q){vus.push(q[3]);qs.push(genre(q,"q"))}}ouvrir({code:null,title:"Séance mélangée",qs})}
+/* ---- répondre ---- */
+function garderErreur(u,q,g){const E=(u.er||[]).filter(x=>x.q!==q[3]);E.push({c:q[2],q:q[3],a:q[1],g:String(g||"").slice(0,60),d:today()});u.er=E.slice(-40)}
+const VIDE="Écris une réponse, ou touche « Je ne sais pas ».";
+function repondre(g,nsp){const L=TS.les,q=L.qs[L.i],k=q.k,u=me();if(!nsp&&!g.trim()){L.hint=VIDE;L.last="";renderTrain();return}const ok=!nsp&&check(q[1],g);L.hint=ok?forme(q[1],g,q[2]):"";L.last=g;if(L.hint){renderTrain();return}
+ L.fb={ok,nsp:!!nsp,g:nsp?"je ne sais pas":g};L.log.push({q:q[0],t:enonce(q),r:q[3],a:q[1],g:L.fb.g,ok,c:q[2],k});if(ok)u.xp+=10;
+ if(k==="ju"){if(ok)L.rat++}
+ else{const s=skill(q[2]),T=L.ch[q[2]]=L.ch[q[2]]||[0,0];s.h=[...s.h,ok].slice(-20);T[1]++;if(ok){L.ok++;T[0]++}
+  if(k==="rev")memoriser(q[2],ok?3:1);
+  if(k==="er"){const x=(u.er||[]).find(x=>x.q===q[3]);if(ok&&x){u.er=u.er.filter(y=>y!==x);const v={c:x.c,q:x.q,a:x.a,g:x.g,d:x.d,r:today()};u.vi=[...(u.vi||[]),v].slice(-30);u.vn=nbVi(u)+1;L.vi.push(v)}else if(x)x.d=today()}
+  if(!ok){if(k!=="er")garderErreur(u,q,L.fb.g);const j=L.qs.filter(x=>x.k==="ju").length<3&&jumelle(q);if(j)L.qs.push(genre(j,"ju"))}}
+ saveP();renderTrain();enHaut()}
 async function endLesson(){
- const u=me(),L=TS.les,lvl0=L.code?skill(L.code).lvl:0;L.xp=L.ok*10+(L.ok===L.qs.length?5:0);u.xp+=L.xp;
- const t=today(),y=new Date(Date.now()-864e5),yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
- u.last=t;u.days=u.days||{};u.days[t]=(u.days[t]||0)+1;const now=dayN(t);for(const d in u.days)if(now-dayN(d)>14)delete u.days[d];
- u.day=u.day&&u.day.d===t?{d:t,xp:u.day.xp+L.xp}:{d:t,xp:L.xp};
- if(L.code){L.pass=L.ok>=LESSON-1;if(L.pass){const R0=DOM.map(d=>rung(u,d));{const k=skill(L.code);k.v=1;if(k.pd!==t){k.p=(k.p||0)+1;k.pd=t;L.rev=k.p===1}else L.rev=1}const g=u.niv?DOM.findIndex((d,i)=>rung(u,d)>R0[i]):-1;if(g>=0)L.cls=[DOM[g].nom,CN[nivCi(u,DOM[g])]]}
-  if(L.pass&&lvl0<5){skill(L.code).lvl=lvl0+1;L.up=lvl0+1;
-   const th=TRAIN[u.cls].th,i=th.findIndex(x=>x[0]===L.code)}}
- const bad=Object.entries(L.err).sort((a,b)=>b[1]-a[1])[0];
- if(bad&&(L.code?L.ok<=LESSON-3:bad[1]>=2)){const c=bad[0],pq=PREREQ[c];L.rec={c,t:L.code?`Ça coince sur ${thN(c)}. Revois la méthode, puis refais une leçon.`:`${bad[1]} erreurs en ${thN(c)} : un petit rappel de méthode ?`,pre:pq&&!(me().niv?acquis(me(),pq):skill(pq).lvl>0)?pq:null}}
+ const u=me(),L=TS.les,t=today();u.last=t;u.days=u.days||{};u.days[t]=(u.days[t]||0)+1;const now=dayN(t);for(const d in u.days)if(now-dayN(d)>14)delete u.days[d];
+ u.day={d:t,xp:(u.day&&u.day.d===t?u.day.xp:0)+L.log.filter(l=>l.ok).length*10};if(L.jour)u.sj=t;L.bl=[];
+ for(const c in L.ch){const[n,m]=L.ch[c],s=skill(c),rev=L.qs.some(q=>q.k==="rev"&&q[2]===c);
+  if(m<LESSON){if(!L.code&&!L.jour&&!rev)memoriser(c,n===m?3:n?2:1);continue}
+  const ok=n>=m-1,R0=DOM.map(d=>rung(u,d)),b={c,ok,n,t:m};memoriser(c,ok?3:n>=m/2?2:1);
+  if(ok){s.v=1;delete s.ko;delete s.kn;if(s.pd!==t){s.p=(s.p||0)+1;s.pd=t}s.lvl=Math.min(5,s.lvl+1);const g=u.niv?DOM.findIndex((d,i)=>rung(u,d)>R0[i]):-1;if(g>=0)b.gagne=CN[nivCi(u,DOM[g])]}
+  else{if(s.ko!==t)s.kn=(s.kn||0)+1;s.ko=t;const pq=PREREQ[c];if(pq&&!(u.niv?acquis(u,pq):skill(pq).lvl>0))b.pre=pq}
+  b.p=s.p||0;L.bl.push(b)}
  saveP();TS.view="end";garde();
- const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:L.title,score:L.ok,total:L.qs.length,niveau:L.code?plural(skill(L.code).lvl,"étoile")+" sur 5":"",xp:u.xp,duree:Math.round((Date.now()-L.t0)/1000),
-  erreurs:L.log.filter(l=>!l.ok).map(l=>plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | ")};
- if(!SHEET)L.sent=noSheet();
- else L.sent=RES_OK(await poste(p,SHEET));
- renderTrain();
+ const pre=l=>L.code?"":"["+thN(l.c)+"] ",det={};for(const c in L.ch)det[thN(c)]=L.ch[c];
+ const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:L.title,score:L.ok,total:L.log.filter(l=>l.k!=="ju").length,niveau:L.code?["pas encore réussi","réussi une fois","validé"][Math.min(2,skill(L.code).p||0)]:"",xp:u.xp,duree:Math.round((Date.now()-L.t0)/1000),
+  erreurs:L.log.filter(l=>!l.ok&&l.k!=="ju").map(l=>pre(l)+plainT(l.q)+" → "+(l.g||"(vide)")+" (attendu "+plainT(l.a)+")").join(" | "),detail:det};
+ if(!SHEET)L.sent=noSheet();else L.sent=RES_OK(await poste(p,SHEET));
+ if(TS.view==="end"&&TS.les===L)renderTrain();
 }
+/* ---- tables de multiplication ---- */
+function startTables(defi){const u=me();TS.tab={defi:!!defi,L:defi?[]:ME.seanceTables(tbT(u),jour(),14,5),i:0,ok:0,n:0,faux:[],t0:Date.now(),fin:defi?Date.now()+60000:0,av:tbN(u,2)};TS.view="tab";tabNext();enHaut();if(defi)tabTic()}
+function tabNext(){const T=TS.tab,u=me();if(T.defi){if(Date.now()>=T.fin){tabFin();return}const K=ME.PRODUITS.filter(k=>ME.etatProduit(tbE(u,k))>=2&&k!==T.k);T.k=pick(K)}else{if(T.i>=T.L.length){tabFin();return}T.k=T.L[T.i]}
+ let[a,b]=ME.facteurs(T.k);if(Math.random()<.5)[a,b]=[b,a];const inv=ME.etatProduit(tbE(u,T.k))>=2&&Math.random()<.35;T.q=inv?[`${a*b} ÷ ${a} =`,""+b]:[`${a} × ${b} =`,""+a*b];T.fb=null;T.t=Date.now();T.ms=0;renderTrain()}
+function tabTic(){const T=TS.tab;if(TS.view!=="tab"||!T.defi)return;const r=T.fin-Date.now(),e=$("tbar");if(e)e.style.width=Math.max(0,r/600)+"%";if(r<=0){tabFin();return}setTimeout(tabTic,200)}
+function tabRep(v){const T=TS.tab,u=me(),juste=v.trim()===T.q[1];if(!v.trim())return;
+ if(T.fb){if(juste){T.i++;tabNext()}else{$("tans").value="";$("tans").focus()}return} /* après une erreur, on réécrit le bon résultat */
+ T.n++;if(juste){T.ok++;u.xp+=10}
+ if(!T.defi){const re=T.faux.includes(T.k),e=ME.passe(tbE(u,T.k),re?(juste?2:1):ME.noteTable(juste,T.ms||Date.now()-T.t),jour());u.tb=u.tb||{};u.tb[T.k]=[+e.S.toFixed(2),+e.D.toFixed(2),e.j];if(!juste&&T.L.filter(k=>k===T.k).length<3){T.faux.push(T.k);T.L.splice(Math.min(T.L.length,T.i+4),0,T.k)}saveP()}
+ if(juste){if(!T.defi)T.i++;tabNext();return}if(T.defi){T.rate=(T.rate||0)+1;T.flash=T.q[0]+" "+T.q[1];tabNext();return}T.fb=1;renderTrain()}
+const points=(a,b)=>{let c="";for(let i=0;i<a;i++)for(let j=0;j<b;j++)c+=`<circle cx="${12+j*20+(j>4?8:0)}" cy="${12+i*20}" r="7"/>`;const w=24+(b-1)*20+(b>5?8:0);return`<svg class="pts" style="width:${Math.round(w*1.5)}px" viewBox="0 0 ${w} ${24+(a-1)*20}" role="img" aria-label="${a} rangées de ${b} points">${c}</svg>`};
+function ecranTable(){const T=TS.tab,[a,b]=ME.facteurs(T.k);
+ return`<div class="tcard les"><div class="prog"><span>${T.defi?"Défi d'une minute · "+T.ok:`Tables · ${Math.min(T.i+1,T.L.length)} sur ${T.L.length}`}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i id="tbar" style="width:${T.defi?Math.max(0,(T.fin-Date.now())/600):T.i/T.L.length*100}%"></i></div>
+ ${T.fb?`<div class="fb bad"><b class="gros">${T.q[0]} ${T.q[1]}</b><p>${ME.astuce(T.k)[0]} ${ME.astuce(T.k)[1]}</p></div>${points(a,b)}<p class="kq">Écris le bon résultat pour continuer.</p>`:`<div class="qbox gros" id="qb">${T.q[0]}</div>${T.flash?`<p class="kq">${T.flash}</p>`:""}`}
+ <form id="tform" autocomplete="off"><input id="tans" inputmode="numeric" aria-label="Ta réponse" placeholder="${T.fb?T.q[1]:"Ta réponse"}"><button class="go2">Valider</button></form>${T.fb||T.defi?"":`<div class="dact"><button class="lk2" id="tskip">Je ne sais pas</button></div>`}</div>`}
+async function tabFin(){const T=TS.tab,u=me();if(TS.view!=="tab")return;const t=today();if(T.defi){u.df=[...(u.df||[]).filter(x=>x[0]!==t||x[1]>T.ok),...((u.df||[]).some(x=>x[0]===t&&x[1]>=T.ok)?[]:[[t,T.ok]])].slice(-20)}
+ u.last=t;u.days=u.days||{};u.days[t]=(u.days[t]||0)+1;saveP();TS.view="tabend";renderTrain();enHaut();garde();
+ const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:T.defi?"Tables, défi d'une minute":"Tables de multiplication",score:T.ok,total:T.n,niveau:tbN(u,2)+" produits sus sur 36",xp:u.xp,duree:Math.round((Date.now()-T.t0)/1000),erreurs:[...new Set(T.faux)].map(k=>k.replace("x"," × ")).join(" | ")};
+ if(SHEET){T.sent=RES_OK(await poste(p,SHEET));if(TS.view==="tabend")renderTrain()}}
+function bilanTables(u){const T=TS.tab,n=tbN(u,2),D=u.df||[],J=Object.values(tbT(u)).map(e=>ME.rendezVous(e)-jour()),r=J.length?Math.max(1,Math.min(...J)):null,f=[...new Set(T.faux)];
+ if(T.defi){const M=Math.max(...D.map(x=>x[1]),1),rec=T.ok>=M&&D.length>1&&D.slice(0,-1).every(x=>x[1]<T.ok);return`<div class="tcard"><h2>${rec?"Nouveau record":"Défi terminé"}</h2><p class="score">${T.ok}</p><p class="lead">bonnes réponses en une minute.${T.rate?` ${plural(T.rate,"erreur")}.`:" Aucune erreur."}</p>${D.length>1?`<div class="dfg" role="img" aria-label="Tes défis : ${D.map(x=>x[1]).join(", ")}">${D.map(x=>`<i style="height:${Math.round(x[1]/M*100)}%"><b>${x[1]}</b></i>`).join("")}</div><p class="note2">Tu te compares à toi, pas aux autres.</p>`:""}<div class="dact"><button class="go2" id="tpath">Terminer</button><button class="lk2" id="tdefi">Recommencer</button></div></div>`}
+ return`<div class="tcard"><h2>${f.length?"Tables révisées":"Tout juste"}</h2><p class="score">${T.ok} / ${T.n}</p><p class="lead">${n>T.av?`${plural(n-T.av,"produit")} de plus ${n-T.av>1?"sus":"su"} : `:""}<b>${n} sur 36</b>.${r?` Prochaine révision ${dansJ(r)}.`:""}</p>${f.length?`<p>À surveiller : ${f.map(k=>{const[a,b]=ME.facteurs(k);return`<b>${a} × ${b} = ${a*b}</b>`}).join(", ")}.</p>`:""}${tablesHTML(u)}<div class="dact"><button class="go2" id="tpath">Terminer</button><button class="lk2" id="ttab">Encore une série</button></div><p class="note2">${esc(T.sent||"")}</p></div>`}
 $("tin").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;const u=me();
- if(b.closest("#tcls")){if(u){u.cls=b.dataset.v;saveP();TS.open=null;garde()}else TS.cls=b.dataset.v;const vi=$("tini")&&$("tini").value,vg=$("tgrp")&&$("tgrp").value,vc=$("c15")&&$("c15").checked;renderTrain();if(vi&&$("tini"))$("tini").value=vi;if(vg&&$("tgrp"))$("tgrp").value=vg;if(vc&&$("c15"))$("c15").checked=true;return}
+ if(b.closest("#tcls")){if(u){u.cls=b.dataset.v;saveP();TS.open=null;TS.ccl=null;garde()}else TS.cls=b.dataset.v;const vi=$("tini")&&$("tini").value,vg=$("tgrp")&&$("tgrp").value,vc=$("c15")&&$("c15").checked;renderTrain();if(vi&&$("tini"))$("tini").value=vi;if(vg&&$("tgrp"))$("tgrp").value=vg;if(vc&&$("c15"))$("c15").checked=true;return}
  if(b.dataset.prof){PR.cur=b.dataset.prof;saveP();TS.view="path";renderTrain();return}
  if(b.dataset.k){const i=$("tans");const k=b.dataset.k,st=i.selectionStart??i.value.length;i.value=i.value.slice(0,st)+k+i.value.slice(i.selectionEnd??st);i.focus();i.setSelectionRange(st+k.length,st+k.length);return}
- if(b.dataset.node){if(b.dataset.ok!=="1"){toast("Réussis d'abord une leçon du chapitre précédent.");return}TS.open=b.dataset.node;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
+ if(b.dataset.ccl){TS.ccl=b.dataset.ccl;TS.open=null;renderTrain();$("tin").querySelector(`[data-ccl="${TS.ccl}"]`).focus();return}
+ if(b.dataset.node){const c=b.dataset.node;TS.open=TS.open===c?null:c;renderTrain();$("tin").querySelector(`[data-node="${c}"]`).focus();return}
+ if(b.id==="tjour"){startJour();return}
+ if(b.id==="ttab"||b.id==="tdefi"){startTables(b.id==="tdefi");return}
+ if(b.id==="taide"){TS.les.br=$("tans").value;TS.les.aide=TS.les.i;renderTrain();return}
+ if(b.id==="tstop"){endPlace();return}
  if(b.dataset.les){startLesson(b.dataset.les);return}
  if(b.dataset.print){printNow(b.dataset.print);return}
  if(b.dataset.addf){add(b.dataset.addf,1);return}
  if(b.id==="tplace"){startPlace();return}
- if(b.id==="tskip"){plAnswer("",true);return}
- if(b.dataset.rap){TS.open=b.dataset.rap;TS.view="path";renderTrain();$("tin").querySelector(".sk")?.scrollIntoView({block:"nearest"});return}
+ if(b.id==="tskip"){if(TS.view==="les")repondre("",true);else if(TS.view==="tab")tabRep("?");else plAnswer("",true);return}
  if(b.id==="tstart"){const ini=($("tini").value||"").trim().toUpperCase(),grp=($("tgrp").value||"").trim().replace(/[^\w À-ÿ-]/g,"").slice(0,12);
   if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(ini)){$("terr").textContent="Indique tes initiales (1 à 4 lettres).";return}
   if(PR.list[ini]&&TS.deja!==ini){TS.deja=ini;$("terr").textContent="« "+ini+" » existe déjà sur cet appareil. C'est bien toi ? Touche encore le bouton. Sinon, change une lettre.";return}
-  TS.deja="";PR.cur=ini;PR.list[ini]=PR.list[ini]||{grp,cls:TS.cls||"troisieme",xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[ini].grp=grp;saveP();const u2=me();if(!u2.niv)startPlace();else{TS.view="path";renderTrain()}return}
+  TS.deja="";PR.cur=ini;PR.list[ini]=PR.list[ini]||{grp,cls:TS.cls||"troisieme",xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[ini].grp=grp;saveP();const u2=me();TS.ccl=null;if(!u2.niv&&!u2.xp)startPlace();else{TS.view="path";renderTrain()}return}
  if(b.id==="tswitch"){PR.cur="";TS.vc="";saveP();renderTrain();return}
- if(b.id==="tclose"){TS.open=null;renderTrain();return}
  if(b.id==="tmix"){startLesson(null);return}
- if(b.id==="tquit"||b.id==="tpath"){TS.view="path";if(b.id==="tquit")garde();renderTrain();return}
- if(b.id==="trap"){TS.les.showRap=1;renderTrain();return}
- if(b.id==="tnorap"){TS.les.ask=null;renderTrain();return}
+ if(b.id==="tquit"||b.id==="tpath"){TS.view="path";if(b.id==="tquit")garde();renderTrain();enHaut();return}
  if(b.id==="cgas"||b.id==="clink"){try{await navigator.clipboard.writeText(b.id==="cgas"?GAS:location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement");b.textContent="Copié"}catch(err){b.textContent="Copie impossible : sélectionnez le texte"}return}
  if(b.id==="tsave"){const v=$("turl").value.trim();if(!okURL(v)){$("tlink").textContent="Cette adresse ne ressemble pas à une URL d'application Web Apps Script (…/macros/s/…/exec).";return}
   setSheet(v);DBV.url=v;DBV.v=null;$("tlink").innerHTML=linkHTML();DBV.v=await sonde(v);if($("tlink"))$("tlink").innerHTML=linkHTML();return}
@@ -2093,14 +2245,15 @@ $("tin").addEventListener("click",async e=>{
  if(b.id==="askno"){if(SHEET){ASK="";dropQ()}else setSheet("");renderTrain();toast("Rien ne sera envoyé à cette feuille.");return}
  if(b.id==="askoff"){setSheet("");renderTrain();toast("Plus aucun résultat ne sera envoyé.");return}
 });
+/* tables : on mesure le temps avant la première touche, sans l'afficher ; le bon résultat se valide tout seul */
+$("tin").addEventListener("input",e=>{if(e.target.id!=="tans"||TS.view!=="tab")return;const T=TS.tab,v=e.target.value.trim();if(!T.ms&&v)T.ms=Date.now()-T.t;if(v===T.q[1])tabRep(v)});
 $("tin").addEventListener("submit",async e=>{
  e.preventDefault();
  if(TS.view==="pl"){if(!TS.pl.fb)plAnswer($("tans").value);else plNext();return}
- if(TS.view!=="les")return;const L=TS.les,q=L.qs[L.i];
- if(!L.fb){const g=$("tans").value,ok=check(q[1],g),s=skill(q[2]);L.hint=ok?forme(q[1],g,q[2]):"";L.last=g;if(L.hint){renderTrain();return}L.fb={ok,g};L.log.push({q:q[0],a:q[1],g,ok});s.h=[...s.h,ok].slice(-20);
-  if(ok)L.ok++;else{L.err[q[2]]=(L.err[q[2]]||0)+1;}
-  saveP();renderTrain();return}
- L.fb=null;L.ask=null;L.i++;if(L.i>=L.qs.length){await endLesson();return}renderTrain();
+ if(TS.view==="tab"){tabRep($("tans").value);return}
+ if(TS.view!=="les")return;const L=TS.les;
+ if(!L.fb&&L.qs[L.i].k!=="ex"){repondre($("tans").value);return}
+ L.fb=null;L.hint=L.br="";L.i++;if(L.i>=L.qs.length){await endLesson();enHaut();return}renderTrain();enHaut();
 });
 
 addEventListener("hashchange",()=>{renderCatalog();scrollTo(0,0)});
@@ -2360,7 +2513,12 @@ const aCle=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)
 const borne=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||0));
 function propre(d){d=d&&typeof d==="object"?d:{};const o={grp:String(d.grp||"").slice(0,12),cls:aCle(TRAIN,d.cls)?d.cls:"troisieme",xp:borne(d.xp,0,1e7),streak:0,last:String(d.last||"").slice(0,10),day:null,sk:{}},J=/^\d{4}-\d\d-\d\d$/;
  if(d.day&&J.test(d.day.d))o.day={d:d.day.d,xp:borne(d.day.xp,0,1e5)};o.days={};for(const k in d.days||{})if(J.test(k))o.days[k]=borne(d.days[k],0,500);
- for(const c in d.sk||{})if(aCle(POS,c)&&d.sk[c]){const s=d.sk[c];o.sk[c]={lvl:borne(s.lvl,0,5),h:[...(Array.isArray(s.h)?s.h:String(s.h||"")).slice(-20)].map(x=>x===true||x==="1")};if(s.p)o.sk[c].p=borne(s.p,0,99);if(J.test(s.pd))o.sk[c].pd=s.pd;if(s.v)o.sk[c].v=1}
+ for(const c in d.sk||{})if(aCle(POS,c)&&d.sk[c]){const s=d.sk[c];o.sk[c]={lvl:borne(s.lvl,0,5),h:[...(Array.isArray(s.h)?s.h:String(s.h||"")).slice(-20)].map(x=>x===true||x==="1")};const z=o.sk[c];if(s.p)z.p=borne(s.p,0,99);if(J.test(s.pd))z.pd=s.pd;if(J.test(s.ko)){z.ko=s.ko;z.kn=borne(s.kn,1,99)}if(s.v)z.v=1;if(s.S>0&&s.D>0&&s.j>0){z.S=Math.min(+s.S||1,3650);z.D=Math.min(+s.D||5,10);z.j=borne(s.j,0,60000)}}
+ /* questions ratées, erreurs rattrapées, tables : rien n'est repris sans contrôle, car ces textes sont affichés */
+ const TX=t=>typeof t==="string"&&t.length<200&&!/<[a-z!\/]|&|"/i.test(t),E=(L,vi)=>(Array.isArray(L)?L:[]).filter(x=>x&&aCle(POS,x.c)&&TX(x.q)&&TX(x.a)&&J.test(x.d)).slice(-40).map(x=>{const y={c:x.c,q:x.q,a:x.a,g:String(x.g||"").slice(0,60),d:x.d};if(vi)y.r=J.test(x.r)?x.r:x.d;return y});
+ o.er=E(d.er);o.vi=E(d.vi,1).slice(-30);o.vn=borne(d.vn,o.vi.length,1e6);
+ o.tb={};for(const k of ME.PRODUITS){const x=(d.tb||{})[k];if(Array.isArray(x)&&x.length===3&&x.every(isFinite)&&x[0]>0)o.tb[k]=[Math.min(+x[0],3650),Math.max(1,Math.min(+x[1],10)),borne(x[2],0,60000)]}
+ o.df=(Array.isArray(d.df)?d.df:[]).filter(x=>Array.isArray(x)&&J.test(x[0])).slice(-20).map(x=>[x[0],borne(x[1],0,300)]);if(J.test(d.sj))o.sj=d.sj;
  if(d.niv&&typeof d.niv==="object"){o.niv={};o.sur={};DOM.forEach(x=>{o.niv[x.k]=borne(d.niv[x.k],0,x.R.length);o.sur[x.k]=borne((d.sur||{})[x.k],0,2)});o.nivD=J.test(d.nivD)?d.nivD:today()}
  const e=d.enc;if(e&&e.lk&&DOM.every(x=>Array.isArray(e.lk[x.k])&&e.lk[x.k].length===x.R.length+1&&e.lk[x.k].every(isFinite)))o.enc={c0:+e.c0||0,haut:borne(e.haut,0,99),lk:e.lk,nd:Object.fromEntries(DOM.map(x=>[x.k,borne((e.nd||{})[x.k],0,9)])),n:borne(e.n,0,99),ok:borne(e.ok,0,99),log:(Array.isArray(e.log)?e.log:[]).slice(-40).map(l=>({q:String(l.q),a:String(l.a),g:String(l.g),ok:!!l.ok})),vus:{},last:String(e.last||"")};
  return o}
@@ -2368,7 +2526,10 @@ function propre(d){d=d&&typeof d==="object"?d:{};const o={grp:String(d.grp||"").
 function fusion(a,b){a=propre(a);b=propre(b);const n=(a.nivD||"")>(b.nivD||"")?a:b,v=n===a?b:a,o=propre(n);o.xp=Math.max(a.xp,b.xp);o.last=a.last>b.last?a.last:b.last;
  o.day=!a.day?b.day:!b.day?a.day:a.day.d===b.day.d?{d:a.day.d,xp:Math.max(a.day.xp,b.day.xp)}:a.day.d>b.day.d?a.day:b.day;
  for(const k in v.days)o.days[k]=Math.max(o.days[k]||0,v.days[k]);
- for(const c in v.sk){const x=v.sk[c],y=o.sk[c];if(!y){o.sk[c]={...x};if((a.nivD||"")!==(b.nivD||""))delete o.sk[c].p;continue}y.lvl=Math.max(x.lvl,y.lvl);if(x.h.length>y.h.length)y.h=x.h;if((a.nivD||"")===(b.nivD||"")){y.p=Math.max(x.p||0,y.p||0);if((x.pd||"")>(y.pd||""))y.pd=x.pd}if(x.v)y.v=1}
+ for(const c in v.sk){const x=v.sk[c],y=o.sk[c];if(!y){o.sk[c]={...x};if((a.nivD||"")!==(b.nivD||""))delete o.sk[c].p;continue}y.lvl=Math.max(x.lvl,y.lvl);if(x.h.length>y.h.length)y.h=x.h;if((a.nivD||"")===(b.nivD||"")){y.p=Math.max(x.p||0,y.p||0);if((x.pd||"")>(y.pd||""))y.pd=x.pd}if(x.v)y.v=1;if((x.ko||"")>(y.ko||"")){y.ko=x.ko;y.kn=x.kn}if(x.S&&(!y.S||x.j>y.j)){y.S=x.S;y.D=x.D;y.j=x.j}}
+ {const V={};[...o.vi,...v.vi].forEach(x=>{if(!V[x.q]||V[x.q].r<x.r)V[x.q]=x});o.vi=Object.values(V).sort((a,b)=>a.r<b.r?-1:1).slice(-30);o.vn=Math.max(a.vn,b.vn,o.vi.length);const E={};[...o.er,...v.er].forEach(x=>{const w=V[x.q];if((!w||w.r<x.d)&&(!E[x.q]||E[x.q].d<x.d))E[x.q]=x});o.er=Object.values(E).sort((a,b)=>a.d<b.d?-1:1).slice(-40)}
+ for(const k in v.tb)if(!o.tb[k]||v.tb[k][2]>o.tb[k][2])o.tb[k]=v.tb[k];
+ {const F={};[...o.df,...v.df].forEach(x=>{F[x[0]]=Math.max(F[x[0]]||0,x[1])});o.df=Object.entries(F).sort((a,b)=>a[0]<b[0]?-1:1).slice(-20)}if((v.sj||"")>(o.sj||""))o.sj=v.sj;
  if(v.enc&&(a.nivD||"")===(b.nivD||"")&&(!o.enc||v.enc.n>o.enc.n))o.enc=v.enc;return o}
 const SY={sale:false,lu:false,txt:"",t:0};
 const heure=()=>{const d=new Date();return d.getHours()+" h "+String(d.getMinutes()).padStart(2,"0")};
@@ -2376,8 +2537,8 @@ const syTxt=(t,ko)=>{SY.txt=t;SY.ko=ko;const e=$("sytxt");if(e)e.textContent=t};
 const paquet=(u,c)=>{const x=JSON.parse(JSON.stringify(u));for(const k in x.sk)x.sk[k].h=x.sk[k].h.map(b=>b?1:0).join("");return{action:"sauver",id:c.id,jeton:c.jeton,groupe:u.grp||"",classe:TRAIN[u.cls].nom,xp:u.xp,niveaux:DOM.map(d=>{if(!u.niv)return"";const k=rung(u,d);return k?CN[d.R[k-1]]:d.R[0]?"":"6e en cours"}),data:JSON.stringify(x),rev:c.rev||""}};
 async function garde(){const c=cpt(),u=me();if(!c)return true;SY.sale=true;syTxt("Sauvegarde…");let R=await poste(paquet(u,c));
  for(let k=0;k<3&&R.err==="conflit"&&cpt()===c;k++){let d=null;try{d=JSON.parse(R.data)}catch(e){}PR.list[c.id]=fusion(me(),d||{});saveP();c.rev=R.rev;setCpt(c);R=await poste(paquet(me(),c))}
- if(cpt()!==c)return false;if(R.ok&&R.v>=2){c.rev=R.rev;setCpt(c);SY.sale=false;syTxt("Progression sauvegardée à "+heure()+".");return true}
- syTxt(R.err==="compte"?ERR.compte:"Pas encore sauvegardée : "+(R.err==="reseau"?"pas de connexion.":"la feuille ne répond pas.")+" Le site réessaiera.",R.err);if(R.err==="compte")renderSi();return false}
+ if(cpt()!==c)return false;if(R.ok&&R.v>=2){c.rev=R.rev;setCpt(c);SY.sale=false;const av=SY.ko;syTxt("Progression sauvegardée à "+heure()+".");if(av)renderSi();return true}
+ syTxt(R.err==="compte"?ERR.compte:"Pas encore sauvegardée : "+(R.err==="reseau"?"pas de connexion.":"la feuille ne répond pas.")+" Le site réessaiera.",R.err);renderSi();return false}
 const renderSi=()=>{if(!$("train").hidden&&TS.view==="path")renderTrain()};
 async function recharge(){const c=cpt();if(!c)return;SY.lu=true;const R=await poste({action:"lire",id:c.id,jeton:c.jeton});if(cpt()!==c)return;
  if(!R.ok){syTxt(R.err==="compte"?ERR.compte:"Pas de connexion à ton compte : tu peux continuer, le site réessaiera.",R.err);renderSi();return}
@@ -2403,8 +2564,10 @@ function compteHTML(){if(TS.vc==="sans")return"";const E=TS.vc==="entrer",cl=TS.
  ${SHEET?"":`<label class="acc15"><input type="checkbox" id="c15"> J'ai 15 ans ou plus, ou un de mes parents est d'accord.</label>`}<button class="go2">Créer mon compte</button></form><p class="note2">Ce qui est gardé dans la feuille Google ${SHEET?"de ton professeur":"du site"} : identifiant, groupe, classe, niveaux et leçons. Tu peux tout supprimer quand tu veux ; un compte sans visite pendant 12 mois est effacé.</p>`}
  ${!E&&essaisIci().length?`<p class="note2">Déjà commencé sans compte sur cet appareil ? Touche tes initiales, puis crée ton compte : ta progression est gardée. ${essaisIci().map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(k)}</button>`).join(" ")}</p>`:""}
  <p class="terr" id="terr" role="alert"></p><button class="lk" data-vc="sans">Essayer sans compte</button></section>`}
-function compteLigne(){const c=cpt(),u=me();if(!u||!DB())return"";if(c)return`<div class="tcard cpl"><p><b>Compte ${esc(c.id)}</b> <span id="sytxt" role="status">${esc(SY.txt||"Connexion…")}</span></p><div class="dact">${SY.ko==="compte"?`<button class="go2" id="cprec">Me reconnecter</button>`:SY.ko?`<button class="lk2" id="cpsav">Réessayer</button>`:""}<button class="lk2" id="cpout">Me déconnecter</button><button class="lk2" id="cpdel">${TS.del?"Confirmer : tout supprimer":"Supprimer mon compte"}</button></div></div>`;
- return baseV()===2?`<section class="tcard ask"><h2>Garde ta progression</h2><p>Pour l'instant, elle n'existe que sur cet appareil. Avec un compte, tu la retrouves partout. Ni nom, ni e-mail.</p>${SHEET?"":`<label class="acc15"><input type="checkbox" id="c15"> J'ai 15 ans ou plus, ou un de mes parents est d'accord.</label>`}<div class="act"><button class="go2" id="cpup">Créer mon compte</button></div><p class="terr" id="terr" role="alert"></p></section>`:""}
+function compteLigne(){const c=cpt();return c&&DB()?`<div class="cpl"><p><b>Compte ${esc(c.id)}</b> <span id="sytxt" role="status">${esc(SY.txt||"Connexion…")}</span></p><div class="dact"><button class="lk2" id="cpout">Me déconnecter</button><button class="lk2" id="cpdel">${TS.del?"Confirmer : tout supprimer":"Supprimer mon compte"}</button></div></div>`:""}
+/* un souci de sauvegarde se voit tout en haut, pas au fond de la page */
+function compteSouci(){return cpt()&&DB()?`<div class="tcard ask cpl"><p>${esc(SY.txt)}</p>${SY.ko==="compte"?`<button class="go2" id="cprec">Me reconnecter</button>`:`<button class="lk2" id="cpsav">Réessayer</button>`}</div>`:""}
+function compteInvite(){return !cpt()&&DB()&&baseV()===2?`<section class="tcard ask"><h2>Garde ta progression</h2><p>Pour l'instant, elle n'existe que sur cet appareil. Avec un compte, tu la retrouves partout. Ni nom, ni e-mail.</p>${SHEET?"":`<label class="acc15"><input type="checkbox" id="c15"> J'ai 15 ans ou plus, ou un de mes parents est d'accord.</label>`}<div class="act"><button class="go2" id="cpup">Créer mon compte</button></div><p class="terr" id="terr" role="alert"></p></section>`:""}
 function cartePDF(c){const d=new jspdf.jsPDF({unit:"mm",format:"a4"});d.setLineWidth(.4);d.roundedRect(20,20,100,56,4,4);d.setFont("helvetica","bold");d.setFontSize(14);d.text("Fiches de calcul",28,32);d.setFont("helvetica","normal");d.setFontSize(10);d.text("Identifiant",28,43);d.text("Code secret",28,58);d.setFont("helvetica","bold");d.setFontSize(16);d.text(c.id,28,50);d.text(c.code,28,65);d.setFont("helvetica","normal");d.setFontSize(8);d.text(location.href.split(/[?#]/)[0],28,72);saveHere(d.output("blob"),"carte-"+c.id+".pdf")}
 const occupe=async(b,f)=>{b.disabled=true;const t=b.textContent;b.textContent="Un instant…";try{return await f()}finally{b.disabled=false;b.textContent=t}};
 $("tin").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
@@ -2440,7 +2603,7 @@ const IC={eleve:"M4 5h11v15H4zM7 9h5M7 13h3M20 4l-6 9-1 3 3-1.5 6-8.500z",parent
 const CLS={sixieme:["Sixième","décimaux, fractions simples, aires, durées"],cinquieme:["Cinquième","nombres négatifs, fractions, premières lettres"],quatrieme:["Quatrième","relatifs, fractions, calcul littéral, Pythagore"],troisieme:["Troisième","fonctions, Thalès, trigonométrie, brevet"],seconde:["Seconde","intervalles, vecteurs, droites, inéquations"],avant:["Avant la sixième","tables, divisions, encadrements"]};
 const AVANT=[["x7","Tables jusqu'à 7"],["x11","Tables jusqu'à 11"],["q10","Divisions"],["e1","Encadrements"]];
 const GOALS={feuille:["Une feuille pour aujourd'hui","12 questions de plusieurs chapitres, 10 à 15 minutes"],mois:["Un programme de 4 semaines","8 feuilles, deux par semaine, qui reviennent sur chaque chapitre"],chap:["Un chapitre qui coince","une fiche sur ce seul chapitre"],
- ecran:["M'entraîner à l'écran","trouver ton niveau dans chaque compétence, puis des leçons corrigées"],classe:["Une fiche par élève","même chapitre, questions différentes, corrigé au dos de chacune"],test:["Mesurer les progrès","test A maintenant, test B dans 3 à 4 semaines"],suivi:["Suivre l'entraînement en ligne","les résultats arrivent dans votre feuille Google"]};
+ ecran:["M'entraîner à l'écran","trouver ton niveau dans chaque compétence, puis une séance préparée pour toi chaque jour"],classe:["Une fiche par élève","même chapitre, questions différentes, corrigé au dos de chacune"],test:["Mesurer les progrès","test A maintenant, test B dans 3 à 4 semaines"],suivi:["Suivre l'entraînement en ligne","les résultats arrivent dans votre feuille Google"]};
 const RG={eleve:["ecran","feuille","chap"],parent:["feuille","mois","chap"],prof:["classe","feuille","test","suivi"]};
 const lvOf=cls=>+Object.keys(TLV).find(k=>TLV[k]===cls),pgOf=cls=>cls==="avant"?"fiches":cls||MIX.cls;
 /* la feuille montrée est exactement celle qui sera imprimée */
@@ -2522,7 +2685,7 @@ $("catalog").addEventListener("click",e=>{const b=e.target.closest("[data-kn]");
 addEventListener("resize",carteLines);
 /* accueil des visites suivantes */
 function renderAcc(){const u=me(),cls=pgOf(AC.cls),nm=cls==="fiches"?"":" de "+TRAIN[cls].nom.toLowerCase();
- $("acc").innerHTML=`<article><h2>${u?"Continuer le parcours de "+esc(PR.cur):"S'entraîner à l'écran"}</h2><p>${u?plural(weekN(u),"leçon")+" cette semaine.":"Un test de niveau, puis des leçons de 5 questions corrigées tout de suite."}</p><a class="go2" href="#entrainement">${u?"Continuer":"Commencer"}</a></article>
+ $("acc").innerHTML=`<article><h2>${u?"Continuer le parcours de "+esc(PR.cur):"S'entraîner à l'écran"}</h2><p>${u?planJour(u).fait?"Ta séance du jour est faite.":"Ta séance du jour est prête.":"Un test de niveau, puis 5 à 10 minutes par jour : un exemple, des questions corrigées pas à pas, et des rappels au bon moment."}</p><a class="go2" href="#entrainement">${u?"Continuer":"Commencer"}</a></article>
  <article><h2>Travailler un seul chapitre</h2><p>Toutes les fiches${nm}, chacune avec sa méthode et son corrigé.</p><a class="lk2" href="#${cls}">Voir les fiches</a></article>
  <article><h2>Découvrir le site</h2><p>Une visite d'une minute, ou le guide pour obtenir une feuille en quelques questions.</p><div class="dact"><button class="lk2" data-guide="tour">Visite guidée</button><button class="lk2" data-guide="start">Reprendre le guide</button></div></article>`}
 /* arrivée directe sur une page de fiches, sans être passé par l'accueil */

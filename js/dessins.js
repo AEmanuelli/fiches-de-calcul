@@ -203,10 +203,10 @@ function relatifs(q) {
 }
 function deuxPoints(x, y) {
   const a = pn(x), b = pn(y), lo = Math.min(a, b), hi = Math.max(a, b), neg = lo < 0, bas = neg && hi - lo > 1 ? Math.min(lo, 0) : lo, haut = neg && hi - lo > 1 ? Math.max(hi, 0) : hi, d = Math.max(haut - bas, .02), m = d * .18, D = d + 2 * m;
-  const pas = D <= .12 ? [.01, .05] : D <= .35 ? [.01, .1] : echelle(D), A = axe(bas - m, haut + m, pas[0], pas[1], 46), pres = abs(A.X(a) - A.X(b)) < (larg(x) + larg(y)) / 2 + 8;
+  const pas = D <= .12 ? [.01, .05] : D <= .35 ? [.01, .1] : echelle(D), A = axe(bas - m, haut + m, pas[0], pas[1], 46), pres = abs(A.X(a) - A.X(b)) < (larg(x) + larg(y)) / 2 + 18;
   const e = (v, s, k, dy) => rond(A.X(v), 46, 5, k) + txt(borne(A.X(v), 20, 300), 33 - dy, s, "middle", "b");
   if (a === b) return svg(320, 74, A.c + e(a, x + " = " + y, "arr", 0), `Droite graduée : ${x} et ${y} sont au même endroit.`);
-  return svg(320, 74, A.c + e(a, x, "dep", 0) + e(b, y, "arr", pres ? 15 : 0), `Droite graduée : ${nf(lo)} est à gauche de ${nf(hi)}, donc plus petit.`);
+  return svg(320, 74, A.c + e(a, x, "dep", 0) + e(b, y, "arr", pres ? 16.5 : 0), `Droite graduée : ${nf(lo)} est à gauche de ${nf(hi)}, donc plus petit.`);
 }
 function intervalle(I) {
   const m = /^([\[\]])(.*) ; (.*)([\[\]])$/.exec(I); if (!m) return ""; const lit = t => { if (/∞/.test(t)) return null; const f = lireF(t.replace(/\+/, "")); return f[0] / f[1]; }, a = lit(m[2]), b = lit(m[3]), nom = t => { const f = /^(–?)\{(\d+)\/(\d+)\}$/.exec(t); return f ? f[1] + f[2] + "/" + f[3] : t; };
@@ -319,14 +319,15 @@ function repere(q, rep) {
   const [a, b] = etend(P.map(p => p[0])), [c0, d] = etend(P.map(p => p[1])), e = Math.min(288 / (b - a), 210 / (d - c0), 26), W = (b - a) * e, H = (d - c0) * e, x0 = (320 - W) / 2, y0 = 14, X = x => x0 + (x - a) * e, Y = y => y0 + (d - y) * e;
   if (b - a > 40 || d - c0 > 40) return ""; let c = "";
   for (let x = Math.ceil(a); x <= b; x++) c += ligne([X(x), y0], [X(x), y0 + H], x ? "gr0" : "f"); for (let y = Math.ceil(c0); y <= d; y++) c += ligne([x0, Y(y)], [x0 + W, Y(y)], y ? "gr0" : "f");
-  const pas = e < 12 ? 5 : e < 18 ? 2 : 1, gx = pas <= b ? pas : -pas, gy = pas <= d ? pas : -pas; c += (gx >= a ? txt(X(gx), Y(0) + 14, nf(gx), "middle", "pt") : "") + (gy >= c0 ? txt(X(0) - 6, Y(gy) + 4, nf(gy), "end", "pt") : "") + txt(X(0) - 6, Y(0) + 13, "0", "end", "pt");
-  const A = [X(V[0]), Y(V[1])], B = [X(V[2]), Y(V[3])], O = [X(0), Y(0)], nomme = (p, s, o) => txt(borne(p[0] + (p[0] >= o[0] ? 11 : -11), 12, 308), borne(p[1] + (p[1] >= o[1] ? 16 : -8), 12, y0 + H + 4), s, "middle", "b");
+  const pas = e < 12 ? 5 : e < 18 ? 2 : 1, gx = pas <= b ? pas : -pas, gy = pas <= d ? pas : -pas; c += (gx >= a ? txt(X(gx), Y(0) + 14, nf(gx), "middle", "pt") : "") + (gy >= c0 ? txt(X(0) - 6, Y(gy) + 4, nf(gy), "end", "pt") : "");
+  const A = [X(V[0]), Y(V[1])], B = [X(V[2]), Y(V[3])], O = [X(0), Y(0)], noms = [], nomme = (p, s, o) => { const x = borne(p[0] + (p[0] >= o[0] ? 11 : -11), 12, 308), y = borne(p[1] + (p[1] >= o[1] ? 16 : -8), 12, y0 + H + 4); noms.push([x, y]); return txt(x, y, s, "middle", "b"); };
   if (u) c += pointe(O, A, "a") + pointe(O, B, "a3") + nomme(A, "u", O) + nomme(B, "v", O);
   else if (/AB\)$/.test(quoi)) { const dx = B[0] - A[0], dy = B[1] - A[1], n = Math.hypot(dx, dy), k = 400 / n; const id = "ds" + ++numero; c += `<clipPath id="${id}"><rect x="${r1(x0)}" y="${y0}" width="${r1(W)}" height="${r1(H)}"/></clipPath><g clip-path="url(#${id})">` + ligne([A[0] - dx * k, A[1] - dy * k], [B[0] + dx * k, B[1] + dy * k], "a2") + "</g>"; }
   else if (/→/.test(quoi)) c += ligne(A, [B[0], A[1]], "d") + ligne([B[0], A[1]], B, "d") + pointe(A, B, "a");
   else if (quoi === "pente" || quoi === "AB") c += ligne(A, [B[0], A[1]], "d") + ligne([B[0], A[1]], B, "d") + ligne(A, B, "a2");
   else c += ligne(A, B, "a2");
   if (!u) { c += rond(...A, 4, "p") + rond(...B, 4, "p") + nomme(A, "A", B) + nomme(B, "B", A); if (quoi === "milieu") { const I = mil(A, B); c += rond(...I, 5, "arr") + txt(I[0] + 12, I[1] - 8, "I", "middle", "b"); } }
+  if (noms.every(n => abs(n[0] - O[0] + 10) > 15 || abs(n[1] - O[1] - 13) > 15)) c += txt(O[0] - 6, O[1] + 13, "0", "end", "pt"); /* le zéro s'efface devant le nom d'un point */
   return svg(320, y0 + H + 10, c, u ? "Les deux vecteurs dans un repère." : `Repère avec les points A(${m[1]} ; ${m[2]}) et B(${m[3]} ; ${m[4]}).${quoi === "milieu" ? " I est le milieu : " + rep + "." : ""}`);
 }
 
