@@ -29,7 +29,7 @@ const nouvelAppareil = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "
 
 /* ouvre le navigateur d'un appareil ; le dossier garde ce que le navigateur retient entre deux visites */
 async function ouvrir(dossier, quand, url = LIEN) {
-  const ctx = await chromium.launchPersistentContext(dossier, { viewport: { width: 390, height: 844 } });
+  const ctx = await chromium.launchPersistentContext(dossier, { viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); /* sinon la copie hors connexion (sw.js) répond à la place de la page de test */
   await ctx.route("**/*", async r => {
     const q = r.request(), u = new URL(q.url());
     if (u.origin + u.pathname === EXEC) {
