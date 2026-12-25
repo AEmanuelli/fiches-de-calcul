@@ -1,0 +1,16 @@
+{
+  "name": "Fiches de calcul",
+  "short_name": "Fiches",
+  "description": "S'entraîner en maths de la 6e à la 2nde : séance du jour, tables, problèmes et fiches à imprimer.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#1b2a6b",
+  "theme_color": "#1b2a6b",
+  "icons": [
+    { "src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

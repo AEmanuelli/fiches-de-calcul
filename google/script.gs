@@ -41,7 +41,11 @@ function lu(v) { return String(v).replace(/^'/, ""); }
 function nb(v) { v = Number(v); return isFinite(v) ? v : 0; }
 
 function resultat(d) {
-  feuille("Résultats", RESULTATS).appendRow([new Date(), txt(d.initiales, 8), txt(d.groupe, 12), txt(d.classe, 20), txt(d.theme, 60), nb(d.score), nb(d.total), txt(d.niveau, 300), nb(d.xp), nb(d.duree), txt(d.erreurs, 3000), txt(detail(d.detail), 1000)]);
+  /* un résultat renvoyé après une coupure n'est compté qu'une fois, à sa vraie date */
+  var c = CacheService.getScriptCache(), cle = "res-" + String(d.cle || "").slice(0, 40), q = nb(d.quand), n = new Date().getTime();
+  if (d.cle && c.get(cle)) return { ok: true };
+  if (d.cle) c.put(cle, "1", 21600);
+  feuille("Résultats", RESULTATS).appendRow([q > n - 14 * 864e5 && q < n ? new Date(q) : new Date(), txt(d.initiales, 8), txt(d.groupe, 12), txt(d.classe, 20), txt(d.theme, 60), nb(d.score), nb(d.total), txt(d.niveau, 300), nb(d.xp), nb(d.duree), txt(d.erreurs, 3000), txt(detail(d.detail), 1000)]);
   synthese();
   return { ok: true };
 }
