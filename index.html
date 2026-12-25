@@ -146,7 +146,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .tf input,.tf select,#tans,#turl{min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:17px;background:var(--bg);color:var(--ink)}
 .go2{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--hi);color:var(--deep);font-weight:700;font-size:18px;cursor:pointer}
 .note2{font-size:14px;color:var(--soft)}
-.prog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}.prog .lk2{margin:0}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}.prog .lk2{margin:0;flex:none;white-space:nowrap}
 .bar2{height:6px;border-radius:3px;background:var(--line);margin:8px 0 18px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--da)}
 .qbox{font:clamp(24px,4.4vw,36px)/1.5 Helvetica,Arial,sans-serif;text-align:center;padding:20px 8px;background:var(--bg);border-radius:12px;margin-bottom:16px}
 .qbox sup,.errs sup,.fb sup{font-size:.62em;vertical-align:.5em;line-height:0}
@@ -346,7 +346,7 @@ body.guided .srch,body.guided .nav,body.guided .foot,body.guided .fbar{display:n
 .non{margin:0 0 18px;color:var(--soft)}.non summary{cursor:pointer;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.non p{margin:4px 0;max-width:75ch}
 /* leçon : une chose à la fois, le reste de la page s'efface */
 body.lecon .srch,body.lecon .nav,body.lecon .hero{display:none}body.lecon .train{padding-top:18px}
-.kq{margin:0 0 10px;color:var(--soft)}.kq b{color:var(--ink)}.idee{margin:0 0 14px;padding:12px 16px;border-left:5px solid var(--hi);background:var(--bg);border-radius:0 12px 12px 0}
+.kq{margin:0 0 10px;color:var(--soft)}.kq b{color:var(--ink)}.idee{margin:16px 0 14px;padding:12px 16px;border-left:5px solid var(--hi);background:var(--bg);border-radius:0 12px 12px 0}
 .qbox.long{font-size:clamp(19px,3.2vw,26px)}.qbox.gros,.gros{font-size:clamp(34px,8vw,52px)}.fb .gros{display:block;font-size:30px;font-family:Helvetica,Arial,sans-serif}
 .qbox.pbt{text-align:left;font:19px/1.55 FichesAndika,Andika,"Trebuchet MS",sans-serif}.phr{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--vert1);font-weight:700}
 .tarep{margin:0 0 8px;color:var(--soft)}.tarep b{color:var(--ink);font:700 1.1em Helvetica,Arial,sans-serif}.cf{font-size:18px;margin:18px 0 8px}
@@ -1543,7 +1543,7 @@ function planSeances(codes,n){const c={};
  return JOURS.slice(0,n).map(j=>{const r=k=>c[k]?fsR(j-c[k].j,c[k].S):-1,l=codes.slice().sort((a,b)=>r(a)-r(b)).slice(0,PARS);l.forEach(k=>{c[k]=fsBon(c[k],j)});return l})}
 function ordreMele(l,n){const o=[];while(o.length<n){let t=shuf(l);if(o.length&&t[0]===o[o.length-1])t.push(t.shift());o.push(...t)}return o.slice(0,n)}
 const CALC={r5:1,r7:1,r17:1};
-const clair=t=>t.replace(/^\(MN\) \/\/ \(BC\), /,"Triangle ABC, M sur [AB], N sur [AC], (MN) // (BC), ").replace(/^(\S+) = (\d+ %) de$/,"$1, c'est $2 de quel nombre ?").replace(/^f affine, (.*), (f\(.*) : f\(x\) =$/,"f est une fonction affine, $1 et $2. Expression de f(x) :").replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :").replace(/^[a-zéà](?=[a-zé]{2}| \d+ km)/,c=>c.toUpperCase());
+const clair=t=>t.replace(/^\(MN\) \/\/ \(BC\), /,"Triangle ABC, M sur [AB], N sur [AC], (MN) // (BC), ").replace(/^(\S+) = (\d+ %) de$/,"$1, c'est $2 de quel nombre ?").replace(/^f affine, (.*), (f\(.*) : f\(x\) =$/,"f est une fonction affine, $1 et $2. Expression de f(x) :").replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :").replace(/^[a-zéà](?=[a-zéèê]{2}|[a-zéèê] | \d+ km)/,c=>c.toUpperCase());
 /* un problème à la fin de chaque séance (js/problemes.js) ; un chapitre décoché n'amène pas son problème */
 const PB=window.Problemes||null,PBK={sixieme:6,cinquieme:5,quatrieme:4,troisieme:3,seconde:2};
 const probleme=cls=>{if(!PB)return["Invente un problème qui se résout avec 3 × 8 – 5, puis résous-le.","3 × 8 – 5 = 19. Vérifie que ta question a bien 19 pour réponse."];const p=PB.lire(PB.tire(PBK[cls],c=>!MIX.off[cls+c],1));return[p.t,PB.corrige(p)]};
@@ -1818,7 +1818,7 @@ let SHEET="",ASK="";try{const q=new URLSearchParams(location.search).get("feuill
 const codeF=u=>u.split("/").slice(-2)[0].slice(-6);
 const setSheet=v=>{SHEET=v;ASK="";try{if(v){localStorage.setItem("fiches-feuille",v);localStorage.setItem("fiches-feuille-ok",v)}else{localStorage.removeItem("fiches-feuille");localStorage.removeItem("fiches-feuille-ok");localStorage.removeItem("fiches-attente");FILE=[]}}catch(e){}dropQ()};
 const dropQ=()=>{if(/[?&]feuille=/.test(location.search))history.replaceState(history.state,"",location.pathname+location.hash)};
-const noSheet=()=>ASK?"Résultat non envoyé : réponds d'abord à la question sur la feuille du professeur, en haut du parcours.":"Résultat non envoyé : aucune feuille de professeur n'est reliée sur cet appareil.";
+const noSheet=()=>ASK?"Résultat non envoyé : réponds d'abord à la question sur la feuille du professeur, en haut du parcours.":"";
 function sheetHTMLask(){
  if(ASK)return`<section class="tcard ask" aria-labelledby="askh"><h2 id="askh">Envoyer tes résultats à cette feuille ?</h2>
  <p>Ce lien relie le site à la feuille Google d'un professeur. Elle reçoit tes résultats, et garde ta progression si tu crées un compte. Accepte seulement si c'est ton professeur qui te l'a donné.</p>
@@ -2036,7 +2036,7 @@ function carteTables(u){if(!ME.PRODUITS.length)return"";const n=tbN(u,2),d=ME.me
  return`<div class="tcard"><h2>Les tables</h2><p class="lead">${vu?`<b>${n} sur 36</b> ${n>1?"produits sus":"produit su"}.${d?` ${plural(d,"produit")} à revoir aujourd'hui.`:""}`:"Savoir ses tables par cœur libère la tête pour tout le reste. On commence par celles de 2 et de 5, puis chaque produit revient juste avant d'être oublié."}</p><i class="bar2 gb"><i style="width:${n/36*100}%"></i></i><button class="${d||!vu?"go2":"lk2"}" id="ttab">${vu?"Réviser mes tables":"Commencer les tables"}</button>${n>=24?` <button class="lk2" id="tdefi">Défi d'une minute${(u.df||[]).length?` · record ${Math.max(...u.df.map(x=>x[1]))}`:""}</button>`:""}${vu?`<details class="voir"><summary>Voir ma carte des tables</summary>${tablesHTML(u)}</details>`:""}</div>`}
 function progresHTML(u){const V=(u.vi||[]).slice(-12).reverse(),val=Object.keys(u.sk).filter(c=>(u.sk[c].p||0)>=2).length,n=nbOk(u),w=weekN(u);
  if(!n&&!u.niv)return"";
- return`<div class="tcard"><h2>Tes progrès</h2><ul class="pg"><li><b>${fr(n)}</b> ${n>1?"réponses justes":"réponse juste"}</li><li><b>${val}</b> ${val>1?"chapitres validés":"chapitre validé"}</li><li><b>${nbVi(u)}</b> ${nbVi(u)>1?"erreurs rattrapées":"erreur rattrapée"}</li>${w?`<li><b>${w}</b> ${w>1?"séances":"séance"} en 7 jours</li>`:""}</ul>
+ return`<div class="tcard"><h2>Tes progrès</h2><ul class="pg">${n?`<li><b>${fr(n)}</b> ${n>1?"réponses justes":"réponse juste"}</li>`:""}${val?`<li><b>${val}</b> ${val>1?"chapitres validés":"chapitre validé"}</li>`:""}${nbVi(u)?`<li><b>${nbVi(u)}</b> ${nbVi(u)>1?"erreurs rattrapées":"erreur rattrapée"}</li>`:""}${w?`<li><b>${w}</b> ${w>1?"séances":"séance"} en 7 jours</li>`:""}</ul>
  ${V.length?`<details class="voir"><summary>Ce que je ne savais pas, et que je sais</summary><ul class="vi">${V.map(x=>`<li><span class="viq">${richE(enonceB(x.q,x.c))} <b>${richE(x.a)}</b></span><small>Le ${dateFr(x.d)} : « ${esc(x.g)||"rien"} ». Le ${dateFr(x.r)} : juste.</small></li>`).join("")}</ul></details>`:""}
  ${u.niv?`<details class="voir" id="dniv"${innerWidth>720?" open":""}><summary>Mon niveau, compétence par compétence</summary><p class="note2">Le jaune montre la prochaine classe à gagner : deux leçons réussies par chapitre, à deux jours différents. <a href="#carte">Voir la carte des chapitres</a></p>${nivHTML(u)}</details>`:""}</div>`}
 /* un chapitre au choix, dans toutes les classes */
@@ -2072,9 +2072,9 @@ function renderTrain(){
   <div class="dact">${c?`<button class="go2" data-les="${c}">Commencer : ${esc(thN(c))}</button>`:""}<button class="lk2" id="tpath">Voir mon parcours</button><a class="lk2 lka" href="#carte">Voir la carte des chapitres</a></div><p class="note2">${esc(P.sent||"")}</p></div>`}
  else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb,k=q.k||"",ex=k==="ex",fin=L.i+1>=L.qs.length,S=k==="co"&&!fb?q.pb?PB.aFinir(q.pb):ET.aFinir(q[3],q[1],q[2]):null;
   h=`<div class="tcard les"><div class="prog"><span>${esc(ex||k==="co"||!L.jour?thN(q[2]):L.title)} · ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
-  ${(RAPPEL[k]||(()=>""))(q)}${ex&&rapDe(q[2])?`<p class="idee">${richP(rapDe(q[2])[0])}</p>`:""}
+  ${(RAPPEL[k]||(()=>""))(q)}
   ${qHTML(q)}
-  ${ex?`${solHTML(q)}<form id="tform" class="suite"><button class="go2">J'ai compris, à moi</button></form>`
+  ${ex?`${solHTML(q)}${rapDe(q[2])?`<p class="idee"><b>À retenir.</b> ${richP(rapDe(q[2])[0])}</p>`:""}<form id="tform" class="suite"><button class="go2">J'ai compris, à moi</button></form>`
   :fb?`<p class="tarep">Ta réponse : <b id="tarep">${esc(fb.g)||"(vide)"}</b></p>${retour(q,fb)}<form id="tform" class="suite"><button class="go2">${fin?"Voir le bilan":"Suivant"}</button></form>`
   :`${S?`<div class="sol">${q.pb?DS.schema(q.pb.d):""}${eHTML(S)}</div>`:""}<form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" value="${esc(L.hint?L.last:L.br||"")}"><button class="go2">Valider</button></form>
    ${L.hint?`<p class="fb form" role="status">${L.hint}</p>`:""}${touchesQ(q)}<div class="dact"><button class="lk2" id="tskip">Je ne sais pas</button>${k==="co"||L.aide===L.i?"":`<button class="lk2" id="taide">${!q.pb?"Voir la méthode":q.pb.d?"Voir un schéma":"Voir une piste"}</button>`}</div>${L.aide===L.i?q.pb?pisteHTML(q.pb):rapHTML(q[2],"h2"):""}
@@ -2173,9 +2173,10 @@ function lot(c,n,lvl,vus){const L=[],S=new Set(vus||[]),mod=x=>x.split(".")[1],M
 function jumelle(q,deja){if(q.pb){let x;do x=pbQ(q[3].replace(/\d+$/,Math.floor(Math.random()*1e6)));while(x[0]===q[0]);return x}const f=forme2(q[3]),D=dq,d=D(q),C=[],N=[],vu=new Set([q[3],...(deja||[])]);
  for(let k=0;k<700&&C.length<8;k++){const x=mkQ(q[2]);if(!x||vu.has(x[3])||/^x = –?\d+$/.test(x[3]))continue;vu.add(x[3]);(forme2(x[3])===f?C:N).push([ab(D(x)-d)+(ET.banal(x[3])?20:0),x])}
  const L=C.length?C:N;return L.length?L.sort((a,b)=>a[0]-b[0])[0][1]:null}
-/* un exemple à lire : plutôt simple, avec au moins deux étapes */
-function exemple(c){let L=[];for(let k=0;k<160&&L.length<48;k++){const q=mkQ(c),S=q&&etq(q);if(S)L.push([dq(q),S.length,q])}if(!L.length)return null;{const N=L.filter(x=>!ET.banal(x[2][3])&&(!x[2].pb||x[2].pb.d));if(N.length)L=N}
- L.sort((a,b)=>a[0]-b[0]);const M=L.slice(0,Math.ceil(L.length*.55)),B=M.filter(x=>x[1]>=2);return pick(B.length?B.slice(0,4):M.slice(0,4))[2]}
+/* un exemple à lire : simple, mais représentatif du chapitre, donc avec au moins deux étapes quand c'est possible */
+function exemple(c){let L=[];for(let k=0;k<160&&L.length<48;k++){const q=mkQ(c),S=q&&etq(q);if(S)L.push([dq(q),S.length,q])}if(!L.length)return null;
+ {const N=L.filter(x=>!ET.banal(x[2][3])&&(!x[2].pb||x[2].pb.d));if(N.length)L=N}
+ L.sort((a,b)=>a[0]-b[0]);const B=L.filter(x=>x[1]>=2);return pick((B.length>=5?B:L).slice(0,5))[2]}
 /* une leçon : exemple, exemple à finir puis questions si le chapitre est nouveau ; sinon cinq questions (trois pour les problèmes) */
 const taille=c=>estPb(c)?3:LESSON;
 function bloc(u,c,deja){const lvl=(u.sk[c]||{}).lvl||0,V=deja||[];if(aDecouvrir(u,c)){const a=exemple(c),b=a&&jumelle(a,V);if(b)return[genre(a,"ex"),genre(b,"co"),...lot(c,taille(c)-1,0,[a[3],b[3],...V]).map(q=>genre(q,"q"))]}
@@ -2203,13 +2204,15 @@ function repondre(g,nsp){const L=TS.les,q=L.qs[L.i],k=q.k,u=me();if(!nsp&&!g.tri
  saveP();renderTrain();enHaut()}
 async function endLesson(){
  const u=me(),L=TS.les,t=today();u.last=t;u.days=u.days||{};u.days[t]=(u.days[t]||0)+1;const now=dayN(t);for(const d in u.days)if(now-dayN(d)>14)delete u.days[d];
- u.day={d:t,xp:(u.day&&u.day.d===t?u.day.xp:0)+L.log.filter(l=>l.ok).length*10};if(L.jour)u.sj=t;L.bl=[];
+ u.day={d:t,xp:(u.day&&u.day.d===t?u.day.xp:0)+L.log.filter(l=>l.ok).length*10};L.bl=[];
  for(const c in L.ch){const[n,m]=L.ch[c],s=skill(c),rev=L.qs.some(q=>q.k==="rev"&&q[2]===c);
   if(m<taille(c)){if(!L.code&&!L.jour&&!rev&&!estPb(c))memoriser(c,n===m?3:n?2:1);continue}
   const ok=n>=m-1,R0=DOM.map(d=>rung(u,d)),b={c,ok,n,t:m};if(!estPb(c))memoriser(c,ok?3:n>=m/2?2:1);
   if(ok){s.v=1;delete s.ko;delete s.kn;if(s.pd!==t){s.p=(s.p||0)+1;s.pd=t}s.lvl=Math.min(5,s.lvl+1);const g=u.niv?DOM.findIndex((d,i)=>rung(u,d)>R0[i]):-1;if(g>=0)b.gagne=CN[nivCi(u,DOM[g])]}
   else{if(s.ko!==t)s.kn=(s.kn||0)+1;s.ko=t;const pq=PREREQ[c];if(pq&&!(u.niv?acquis(u,pq):skill(pq).lvl>0))b.pre=pq}
   b.p=s.p||0;L.bl.push(b)}
+  /* une leçon entière, choisie ou préparée, compte comme séance du jour */
+ if(L.jour||L.bl.length)u.sj=t;
  saveP();TS.view="end";garde();
  const pre=l=>L.code?"":"["+thN(l.c)+"] ",det={};for(const c in L.ch)det[thN(c)]=L.ch[c];
  const p={initiales:PR.cur,groupe:u.grp||"",classe:TRAIN[u.cls].nom,theme:L.title,score:L.ok,total:L.log.filter(l=>l.k!=="ju").length,niveau:L.code?["pas encore réussi","réussi une fois","validé"][Math.min(2,skill(L.code).p||0)]:"",xp:u.xp,duree:Math.round((Date.now()-L.t0)/1000),
@@ -2714,8 +2717,8 @@ function renderGuide(foc){
   if(av||g==="chap"||g==="classe"){const L=av?AVANT:mixTh(G.cls).map(([c,n])=>[c,n]).filter(([c])=>ITEM[c]);q=head(V("Quel chapitre veux-tu travailler ?","Quel chapitre travailler ?"),G.role==="prof"?"Vous obtenez 30 fiches de ce chapitre, toutes différentes.":V("Tu obtiens une feuille avec deux fiches de ce chapitre, à couper en deux.","Vous obtenez une feuille avec deux fiches de ce chapitre, à couper en deux."))+`<div class="gchips">${L.map(([c,n])=>`<button data-g="chap" data-v="${c}">${esc(n)}</button>`).join("")}</div>`}
   else q=head({eleve:"De quoi as-tu envie ?",parent:"De quoi <span class=\"nw\">avez-vous</span> besoin ?",prof:"De quoi <span class=\"nw\">avez-vous</span> besoin ?"}[G.role])+choix("goal",RG[G.role].map(k=>[k,GOALS[k][0],GOALS[k][1],k]));
   v=figHTML(G.cls==="avant"?"Une vraie feuille du site, sur les tables":"Une vraie feuille du site, en "+TRAIN[MIX.cls].nom.toLowerCase())}
- else if(G.step===4&&g==="ecran"){const x=G.q=G.q||mkQ("s4");q=head("Commence par trouver ton niveau","Une vingtaine de questions, de la 6e à la 2nde. À la fin, tu vois ton niveau dans chaque compétence, et par quoi continuer.")+(baseV()===2?`<div class="act"><button class="go2" data-g="cpte">Créer mon compte</button></div><p class="sm">Ni nom, ni e-mail : le site te donne un identifiant et un code. Ta progression te suit sur tous tes appareils.</p>`:`<form class="gini" id="gform" autocomplete="off"><label for="gini">Tes initiales<input id="gini" maxlength="4" placeholder="ex. AB" autocapitalize="characters"></label><button class="go2">Commencer</button></form><p class="gerr" id="gerr" role="alert"></p><p class="sm">Elles servent à retrouver ta progression sur cet appareil. N'écris pas ton nom.</p>`);
-  v=`<div class="gv"><div class="gqz" aria-hidden="true"><div class="qb">${richH(x[0])}</div><div class="an">${richH(x[1])}</div><p class="fb good">Bonne réponse.</p></div></div>`}
+ else if(G.step===4&&g==="ecran"){const x=G.q=G.q||mkQ({sixieme:"a2",cinquieme:"c1",quatrieme:"r2",troisieme:"l1",seconde:"s7"}[G.cls]||"a2");q=head("Commence par trouver ton niveau","Une vingtaine de questions, de la 6e à la 2nde. À la fin, tu vois ton niveau dans chaque compétence, et par quoi continuer.")+(baseV()===2?`<div class="act"><button class="go2" data-g="cpte">Créer mon compte</button></div><p class="sm">Ni nom, ni e-mail : le site te donne un identifiant et un code. Ta progression te suit sur tous tes appareils.</p>`:`<form class="gini" id="gform" autocomplete="off"><label for="gini">Tes initiales<input id="gini" maxlength="4" placeholder="ex. AB" autocapitalize="characters"></label><button class="go2">Commencer</button></form><p class="gerr" id="gerr" role="alert"></p><p class="sm">Elles servent à retrouver ta progression sur cet appareil. N'écris pas ton nom.</p>`);
+  v=`<div class="gv"><div class="gqz" aria-hidden="true"><div class="qb">${richE(enonce(x))}</div><div class="an">${richH(x[1])}</div><p class="fb good">Bonne réponse.</p></div></div>`}
  else if(G.step===4){const it=g==="feuille"||g==="mois"?null:ITEM[G.L[0].code];
   const t=g==="mois"?V("Tes 8 feuilles sont prêtes","Vos 8 feuilles sont prêtes"):g==="classe"?"Vos 30 fiches sont prêtes":g==="test"?"Votre test A est prêt":V("Ta feuille est prête","Votre feuille est prête");
   const d=g==="mois"?"Deux feuilles par semaine pendant 4 semaines. La date de chacune est écrite en haut. Chaque chapitre revient plusieurs fois, avant d'être oublié.":g==="feuille"?"12 questions de 6 chapitres de "+nom+", mélangés exprès : il faut reconnaître la méthode avant de calculer. Au dos, le corrigé et les méthodes.":g==="classe"?`${it.nom} : une fiche par élève, avec d'autres questions à chaque fois. Deux fiches par feuille, corrigé au dos.`:g==="test"?`30 questions sur toute l'année de ${nom}, en 30 minutes. Elles sont réservées aux tests : aucune fiche ne les contient.`:`${it.nom} : deux fiches différentes sur la même feuille, une pour aujourd'hui, une pour dans quelques jours. Corrigé au dos.`;
