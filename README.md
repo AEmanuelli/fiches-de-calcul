@@ -1,6 +1,12 @@
 # Fiches de calcul
 
-Générateur de fiches de mathématiques à imprimer : « Imprimer » donne tout de suite le PDF d'une fiche, et « Ajouter à ma feuille d'entraînement » réunit plusieurs fiches dans un seul PDF (barre en bas de page, ordre et nombre modifiables, aperçu des pages). Le PDF est recto-verso, corrigé au dos, deux fiches par feuille A4 par défaut. Chaque fiche a son mode d'emploi : consigne, méthode et durée conseillée. La rubrique « Cours » (dossier `cours/`) contient des cours rédigés en LaTeX, en PDF, avec leurs exercices. Tout se passe dans le navigateur : pas de serveur, pas de base de données. Le site tient dans `index.html`.
+Un site gratuit, sans publicité, pour s'entraîner en maths de la 6e à la 2nde : https://aemanuelli.github.io/fiches-de-calcul/
+
+- **À l'écran** : une séance courte chaque jour, préparée pour l'élève, avec un exemple d'abord et chaque erreur corrigée pas à pas.
+- **Sur papier** : des fiches et des séances mélangées en PDF, recto-verso, corrigé au dos. « Ajouter à ma feuille d'entraînement » réunit plusieurs fiches dans un seul PDF.
+- **Au tableau** : des questions flash à projeter.
+
+Tout se passe dans le navigateur : pas de serveur, pas de base de données. Une fois ouvert, le site marche aussi sans connexion. Les cours (dossier `cours/`) sont rédigés en LaTeX et fournis en PDF, avec leurs exercices.
 
 ## Première visite
 
@@ -15,8 +21,14 @@ Générateur de fiches de mathématiques à imprimer : « Imprimer » donne tout
 - **Quatrième** : relatifs, priorités, fractions, puissances de 10, réduire et développer, équations, Pythagore, proportionnalité, statistiques, pourcentages.
 - **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : 9 automatismes dont 4 QCM pour 6 points sans calculatrice, puis problèmes pour 12 points et 2 points de rédaction, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. Une section « Annales officielles » renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
-- **S'entraîner en ligne** : un test d'une vingtaine de questions, de la 6e à la 2nde quelle que soit la classe de l'élève, situe l'élève **dans chaque compétence** (« Fractions : niveau 5e, Équations : niveau 4e »…) au lieu de lui donner un niveau global. Il se met en pause et se reprend. Ensuite, des leçons de 5 questions ; une compétence gagne une classe quand chaque chapitre de cette classe a deux leçons réussies, à deux jours différents. Après une erreur, l'élève voit la réponse, la méthode et, si une règle la reconnaît, l'erreur probable. La progression est enregistrée sur l'appareil, par initiales ; chaque leçon et chaque test sont envoyés au professeur si l'élève a accepté le lien de sa feuille.
-- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 87 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
+- **S'entraîner** :
+  - *Test de niveau* : une vingtaine de questions, de la 6e à la 2nde quelle que soit la classe de l'élève, pour situer l'élève **dans chaque compétence** (« Fractions : niveau 5e, Équations : niveau 4e »). Il se met en pause, se reprend, et peut s'arrêter dès la 12e question.
+  - *Séance du jour* : un ou deux essais sur des questions ratées, les chapitres qui risquent d'être oubliés, puis le chapitre suivant. Un chapitre nouveau commence par un exemple, puis un exemple à finir, puis des questions de la plus simple à la plus difficile. Après une erreur ou « Je ne sais pas » : la solution de cette question, étape par étape, un dessin quand il aide, un conseil si l'erreur est connue, et une question jumelle avant la fin.
+  - *Valider* : 4 bonnes réponses sur 5, à deux jours différents. Une compétence gagne une classe quand tous les chapitres de cette classe sont validés.
+  - *Tables* : 36 produits, chacun revient juste avant d'être oublié. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
+  - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
+- **Questions flash** (pour les enseignants) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
+- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 95 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
 - **Carte des chapitres** : les 60 chapitres de la 6e à la 2nde et leurs liens. Un chapitre touché montre ce qu'il faut savoir avant et ce qu'il ouvre ; après le test, la carte coche les chapitres acquis. Les liens sont décrits dans `PRE` (dans `index.html`) : le premier de chaque liste est le lien principal. Ils ont été établis à partir des programmes et sont à relire par un enseignant.
 
 ### Comment le test choisit ses questions
@@ -33,7 +45,9 @@ Le site est statique : il n'a pas de serveur. Les comptes et les résultats sont
 2. **Déployer › Nouveau déploiement**, type « Application Web », exécuter en tant que **moi**, accès **tout le monde**. Autorisez, puis copiez l'adresse qui finit par `/exec`.
 3. Collez-la dans la même rubrique : le site vérifie la liaison et donne le lien des élèves (`…/?feuille=…`), avec un code de 6 caractères à leur transmettre.
 
-Le script crée le classeur « Fiches de calcul · progressions » : onglet **Comptes** (une ligne par élève, son niveau dans chaque compétence) et onglet **Résultats** (une ligne par leçon ou test).
+Le script crée le classeur « Fiches de calcul · progressions » : **Par chapitre** (réussite de chaque groupe sur 30 jours, le moins réussi en haut), **Par élève** (séances, réussite, chapitres à reprendre), **Comptes** (une ligne par élève, son niveau dans chaque compétence) et **Résultats** (une ligne par séance ou test). Les deux premiers sont refaits par le script : n'y écrivez rien.
+
+**Script déjà installé ?** Les anciennes versions continuent de marcher. Pour avoir les deux nouveaux onglets : collez le nouveau script à la place de l'ancien, puis Déployer › Gérer les déploiements › crayon › Nouvelle version. L'adresse ne change pas.
 
 **Pour proposer les comptes à tous les visiteurs**, sans lien de professeur, écrivez l'adresse `/exec` dans la constante `BASE` de `index.html`.
 
@@ -45,6 +59,27 @@ Le script crée le classeur « Fiches de calcul · progressions » : onglet **Co
 
 jsPDF et la police Andika sont servis par le site (dossier `lib/`) ; jsPDF est repris de cdnjs seulement si le fichier local manque.
 
-## Test automatique
+## Les fichiers
 
-`node tests/essai-sans-compte.js` (avec Playwright et Chromium) joue le trajet d'un élève : lien du professeur, essai sans compte, retour un autre jour, création du compte, autre appareil. Le script Google fourni par le site est exécuté sur place, dans un faux Google : rien n'est envoyé. L'option `--en-ligne` fait le même essai sur le site publié.
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | La page : générateurs de questions, PDF, correcteur, entraînement, comptes |
+| `js/etapes.js` | La solution pas à pas de chaque question des 60 chapitres, et l'exemple à finir |
+| `js/dessins.js` | Les dessins des questions, des solutions et des problèmes |
+| `js/problemes.js` | Les 58 modèles de problèmes, leurs étapes et les erreurs fréquentes |
+| `js/memoire.js` | Quand revoir un chapitre ou un produit (FSRS-6), et les astuces des tables |
+| `google/script.gs` | Le script Google, recopié dans `index.html` |
+| `sw.js` | La copie du site pour les moments sans connexion |
+
+Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modifié `js/` ou `google/`, lancez `node tests/versions.js --maj` : l'adresse de chaque fichier contient une empreinte de son contenu, pour qu'aucun navigateur ne garde l'ancienne version.
+
+## Tests
+
+`node tests/tout.js` lance tout, en une à deux minutes. Il faut Node, Playwright avec Chromium, Python 3 et poppler.
+
+- **Les maths** : `tests/etapes.js` et `tests/problemes.js` tirent des questions au hasard, puis des programmes Python séparés (`etapes_verif.py`, `problemes_verif.py`) refont chaque calcul sans utiliser le code du site. `tests/memoire.js` compare les révisions à la bibliothèque ts-fsrs.
+- **Le site** : `tests/site/` joue de vrais trajets dans Chromium : première visite, test de niveau, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
+- **Le compte** : `tests/essai-sans-compte.js` suit un élève, du lien du professeur à un autre appareil. L'option `--en-ligne` fait le même essai sur le site publié. Le script Google est toujours exécuté sur place, dans un faux Google : rien n'est envoyé.
+- **Sans connexion** : `tests/hors-connexion.js`.
+
+Ce que ces tests ne disent pas : si les élèves progressent. Le site n'a pas encore été essayé avec de vrais élèves, ni sur de vrais iPad anciens, ni avec un vrai compte Google.

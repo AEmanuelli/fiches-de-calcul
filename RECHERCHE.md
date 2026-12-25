@@ -1,14 +1,14 @@
 # Sur quoi s'appuie Fiches de calcul
 
-Les études utilisées pour concevoir le site, ce qu'elles montrent et ce que le site en fait. Mis à jour le 24 décembre 2026.
+Les études utilisées pour concevoir le site, ce qu'elles montrent et ce que le site en fait. Mis à jour le 25 décembre 2026.
 
 ## En bref
 
 Le site s’appuie sur trois leviers solides en maths : mélanger les types d’exercices, revenir sur une notion quelques jours plus tard, et se corriger tout de suite. Aucun de ces choix n’a encore été mesuré sur les élèves du site lui-même.
 
 - **Prouvé, dans d’autres études** : l’entrelacement en maths au collège, avec des essais randomisés répliqués jusqu’à 54 classes.
-- **Probable** : l’espacement, les exemples corrigés et le corrigé immédiat aident, avec des effets plus faibles en vraie classe qu’en laboratoire.
-- **Non vérifié** : l’effet de ces fiches précises, le temps réel pour imprimer, l’usage par les familles.
+- **Probable** : l’espacement, les exemples corrigés, les exemples à finir, les schémas et le corrigé immédiat aident, avec des effets plus faibles en vraie classe qu’en laboratoire.
+- **Non vérifié** : l’effet du site lui-même, fiches et séance du jour ; le temps réel pour imprimer ; l’usage par les familles.
 
 ## Leviers d’apprentissage retenus
 
@@ -16,24 +16,30 @@ L’entrelacement a les preuves les plus nettes au collège ; l’espacement et 
 
 | Levier | Étude | Population | Résultat | Ce que le site en fait |
 | --- | --- | --- | --- | --- |
-| Entrelacement | [Rohrer, Dedrick, Hartwig et Cheung 2020](https://ies.ed.gov/use-work/awards/efficacy-study-interleaved-mathematics-practice) | 787 élèves, 54 classes de 7th grade (≈ 5e), essai randomisé | 61 % contre 38 % au test surprise, d = 0,83 | Révision mélangée : 30 questions de plusieurs notions |
+| Entrelacement | [Rohrer, Dedrick, Hartwig et Cheung 2020](https://ies.ed.gov/use-work/awards/efficacy-study-interleaved-mathematics-practice) | 787 élèves, 54 classes de 7th grade (≈ 5e), essai randomisé | 61 % contre 38 % au test surprise, d = 0,83 | Séance mélangée, sur papier et en ligne ; 30 questions en version longue |
 | Entrelacement | [Rohrer, Dedrick et Stershic 2015](https://www.gwern.net/doc/psychology/spaced-repetition/2014-rohrer-2.pdf) | 126 élèves de 7th grade | d = 0,42 le lendemain, 0,79 à 30 jours | Idem |
 | Entrelacement | [Rohrer, Dedrick et Burgess 2014](https://link.springer.com/article/10.3758/s13423-014-0588-3) | 140 élèves de 7th grade | 72 % contre 38 %, d = 1,05 | Idem, avec des notions qui ne se ressemblent pas |
-| Espacement | [Murray, Horner et Göbel 2025](https://doi.org/10.1007/s10648-025-10035-1) | 27 études en maths | g = 0,28 ; 0,43 en séance isolée, 0,24 dans un vrai cours | « À refaire aujourd’hui » à 3, 7, 21 puis 60 jours |
+| Espacement | [Murray, Horner et Göbel 2025](https://doi.org/10.1007/s10648-025-10035-1) | 27 études en maths | g = 0,28 ; 0,43 en séance isolée, 0,24 dans un vrai cours | En ligne : « Ne pas oublier » dans la séance du jour. Sur papier : « À refaire aujourd’hui » à 3, 7, 21 puis 60 jours |
 | Se tester plutôt que relire | Murray et coll. 2025 | Études en maths | g = 0,18, résultat non robuste (l’intervalle contient zéro) | Tests A/B, sans en promettre l’effet |
-| Exemples corrigés | [Barbieri et coll. 2023](https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf) | 55 études, du primaire au supérieur | g = 0,48 | Option « Exemple corrigé en haut de chaque fiche » |
-| Inversion d’expertise | [Tetzlaff et coll.](https://d-nb.info/1398457086/34) | 60 études, 5 924 participants | Aide utile aux novices (d = 0,505), nuisible aux avancés (d = −0,428) | Exemple en option, jamais imposé ; « Après la correction » oriente vers la fiche suivante |
-| Feedback | [Wisniewski, Zierer et Hattie 2020](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full) | 435 études, plus de 61 000 personnes | d = 0,48, très variable selon le contenu du retour | Corrigé au dos, étape clé au verso des équations |
-| Taux de réussite | [Jansen et coll. 2013](https://dare.uva.nl/id/789fc422-4935-49ca-bcba-803239522951) | 207 enfants de grade 3 à 6, six semaines | L’anxiété baisse autant quel que soit le taux de réussite fixé ; gain de compétence perçue modeste | Seuils 10 % et 30 % d’erreurs dans « Après la correction », à tester |
+| Exemples corrigés | [Barbieri et coll. 2023](https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf) | 55 études, du primaire au supérieur | g = 0,48 | En ligne : un chapitre nouveau commence par un exemple. Sur papier : option « Exemple corrigé en haut de chaque fiche » |
+| Exemples à finir | [Renkl, Atkinson, Maier et Staley 2002](https://doi.org/10.1080/00220970209599510) | Trois expériences, dont une en classe | Retirer les étapes une à une, la dernière d’abord, aide sur des exercices proches. [Limite](https://doi.org/10.1037/0022-0663.95.4.774) : pas fiable sur des exercices éloignés | « À toi de finir » : le début est fait, il manque le résultat |
+| Schémas | [Chu, Rittle-Johnson et Fyfe 2017](https://doi.org/10.1111/bjep.12149) | 61 élèves de 7th grade | Plus de réussite avec un schéma, quel que soit le niveau | Droites graduées, barres et figures dans les solutions |
+| Structure des problèmes | [Jitendra et coll. 2015](https://doi.org/10.1037/edu0000039) | 1 999 élèves de 7th grade, 82 classes, essai randomisé | Progrès en proportionnalité, encore 9 semaines après ; pas d’effet sur un test général | Problèmes avec schéma en barre, étapes et phrase de réponse |
+| Tables | [Ophuis-Cox, Catrysse et Camp 2023](https://doi.org/10.1002/acp.4141) | 48 élèves de 2e année | Se tester marche mieux que réciter, 5 minutes et une semaine après | Les tables en ligne : on répond, on ne relit pas |
+| Inversion d’expertise | [Tetzlaff et coll.](https://d-nb.info/1398457086/34) | 60 études, 5 924 participants | Aide utile aux novices (d = 0,505), nuisible aux avancés (d = −0,428) | L’exemple disparaît dès que le chapitre est réussi une fois ; il revient après une série d’erreurs |
+| Feedback | [Wisniewski, Zierer et Hattie 2020](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full) | 435 études, plus de 61 000 personnes | d = 0,48, très variable selon le contenu du retour | En ligne : la solution de cette question, étape par étape, et un conseil si l’erreur est connue. Sur papier : corrigé au dos |
+| Taux de réussite | [Jansen et coll. 2013](https://dare.uva.nl/id/789fc422-4935-49ca-bcba-803239522951) | 207 enfants de grade 3 à 6, six semaines | L’anxiété baisse autant quel que soit le taux de réussite fixé ; gain de compétence perçue modeste | Questions de la plus simple à la plus difficile ; seuils à tester avec des élèves |
 
 ## Ce qui ne tient pas, et ce que le site évite
 
-Le site n’a ni profil d’apprenant, ni série de jours, ni classement. Il garde des points (XP) et des étoiles par chapitre : c’est un compromis, car les récompenses annoncées peuvent réduire l’intérêt pour l’activité (Deci, Koestner et Ryan 1999). À réexaminer avec des élèves.
+Le site n’a ni profil d’apprenant, ni série de jours, ni classement. Les points (XP) et les étoiles ont été retirés de l’écran le 25 décembre 2026, car les récompenses annoncées peuvent réduire l’intérêt pour l’activité (Deci, Koestner et Ryan 1999). À la place, l’élève voit des faits : ses réponses justes, ses chapitres validés, et les questions ratées qu’il réussit maintenant, avec les deux dates.
 
 - **Styles d’apprentissage** : [Pashler, McDaniel, Rohrer et Bjork 2008](https://digitalcommons.usf.edu/psy_facpub/1765/) ne trouvent aucune base de preuves suffisante pour adapter l’enseignement à un « style ». Le site ne propose donc pas de questionnaire de style.
 - **Séries de jours** : selon [Silverman et Barasch 2023](https://www.colorado.edu/business/faculty-research/2023/04/19/or-track-how-broken-streaks-affect-consumer-decisions), une série affichée intacte pousse à continuer, mais une série cassée démotive. La série a été remplacée par un simple compte de leçons sur la semaine, qui ne se « casse » pas.
 - **Mineurs et incitations** : les [lignes directrices de la Commission européenne du 14 juillet 2025](https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors) sur l’article 28 du DSA recommandent de désactiver pour les mineurs les fonctions qui poussent à l’usage excessif, séries comprises. Le [code britannique de l’ICO, standard 13](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/13-nudge-techniques/) interdit d’orienter les enfants vers plus de données personnelles.
-- **Récompenses et gamification** : les méta-analyses classiques (Deci, Koestner et Ryan 1999 ; Sailer et Homner 2020) n’ont pas été relues pour ce document. Aucun chiffre n’en est repris.
+- **Images décoratives** : [Cooper, Sidney et Alibali 2018](https://doi.org/10.1002/acp.3371) montrent, chez des étudiants, qu’une illustration sans information gêne les plus faibles. Le site ne dessine que ce qui sert à résoudre.
+- **Chronomètre** : [McNeil et coll. 2025](https://doi.org/10.1177/15291006241287726) conseillent de ne chronométrer qu’une fois l’exactitude acquise. Le défi d’une minute n’apparaît qu’avec 24 produits sus sur 36, et reste facultatif.
+- **Récompenses et gamification** : seuls les résumés des méta-analyses (Deci, Koestner et Ryan 1999 ; Sailer et Homner 2019) ont été lus.
 
 ## Hypothèses mises à l’épreuve
 
@@ -57,19 +63,30 @@ Ces idées s’inspirent d’autres domaines. Aucune n’a d’étude relue ici 
 | Dark patterns | Pas de compte à rebours, pas de culpabilisation | Bouton « Ne plus proposer » sur chaque rappel |
 | Diffusion | Passer par les professeurs plutôt que par la publicité | Page enseignants dans le mode d’emploi |
 
-## Algorithmes : intervalles fixes pour le papier
+## Algorithmes : quand revoir, et quoi
 
-Le site utilise des intervalles fixes (3, 7, 21 puis 60 jours après chaque impression). Sur papier, il ne sait pas si la fiche a été réussie, et FSRS ou Elo ont besoin de cette information.
+- **En ligne, FSRS-6** (`js/memoire.js`), avec les réglages par défaut de [ts-fsrs 5.4.2](https://github.com/open-spaced-repetition/ts-fsrs). Chaque leçon donne une note au chapitre : 4 ou 5 sur 5, réussi ; 3 sur 5, difficile ; moins, raté. Le chapitre revient quand la probabilité de s’en souvenir passe sous 90 %, et au plus tard après 30 jours. Les tables suivent la même règle, produit par produit. `tests/memoire.js` compare le calcul à des valeurs de la bibliothèque d’origine.
+- **Limite importante** : ces réglages viennent de cartes mémoire, surtout de vocabulaire. Rien ne prouve qu’ils conviennent à des méthodes de calcul. Le plafond de 30 jours est une précaution, pas un résultat.
+- **Sur papier, intervalles fixes** : 3, 7, 21 puis 60 jours après chaque impression, car le site ne sait pas si la fiche a été réussie.
+- **Difficulté** : les questions d’une leçon sont rangées par travail demandé (nombre d’étapes, taille des nombres, nombres négatifs, fractions). C’est une estimation, pas une mesure sur des élèves.
+- **Test de niveau** : modèle bayésien, décrit dans le README. Il s’inspire de [Klinkenberg et coll. 2011](https://dare.uva.nl/id/de65bb65-d198-4dbc-ac7b-bc25ca23e627) et de [Pelánek 2016](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf), sans utiliser leurs notes Elo, que [Bolsinova et coll. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12784335) trouvent biaisées en général.
 
-- **FSRS et SM-2** : le [banc d’essai open-spaced-repetition](https://github.com/open-spaced-repetition/srs-benchmark) compare les planificateurs sur des historiques de révision réels. FSRS demande une note par révision. Piste : une case « j’ai eu combien de fautes ? » après correction, stockée sur l’appareil.
-- **Elo et IRT** : [Klinkenberg et coll. 2011](https://dare.uva.nl/id/de65bb65-d198-4dbc-ac7b-bc25ca23e627) estiment à la volée niveau de l’enfant et difficulté des questions dans Math Garden. [Pelánek 2016](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf) juge l’Elo simple et robuste pour l’éducation. [Bolsinova et coll. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12784335) montrent que ses notes sont en général biaisées. Utilisable pour l’entraînement en ligne, pas pour noter un élève.
+## Choix qui ne viennent d’aucune étude
+
+- Valider un chapitre avec 4 bonnes réponses sur 5, à deux jours différents.
+- Au plus quatre questions de rappel par séance, dont deux erreurs anciennes ; un problème les jours sans chapitre nouveau.
+- Après deux échecs, laisser le chapitre se reposer trois jours et avancer ailleurs.
+- Refaire une question jumelle juste après une erreur.
+- Les liens de la carte des chapitres, à relire par des enseignants.
+
+Ces réglages ont été essayés sur des élèves simulés : les séances font 5 à 13 écrans et aucun élève simulé ne reste bloqué. Ce n’est pas une preuve d’efficacité.
 
 ## Mesure d’usage
 
 Le site n’a aucun outil de mesure d’audience. Les fiches n’envoient rien : l’historique des impressions reste dans le navigateur de l’appareil.
 
-- Ce qui est stocké en local : fiches imprimées et dates, option d’exemple, feuille d’entraînement, format, progrès en ligne.
-- L’entraînement en ligne envoie déjà les résultats au professeur, avec des initiales seulement : c’est la seule donnée envoyée.
+- Ce qui est gardé sur l’appareil : fiches imprimées et dates, réglages, progression en ligne, et une copie du site pour qu’il marche sans connexion.
+- Ce qui part vers la feuille Google, seulement si l’élève accepte celle de son professeur ou crée un compte : initiales ou identifiant, groupe, classe, scores, durées, erreurs et progression. Jamais de nom.
 - Si un jour les visites sont comptées, ce sera avec un outil sans cookie, en agrégé, et ce sera annoncé ici.
 
 ## Sources
@@ -121,14 +138,25 @@ La même liste est sur le site, page « Sources ». Entre parenthèses : ce qui 
 - [Kluger et DeNisi (1996), *The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory*, Psychological Bulletin](https://doi.org/10.1037/0033-2909.119.2.254) : **Attention** : plus d'un tiers des retours font baisser les résultats. (résumé lu)
 - [Fyfe et coll. (2021), *ManyClasses 1: Assessing the Generalizable Effect of Immediate Feedback Versus Delayed Feedback Across Many College Classes*, Advances in Methods and Practices in Psychological Science](https://doi.org/10.1177/25152459211027575) : 38 classes d'université : retour immédiat ou quelques jours après, même résultat. Le corrigé au dos n'est donc pas un handicap démontré. (résumé lu)
 - [Barbieri et coll. (2023), *A Meta-analysis of the Worked Examples Effect on Mathematics Performance*, Educational Psychology Review](https://doi.org/10.1007/s10648-023-09745-1) : Exemples résolus en maths : g = 0,48, 55 études. (résumé lu)
-- [Tetzlaff et coll. (2025), *A cornerstone of adaptivity – A meta-analysis of the expertise reversal effect*, Learning and Instruction](https://doi.org/10.1016/j.learninstruc.2025.102142) : L'aide profite aux débutants (d = 0,51) et gêne les avancés (d = –0,43). D'où un exemple en option. (résumé lu)
+- [Tetzlaff et coll. (2025), *A cornerstone of adaptivity – A meta-analysis of the expertise reversal effect*, Learning and Instruction](https://doi.org/10.1016/j.learninstruc.2025.102142) : L'aide profite aux débutants (d = 0,51) et gêne les avancés (d = –0,43). D'où un exemple au début d'un chapitre nouveau, et plus ensuite. (résumé lu)
+
+### Exemples à finir, schémas, problèmes et tables
+
+- [Renkl et coll. (2002), *From Example Study to Problem Solving: Smooth Transitions Help Learning*, The Journal of Experimental Education](https://doi.org/10.1080/00220970209599510) : Trois expériences : passer de l'exemple à l'exercice en retirant les étapes une à une aide, sur des exercices proches. Mieux vaut retirer d'abord la dernière étape. D'où « À toi de finir ». (résumé lu)
+- [Atkinson, Renkl et Merrill (2003), *Transitioning From Studying Examples to Solving Problems: Effects of Self-Explanation Prompts and Fading Worked-Out Steps*, Journal of Educational Psychology](https://doi.org/10.1037/0022-0663.95.4.774) : **Limite** : l'effet n'est pas fiable sur des exercices éloignés de l'exemple. (résumé lu)
+- [Institute of Education Sciences (2021), *Assisting Students Struggling with Mathematics: Intervention in the Elementary Grades*](https://ies.ed.gov/ncee/WWC/PracticeGuide/26) : Guide officiel américain pour les élèves en difficulté, à l'école primaire. Six conseils jugés solides : enseigner pas à pas, soigner les mots, représenter, utiliser des droites graduées, travailler les problèmes par type, s'exercer peu de temps à la fois. (lu en partie)
+- [Jitendra et coll. (2015), *Effects of a research-based intervention to improve seventh-grade students’ proportional problem solving: A cluster randomized trial*, Journal of Educational Psychology](https://doi.org/10.1037/edu0000039) : 1 999 élèves d'environ 12-13 ans, 82 classes : apprendre à reconnaître la structure d'un problème et à la dessiner fait progresser en proportionnalité, encore 9 semaines après. Pas d'effet sur un test général. (lu en partie)
+- [Cooper, Sidney et Alibali (2018), *Who Benefits from Diagrams and Illustrations in Math Problems? Ability and Attitudes Matter*, Applied Cognitive Psychology](https://doi.org/10.1002/acp.3371) : Des étudiants, en trigonométrie : un schéma aide. Une image décorative gêne les plus faibles : le site n'en met pas. (texte lu)
+- [Chu, Rittle-Johnson et Fyfe (2017), *Diagrams benefit symbolic problem-solving*, British Journal of Educational Psychology](https://doi.org/10.1111/bjep.12149) : 61 élèves d'environ 12-13 ans : un schéma à côté d'une équation aide, quel que soit le niveau. (résumé lu)
+- [Ophuis-Cox, Catrysse et Camp (2023), *The effect of retrieval practice on fluently retrieving multiplication facts in an authentic elementary school setting*, Applied Cognitive Psychology](https://doi.org/10.1002/acp.4141) : 48 élèves de 2e année : se tester sur les tables marche mieux que les réciter, cinq minutes et une semaine après. (résumé lu)
+- [Usher et Pajares (2009), *Sources of self-efficacy in mathematics: A validation study*, Contemporary Educational Psychology](https://doi.org/10.1016/j.cedpsych.2008.09.002) : Collégiens : réussir soi-même va avec la confiance en maths. Corrélation seulement. D'où « ce que je ne savais pas, et que je sais ». (résumé lu)
 
 ### Difficulté, vitesse et confiance
 
 - [Soderstrom et Bjork (2015), *Learning Versus Performance*, Perspectives on Psychological Science](https://doi.org/10.1177/1745691615569000) : Réussir sur le moment n'est pas apprendre. (résumé lu)
 - [Jansen et coll. (2013), *The influence of experiencing success in math on math anxiety, perceived math competence, and math performance*, Learning and Individual Differences](https://doi.org/10.1016/j.lindif.2012.12.014) : 207 enfants : plus ils réussissent, plus ils font d'exercices. D'où les questions faciles au début du test. (résumé lu)
 - [Wilson et coll. (2019), *The Eighty Five Percent Rule for optimal learning*, Nature Communications](https://doi.org/10.1038/s41467-019-12552-4) : La « règle des 85 % » vient d'algorithmes, pas d'élèves. Elle n'est pas utilisée ici. (résumé lu)
-- [McNeil et coll. (2025), *What the Science of Learning Teaches Us About Arithmetic Fluency*, Psychological Science in the Public Interest](https://doi.org/10.1177/15291006241287726) : Calcul rapide : chronométrer seulement quand l'exactitude est là. (résumé lu)
+- [McNeil et coll. (2025), *What the Science of Learning Teaches Us About Arithmetic Fluency*, Psychological Science in the Public Interest](https://doi.org/10.1177/15291006241287726) : Calcul rapide : chronométrer seulement quand l'exactitude est là. D'où le défi d'une minute réservé à ceux qui savent. (résumé lu)
 - [Codding, Burns et Lukito (2011), *Meta–Analysis of Mathematic Basic–Fact Fluency Interventions: A Component Analysis*, Learning Disabilities Research &amp; Practice](https://doi.org/10.1111/j.1540-5826.2010.00323.x) : Méta-analyse sur les tables et les faits numériques. (résumé lu)
 
 ### Motivation, points et séries
@@ -179,7 +207,7 @@ La même liste est sur le site, page « Sources ». Entre parenthèses : ce qui 
 
 ### Algorithmes
 
-- [FSRS-6, bibliothèque ts-fsrs 5.4.2](https://github.com/open-spaced-repetition/ts-fsrs) : Choix des chapitres du programme de 4 semaines, avec les réglages par défaut. Ils viennent de cartes mémoire, pas d'exercices de maths. (texte lu)
+- [FSRS-6, bibliothèque ts-fsrs 5.4.2](https://github.com/open-spaced-repetition/ts-fsrs) : Choix de ce qu'il faut revoir : programme de 4 semaines, séance du jour, tables. Réglages par défaut : ils viennent de cartes mémoire, pas d'exercices de maths. (texte lu)
 - [Banc d'essai de FSRS](https://github.com/open-spaced-repetition/srs-benchmark) : Comparaison des planificateurs de révision. (lu en partie)
 - [Ye, Su et Cao (2022), *A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling*, Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining](https://doi.org/10.1145/3534678.3539081) : Planifier les révisions, sur du vocabulaire. (résumé lu)
 - [Klinkenberg, Straatemeier et van der Maas (2011), *Computer adaptive practice of Maths ability using a new item response model for on the fly ability and difficulty estimation*, Computers &amp; Education](https://doi.org/10.1016/j.compedu.2011.02.003) : Math Garden : estimer le niveau au fil des réponses. (notice seulement)
