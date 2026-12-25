@@ -90,6 +90,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
  <nav class="nav" aria-label="Rubriques" id="nav"></nav>
 </header>
 <section class="sres" id="sres" hidden aria-live="polite"></section>
+<aside class="chan" id="chan" aria-label="À propos du site" hidden><p><b>Projet gratuit, en chantier.</b> Vos retours sont les bienvenus. <a href="https://github.com/AEmanuelli/fiches-de-calcul/issues/new?title=Avis%20sur%20le%20site&amp;body=Je%20suis%20%28%C3%A9l%C3%A8ve%2C%20parent%2C%20enseignant%29%20%3A%0A%0AMon%20avis%2C%20ou%20l%27erreur%20trouv%C3%A9e%20%3A%0A%0A%0A%28Ce%20message%20est%20public%20%3A%20pas%20de%20nom%20d%27%C3%A9l%C3%A8ve.%29" target="_blank" rel="noopener">Donner mon avis</a> <a href="#aide" data-aide="projet">Le projet</a></p><button id="chanx" aria-label="Fermer ce message">×</button></aside>
 <main id="contenu">
 <section class="hero" id="hero"><div class="in">
  <h1 id="h1">Composez votre PDF de fiches, corrigé au dos</h1>
@@ -283,6 +284,8 @@ body.hasf{padding-bottom:76px}
 .due small{color:var(--soft)}.dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dact .pn{flex:none;padding:0 16px}.dact .addf{padding:0 12px}
 .aide{display:grid;gap:18px;max-width:900px}.aide section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .aide h2{font-size:22px;margin-bottom:8px}.aide ol,.aide ul{margin:6px 0 0;padding-left:22px}.aide li{margin:6px 0}.aide p{margin:6px 0}
+/* bandeau « en chantier » : une ligne ou deux, se ferme pour de bon ; absent pendant une leçon */
+.chan:not([hidden]){display:flex;align-items:flex-start;gap:8px;background:var(--jaune1);color:var(--ink);padding:8px max(4vw,16px);font-size:16px;line-height:1.45}.chan p{margin:0;flex:1 1 auto;padding:5px 0}.chan a{color:inherit;font-weight:700;margin-right:12px;white-space:nowrap;text-underline-offset:3px}.chan button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}body.lecon .chan{display:none}
 .foot{max-width:1320px;margin:0 auto;padding:22px max(4vw,16px) 90px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px}.foot a{color:inherit}
 @media(max-width:600px){
  .prod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;align-items:start}
@@ -415,7 +418,7 @@ body.proj{overflow:hidden}.proj:not([hidden]){--bg:#eef1f8;--card:#fff;--ink:#14
  <h3>Aperçu des pages</h3><p class="fsub" id="prevsum"></p><div class="pages" id="pages"></div>
 </div></dialog>
 </main>
-<footer class="foot"><a href="#aide">Mode d'emploi du site</a><a href="#sources">Sources</a><a href="https://github.com/AEmanuelli/fiches-de-calcul" target="_blank" rel="noopener">Code source</a><span>Aucune publicité, aucun cookie, rien n'est collecté sur les fiches.</span></footer>
+<footer class="foot"><a href="#aide">Mode d'emploi du site</a><a href="#aide" data-aide="projet">Le projet, en chantier</a><a href="https://github.com/AEmanuelli/fiches-de-calcul/issues/new?title=Avis%20sur%20le%20site&amp;body=Je%20suis%20%28%C3%A9l%C3%A8ve%2C%20parent%2C%20enseignant%29%20%3A%0A%0AMon%20avis%2C%20ou%20l%27erreur%20trouv%C3%A9e%20%3A%0A%0A%0A%28Ce%20message%20est%20public%20%3A%20pas%20de%20nom%20d%27%C3%A9l%C3%A8ve.%29" target="_blank" rel="noopener">Donner mon avis</a><a href="#sources">Sources</a><a href="https://github.com/AEmanuelli/fiches-de-calcul" target="_blank" rel="noopener">Code source</a><span>Aucune publicité, aucun cookie, rien n'est collecté sur les fiches.</span></footer>
 <div class="tour" id="tour" hidden><div class="spot" id="spot"></div><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status"></div><div class="sr" id="live" role="status"></div>
 
@@ -1618,6 +1621,7 @@ const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if
 /* ---- mode d'emploi : une rubrique par question ; sur téléphone, on ouvre celle qu'on veut ---- */
 const AIDE=[
  ["debut","Par où commencer","Trois façons d'entrer, selon qui vous êtes.",()=>`<div class="aqui"><div><h3>Je suis élève</h3><p>Fais le test : il trouve ton niveau dans chaque compétence. Ensuite, touche « Commencer » : la séance du jour est prête, elle dure 5 à 10 minutes.</p><a class="go2" href="#entrainement">Faire le test</a></div><div><h3>Je suis parent</h3><p>Imprimez une séance mélangée : 12 questions, 10 à 15 minutes, corrigé et méthodes au dos.</p><button class="go2" data-go="mix">Imprimer une séance</button></div><div><h3>J'enseigne</h3><p>Imprimez 30 fiches différentes du même chapitre, ou suivez l'entraînement de la classe en ligne.</p><button class="go2" data-go="a-prof">Voir la partie enseignants</button></div></div><p>Vous préférez être guidé ? <button class="lk" data-guide="start">Reprendre le guide</button> ou <button class="lk" data-guide="tour">faire la visite d'une minute</button>.</p>`],
+ ["projet","Le projet","",()=>`<p>Fiches de calcul est un projet gratuit, sans publicité. Son but : redonner confiance en maths aux élèves, de la 6e à la 2nde.</p><p><b>Il est en chantier.</b> Le site change souvent et peut contenir des erreurs. Son effet sur les élèves n'a pas encore été mesuré.</p><p><b>Vos retours sont les bienvenus</b>, que vous soyez élève, parent ou enseignant : une erreur, une question mal posée, une idée.</p><p><a class="go2" href="https://github.com/AEmanuelli/fiches-de-calcul/issues/new?title=Avis%20sur%20le%20site&amp;body=Je%20suis%20%28%C3%A9l%C3%A8ve%2C%20parent%2C%20enseignant%29%20%3A%0A%0AMon%20avis%2C%20ou%20l%27erreur%20trouv%C3%A9e%20%3A%0A%0A%0A%28Ce%20message%20est%20public%20%3A%20pas%20de%20nom%20d%27%C3%A9l%C3%A8ve.%29" target="_blank" rel="noopener">Donner mon avis</a></p><p class="note2">L'avis s'écrit sur GitHub, avec un compte gratuit, et il est public : n'écrivez aucun nom d'élève. Élèves, demandez à un adulte de l'envoyer.</p>`],
  ["impr","Trouver et imprimer une fiche","",()=>`<ol><li>Ouvrez la classe dans les onglets, ou tapez un chapitre dans la recherche : « fractions », « Thalès », « table de 7 ».</li><li>Choisissez le nombre d'exemplaires, puis <b>Imprimer</b>. Chaque exemplaire a d'autres questions.</li><li>Ouvrez le PDF téléchargé et imprimez-le en <b>recto-verso, bord long</b> : le corrigé tombe au dos.</li></ol>
  <h3>Les réglages</h3><ul><li><b>2 fiches par feuille</b> (réglage de départ) : coupez la feuille sur le pointillé. <b>1 fiche par feuille</b> : tout est écrit plus grand.</li><li><b>Exemple corrigé en haut de chaque fiche</b> : utile pour découvrir un chapitre. À enlever quand il est compris.</li><li><b>Ajouter à ma feuille d'entraînement</b> : réunit plusieurs fiches dans un seul PDF. La barre du bas permet de changer l'ordre, le nombre et les questions, puis d'imprimer.</li></ul>
  <h3>Sur téléphone</h3><p>Le PDF arrive dans les téléchargements. Ouvrez-le, puis touchez Partager et Imprimer. Vous pouvez aussi l'envoyer vers un ordinateur.</p>`],
@@ -2822,6 +2826,9 @@ const hook=t=>{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=
 hook(0);
 /* aperçu des feuilles sur un navigateur sans unités de conteneur : on lui donne 1 % de la largeur de chaque feuille */
 if(!(window.CSS&&CSS.supports&&CSS.supports("width","1cqi"))){let t=0;const f=()=>{t=0;document.querySelectorAll(".sheet").forEach(e=>e.style.setProperty("--u",e.clientWidth/100+"px"))},g=()=>{t=t||requestAnimationFrame(f)};new MutationObserver(g).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});addEventListener("resize",g);g()}
+/* bandeau « en chantier » : fermé une fois, il ne revient pas ; le lien reste en bas de page */
+try{$("chan").hidden=!!localStorage.getItem("fiches-chantier")}catch(e){$("chan").hidden=false}
+$("chanx").addEventListener("click",()=>{$("chan").hidden=true;try{localStorage.setItem("fiches-chantier","1")}catch(e){}});
 /* copie du site pour les moments sans connexion (sw.js) */
 if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
 window.FICHES=1;

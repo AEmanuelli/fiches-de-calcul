@@ -207,6 +207,15 @@ const T = {
     t("0 erreur", !o.errs.length);
     await o.close();
   },
+  async chantier(t) {
+    const o = await go({ width: 390, height: 844 }), p = o.page;
+    t("première visite : le bandeau « en chantier » se voit", (await p.locator("#chan").isVisible()) && /en chantier/.test(await p.innerText("#chan")) && /issues\/new/.test(await p.getAttribute("#chan a", "href")));
+    t("il tient en trois lignes au plus", (await p.locator("#chan").boundingBox()).height < 100);
+    await p.click("#chan [data-aide]"); await p.waitForTimeout(200); t("« Le projet » s'ouvre", await p.locator("#a-projet .go2").isVisible());
+    await p.click("#chanx"); await p.reload(); t("fermé, il ne revient pas ; le lien reste en bas de page", !(await p.locator("#chan").isVisible()) && /Donner mon avis/.test(await p.innerText(".foot")));
+    await p.evaluate(() => { localStorage.removeItem("fiches-chantier"); localStorage.setItem("fiches-accueil", '{"vu":1}'); }); await p.goto(o.url + "#entrainement"); await p.reload(); await p.fill("#tini", "AB"); await p.click("#tstart");
+    t("absent pendant le test", !(await p.locator("#chan").isVisible())); t("0 erreur", !o.errs.length); await o.close();
+  },
   async lien(t) {
     const o = await L.ouvrir(),
       p = o.page;

@@ -2,6 +2,8 @@
 
 Un site gratuit, sans publicité, pour s'entraîner en maths de la 6e à la 2nde : https://aemanuelli.github.io/fiches-de-calcul/
 
+**En chantier.** Le site change souvent et peut contenir des erreurs. Une erreur, une idée ? [Vos retours sont les bienvenus](https://github.com/AEmanuelli/fiches-de-calcul/issues/new).
+
 - **À l'écran** : une séance courte chaque jour, préparée pour l'élève, avec un exemple d'abord et chaque erreur corrigée pas à pas.
 - **Sur papier** : des fiches et des séances mélangées en PDF, recto-verso, corrigé au dos. « Ajouter à ma feuille d'entraînement » réunit plusieurs fiches dans un seul PDF.
 - **Au tableau** : des questions flash à projeter.
