@@ -10,8 +10,9 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 
 exports.RACINE = RACINE;
 exports.tmp = (f) => path.join(os.tmpdir(), "fiches-" + process.pid + "-" + f);
-/* options : celles de newContext, et vu: true pour sauter le guide de première visite */
-exports.ouvrir = async ({ vu, ...opt } = {}) => {
+/* options : celles de newContext, vu: true pour sauter le guide de première visite,
+   avis: true pour relier « Donner mon avis » à un faux formulaire Google (FORMULAIRE, question 123456), avis: false pour n'en relier aucun */
+exports.ouvrir = async ({ vu, avis, ...opt } = {}) => {
   const srv = http
     .createServer((q, r) => {
       const u = decodeURIComponent(q.url.split("?")[0]),
@@ -23,6 +24,7 @@ exports.ouvrir = async ({ vu, ...opt } = {}) => {
       let b = fs.readFileSync(f);
       if (u === "/") {
         b = b.toString();
+        if (avis !== undefined) b = b.replace(/const AVIS=\{[^}]*\}/, `const AVIS={f:"${avis ? "FORMULAIRE" : ""}",q:"${avis ? "123456" : ""}"}`);
         const i = b.lastIndexOf("\n}\n</script>");
         b = b.slice(0, i) + "\nwindow.__T=c=>eval(c);" + b.slice(i);
       }

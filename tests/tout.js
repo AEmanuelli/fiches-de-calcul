@@ -6,7 +6,8 @@ const TESTS = [
   ["essai-sans-compte.js", "trajet"], ["essai-sans-compte.js", "milieu", "leçons sans"], ["essai-sans-compte.js", "Changer", "neuf"],
   ["site/script-google.js"], ["site/robustesse.js"], ["site/envoi.js"], ["site/entrainement.js", "mois"], ["site/entrainement.js", "trois_jours", "tables", "problemes", "choisir"],
   ["site/guide.js", "parent", "mois", "eleve", "prof", "retour"], ["site/guide.js", "avant", "clavier", "lien", "chantier"], ["site/guide.js", "visite"],
-  ["site/niveau.js"], ["site/comptes.js", "cycle", "ancien", "vieux"], ["site/comptes.js", "code", "prof", "hostile", "raz"], ["site/flash.js", "trajet"], ["site/flash.js", "tailles"]
+  ["site/niveau.js"], ["site/comptes.js", "cycle", "ancien", "vieux"], ["site/comptes.js", "code", "prof", "hostile", "raz"], ["site/flash.js", "trajet"], ["site/flash.js", "tailles"],
+  ["site/avis.js", "sans", "envoi", "brouillon"], ["site/avis.js", "role", "coupure"], ["site/avis.js", "question", "ailleurs", "vieux"]
 ];
 let mal = 0; const debut = Date.now(), file = TESTS.slice();
 const un = ([f, ...a]) => new Promise(fin => {

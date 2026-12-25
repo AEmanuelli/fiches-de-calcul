@@ -61,6 +61,18 @@ Le script crée le classeur « Fiches de calcul · progressions » : **Par chapi
 
 jsPDF et la police Andika sont servis par le site (dossier `lib/`) ; jsPDF est repris de cdnjs seulement si le fichier local manque.
 
+## Avis et questions signalées
+
+« Donner mon avis » (bandeau, bas de page, mode d'emploi) ouvre une case et un bouton Envoyer, sans compte. Après une réponse fausse, « La signaler » joint la question, la réponse attendue et la réponse donnée. Les messages arrivent dans **un formulaire Google de l'auteur du site**. Tant qu'aucun n'est relié, « Donner mon avis » mène à GitHub et « La signaler » ne s'affiche pas.
+
+1. Créez [un formulaire Google](https://forms.new) avec une seule question, de type **Paragraphe**.
+2. Cliquez sur **Publier**, puis copiez le lien pour les répondants.
+3. Lancez `node tests/avis.js --relier "le lien"` : il lit le formulaire, trouve la question, l'écrit dans la constante `AVIS` de `index.html`. Publiez, puis envoyez un vrai message d'essai.
+
+Partent avec le message : la page ouverte (ou la question) et le type d'appareil. Ni nom, ni initiales, ni cookie. Sans connexion, le message attend sur l'appareil et part à la visite suivante.
+
+**Une limite.** Google ne répond pas aux autres sites : la page sait que le message est parti, pas qu'il est enregistré. Si le formulaire est fermé ou modifié, les messages se perdent sans bruit. `node tests/avis.js` vérifie qu'il est toujours ouvert, sans rien envoyer.
+
 ## Les fichiers
 
 | Fichier | Rôle |
@@ -83,5 +95,6 @@ Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modi
 - **Le site** : `tests/site/` joue de vrais trajets dans Chromium : première visite, test de niveau, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
 - **Le compte** : `tests/essai-sans-compte.js` suit un élève, du lien du professeur à un autre appareil. L'option `--en-ligne` fait le même essai sur le site publié. Le script Google est toujours exécuté sur place, dans un faux Google : rien n'est envoyé.
 - **Sans connexion** : `tests/hors-connexion.js`.
+- **Les avis** : `tests/site/avis.js` écrit et signale devant un faux formulaire Google. Aucun message ne part vraiment.
 
 Ce que ces tests ne disent pas : si les élèves progressent. Le site n'a pas encore été essayé avec de vrais élèves, ni sur de vrais iPad anciens, ni avec un vrai compte Google.
