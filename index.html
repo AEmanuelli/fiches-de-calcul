@@ -2009,7 +2009,8 @@ function rapHTML(c,h="h3"){const r=rapDe(c);return r?`<div class="rap"><${h}>Mé
 const eHTML=S=>`<ol class="et">${S.map(e=>`<li>${e.t?`<span>${richP(e.t)}</span>`:""}${e.c?`<b>${richP(e.c)}</b>`:""}</li>`).join("")}</ol>`;
 function solHTML(q){const p=q.pb||estPb(q[2])&&PB.lire(q[3]);if(p)return`<div class="sol">${DS.schema(p.d)}${eHTML(p.e)}<p class="phr">${richP(p.s)}</p></div>`;
  const S=ET.etapes(q[3],q[1],q[2]),d=DS.solution(q[3],q[1],q[2]);return S||d?`<div class="sol">${d}${S?eHTML(S):""}</div>`:RAP[q[2]]?`<div class="rap"><p><b>Méthode.</b> ${richE(RAP[q[2]][0])}</p><p class="rex"><b>Exemple</b> ${richE(RAP[q[2]][1])}</p></div>`:""}
-const qHTML=q=>{if(q.pb)return`<div class="qbox pbt" id="qb">${richP(q.pb.t)}</div>`;const t=enonce(q),d=DS.enonce(q[3],q[2]);return`<div class="qbox${plainT(t).length>44?" long":""}" id="qb">${richE(t)}</div>${d}`};
+/* sol : la solution est affichée juste en dessous, avec son propre dessin ; on ne montre pas la figure deux fois */
+const qHTML=(q,sol)=>{if(q.pb)return`<div class="qbox pbt" id="qb">${richP(q.pb.t)}</div>`;const t=enonce(q),d=sol&&DS.solution(q[3],q[1],q[2])?"":DS.enonce(q[3],q[2]);return`<div class="qbox${plainT(t).length>44?" long":""}" id="qb">${flT(t)}</div>${d}`};
 const RAPPEL={pb:()=>`<p class="kq"><b>Un problème.</b> Lis-le deux fois. Qu'est-ce qu'on cherche ?</p>`,ex:()=>`<p class="kq"><b>Un exemple d'abord</b></p>`,co:()=>`<p class="kq"><b>À toi de finir.</b> Le début est fait.</p>`,rev:x=>`<p class="kq"><b>Tu t'en souviens ?</b> ${esc(thN(x[2]))}${x.x.j>0?`, vu il y a ${plural(x.x.j,"jour")}`:""}.</p>`,er:x=>`<p class="kq"><b>Nouvel essai.</b> Tu avais raté cette question le ${dateFr(x.x.d)}.</p>`,ju:()=>`<p class="kq"><b>On reprend.</b> Une question du même genre que celle que tu as ratée.</p>`};
 const retour=(q,fb,test)=>{const v=q.k==="er"&&fb.ok?q.x:null;
  if(fb.ok)return`<div class="fb good"><b>${v?"Rattrapée !":"Bonne réponse."}</b>${v?` Le ${dateFr(v.d)}, tu avais répondu « ${esc(v.g)||"rien"} ».`:""}</div>${test?"":`<details class="voir"><summary>Voir une façon de faire</summary>${solHTML(q)}</details>`}`;
@@ -2073,7 +2074,7 @@ function renderTrain(){
  else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb,k=q.k||"",ex=k==="ex",fin=L.i+1>=L.qs.length,S=k==="co"&&!fb?q.pb?PB.aFinir(q.pb):ET.aFinir(q[3],q[1],q[2]):null;
   h=`<div class="tcard les"><div class="prog"><span>${esc(ex||k==="co"||!L.jour?thN(q[2]):L.title)} · ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
   ${(RAPPEL[k]||(()=>""))(q)}
-  ${qHTML(q)}
+  ${qHTML(q,ex||fb&&!fb.ok)}
   ${ex?`${solHTML(q)}${rapDe(q[2])?`<p class="idee"><b>À retenir.</b> ${richP(rapDe(q[2])[0])}</p>`:""}<form id="tform" class="suite"><button class="go2">J'ai compris, à moi</button></form>`
   :fb?`<p class="tarep">Ta réponse : <b id="tarep">${esc(fb.g)||"(vide)"}</b></p>${retour(q,fb)}<form id="tform" class="suite"><button class="go2">${fin?"Voir le bilan":"Suivant"}</button></form>`
   :`${S?`<div class="sol">${q.pb?DS.schema(q.pb.d):""}${eHTML(S)}</div>`:""}<form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" value="${esc(L.hint?L.last:L.br||"")}"><button class="go2">Valider</button></form>
@@ -2633,7 +2634,7 @@ const flOn=(cl,c)=>{const v=FL.ch[cl+c];return v===undefined?c!=="tb"&&!estPb(c)
 function flQ(c){if(c!=="tb")return lot(c,1,Math.random()<.5?0:1)[0];const k=pick(ME.PRODUITS),[a,b]=shuf(ME.facteurs(k)),q=[`${a} × ${b} =`,""+a*b,"tb",`${a} × ${b} =`];q.tb=k;return q}
 const flSol=q=>q.tb?`<div class="sol">${eHTML([{t:ME.astuce(q.tb)[0],c:ME.astuce(q.tb)[1]}])}</div>`:solHTML(q);
 const flNom=c=>c==="tb"?"Tables de multiplication":thN(c);
-const flT=t=>richE(t.replace(/ (?=[=≈:])/g,"\u00a0"));
+const flT=t=>richE(t.replace(/([A-Z]{2,3}) = (?=\d)/g,"$1\u00a0=\u00a0").replace(/ (?=[=≈:])/g,"\u00a0"));
 const flQH=q=>q.pb?qHTML(q):`<div class="qbox">${flT(q.tb?q[0]:enonce(q))}</div>${q.tb?"":DS.enonce(q[3],q[2])}`;
 /* une série : chapitres tous différents tant que c'est possible */
 function flSerie(){const cl=flCls(),C=flCh(cl).map(x=>x[0]).filter(c=>flOn(cl,c)),L=[];if(!C.length)return[];let P=[];const vus=new Set();while(L.length<FL.n){if(!P.length)P=shuf(C);const c=P.pop();let q=null;for(let k=0;k<30&&(!q||vus.has(q[3])||q.pb&&L.some(x=>x.pb&&fmq(x)===fmq(q)));k++)q=flQ(c);vus.add(q[3]);L.push(q)}
