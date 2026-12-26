@@ -160,7 +160,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .errs{list-style:none;padding:0;margin:12px 0}.errs li{padding:10px 0;border-bottom:1px solid var(--line)}
 .ask{border:2px solid var(--hi)}.ask p{margin:8px 0}.ask .askc{font-size:18px}.ask .askc b{font:700 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.ask .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .sheeton{font-size:15px;color:var(--soft);margin:0 0 14px}
-.teach ol{padding-left:24px}.teach li{margin:14px 0}.tcard a:not([class]),.note2 a,.tcard p a:not([class]){color:var(--lien2)}
+.fldet summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.teach ol{padding-left:24px}.teach li{margin:14px 0}.tcard a:not([class]),.note2 a,.tcard p a:not([class]){color:var(--lien2)}
 .teach pre{background:var(--bg);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px}
 .lk2{border:1px solid var(--line);background:none;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;margin:4px 4px 4px 0}
 #tlink{word-break:break-all;font-size:14px}
@@ -441,7 +441,7 @@ const CAT=[
   ["d3","Au millième · 10⁻³","3,472 < 3,4725 < 3,473"],["d2","Au centième · 10⁻²","3,47 < 3,472 < 3,48"],["d1","Au dixième · 10⁻¹","34,7 < 34,72 < 34,8"],
   ["e1","À l'unité · 10⁰","3 < 3,7 < 4"],["e10","À la dizaine · 10¹","340 < 347 < 350"],["e100","À la centaine · 10²","3 400 < 3 472 < 3 500"],["e1000","Au millier · 10³","45 000 < 45 678 < 46 000"]]},
  {k:"f",nom:"Fractions",d:"Simplifier jusqu'à la fraction irréductible.",items:[["f1","Fractions simples","12/18 = 2/3, résultat < 1"],["f2","Fractions avancées","dénominateurs jusqu'à 12"]]},
- {k:"q2",nom:"Équations",d:"Toutes les formes : x des deux côtés, parenthèses, carrés, facteur commun, solutions fractionnaires ou irrationnelles, sans solution ou infinité de solutions. 50 équations par fiche au degré 1, 40 au degré 2. Fiches en paysage.",items:[
+ {k:"q2",nom:"Équations",d:"Du premier au second degré, toutes les formes. Fiches en paysage.",items:[
   ["l1","Degré 1 · ax + b = c","3x – 7 = 11"],["l2","Degré 1 · deux membres","5x + 4 = 2x – 8"],
   ["p1","Degré 2 · forme x² = a","2x² – 50 = 0, (x + 3)² = 25"],["p2","Degré 2 · produit nul","(2x – 3)(x + 4) = 0, x² = 5x"],["p3","Degré 2 · quelconques","x² – 2x – 15 = 0"]]}
 ];
@@ -469,7 +469,7 @@ const CAT4=[
  {k:"4g",nom:"Géométrie",d:"Pythagore, Thalès dans deux triangles emboîtés, cosinus.",items:[["r5","Pythagore","IJK rectangle en I : JK = ?"],["r8","Thalès","(MN) // (BC) : AC, MN, BC"],["r17","Cosinus","un côté ou un angle"]]}
 ];
 const CAT3=[
- {k:"3b",nom:"Brevets blancs d'entraînement",d:"Sujets générés par le site, ce ne sont pas des annales : chaque tirage produit un sujet inédit au format du brevet 2026 : partie automatismes (20 min, sans calculatrice, 6 points) puis partie raisonnement et résolution de problèmes (14 points), avec figures, programme Scratch et corrigé détaillé. Les vrais sujets officiels sont juste en dessous, dans « Annales officielles ».",items:[
+ {k:"3b",nom:"Brevets blancs d'entraînement",d:"Sujets inédits, fabriqués par le site au format 2026 : automatismes sans calculatrice (6 points), puis problèmes (14 points). Corrigé détaillé.",items:[
   ["b1","Brevet blanc d'entraînement · niveau 1","abordable : calculs directs, 4 exercices"],["b2","Brevet blanc d'entraînement · niveau 2","standard : 5 exercices, plusieurs étapes"],["b3","Brevet blanc d'entraînement · niveau 3","exigeant : réciproques, démonstrations, problèmes ouverts"]]},
  {k:"3n",nom:"Nombres et arithmétique",d:"Nombres premiers, notation scientifique, fractions irréductibles.",items:[["r6","Facteurs premiers","360 = 2³ × 3² × 5"],["r3","Notation scientifique","0,00045 = 4,5 × 10⁻⁴"],["f2","Fractions irréductibles","84/108 = 7/9"]]},
  {k:"3l",nom:"Calcul littéral et équations",d:"Identités remarquables, factorisation, équations, produit nul.",items:[["s7","Développer","(2x – 5)², (x + 4)(x – 4)"],["r16","Factoriser","x² – 49, 6x² + 9x"],["l2","Équations","5x + 4 = 2(x – 3)"],["p2","Équations produit nul","(2x – 3)(x + 4) = 0"]]},
@@ -1604,16 +1604,16 @@ const TABS=[["","Accueil"],["entrainement","S'entraîner"],["fiches","Fiches"],[
 const pageDe=c=>[AC.cls,...RAYONS.slice(1).map(x=>x[0]),"fiches"].find(k=>aCle(PAGES,k)&&PAGES[k].K.some(g=>g.items.some(i=>i[0]===c)))||"";
 /* ---- annales officielles : liens vers les PDF publiés, rien n'est recopié ---- */
 const MIN="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-",PI="https://pi.ac3j.fr/wp-content/uploads/";
-const ANN=[{y:"Session 2026 · nouveau format",n:"Partie automatismes (6 points, sans calculatrice) puis raisonnement et résolution de problèmes (14 points), noté sur 20 : le format que passeront vos élèves.",L:[
+const ANN=[{y:"Session 2026 · nouveau format",n:"Automatismes sur 6 points, sans calculatrice, puis problèmes sur 14.",L:[
  ["Métropole, La Réunion, Mayotte","mardi 30 juin 2026",MIN+"sciences-serie-generale-518633.pdf","https://www.freemaths.fr/sujets-dnb-college/brevet-serie-generale/mathematiques/annees/annee-2026/metropole/sujet-et-correction/corrige/brevet-mathematiques-metropole-2026-correction.pdf"],
  ["Antilles et Guyane","juin 2026",MIN+"mathematiques-serie-generale-518657.pdf",PI+"Traces/PDF/BREVET2026.pdf","recueil"],
  ["Centres étrangers (groupe 1)","jeudi 18 juin 2026",MIN+"mathematiques-serie-generale-518132.pdf",PI+"Traces/PDF/26GENMATG11.pdf"],
  ["Asie-Pacifique","lundi 15 juin 2026",MIN+"mathematiques-serie-generale-517553.pdf",PI+"Traces/PDF/26GENMATAA1.pdf"],
  ["Amérique du Nord","jeudi 4 juin 2026",PI+"Brevets/26GENMATAN1.pdf",PI+"Traces/PDF/26GENMATAN1.pdf"]]},
- {y:"Sujets de référence 2026 (éduscol)",n:"Publiés par le ministère pour préparer le nouveau format ; chaque question indique les notions du programme qu'elle mobilise.",L:[
+ {y:"Sujets de référence 2026 (éduscol)",n:"Publiés par le ministère pour préparer le nouveau format.",L:[
  ["Sujet de référence n° 1","série générale","https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-mathematiques-serie-generale-n01-129658.pdf"],
  ["Sujet de référence n° 2","série générale","https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-mathematiques-serie-generale-n02-129661.pdf"]]},
- {y:"Session 2025 · ancien format",n:"Épreuve sur 100 points, sans partie automatismes séparée. Les exercices restent un très bon entraînement pour la partie 2.",L:[
+ {y:"Session 2025 · ancien format",n:"Sur 100 points. Utile pour s'entraîner aux problèmes.",L:[
  ["Métropole, Antilles et Guyane","juin 2025","https://www.education.gouv.fr/media/228346/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"],
  ["Asie","juin 2025","https://eduscol.education.fr/document/68113/download",PI+"Traces/PDF/BREVET2025.pdf","recueil"]]}];
 const annHTML=()=>`<details class="rayon" id="r-ann"${OPEN?" open":""}><summary><h2>Annales officielles</h2><span class="cnt">sujets et corrigés en PDF</span></summary><p>Sujets du ministère. Corrigés de Fabrice Arnaud (pi.ac3j.fr, CC BY-NC-SA, usage non commercial) ou de freemaths.fr.</p>${ANN.map(g=>`<h3 class="anh">${g.y}</h3><p class="ann-n">${g.n}</p><ul class="ann">${g.L.map(([z,dt,su,co,rc])=>`<li><div><b>${z}</b><small>${dt}</small></div><div class="ann-b"><a class="add" href="${su}" target="_blank" rel="noopener">Sujet (PDF)</a>${co?`<a class="pn" href="${co}" target="_blank" rel="noopener">${rc?"Corrigés (recueil PDF)":"Corrigé (PDF)"}</a>`:""}</div></li>`).join("")}</ul>`).join("")}</details>`;
@@ -1626,8 +1626,9 @@ const COURS=[
   d:"Le cours : ℕ, ℤ, 𝔻, ℚ, ℝ et la méthode pour trouver le plus petit ensemble ; fractions : simplifier, additionner, multiplier, diviser, comparer. Puis 3 listes de nombres à classer, 4 exercices sur les fractions, une synthèse de 20 calculs à faire puis classer, et une page sur les pièges.",
   fi:["f2","s3"]}];
 const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if(!L.length)return"";
- return`${pg==="cours"?`<section class="rayon" id="r-cours">`:`<details class="rayon" id="r-cours"${OPEN?" open":""}><summary><h2>Cours</h2><span class="cnt">${plural(L.length,"cours","cours")}</span></summary>`}<div class="cgrid">${L.map(c=>`<article class="ccard"><img src="cours/${c.f}.png" alt="Première page du cours ${c.t}" width="120" height="170" loading="lazy"><div><h2>${c.t}</h2><p class="lv">${c.lv}</p><p>${c.d}</p>
+ return`${pg==="cours"?`<section class="rayon" id="r-cours">`:`<details class="rayon" id="r-cours"${OPEN?" open":""}><summary><h2>Cours</h2><span class="cnt">${plural(L.length,"cours","cours")}</span></summary>`}<div class="cgrid">${L.map(c=>`<article class="ccard"><img src="cours/${c.f}.png" alt="Première page du cours ${c.t}" width="120" height="170" loading="lazy"><div><h2>${c.t}</h2><p class="lv">${c.lv}</p>
   <div class="cbtn"><a class="o" href="cours/${c.f}.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a><a class="d" href="cours/${c.f}.pdf" download="${c.f}.pdf">Télécharger</a></div>
+  <details class="voir"><summary>Ce qu'on y trouve</summary><p>${c.d}</p></details>
   <p class="lv" style="margin-top:10px">Pour s'entraîner ensuite : ${c.fi.map(x=>`<a class="lk" href="#fiche-${x}">${ITEM[x].nom}</a>`).join(" · ")}</p></div></article>`).join("")}</div>${pg==="cours"?"</section>":"</details>"}`};
 /* ---- page « Mode d'emploi » ---- */
 /* ---- mode d'emploi : une rubrique par question ; sur téléphone, on ouvre celle qu'on veut ---- */
@@ -1756,7 +1757,7 @@ const dueHTML=codes=>{const D=dueList([...new Set(codes)]);if(!D.length)return""
  return`<section class="due" aria-labelledby="dueh"><h2 id="dueh">À refaire aujourd'hui</h2><p class="note2">Déjà imprimées ici il y a quelques jours. Y revenir aide à retenir.</p><ul>${D.map(([c,d])=>`<li><span><b>${ITEM[c].nom}</b> <small>imprimée il y a ${plural(d,"jour")}</small></span><span class="dact"><button class="pn go" data-print="${c}">Imprimer</button><button class="addf" data-addf="${c}">Ajouter à ma feuille</button><button class="lk" data-forget="${c}">Ne plus proposer</button></span></li>`).join("")}</ul></section>`};
 const MIXPG={sixieme:6,cinquieme:5,quatrieme:4,troisieme:3,seconde:2};
 const mixHTML=pg=>{const lv=MIXPG[pg];if(!lv)return"";const th=TRAIN[TLV[lv]].th,sel=v=>[1,2,3,4,6,10,20,30].map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
- return`<details class="rayon" id="r-mix"${OPEN?" open":""}><summary><h2>Tests A et B</h2><span class="cnt">2 tests</span></summary><p>Mesurer les progrès : le test A avant de s'entraîner (par exemple avec la séance mélangée), le test B 3 à 4 semaines après. Leurs questions sont réservées : elles n'apparaissent dans aucune fiche ni séance.</p><div class="grid">
+ return`<details class="rayon" id="r-mix"${OPEN?" open":""}><summary><h2>Tests A et B</h2><span class="cnt">2 tests</span></summary><p>Le test A maintenant, le test B dans 3 à 4 semaines. Leurs questions ne sont dans aucune fiche.</p><div class="grid">
  <article class="prod" id="p-tA${lv}"><h3>Test A · avant</h3><div class="ex">30 questions fixes, au moins deux par chapitre de ${TNOM[lv]}.</div>
   <details class="mode"><summary>Mode d'emploi</summary><p>À faire avant de commencer l'entraînement, en 30 minutes, sans aide. Noter le score sur la feuille. Ces questions sont réservées : elles n'apparaissent dans aucune autre fiche ni dans l'entraînement en ligne.</p><p class="du">Durée : 30 min. Le corrigé est sur une feuille à part.</p></details>
   <div class="buy"><button class="pn go" data-print="tA${lv}" data-n="1">Imprimer le test A</button></div></article>
@@ -1848,7 +1849,9 @@ function sheetHTMLask(){
  <div class="act"><button class="go2" id="askok">Oui, c'est mon professeur</button><button class="lk2" id="askno">Non, ne rien envoyer</button></div></section>`;
  return SHEET?`<p class="sheeton">Tes résultats partent à la feuille du professeur, code <b>${esc(codeF(SHEET))}</b>. <button class="lk" id="askoff">Ne plus envoyer</button></p>`:""}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const plainT=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1/$2").replace(/\^\{([^}]*)\}/g,"^$1").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"vecteur $1");
+/* une fraction écrite en ligne garde ses parenthèses quand le haut ou le bas est un calcul : {y – b/a} → (y – b)/a, {1/2x} → 1/(2x) */
+const plainP=(x,bas)=>/\S\s*[+–×÷·]\s*\S/.test(x)||bas&&/\d\s*[a-zπ√]|[a-zπ][a-zπ√]/i.test(x)?"("+x+")":x;
+const plainT=t=>t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,(m,a,b)=>plainP(a)+"/"+plainP(b,1)).replace(/\^\{([^}]*)\}/g,"^$1").replace(/√\{([^}]*)\}/g,"√($1)").replace(/→\{([^}]*)\}/g,"vecteur $1");
 const PREF={r16:"Factoriser : ",c7:"Résoudre : ",s7:"Développer et réduire : ",s8:"Factoriser : ",r4:"Réduire ou développer : ",r6:"Décomposer en facteurs premiers : ",s10:"Résoudre (solution sous forme d'intervalle) : ",s5:"Écrire sous forme d'intervalle ou calculer : ",l1:"Résoudre : ",l2:"Résoudre : ",p1:"Résoudre : ",p2:"Résoudre : "};
 /* fiches méthode : [règle, exemple] */
 const RAP={
@@ -2091,13 +2094,13 @@ function renderTrain(){
   <div class="tcard"><h2>${cpt()?"Mon compte":"Mon profil"}</h2>${compteLigne()||`<div class="cpl"><p><b>${esc(nomE(PR.cur))}</b>${u.grp?" · "+esc(u.grp):""} <span>Ta progression reste sur cet appareil.</span></p><button class="lk2" id="tswitch">Changer d'élève</button></div>`}<details class="voir"><summary>Ma classe${u.nc?"":" : "+esc(TRAIN[u.cls].nom)}</summary><div class="chips sm" id="tcls" role="group" aria-label="Ma classe">${Object.entries(TRAIN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${!u.nc&&k===u.cls}">${v.nom}</button>`).join("")}</div></details></div>${AC.role==="prof"?`<p class="note2"><a href="#suivi">Suivre mes élèves</a></p>`:""}`}
  else if(TS.view==="pl"){const P=TS.pl,X={hint:P.hint,last:P.last_},q=P.q,fb=P.fb,nq=P.n+(fb?0:1);
   h=`<div class="tcard"><div class="prog"><span>${DOM.find(d=>d.k===P.dk).nom} · question ${nq}</span><button class="lk2" id="tquit">Faire une pause</button></div><div class="bar2"><i style="width:${Math.min(100,P.n/PLT.max*100)}%"></i></div>
-  ${P.n>=12?`<p class="note2">Tu as déjà un point de départ. Continuer le rend plus sûr. <button class="lk" id="tstop">Arrêter là et voir mon résultat</button></p>`:`<p class="note2">Une vingtaine de questions, de la 6e à la 2nde. Certaines ne sont pas de ta classe : ne pas savoir est normal, dis-le et passe à la suite.</p>`}
+  ${P.n>=12?`<p class="note2">Tu as déjà un point de départ. <button class="lk" id="tstop">Arrêter là</button></p>`:P.n<3?`<p class="note2">Ne pas savoir est normal : touche « Je ne sais pas ».</p>`:""}
   ${qHTML(q)}
   <form id="tform" autocomplete="off"><input id="tans" aria-label="Ta réponse" placeholder="Ta réponse" ${fb?"disabled":""} value="${fb?esc(fb.g):X.hint?esc(X.last):""}"><button class="go2">${fb?"Suivant":"Valider"}</button></form>
   ${fb?retour(q,fb,1)+avisQ(fb):`${X.hint?`<p class="fb form" role="status">${X.hint}</p>`:""}${touches(q[2])}<button class="lk2" id="tskip">Je ne sais pas</button>`}<p class="hint">${aideS(q[2])}</p></div>`}
  else if(TS.view==="plend"){const P=TS.pl,T=DOM.map(d=>[d,nivCi(u,d)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]),F=T.filter(x=>x[1]===T[0][1]).slice(0,3),c=prochain(u);
   h=`<div class="tcard"><h2>${T.length?"Voici ce que tu sais déjà":"Le point de départ est trouvé"}</h2><p class="lead">${T.length?`Tes points forts : ${F.map(x=>`<b>${x[0].nom}</b>`).join(", ").replace(/, ([^,]*)$/," et $1")}, au niveau ${CN[F[0][1]]}.`:"On reprend les bases de 6e, un chapitre à la fois. Chaque leçon réussie se verra ici."} Une case se remplit à chaque classe gagnée.</p>${nivHTML(u)}
-  <p class="note2">Ce test est une estimation : il dit où reprendre, pas ce que tu vaux. Il se trompe parfois d'une classe, surtout sur les lignes « à confirmer ». Les leçons corrigent vite.</p>
+  <p class="note2">C'est une estimation : elle dit où reprendre, pas ce que tu vaux.</p>
   <div class="dact">${c?`<button class="go2" data-les="${c}">Commencer : ${esc(thN(c))}</button>`:""}<button class="lk2" id="tpath">Voir mon parcours</button><a class="lk2 lka" href="#carte">Voir la carte des chapitres</a></div><p class="note2">${esc(P.sent||"")}</p></div>`}
  else if(TS.view==="les"){const L=TS.les,q=L.qs[L.i],fb=L.fb,k=q.k||"",ex=k==="ex",fin=L.i+1>=L.qs.length,S=k==="co"&&!fb?q.pb?PB.aFinir(q.pb):ET.aFinir(q[3],q[1],q[2]):null;
   h=`<div class="tcard les"><div class="prog"><span>${esc(ex||k==="co"||!L.jour?thN(q[2]):L.title)} · ${L.i+1} sur ${L.qs.length}</span><button class="lk2" id="tquit">Quitter</button></div><div class="bar2"><i style="width:${L.i/L.qs.length*100}%"></i></div>
@@ -2732,7 +2735,7 @@ function renderFlash(){const cl=flCls(),C=flCh(cl),n=C.filter(x=>flOn(cl,x[0])).
  <div class="tf"><span class="lab2">Chapitres à interroger</span><div class="chs">${C.map(([c,t])=>`<label><input type="checkbox" data-fch="${c}"${flOn(cl,c)?" checked":""}>${esc(t)}</label>`).join("")}</div><p class="note2"><button class="lk" data-fall="1">Tout cocher</button> · <button class="lk" data-fall="0">Tout décocher</button></p></div>
  <div class="tf row"><div><span class="lab2">Nombre de questions</span><div class="chips sm" role="group" aria-label="Nombre de questions">${[3,5,8].map(k=>`<button data-fn="${k}" aria-pressed="${k===FL.n}">${k}</button>`).join("")}</div></div><div><span class="lab2">Affichage</span><div class="chips sm" role="group" aria-label="Affichage">${[["une","Une par une"],["toutes","Toutes ensemble"]].map(([k,t])=>`<button data-fm="${k}" aria-pressed="${k===FL.mode}">${t}</button>`).join("")}</div></div></div>
  <button class="go2" id="flgo"${n?"":" disabled"}>Projeter</button>${n?"":`<p class="note2">Cochez au moins un chapitre.</p>`}</section>
- <section class="tcard"><h2>Pendant la séance</h2><ul class="fla"><li><b>Mélangez l'ancien et le nouveau.</b> Un chapitre vu il y a un mois revient avant d'être oublié.</li><li><b>Laissez chercher tout le monde</b> avant de montrer la réponse : ardoise, brouillon, puis on lève la main.</li><li><b>Montrez la façon de faire</b>, surtout quand la réponse est juste chez la moitié de la classe seulement.</li><li><b>Au clavier ou avec une télécommande</b> : <kbd>Espace</kbd> ou <kbd>→</kbd> pour avancer, <kbd>←</kbd> pour revenir, <kbd>S</kbd> pour la solution, <kbd>Échap</kbd> pour quitter.</li></ul></section></div>`)}
+ <details class="tcard fldet"><summary>Conseils et raccourcis clavier</summary><ul class="fla"><li><b>Mélangez l'ancien et le nouveau</b> : un chapitre vu il y a un mois revient avant d'être oublié.</li><li><b>Laissez chercher tout le monde</b>, sur ardoise ou brouillon, avant de montrer la réponse.</li><li><b>Montrez la façon de faire</b> quand la classe est partagée.</li><li><b>Au clavier ou avec une télécommande</b> : <kbd>Espace</kbd> ou <kbd>→</kbd> pour avancer, <kbd>←</kbd> pour revenir, <kbd>S</kbd> pour la solution, <kbd>Échap</kbd> pour quitter.</li></ul></details></div>`)}
 /* l'écran projeté */
 const FE={on:false,L:[],i:0,rep:false,sol:false,fin:false};
 function flOuvre(L){Object.assign(FE,{on:true,t:Date.now(),L,i:0,rep:false,sol:false,fin:false});document.body.classList.add("proj");$("proj").hidden=false;const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});flRend();$("proj").focus()}
@@ -2849,7 +2852,7 @@ function renderGuide(foc){
   const d=(ch?g==="classe"?"Une fiche par élève, toutes différentes.":"Deux fiches différentes.":g==="mois"?"Deux par semaine, chacune avec sa date.":g==="test"?"30 questions, 30 minutes, sans aide.":"12 questions de 6 chapitres, 10 à 15 minutes.")+" Corrigé au dos.";
   const pr=`<button class="${ec&&el&&!G.fait?"gln":"go2"}" data-g="print">${ch?g==="classe"?"Imprimer":"Imprimer la fiche":"Imprimer"}</button>`,ecr=ec?`<button class="${el?"go2":"gln"}" data-g="ecran">${el?"M'entraîner à l'écran":"S'entraîner à l'écran"}</button>`:"";
   q=(ch?"":moi())+tete(t,d)+(G.fait?`<div class="gok" role="status"><b>${V("C'est dans tes téléchargements.","C'est dans vos téléchargements.")}</b> Recto-verso, bord long.${ch&&pp===2&&!land(code)?" Une coupe au milieu.":""}<br>${g==="test"?code[1]==="A"?"Le test B, dans un mois, montrera les progrès.":"Le progrès, c'est la différence avec le test A.":"Chercher sans regarder le dos, corriger aussitôt, refaire dans 3 jours."}</div><div class="act">${G.url?`<a class="go2" href="${G.url}" target="_blank" rel="noopener">Ouvrir le PDF</a>`:""}<button class="gln" data-g="fin">Autre chose</button></div>`
-   :`<div class="act">${g==="classe"?`<label class="gnb">Fiches ${listeS("nb","Nombre de fiches",[2,4,6,10,15,20,24,26,28,30,32,34].map(n=>[n,n]),f.length).replace(/<span class="sr">.*?<\/span>/,"")}</label>`:""}${el?ecr+pr:AC.role==="prof"?pr:pr+ecr}</div>`)
+   :`<div class="act">${g==="classe"?`<label class="gnb">Fiches <select data-gs="nb">${[2,4,6,10,15,20,24,26,28,30,32,34].map(n=>`<option${n===f.length?" selected":""}>${n}</option>`).join("")}</select></label>`:""}${el?ecr+pr:AC.role==="prof"?pr:pr+ecr}</div>`)
    +`<p class="gpl">${[ch?`<button class="lk" data-g="ajout">Ajouter un autre chapitre</button>`:"",g==="classe"&&POS[G.chap]?`<button class="lk" data-g="proj">Projeter ce chapitre</button>`:"",co?`<a class="lk" href="cours/${co.f}.pdf" target="_blank" rel="noopener">Lire le cours</a>`:"",g==="test"?`<button class="lk" data-g="ab">Voir le test ${code[1]==="A"?"B":"A"}</button>`:""].filter(Boolean).join("")}</p>`
    +(g==="feuille"||g==="mois"?`<details${G.det?" open":""}><summary>Retirer un chapitre pas encore vu</summary><div class="chs">${mixTh(MIX.cls).map(([c,n])=>`<label><input type="checkbox" data-gch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details>`:"");v=figHTML()}
  $("guide").className="guide"+(v?" deux":"")+(s==="chap"?" large":s==="besoin"?" moyen":"");

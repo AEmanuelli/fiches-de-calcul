@@ -91,5 +91,26 @@ const T = {
     t("iOS 15 simulé : séance, tables, problèmes, projection " + o.errs, !o.errs.length);
     await o.close();
   },
+  /* la réponse du corrigé, écrite en ligne comme dans les résultats envoyés au professeur, est acceptée dans les 60 chapitres :
+     (y – b)/a ne doit pas devenir y – b/a */
+  async ecrit(t) {
+    const o = await L.ouvrir({ vu: true }), p = o.page;
+    await p.goto(o.url + "#entrainement");
+    const r = await p.evaluate(() => {
+      const T = __T, mal = [];
+      let n = 0;
+      for (const c of Object.keys(T("POS")))
+        for (let i = 0; i < 300; i++) {
+          const q = T("mkQ")(c);
+          if (!q) continue;
+          n++;
+          const a = T("plainT")(q[1]), x = a.includes("≈") ? a.split("≈ ")[1] : a;
+          if (!T("check")(q[1], x) || T("forme")(q[1], x, c)) mal.push(c + " " + q[0] + " " + x);
+        }
+      return { n, mal: mal.slice(0, 5), k: mal.length };
+    });
+    t(`${r.n} réponses de corrigé, écrites en ligne : ${r.k} refusée(s) ${r.mal}`, r.n > 15000 && !r.k);
+    await o.close();
+  },
 };
 L.lance(T, "robustesse");

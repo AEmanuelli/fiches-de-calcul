@@ -1,31 +1,48 @@
 # Fiches de calcul
 
-Un site gratuit, sans publicité, pour s'entraîner en maths de la 6e à la 2nde : https://aemanuelli.github.io/fiches-de-calcul/
+Un site gratuit, sans publicité, pour avancer en maths **brique par brique**, de la 6e à la 2nde : https://aemanuelli.github.io/fiches-de-calcul/
 
 **En chantier.** Le site change souvent et peut contenir des erreurs. Une erreur, une idée ? [Vos retours sont les bienvenus](https://github.com/AEmanuelli/fiches-de-calcul/issues/new).
 
 - **À l'écran** : une séance courte chaque jour, préparée pour l'élève, avec un exemple d'abord et chaque erreur corrigée pas à pas.
-- **Sur papier** : des fiches et des séances mélangées en PDF, recto-verso, corrigé au dos. « Ajouter à ma feuille d'entraînement » réunit plusieurs fiches dans un seul PDF.
+- **Sur papier** : des fiches et des séances mélangées en PDF, recto-verso, corrigé au dos. « Ajouter à ma feuille » réunit plusieurs fiches dans un seul PDF.
 - **Au tableau** : des questions flash à projeter.
 
 Tout se passe dans le navigateur : pas de serveur, pas de base de données. Une fois ouvert, le site marche aussi sans connexion. Les cours (dossier `cours/`) sont rédigés en LaTeX et fournis en PDF, avec leurs exercices.
 
-## Première visite
+## L'accueil
 
-À la première ouverture, l'accueil guide pas à pas : élève, parent ou enseignant, puis la classe, puis le besoin. À la quatrième étape, une vraie feuille est affichée, recto et verso, prête à imprimer ; un élève peut aussi commencer le test de niveau. Une visite guidée d'une minute montre ensuite la page de la classe, une chose à la fois. Le guide se passe d'un clic et se reprend depuis l'accueil ou le mode d'emploi. Le rôle et la classe choisis restent sur l'appareil.
+L'accueil pose une question à la fois, et mène à la bonne page ou à la bonne feuille.
+
+- **Première visite** : élève, parent ou enseignant, puis « Que cherchez-vous ? », puis un niveau ou un chapitre, seulement si cela change la feuille. Trois choix au plus.
+- **Au retour** : une seule question. Le rôle et la classe sont gardés et se changent d'un geste. Ce qui est commencé (séance, test, feuille) ou la dernière fiche imprimée vient en premier.
+- **« Améliorer mon niveau en maths »** ne demande ni classe, ni initiales, ni compte.
+- **« Autre chose »** montre tout le site sur un écran, et propose d'écrire si rien ne convient.
+- **« Passer »**, la recherche et les onglets évitent le guide. Le bouton « Me guider » y ramène depuis les autres pages.
+
+| Adresse | Ce qu'on voit |
+| --- | --- |
+| `/` | Le guide, à chaque arrivée |
+| `/#troisieme`, `/#brevet`, `/#flash`… | La page demandée |
+| `/#fiche-r8` | Une fiche, sur la page de sa classe |
+| `/#carte-r8` | Un chapitre sur la carte |
+| `/?feuille=…` | L'entraînement, avec la demande d'accord pour la feuille du professeur |
+
+Le rôle, la classe, le nombre de fiches et une séance commencée (gardée deux jours) restent sur l'appareil.
 
 ## Rubriques
 
-- **Séance mélangée à imprimer** (page d'accueil et page de chaque classe, pour les parents et les professeurs) : une feuille, 11 questions de 6 chapitres mélangés et un problème à rédiger, corrigé et méthodes au dos. « Imprimer 4 semaines » donne 8 séances datées (jours 0, 3, 7, 10, 14, 17, 21, 24) ; l'algorithme FSRS-6, avec ses paramètres par défaut, choisit les chapitres à revoir à chaque séance. En 3e, elle garde quatre chapitres de 4e (relatifs, fractions, proportionnalité, Pythagore), utiles aux automatismes du brevet. Les chapitres pas encore vus se décochent. Seuls la classe et ces choix sont gardés, sur l'appareil.
-- **Toutes les fiches** : tables de multiplication (0 à 12), quotients, encadrements du millier au millième, fractions, équations du premier et du second degré.
+- **Séance mélangée** (« Imprimer une feuille » à l'accueil, et page de chaque classe) : une feuille, 11 questions de 6 chapitres mélangés et un problème à rédiger, corrigé et méthodes au dos. « Un mois » donne 8 séances datées (jours 0, 3, 7, 10, 14, 17, 21, 24) ; l'algorithme FSRS-6, avec ses paramètres par défaut, choisit les chapitres à revoir à chaque séance. En 3e, elle garde quatre chapitres de 4e (relatifs, fractions, proportionnalité, Pythagore), utiles aux automatismes du brevet. Les chapitres pas encore vus se décochent. Seuls la classe et ces choix sont gardés, sur l'appareil.
+- **Tables et bases** : tables de multiplication (0 à 12), quotients, encadrements du millier au millième, fractions, équations du premier et du second degré.
 - **Sixième** : nombres décimaux, opérations, premières fractions, pourcentages, proportionnalité, périmètres et aires, durées, premières probabilités (programme du BO n° 16 du 17 avril 2025).
 - **Cinquième** : priorités, nombres relatifs, nombres premiers, fractions, carrés et cubes, calcul littéral, équations, proportionnalité et ratios, angles, aires et volumes, moyenne et fréquence (BO n° 10 du 5 mars 2026, en vigueur en 5e depuis la rentrée 2026).
 - **Quatrième** : relatifs, priorités, fractions, puissances de 10, réduire et développer, équations, Pythagore, proportionnalité, statistiques, pourcentages.
-- **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : 9 automatismes dont 4 QCM pour 6 points sans calculatrice, puis problèmes pour 12 points et 2 points de rédaction, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. Une section « Annales officielles » renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
+- **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : 9 automatismes dont 4 QCM pour 6 points sans calculatrice, puis problèmes pour 12 points et 2 points de rédaction, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. La page **Brevet** réunit les sujets blancs et les annales : elle renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
 - **S'entraîner** :
-  - *Test de niveau* : une vingtaine de questions, de la 6e à la 2nde quelle que soit la classe de l'élève, pour situer l'élève **dans chaque compétence** (« Fractions : niveau 5e, Équations : niveau 4e »). Il se met en pause, se reprend, et peut s'arrêter dès la 12e question.
+  - *Test de niveau* : une vingtaine de questions, de la 6e à la 2nde, sans demander la classe, pour situer l'élève **dans chaque compétence** (« Fractions : niveau 5e, Équations : niveau 4e »). Il se met en pause, se reprend, et peut s'arrêter dès la 12e question.
   - *Séance du jour* : un ou deux essais sur des questions ratées, les chapitres qui risquent d'être oubliés, puis le chapitre suivant. Un chapitre nouveau commence par un exemple, puis un exemple à finir, puis des questions de la plus simple à la plus difficile. Après une erreur ou « Je ne sais pas » : la solution de cette question, étape par étape, un dessin quand il aide, un conseil si l'erreur est connue, et une question jumelle avant la fin.
+  - *Reprendre* : une séance commencée est gardée deux jours sur l'appareil, à la question près.
   - *Valider* : 4 bonnes réponses sur 5, à deux jours différents. Une compétence gagne une classe quand tous les chapitres de cette classe sont validés.
   - *Tables* : 36 produits, chacun revient juste avant d'être oublié. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
   - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
@@ -35,6 +52,8 @@ Tout se passe dans le navigateur : pas de serveur, pas de base de données. Une 
 
 ### Comment le test choisit ses questions
 
+Le test ne demande pas la classe. Sur des élèves simulés (2 500 par réglage), il place bien 80 % des compétences sans elle, contre 83 % avec elle, en 22 questions dans les deux cas. Si la classe est connue, il s'en sert.
+
 Pour chacune des 8 compétences, le test garde la probabilité de chaque niveau (modèle bayésien : un élève réussit 88 % des questions d'une classe acquise, 20 % de celles de la classe suivante). Il pose la question la plus utile, en préférant une question faisable, surtout après des erreurs ; les deux premières sont faciles. Sur des élèves simulés qui suivent ce modèle, il trouve la bonne classe dans 78 à 87 % des cas, et à une classe près dans 96 à 99 % ; avec un élève étourdi (25 % d'erreurs), 54 à 82 % et 83 à 97 %. **Il n'a pas encore été comparé à l'avis de professeurs sur de vrais élèves.**
 
 Impression : recto-verso, bord long.
@@ -43,9 +62,9 @@ Impression : recto-verso, bord long.
 
 Le site est statique : il n'a pas de serveur. Les comptes et les résultats sont gardés dans **une feuille Google du professeur** (ou du responsable du site), par un script Apps Script que le site fournit.
 
-1. Ouvrez [un nouveau projet Apps Script](https://script.google.com/create), effacez tout, collez le script affiché en bas de « S'entraîner en ligne » (rubrique « Enseignant »), enregistrez.
+1. Ouvrez [un nouveau projet Apps Script](https://script.google.com/create), effacez tout, collez le script de la page « Suivre mes élèves », enregistrez.
 2. **Déployer › Nouveau déploiement**, type « Application Web », exécuter en tant que **moi**, accès **tout le monde**. Autorisez, puis copiez l'adresse qui finit par `/exec`.
-3. Collez-la dans la même rubrique : le site vérifie la liaison et donne le lien des élèves (`…/?feuille=…`), avec un code de 6 caractères à leur transmettre.
+3. Collez-la sur la même page : le site vérifie la liaison et donne le lien des élèves (`…/?feuille=…`), avec un code de 6 caractères à leur transmettre.
 
 Le script crée le classeur « Fiches de calcul · progressions » : **Par chapitre** (réussite de chaque groupe sur 30 jours, le moins réussi en haut), **Par élève** (séances, réussite, chapitres à reprendre), **Comptes** (une ligne par élève, son niveau dans chaque compétence) et **Résultats** (une ligne par séance ou test). Les deux premiers sont refaits par le script : n'y écrivez rien.
 
@@ -92,7 +111,7 @@ Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modi
 `node tests/tout.js` lance tout, en une à deux minutes. Il faut Node, Playwright avec Chromium, Python 3 et poppler.
 
 - **Les maths** : `tests/etapes.js` et `tests/problemes.js` tirent des questions au hasard, puis des programmes Python séparés (`etapes_verif.py`, `problemes_verif.py`) refont chaque calcul sans utiliser le code du site. `tests/memoire.js` compare les révisions à la bibliothèque ts-fsrs.
-- **Le site** : `tests/site/` joue de vrais trajets dans Chromium : première visite, test de niveau, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
+- **Le site** : `tests/site/` joue de vrais trajets dans Chromium : accueil, 44 trajets d'élève, de parent et d'enseignant (téléphone, ordinateur, bouton Retour, clavier seul, sans réseau), test de niveau avec et sans la classe, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
 - **Le compte** : `tests/essai-sans-compte.js` suit un élève, du lien du professeur à un autre appareil. L'option `--en-ligne` fait le même essai sur le site publié. Le script Google est toujours exécuté sur place, dans un faux Google : rien n'est envoyé.
 - **Sans connexion** : `tests/hors-connexion.js`.
 - **Les avis** : `tests/site/avis.js` écrit et signale devant un faux formulaire Google. Aucun message ne part vraiment.

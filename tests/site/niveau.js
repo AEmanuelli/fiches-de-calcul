@@ -24,13 +24,12 @@ const go = async (cls, prof, shot, vp) => {
       await p.fill("#tans", q.a.includes("≈") ? q.a.split("≈ ")[1] : q.a);
       await p.press("#tans", "Enter");
       if (!(await p.locator(".fb.good").count())) {
-        t("bonne réponse refusée : " + JSON.stringify(q) + " " + (await p.innerText("#tin .fb")), false);
+        throw Error("bonne réponse refusée : " + JSON.stringify(q) + " " + (await p.innerText("#tin .fb")));
       }
     } else await p.click("#tskip");
     await p.click("#tform .go2");
     if (n > 30) {
-      t("test sans fin", false);
-      break;
+      throw Error("test sans fin");
     }
   }
   const r = await p.evaluate(() => {
