@@ -10,7 +10,7 @@ const mots = (t) => (nu(t).match(/[A-Za-zÀ-ÿœ']{2,}/g) || []).length;
 const ouDans = (d, f) => (/etapes/.test(f) ? "etapes" : /problemes/.test(f) ? "problemes" : /dessins/.test(f) ? "dessins" : /memoire/.test(f) ? "entrainer" : /^(CAT|MODE|regMix|mixHTML|mixOps|seance|doc30|testOps|encHTML|encSync|add|savePDF|pdfSheet|buildPDF|render(Cart|Preview|Mix)|sheetHTML|fmtHTML|modeHTML|cartePDF)/.test(d) ? "fiches" : /^(ANN|annHTML|brevet|[pq]\d|probleme|ex[A-Z0-9])/.test(d) ? "brevet" : /^(avis|AV|AIDE)/.test(d) ? "aide" : /^(fl|renderFlash|FL)/.test(d) ? "flash" : /^(compte|carteCompte|ERR|RES_OK|noSheet|garde|sheetHTML|link|teacher|envoyer|endLesson|nivTxt|recharge)/.test(d) ? "comptes" : /^(render(Guide|Catalog)|BES|LISTE|reprise|ROLE|moi|MUR|PLAN)/.test(d) ? "accueil" : "entrainer");
 
 (async () => {
-  const args = process.argv.slice(2), dossier = args[0] && path.resolve(args[0]), i = args.indexOf("--avant"), avant = i > 0 ? JSON.parse(fs.readFileSync(args[i + 1], "utf8")).textes : [];
+  const args = process.argv.slice(2), dossier = args[0] && path.resolve(args[0]), i = args.indexOf("--avant"), vieille = i > 0 ? JSON.parse(fs.readFileSync(args[i + 1], "utf8")) : {}, avant = vieille.textes || [];
   if (!dossier || !path.relative(RACINE, dossier).startsWith("..")) { console.log("Donnez un dossier hors du dépôt : la liste à relire n'a pas à être publique."); process.exit(1); }
   const fin = await P.demarre(), J = [...S, ...G], w = async () => { while (J.length) { const [n, o, f] = J.shift(); await P.scene(n, o, f); } };
   await Promise.all([w(), w(), w(), w()]);
@@ -80,8 +80,14 @@ const ouDans = (d, f) => (/etapes/.test(f) ? "etapes" : /problemes/.test(f) ? "p
   T.sort((a, b) => rang(a.partie) - rang(b.partie) || (a.s === "code") - (b.s === "code") || (/lecteur|dessin/.test(a.s) ? 1 : 0) - (/lecteur|dessin/.test(b.s) ? 1 : 0) || a.i - b.i);
   const grille = (t) => { const s = nu(t).toLowerCase(), m = new Set(); for (let i = 0; i < s.length - 2; i++) m.add(s.slice(i, i + 3)); return m; };
   const proche = (a, b) => { let n = 0; a.forEach((x) => b.has(x) && n++); return (2 * n) / (a.size + b.size || 1); };
-  const pris = new Set(), exact = new Map(avant.map((x) => [x.p + "|" + nu(x.t), x])), restes = [];
-  for (const u of T) { const x = exact.get(u.partie + "|" + nu(u.t)); if (x && !pris.has(x.k)) { u.k = x.k; if (x.d) u.d = x.d; pris.add(x.k); } else restes.push(u); }
+  /* même texte au même endroit, sinon même texte dans la même partie, sinon texte ressemblant (il a été modifié) */
+  const pris = new Set(), rend = (u, x) => { u.k = x.k; if (x.d) u.d = x.d; pris.add(x.k); };
+  for (const cle of [(p, l, s, t) => [p, l, s, nu(t)].join("|"), (p, l, s, t) => p + "|" + nu(t)]) {
+    const M = new Map();
+    for (const x of avant) if (!pris.has(x.k)) { const c = cle(x.p, x.l, x.s, x.t); if (!M.has(c)) M.set(c, x); }
+    for (const u of T) { if (u.k) continue; const x = M.get(cle(u.partie, u.lieu, u.s, u.t)); if (x && !pris.has(x.k)) rend(u, x); }
+  }
+  const restes = T.filter((u) => !u.k);
   let changes = 0;
   const libres = avant.filter((x) => !pris.has(x.k)).map((x) => ({ ...x, m: grille(x.t) }));
   for (const u of restes) { const m = grille(u.t); let b = null, s = 0.5; for (const x of libres) if (x.p === u.partie && !pris.has(x.k)) { const y = proche(m, x.m) + (x.l === u.lieu ? 0.1 : 0); if (y > s) { s = y; b = x; } } if (b) { u.k = b.k; pris.add(b.k); changes++; } }
@@ -91,7 +97,7 @@ const ouDans = (d, f) => (/etapes/.test(f) ? "etapes" : /problemes/.test(f) ? "p
   const textes = T.map((u) => ({ k: u.k, p: u.partie, l: u.lieu, u: u.lien || "", s: u.s, t: u.t, ...(u.q ? { q: u.q } : {}), ...(u.s === "code" ? { c: 1 } : {}), ...(u.o ? { o: u.o } : {}), ...(u.d ? { d: u.d } : {}) }));
   fs.mkdirSync(dossier, { recursive: true });
   let commit = ""; try { commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: RACINE }).toString().trim(); } catch (e) {}
-  fs.writeFileSync(path.join(dossier, "textes.json"), JSON.stringify({ commit, parties: PARTIES, textes }, null, 0).replace(/\},\{"k"/g, '},\n{"k"'));
+  fs.writeFileSync(path.join(dossier, "textes.json"), JSON.stringify({ commit, ...(vieille.base ? { base: vieille.base } : {}), parties: PARTIES, textes }, null, 0).replace(/\},\{"k"/g, '},\n{"k"'));
   console.log(`${textes.length} textes à relire (${L.length} avant regroupement des mots courts), ${codes} jamais vus à l'écran, ${inventaire.length} phrases dans le code dont ${vues.size} affichées`);
   console.log(PARTIES.map(([p, n]) => n + " : " + textes.filter((x) => x.p === p).length).join(" · "));
   if (avant.length) console.log(`${pris.size - changes} inchangés, ${changes} modifiés, ${textes.length - pris.size} nouveaux, ${avant.length - pris.size} disparus`);
