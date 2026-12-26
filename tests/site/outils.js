@@ -60,6 +60,14 @@ exports.ouvrir = async ({ vu, avis, ...opt } = {}) => {
     },
   };
 };
+/* écran de départ sans compte : un élève seul commence sans rien donner ; ses initiales sont derrière « Vous êtes plusieurs… » */
+exports.commence = async (p, ini) => {
+  if (ini) {
+    if (!(await p.locator("#tini").isVisible())) await p.click("#tin details summary");
+    await p.fill("#tini", ini);
+  }
+  await p.click("#tstart");
+};
 /* déroule la leçon en cours jusqu'au bilan ; faux : numéros des questions à rater */
 exports.joue = async (p, faux = [], max = 40) => {
   const vus = [];

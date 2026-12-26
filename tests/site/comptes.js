@@ -173,14 +173,14 @@ const T = {
       p = o.page;
     await p.goto(o.url + "#entrainement");
     t("sans feuille : pas de compte proposé", (await p.locator("#tstart").isVisible()) && !(await p.locator(".cpt").count()));
-    await p.click(".teach summary");
+    await p.click('#tin a[href="#suivi"]');
+    await p.waitForSelector("#turl");
     await p.fill("#turl", U);
     await p.click("#tsave");
     await p.waitForFunction(() => /Liaison vérifiée/.test(document.getElementById("tetat").textContent));
     t("liaison vérifiée, code montré", /PROF01/.test(await p.innerText("#tlink")));
     const v = await app(null, { v1: true });
-    await v.page.goto(v.url + "#entrainement");
-    await v.page.click(".teach summary");
+    await v.page.goto(v.url + "#suivi");
     await v.page.fill("#turl", U);
     await v.page.click("#tsave");
     await v.page.waitForFunction(() => /ne répond pas comme prévu/.test(document.getElementById("tetat").textContent));
@@ -190,8 +190,7 @@ const T = {
         q = await app(g2);
       const vrai = g2.get;
       g2.get = () => ({ ok: true, v: 2 });
-      await q.page.goto(q.url + "#entrainement");
-      await q.page.click(".teach summary");
+      await q.page.goto(q.url + "#suivi");
       await q.page.fill("#turl", U);
       await q.page.click("#tsave");
       await q.page.waitForFunction(() => /Liaison vérifiée/.test(document.getElementById("tetat").textContent));

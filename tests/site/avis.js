@@ -74,7 +74,7 @@ const T = {
       x = o.texte();
     t("au bon formulaire, dans la bonne question, et rien d'autre", r.url === GOOGLE && r.methode === "POST" && Object.keys(r.champs).join() === "entry.123456");
     t("le message arrive tel quel", x.startsWith(m + "\n"));
-    t("avec qui, quelle page, quel appareil", /De : Parent\nPage : Accueil\nAppareil : \S+, Chrome \d+$/.test(x));
+    t("avec qui, quelle page, quel appareil", /De : Parent\nPage : Accueil, qui êtes-vous\nAppareil : \S+, Chrome \d+$/.test(x));
     t("ni cookie, ni adresse de la page", !r.entetes.cookie && !r.entetes.referer);
     t("on remercie", /Votre message est parti/.test(await p.innerText("#avf")) && (await o.focus()) === "Fermer");
     t("rien ne reste sur l'appareil", (await p.evaluate(() => localStorage.getItem("fiches-avis"))) === null);
@@ -129,7 +129,7 @@ const T = {
     await g.page.fill("#avm", "Vu au premier écran");
     await g.page.click("#avgo");
     await g.page.waitForSelector("#avf .good");
-    t("la première visite se reconnaît", /De : non précisé\nPage : Première visite/.test(g.texte()) && !g.errs.length);
+    t("l'étape de l'accueil se reconnaît", /De : non précisé\nPage : Accueil, qui êtes-vous/.test(g.texte()) && !g.errs.length);
     await g.close();
   },
   async coupure(t) {
@@ -234,8 +234,7 @@ const T = {
     await p.evaluate(() => localStorage.clear());
     await p.goto(o.url + "#entrainement");
     await p.reload();
-    await p.fill("#tini", "CD");
-    await p.click("#tstart");
+    await L.commence(p, "CD");
     await p.click("#tskip");
     await p.click('[data-avis="q"]');
     t("sans réponse, « Ma réponse est juste » n'est pas proposé", (await p.locator("[data-avr]").count()) === 2 && /pas répondu/.test(await p.innerText(".avq")));

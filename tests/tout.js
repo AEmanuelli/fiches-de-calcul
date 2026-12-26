@@ -4,8 +4,8 @@ const { spawn } = require("child_process"), path = require("path");
 const TESTS = [
   ["versions.js"], ["memoire.js"], ["problemes.js", "60"], ["etapes.js", "120"], ["hors-connexion.js"],
   ["essai-sans-compte.js", "trajet"], ["essai-sans-compte.js", "milieu", "leçons sans"], ["essai-sans-compte.js", "Changer", "neuf"],
-  ["site/script-google.js"], ["site/robustesse.js"], ["site/envoi.js"], ["site/entrainement.js", "mois"], ["site/entrainement.js", "trois_jours", "tables", "problemes", "choisir"],
-  ["site/guide.js", "parent", "mois", "eleve", "prof", "retour"], ["site/guide.js", "avant", "clavier", "lien", "chantier"], ["site/guide.js", "visite"],
+  ["site/script-google.js"], ["site/robustesse.js"], ["site/envoi.js"], ["site/entrainement.js", "mois"], ["site/entrainement.js", "trois_jours", "tables", "problemes", "choisir"], ["site/entrainement.js", "reprendre", "seul"],
+  ["site/guide.js", "parent", "mois", "eleve", "avant"], ["site/guide.js", "prof", "retour", "ecran"], ["site/guide.js", "liens", "chantier"], ["site/guide.js", "tout", "plusdevisite", "clavier"],
   ["site/niveau.js"], ["site/comptes.js", "cycle", "ancien", "vieux"], ["site/comptes.js", "code", "prof", "hostile", "raz"], ["site/flash.js", "trajet"], ["site/flash.js", "tailles"],
   ["site/avis.js", "sans", "envoi", "brouillon"], ["site/avis.js", "role", "coupure"], ["site/avis.js", "question", "ailleurs", "vieux"]
 ];

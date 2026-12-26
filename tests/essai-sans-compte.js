@@ -53,7 +53,7 @@ async function ouvrir(dossier, quand, url = LIEN) {
 const bouton = (p, nom) => p.locator("#tin").getByRole("button", { name: nom, exact: true });
 const eleve = p => p.evaluate(() => ESSAI.eleve());
 /* ce qui compte pour l'élève */
-const acquis = u => ({ cls: u.cls, grp: u.grp, xp: u.xp, days: u.days, niv: u.niv, nivD: u.nivD, sj: u.sj || "", er: u.er || [], vi: u.vi || [], vn: u.vn || 0, tb: u.tb || {},
+const acquis = u => ({ cls: u.cls, nc: u.nc || 0, grp: u.grp, xp: u.xp, days: u.days, niv: u.niv, nivD: u.nivD, sj: u.sj || "", er: u.er || [], vi: u.vi || [], vn: u.vn || 0, tb: u.tb || {},
   sk: Object.fromEntries(Object.entries(u.sk).sort().map(([k, s]) => [k, { lvl: s.lvl, h: s.h, p: s.p || 0, pd: s.pd || "", v: s.v || 0, S: s.S || 0, D: s.D || 0, j: s.j || 0, ko: s.ko || "" }])) });
 const memeProgres = (a, b, m) => assert.deepStrictEqual(acquis(a), acquis(b), m);
 
@@ -89,9 +89,13 @@ async function commencer(p, ini) {
   await bouton(p, "Essayer sans compte").click();
   await p.locator("#tini").fill(ini);
   await p.locator("#tgrp").fill("4B");
-  await bouton(p, "Quatrième").click();
-  await bouton(p, "Commencer par le test de niveau").click();
+  await bouton(p, "Commencer").click();
   await p.locator("#tans").waitFor();
+}
+/* la classe est facultative : on la dit sur la page du parcours */
+async function maClasse(p, nom) {
+  if (!await p.locator("#tcls").isVisible()) await p.locator("#tin summary", { hasText: "Ma classe" }).click();
+  await p.locator("#tcls").getByRole("button", { name: nom }).click();
 }
 async function sauvegarde(p) { await p.getByText(/Progression sauvegardée à/).waitFor(); }
 async function noterCarte(p) {
@@ -111,7 +115,9 @@ const essais = {
     await commencer(p, "ab");
     for (let i = 0; i < 6; i++) await repondre(p, i % 3 !== 2);
     await bouton(p, "Faire une pause").click();
-    const pause = await eleve(p); assert.equal(pause.cur, "AB"); assert.equal(pause.u.enc.n, 6); assert.equal(pause.u.cls, "quatrieme");
+    assert.equal((await eleve(p)).u.nc, 1, "tant que l'élève ne dit pas sa classe, elle reste inconnue");
+    await maClasse(p, "Quatrième");
+    const pause = await eleve(p); assert.equal(pause.cur, "AB"); assert.equal(pause.u.enc.n, 6); assert.equal(pause.u.cls, "quatrieme"); assert.equal(pause.u.nc, undefined);
     assert.equal(google.lignes("Comptes").length, 0, "aucun compte créé pendant l'essai");
     await ctx.close();
 
@@ -156,7 +162,7 @@ const essais = {
     await bouton(p, "Terminer").click();
     await sauvegarde(p);
     /* changer de classe est aussi une progression à garder */
-    await p.locator("#tcls").getByRole("button", { name: "Cinquième" }).click();
+    await maClasse(p, "Cinquième");
     await sauvegarde(p);
     const fin = await eleve(p); assert.equal(fin.u.xp, 10 * justes); assert.equal(fin.u.vi.length, 1); assert.equal(Object.keys(fin.u.tb).length, 5); assert.equal(fin.u.cls, "cinquieme");
     await ctx.close();

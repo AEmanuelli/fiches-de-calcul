@@ -89,7 +89,7 @@ const T = {
   },
   async problemes(t) {
     const o = await ouvre("troisieme", { ...NIV, niv: { nb: 4, fr: 3, pr: 4, do: 3, li: 3, eq: 3, fo: 1, ge: 3 } }), p = o.page;
-    await p.click('[data-node="pb3"]'); await p.click('[data-les="pb3"]'); t("exemple avec un schéma et une phrase", (await p.locator(".ds").count()) > 0 && (await p.locator(".phr").count()) === 1); await suivant(p); await juste(p); await suivant(p);
+    await p.click('[data-ccl="pb"]'); await p.click('[data-node="pb3"]'); await p.click('[data-les="pb3"]'); t("exemple avec un schéma et une phrase", (await p.locator(".ds").count()) > 0 && (await p.locator(".phr").count()) === 1); await suivant(p); await juste(p); await suivant(p);
     await p.click("#taide"); t("première aide : par où commencer", /Pour commencer/.test(await p.innerText(".rap")));
     const x = await p.evaluate(() => { const q = __T("TS").les.qs[__T("TS").les.i], z = q.pb.x[0]; return z && [typeof z[0] === "number" ? __T("numF")(z[0]) : __T("plainT")(z[0]), z[1]]; });
     if (x) { await repond(p, x[0]); t("erreur classique reconnue", (await p.innerText(".fb.bad")).replace(/\s/g, "").includes(x[1].replace(/\s/g, "").slice(0, 25))); await suivant(p); }
@@ -97,9 +97,63 @@ const T = {
   },
   async choisir(t) {
     const o = await ouvre("quatrieme", NIV), p = o.page;
-    for (const [cls, n] of [["sixieme", 13], ["cinquieme", 14], ["quatrieme", 13], ["troisieme", 12], ["seconde", 11]]) { await p.click(`[data-ccl="${cls}"]`); const k = await p.locator(".lch li").count(); t(`${cls} : ${k} lignes, problèmes compris`, k >= n && /Problèmes/.test(await p.innerText(".lch"))); }
-    await p.click('[data-node="s7"]'); t("la méthode s'ouvre dans la liste", /Méthode/.test(await p.innerText(".chp"))); await p.click('[data-les="s7"]'); t("la leçon commence", (await etat(p)).k === "ex"); await p.click("#tquit");
+    /* les 60 chapitres et les 5 niveaux de problèmes, chacun une seule fois, du plus simple au plus avancé */
+    const vus = [], ordre = ["6e", "5e", "4e", "3e", "2nde"];
+    for (const k of await p.$$eval("[data-ccl]", (B) => B.map((b) => b.dataset.ccl))) {
+      await p.click(`[data-ccl="${k}"]`);
+      const x = await p.$$eval(".lch .chb", (B) => B.map((b) => [b.dataset.node, b.querySelector("small").textContent]));
+      vus.push(...x.map((y) => y[0]));
+      const r = x.map((y) => ordre.indexOf(y[1]));
+      t(`${k} : ${x.length} lignes, du plus simple au plus avancé`, x.length >= 3 && r.every((v, i) => v >= 0 && (!i || v >= r[i - 1])));
+    }
+    const tous = await p.evaluate(() => Object.keys(__T("POS")));
+    t(`${vus.length} lignes : tous les chapitres, une fois chacun, et les problèmes`, vus.length === tous.length + 5 && new Set(vus).size === vus.length && tous.every((c) => vus.includes(c)) && tous.length === 60);
+    await p.click('[data-ccl="li"]');
+    await p.click('[data-node="s7"]'); t("la méthode s'ouvre dans la liste", /Méthode/.test(await p.innerText(".chp"))); await p.click('[data-les="s7"]'); t("la leçon commence", (await etat(p)).k === "ex"); await p.click("#tquit"); t("rien de commencé : rien à reprendre", !(await p.locator("#trep").count()));
     await p.click("#tmix"); const m = await L.joue(p); t(`séance mélangée : ${m.length} questions, chapitres variés`, m.length === 10 && new Set(m.map(q => q.c)).size >= 3); t("aucune erreur " + o.errs, !o.errs.length); await o.close();
+  }
+  ,
+  /* une séance commencée survit à « Quitter », à une page rechargée, à un écran de correction ; elle ne se mélange pas */
+  async reprendre(t) {
+    const o = await ouvre("quatrieme", NIV), p = o.page;
+    const ou = () => p.evaluate(() => { const L = __T("TS").les; return { i: L.i, n: L.qs.length, ok: L.ok, log: L.log.length, q: L.qs.map((q) => q[3] + q.k).join("|"), titre: L.title }; });
+    await p.click("#tjour");
+    while ((await etat(p)).k === "ex") await suivant(p);
+    await juste(p); await suivant(p);
+    while ((await etat(p)).k === "ex") await suivant(p);
+    const a = await ou();
+    await p.click("#tquit"); t("« Quitter » : la séance attend, à la bonne question", new RegExp(`question ${a.i + 1} sur ${a.n}`).test(await p.innerText(".jour")));
+    await p.reload(); await p.click("#trep"); const b = await ou();
+    t("page rechargée : mêmes questions, même place, même score", JSON.stringify(a) === JSON.stringify(b));
+    await repond(p, "987654"); const xp = await p.evaluate(() => __T("me")().sk && JSON.stringify(__T("me")().sk)); await p.reload();
+    t("rechargée sur une correction : on passe à la suite, rien n'est compté deux fois", (await p.evaluate(() => JSON.stringify(__T("me")().sk))) === xp && new RegExp(`question ${a.i + 2} sur ${a.n + 1}`).test(await p.innerText(".jour")));
+    await p.goto(o.url); await p.reload();
+    t("à l'accueil, c'est le premier choix", /Reprendre/.test(await p.locator("#guide .gch button").first().innerText()) && new RegExp(`question ${a.i + 2} sur`).test(await p.locator("#guide .gch button").first().innerText()));
+    await p.locator("#guide .gch button").first().click(); await p.waitForSelector("#qb"); t("une touche, et on y est", (await ou()).i === a.i + 1);
+    /* un autre élève sur le même appareil ne la voit pas */
+    await p.evaluate(() => { const P = __T("PR"); P.list.ZZ = __T("propre")({ cls: "quatrieme" }); P.cur = "ZZ"; __T("saveP")(); }); await p.reload();
+    t("un autre élève ne la voit pas", !(await p.locator("#trep").count()));
+    await p.evaluate(() => { __T("PR").cur = "AB"; __T("saveP")(); }); await p.reload(); await p.click("#trep");
+    await L.joue(p); t("finie : bilan complet", (await p.locator(".score").count()) === 1 && (await p.evaluate(() => localStorage.getItem("fiches-lecon"))) === null);
+    await p.click("#tpath"); t("finie : plus rien à reprendre", !(await p.locator("#trep").count()));
+    /* trop vieille ou abîmée : ignorée */
+    await p.evaluate(() => __T("startLesson")("r1")); while ((await etat(p)).k === "ex") await suivant(p); await juste(p); await p.click("#tquit"); t("une leçon choisie se reprend aussi", (await p.locator("#trep").count()) === 1);
+    await p.clock.fastForward(3 * 864e5); await p.reload(); t("après trois jours, on repart à neuf", !(await p.locator("#trep").count()));
+    for (const z of ["{", "[]", '{"id":"AB","qs":[]}', JSON.stringify({ id: "AB", d: "2099-01-01", i: 0, log: [], vi: [], ch: {}, qs: [["x", "y", "zz", "x", "q"]] })]) { await p.evaluate((v) => localStorage.setItem("fiches-lecon", v), z); await p.reload(); t("mémoire abîmée ignorée : " + z.slice(0, 22), (await p.locator("#tjour").count()) === 1 && !(await p.locator("#trep").count())); }
+    t("aucune erreur " + o.errs, !o.errs.length); await o.close();
+  },
+  /* un élève seul ne donne rien : ni classe, ni initiales ; on ne les lui demande que si un professeur doit le reconnaître */
+  async seul(t) {
+    const o = await L.ouvrir({ vu: true }), p = o.page; p.setDefaultTimeout(5000);
+    await p.goto(o.url + "#entrainement"); t("ni classe ni initiales demandées", !(await p.locator("#tcls").count()) && !(await p.locator("#tini").isVisible()));
+    await p.click("#tstart"); await p.waitForSelector("#tans"); t("une touche, et le test commence", /question 1/.test(await p.innerText("#tin")));
+    const u = () => p.evaluate(() => ({ cur: __T("PR").cur, noms: Object.keys(__T("PR").list), u: __T("me")() }));
+    t("classe inconnue, pas inventée", (await u()).u.nc === 1 && (await p.evaluate(() => __T("nomCl")(__T("me")()))) === "");
+    await p.click("#tskip"); await p.click("#tform .go2"); await p.click("#tquit"); t("« Moi » plutôt que des initiales", /Moi/.test(await p.innerText("#tin")) && !/MOI/.test(await p.innerText("#tin")));
+    await p.click("#tswitch"); t("un deuxième élève donne ses initiales", await p.locator("#tini").isVisible()); await p.click("#tstart"); t("elles sont alors nécessaires", /une à quatre lettres/.test(await p.innerText("#terr"))); await p.click('[data-prof="MOI"]');
+    await p.goto(o.url + "?feuille=" + encodeURIComponent("https://script.google.com/macros/s/AKfycbPROF_aaaaaaaPROF01/exec") + "#entrainement"); await p.click("#askok"); t("lien d'un professeur : d'abord les initiales", (await p.locator(".ask").count()) === 1 && (await p.evaluate(() => localStorage.getItem("fiches-feuille-ok"))) === null);
+    const avant = (await u()).u.enc.n; await p.fill("#aini", "zo"); await p.click("#askok"); const z = await u(); t("la progression suit les initiales", z.cur === "ZO" && z.noms.join() === "ZO" && z.u.enc.n === avant && (await p.evaluate(() => localStorage.getItem("fiches-feuille-ok"))) !== null);
+    t("aucune erreur " + o.errs, !o.errs.length); await o.close();
   }
 };
 L.lance(T, "séance du jour, tables, problèmes");

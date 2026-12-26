@@ -17,8 +17,7 @@ const T = {
         await o.ctx.route(re, (r) => r.abort());
         try {
           await p.goto(o.url + "#entrainement");
-          await p.fill("#tini", "AB");
-          await p.click("#tstart");
+          await L.commence(p, "AB");
           await p.click("#tskip");
           await p.click("#tform .go2");
           await p.click("#tquit");
@@ -65,8 +64,7 @@ const T = {
       CSS.supports = (a, b) => (/cqi|:has|svh/.test(a + (b || "")) ? false : v(a, b));
     });
     await p.goto(o.url + "#entrainement");
-    await p.fill("#tini", "AB");
-    await p.click("#tstart");
+    await L.commence(p, "AB");
     for (let i = 0; i < 3; i++) {
       await p.click("#tskip");
       await p.click("#tform .go2");
@@ -82,6 +80,7 @@ const T = {
       await p.waitForTimeout(20);
     }
     await p.click("#tpath");
+    await p.click('[data-ccl="pb"]');
     await p.click('[data-node="pb3"]');
     await p.click('[data-les="pb3"]');
     await L.joue(p);

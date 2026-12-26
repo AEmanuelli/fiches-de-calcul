@@ -24,19 +24,19 @@ const essai = (n, c) => { assert(c, n); console.log("OK     " + n); };
   const gardes = await p.evaluate(async () => { const L = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) L.push(new URL(r.url).pathname); return L.sort(); });
   for (const f of ["/", "/js/etapes.js", "/js/dessins.js", "/js/memoire.js", "/js/problemes.js", "/lib/jspdf.umd.min.js", "/lib/fs-Regular.woff"]) essai("gardé dès la première visite : " + f, gardes.includes(f));
 
-  coupe = true; await p.goto(url + "?x=1#entrainement"); await p.waitForSelector("#tini");
+  coupe = true; await p.goto(url + "?x=1#entrainement"); await p.waitForSelector("#tstart");
   essai("réseau coupé : la page s'ouvre", await p.evaluate(() => !!(window.FICHES && window.Etapes && window.Problemes && window.Memoire && window.Dessins && window.jspdf)));
-  await p.fill("#tini", "AB"); await p.click("#tstart"); await p.click("#tskip"); await p.click("#tform .go2"); await p.click("#tquit"); await p.click("#tjour");
+  await p.click("#tstart"); await p.click("#tskip"); await p.click("#tform .go2"); await p.click("#tquit"); await p.click("#tjour");
   essai("réseau coupé : la séance commence", await p.locator("#qb").isVisible());
   await p.goto(url + "#troisieme"); const [d] = await Promise.all([p.waitForEvent("download"), p.click('#mix [data-mix="1"]')]);
   essai("réseau coupé : une feuille se télécharge", fs.statSync(await d.path()).size > 8000);
 
-  coupe = false; change = h => h.replace("<title>Fiches de calcul</title>", "<title>Nouvelle version</title>").replace(/js\/etapes\.js\?v=[0-9a-f]+/, "js/etapes.js?v=abcdef01");
-  await p.goto(url + "?y=1"); essai("en ligne : la nouvelle version arrive tout de suite", await p.title() === "Nouvelle version"); await p.waitForTimeout(500);
+  coupe = false; const pied = () => p.locator(".foot").textContent(); change = h => h.replace("Sans publicité ni cookie.", "Nouvelle version").replace(/js\/etapes\.js\?v=[0-9a-f]+/, "js/etapes.js?v=abcdef01");
+  await p.goto(url + "?y=1"); essai("en ligne : la nouvelle version arrive tout de suite", /Nouvelle version/.test(await pied())); await p.waitForTimeout(500);
   const v = await p.evaluate(async () => { const L = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/etapes/.test(r.url)) L.push(new URL(r.url).search); return L; });
   essai("l'ancien fichier est remplacé : " + v, v.join() === "?v=abcdef01");
   lent = 60000; const t = Date.now(); await p.goto(url + "?z=1", { waitUntil: "domcontentloaded" }); lent = 0;
-  essai("réseau très lent : la copie s'ouvre en " + Math.round((Date.now() - t) / 1000) + " s", await p.title() === "Nouvelle version" && Date.now() - t < 45000);
+  essai("réseau très lent : la copie s'ouvre en " + Math.round((Date.now() - t) / 1000) + " s", /Nouvelle version/.test(await pied()) && Date.now() - t < 45000);
 
   await p.goto(url + "#aide"); await p.evaluate(() => { document.getElementById("a-vie").open = true; }); await p.click("[data-raz]"); await Promise.all([p.waitForNavigation(), p.click("[data-raz]")]); await p.waitForTimeout(400);
   essai("« Effacer » retire aussi la copie du site", await p.evaluate(async () => !(await caches.keys()).length && !(await navigator.serviceWorker.getRegistrations()).length));

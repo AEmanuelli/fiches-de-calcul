@@ -92,8 +92,7 @@ const T = {
     // enseignant
     o = await mk();
     p = o.page;
-    await p.goto(o.url + "#entrainement");
-    await p.click(".teach summary");
+    await p.goto(o.url + "#suivi");
     await p.fill("#turl", A);
     await p.click("#tsave");
     t("enseignant : lien et code", /PROF01/.test(await p.innerText("#tlink")) && (await st(p)) === A + "|" + A);

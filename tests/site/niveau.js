@@ -4,10 +4,13 @@ const go = async (cls, prof, shot, vp) => {
   const o = await L.ouvrir(vp ? { viewport: vp } : {}),
     p = o.page;
   p.setDefaultTimeout(5000);
+  /* cls : classe déjà connue du site (choisie pour imprimer) ; null : élève qui n'a rien dit */
+  if (cls)
+    await o.ctx.addInitScript((c) => {
+      if (!localStorage.getItem("fiches-accueil")) localStorage.setItem("fiches-accueil", JSON.stringify({ vu: 1, role: "eleve", cls: c }));
+    }, cls);
   await p.goto(o.url + "#entrainement");
-  await p.click(`#tcls [data-v="${cls}"]`);
-  await p.fill("#tini", "AB");
-  await p.click("#tstart");
+  await L.commence(p);
   let n = 0,
     seen = [];
   while (await p.locator("#tform").count()) {
@@ -39,51 +42,62 @@ const go = async (cls, prof, shot, vp) => {
 };
 const cap = { fr: 2, do: 2 };
 const T = {
-  async profils(t) {
-    const A = { nb: 2, fr: 1, pr: 2, do: 2, li: 1, eq: 1, fo: -1, ge: 3 };
-    const x = await go("troisieme", A, "n3-");
-    let e = 0;
-    for (const k in A) {
-      const v = x.r[k],
-        w = A[k];
-      if (k === "fo" ? v >= 3 : v !== w) e++;
+  async profils(tt) {
+    for (const k of ["troisieme", null]) {
+      const t = (n, v) => tt((k ? "classe connue : " : "classe inconnue : ") + n, v);
+      const A = { nb: 2, fr: 1, pr: 2, do: 2, li: 1, eq: 1, fo: -1, ge: 3 };
+      const x = await go(k, A, "n3-");
+      let e = 0;
+      for (const k in A) {
+        const v = x.r[k],
+          w = A[k];
+        if (k === "fo" ? v >= 3 : v !== w) e++;
+      }
+      t("profil irrégulier retrouvé (écarts : " + e + ")", e <= 1);
+      t("questions de plusieurs classes : " + [...new Set(x.seen.map((q) => q.ci))].sort(), new Set(x.seen.map((q) => q.ci)).size >= 3);
+      t("conseil : classe la plus basse d'abord", /Commencer : (Ajouter des fractions|Fractions|Calcul littéral|Équations)/.test(await x.p.innerText("#tin")));
+      await x.p.click("#tpath");
+      await x.p.click("#dniv .note2 a");
+      await x.p.waitForTimeout(300);
+      t("carte : chapitres acquis cochés", (await x.p.locator(".kn.acq").count()) > 5 && (await x.p.locator(".kn.est").count()) > 3 && (await x.p.locator(".kn.nxt").count()) > 3);
+      t("0 erreur", !x.o.errs.length);
+      await x.o.close();
     }
-    t("profil irrégulier retrouvé (écarts : " + e + ")", e <= 1);
-    t("questions de plusieurs classes : " + [...new Set(x.seen.map((q) => q.ci))].sort(), new Set(x.seen.map((q) => q.ci)).size >= 3);
-    t("conseil : classe la plus basse d'abord", /Commencer : (Ajouter des fractions|Fractions|Calcul littéral|Équations)/.test(await x.p.innerText("#tin")));
-    await x.p.click("#tpath");
-    await x.p.click("#dniv .note2 a");
-    await x.p.waitForTimeout(300);
-    t("carte : chapitres acquis cochés", (await x.p.locator(".kn.acq").count()) > 5 && (await x.p.locator(".kn.est").count()) > 3 && (await x.p.locator(".kn.nxt").count()) > 3);
-    t("0 erreur", !x.o.errs.length);
-    await x.o.close();
   },
-  async sixieme(t) {
-    const x = await go("sixieme", Object.fromEntries("nb fr pr do li eq fo ge".split(" ").map((k) => [k, -1])), "n6-", { width: 390, height: 844 });
-    t("tout à « 6e en cours » ou « pas commencé »", Object.values(x.r).every((v) => v < 0 || (v <= 0 && 0)) || Object.values(x.r).every((v) => v === -1));
-    t("message encourageant", /point de départ est trouvé/.test(await x.p.innerText("#tin")));
-    t("0 débordement", (await x.p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) === 0);
-    t("0 erreur", !x.o.errs.length);
-    await x.o.close();
+  async sixieme(tt) {
+    for (const k of ["sixieme", null]) {
+      const t = (n, v) => tt((k ? "classe connue : " : "classe inconnue : ") + n, v);
+      const x = await go(k, Object.fromEntries("nb fr pr do li eq fo ge".split(" ").map((k) => [k, -1])), "n6-", { width: 390, height: 844 });
+      t("tout à « 6e en cours » ou « pas commencé »", Object.values(x.r).every((v) => v < 0 || (v <= 0 && 0)) || Object.values(x.r).every((v) => v === -1));
+      t("message encourageant", /point de départ est trouvé/.test(await x.p.innerText("#tin")));
+      t("0 débordement", (await x.p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) === 0);
+      t("0 erreur", !x.o.errs.length);
+      await x.o.close();
+    }
   },
-  async tout(t) {
-    const x = await go("seconde", Object.fromEntries("nb fr pr do li eq fo ge".split(" ").map((k) => [k, 4])), "n2-");
-    t("tout au plus haut", x.r.nb === 4 && x.r.eq === 4 && x.r.fr === 2 && x.r.ge === 4);
-    t("0 erreur", !x.o.errs.length);
-    await x.o.close();
+  async tout(tt) {
+    for (const k of ["seconde", null]) {
+      const t = (n, v) => tt((k ? "classe connue : " : "classe inconnue : ") + n, v);
+      const x = await go(k, Object.fromEntries("nb fr pr do li eq fo ge".split(" ").map((k) => [k, 4])), "n2-");
+      t("tout au plus haut", x.r.nb === 4 && x.r.eq === 4 && x.r.fr === 2 && x.r.ge === 4);
+      t("0 erreur", !x.o.errs.length);
+      await x.o.close();
+    }
   },
-  async cinq(t) {
-    const x = await go("cinquieme", { nb: 3, fr: 2, pr: 2, do: 2, li: 3, eq: 3, fo: 3, ge: 3 }, "");
-    t("5e en avance : niveau 3e trouvé", x.r.nb >= 3 && x.r.eq >= 3 && x.r.ge >= 3);
-    await x.o.close();
+  async cinq(tt) {
+    for (const k of ["cinquieme", null]) {
+      const t = (n, v) => tt((k ? "classe connue : " : "classe inconnue : ") + n, v);
+      const x = await go(k, { nb: 3, fr: 2, pr: 2, do: 2, li: 3, eq: 3, fo: 3, ge: 3 }, "");
+      t("5e en avance : niveau 3e trouvé", x.r.nb >= 3 && x.r.eq >= 3 && x.r.ge >= 3);
+      await x.o.close();
+    }
   },
   async pause(t) {
     const o = await L.ouvrir(),
       p = o.page;
     p.setDefaultTimeout(5000);
     await p.goto(o.url + "#entrainement");
-    await p.fill("#tini", "CD");
-    await p.click("#tstart");
+    await L.commence(p, "CD");
     for (let i = 0; i < 4; i++) {
       await p.click("#tskip");
       await p.click("#tform .go2");
