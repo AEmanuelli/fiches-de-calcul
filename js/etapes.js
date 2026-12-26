@@ -108,7 +108,7 @@ function calculer(t) {
     if (n.v !== undefined) return n.v;
     if (n.p) {
       const b = val(n.b), m = mot(), r = Math.pow(b, n.p), x = P(b);
-      S.push(e(m ? m + " " + nom("p", n.p === 2 ? "le carré" : "le cube") + "." : n.p === 2 ? "Au carré : le nombre multiplié par lui-même." : "Au cube : le nombre, trois fois, multiplié par lui-même.", x + (n.p === 2 ? "²" : "³") + " = " + (n.p === 2 ? x + " × " + x : x + " × " + x + " × " + x) + " = " + nf(r)));
+      S.push(e(m ? m + " " + nom("p", n.p === 2 ? "le carré" : "le cube") + "." : n.p === 2 ? "Au carré : le nombre multiplié par lui-même." : "Au cube : un produit de trois facteurs égaux.", x + (n.p === 2 ? "²" : "³") + " = " + (n.p === 2 ? x + " × " + x : x + " × " + x + " × " + x) + " = " + nf(r)));
       return r;
     }
     const a = val(n.g), b = val(n.d), m = mot(), q = m ? m + (n.par ? " la parenthèse." : " " + nom(n.o, NOM[n.o]) + ".") : ""; if (n.par) avant = "";
@@ -247,7 +247,7 @@ function lineaire(t, verif) {
     const plusieurs = [g, d].some(u => { const T = termes(u); return T.filter(x => /x/.test(x)).length > 1 || T.filter(x => !/x/.test(x)).length > 1; });
     if (plusieurs) S.push(e("On réduit chaque côté.", ligne()));
   }
-  const echange = () => { [L, R] = [R, L]; s = RET[s]; S.push(e(s === "=" ? "On échange les deux côtés, pour avoir x à gauche." : "On échange les deux côtés : le signe se retourne aussi.", ligne())); };
+  const echange = () => { [L, R] = [R, L]; s = RET[s]; S.push(e(s === "=" ? "On échange les deux côtés, pour avoir x à gauche." : "On échange les deux côtés : le sens de l'inégalité se retourne aussi.", ligne())); };
   if (k(L, 1)[0] && k(R, 1)[0]) { /* dans une équation, on garde les x là où il y en a le plus : le nombre devant x reste positif */
     const l = k(L, 1), d = k(R, 1), c = s === "=" && l[0] * d[1] < d[0] * l[1] ? l : d;
     L = pAdd(L, [zero, oppo(c)]); R = pAdd(R, [zero, oppo(c)]);
@@ -857,7 +857,7 @@ const CH = {
     if ((u = /^(–?\d*)\((.*)\)²(?: ([+–]) (\d+))?$/.exec(f))) {
       const c = u[1] === "" ? 1 : u[1] === M ? -1 : pn(u[1]), a = k(lirePol(u[2]), 0)[0] + x, v = c * a * a, S = [e("On remplace x par " + nf(x) + " dans la parenthèse.", lirePol(u[2]).length > 1 && /^x/.test(u[2]) ? u[2].replace("x", nf(x)) + " = " + nf(a) : u[2].replace("x", P(x)) + " = " + nf(a)), e("Puis le carré.", P(a) + "² = " + a * a)];
       if (c !== 1) S.push(produit(c, "×", a * a, "Puis la multiplication."));
-      if (u[3]) S.push(ajoute(v, (u[3] === "+" ? 1 : -1) * u[4], "Enfin :"));
+      if (u[3]) S.push(ajoute(v, (u[3] === "+" ? 1 : -1) * u[4], "Enfin, on calcule."));
       return S;
     }
     if ((u = /^(–?)x³(?: \+ (\d+))?$/.exec(f))) { const c = x * x * x, S = [e("On remplace x par " + nf(x) + ".", X + "³ = " + X + " × " + X + " × " + X + " = " + nf(c))]; if (u[1]) S.push(e("Le signe – devant donne l'opposé." + (u[2] ? " Puis on ajoute " + u[2] + "." : ""), nf(-c) + " + " + u[2] + " = " + A)); return S; }
@@ -886,7 +886,7 @@ function pourcents(q, A, simple) {
     if (simple) return pourcent(t, n).concat(e(up ? "On augmente : on ajoute." : "On diminue : on enlève.", m[1] + (up ? " + " : " – ") + nf(v) + " = " + A));
     return [e((up ? "Augmenter" : "Diminuer") + " de " + m[3] + " %, c'est multiplier par 1 " + (up ? "+" : M) + " " + nf(t / 100) + ".", "1 " + (up ? "+" : M) + " " + nf(t / 100) + " = " + cm(up ? t : -t)), e("On multiplie.", m[1] + " × " + cm(up ? t : -t) + " = " + A)];
   }
-  if ((m = /^CM\(([+–][\d,]+) %\) =$/.exec(q))) { const t = sg(m[1]); return [e((t > 0 ? "Une hausse : on ajoute à 1." : "Une baisse : on enlève à 1.") + " " + nf(abs(t)) + " %, c'est " + nf(abs(t) / 100) + ".", "1 " + (t > 0 ? "+" : M) + " " + nf(abs(t) / 100) + " = " + A)]; }
+  if ((m = /^CM\(([+–][\d,]+) %\) =$/.exec(q))) { const t = sg(m[1]); return [e((t > 0 ? "Une hausse : on part de 1 et on ajoute." : "Une baisse : on part de 1 et on enlève.") + " " + nf(abs(t)) + " %, c'est " + nf(abs(t) / 100) + ".", "1 " + (t > 0 ? "+" : M) + " " + nf(abs(t) / 100) + " = " + A)]; }
   if ((m = /^taux\(×([\d,]+)\) =$/.exec(q))) { const c = pn(m[1]); return [e("On enlève 1.", m[1] + " – 1 = " + nf(c - 1)), e(nf(c - 1) + ", c'est " + nf(Math.round((c - 1) * 1e4) / 100) + " centièmes" + (c > 1 ? " : une hausse." : " : une baisse."), A)]; }
   if ((m = /^([+–][\d,]+) % puis ([+–][\d,]+) % :$/.exec(q))) { const a = sg(m[1]), b = sg(m[2]), c = (1 + a / 100) * (1 + b / 100), d = c - 1; return [e("On ne peut pas ajouter les pourcentages : on multiplie les coefficients.", cm(a) + " × " + cm(b) + " = " + nf(c)), e("On enlève 1 pour retrouver l'évolution.", nf(c) + " – 1 = " + nf(d)), e(Math.abs(d) < 1e-9 ? "On revient au point de départ." : d > 0 ? "C'est une hausse." : "C'est une baisse.", A)]; }
   if ((m = /^réciproque de ([+–][\d,]+) % :$/.exec(q))) { const a = sg(m[1]), c = 1 + a / 100; return [e("Le coefficient de cette évolution est " + nf(c) + ". Pour revenir, on multiplie par son inverse.", "1 ÷ " + nf(c) + " = " + nf(1 / c)), e("On enlève 1.", nf(1 / c) + " – 1 = " + nf(1 / c - 1) + ", donc " + A)]; }
@@ -967,7 +967,7 @@ function produitNul(q) {
     if ((m = /^\(([^()]*)\)²$/.exec(g[1]))) { fin([m[1]]); return S; }
     m = /^(–?\d*x?)?(\([^()]*\))(\([^()]*\))?$/.exec(g[1]);
     const L = []; if (m[1] && /x/.test(m[1])) L.push(m[1]); L.push(m[2].slice(1, -1)); if (m[3]) L.push(m[3].slice(1, -1));
-    if (m[1] && !/x/.test(m[1])) S.push(e((m[1] === M ? "Le signe – devant" : "Le " + m[1] + " devant") + " n'est jamais nul : on regarde les parenthèses."));
+    if (m[1] && !/x/.test(m[1])) S.push(e((m[1] === M ? "Le signe – devant ne change rien : l'opposé de zéro, c'est zéro." : "Le " + m[1] + " devant n'est pas nul.") + " On regarde les parenthèses."));
     fin(L); return S;
   }
   if ((m = /^\(([^()]*)\)² = \(([^()]*)\)²$/.exec(q))) {
@@ -1021,7 +1021,7 @@ function droites(q, A) {
     const co = t => (t === "" ? 1 : t === M ? -1 : pn(t)), a = co(m[1]), b = (m[2] === "+" ? 1 : -1) * co(m[3]), c1 = pn(m[4]), c = co(m[5]), d = (m[6] === "+" ? 1 : -1) * co(m[7]), c2 = pn(m[8]);
     const eqn = (x, y, z) => somme([[[x, 1], "x"], [[y, 1], "y"]]) + " = " + nf(z), S = [], L = ppcm(abs(b), abs(d)), k1 = L / abs(b), k2 = L / abs(d), op = Math.sign(b) === Math.sign(d) ? -1 : 1;
     const sol = /\((–?\d+) ; (–?\d+)\)/.exec(A), x = pn(sol[1]), y = pn(sol[2]), X = a * k1 + op * c * k2, Z = c1 * k1 + op * c2 * k2;
-    if (k1 > 1 || k2 > 1) S.push(e("On veut faire disparaître y. On multiplie " + (k1 > 1 ? "la 1re équation par " + k1 : "") + (k1 > 1 && k2 > 1 ? " et " : "") + (k2 > 1 ? "la 2e par " + k2 : "") + ".", eqn(a * k1, b * k1, c1 * k1) + " et " + eqn(c * k2, d * k2, c2 * k2)));
+    if (k1 > 1 || k2 > 1) S.push(e("On veut faire disparaître y. On multiplie " + (k1 > 1 ? "la 1re équation par " + k1 : "") + (k1 > 1 && k2 > 1 ? " et " : "") + (k2 > 1 ? (k1 > 1 ? "la 2e par " : "la 2e équation par ") + k2 : "") + ".", eqn(a * k1, b * k1, c1 * k1) + " et " + eqn(c * k2, d * k2, c2 * k2)));
     S.push(e((op < 0 ? "On soustrait" : "On ajoute") + " les deux équations : y disparaît.", somme([[[X, 1], "x"]]) + " = " + nf(Z)));
     if (X !== 1) S.push(e("On trouve x.", "x = " + nf(Z) + " ÷ " + P(X) + " = " + nf(x)));
     S.push(e("On remplace x par " + nf(x) + " dans la 1re équation.", (a === 1 ? nf(x) : nf(a) + " × " + P(x)) + " " + m[2] + " " + m[3] + "y = " + nf(c1)));

@@ -26,6 +26,8 @@ L'accueil pose une question à la fois, et mène à la bonne page ou à la bonne
 | `/#troisieme`, `/#brevet`, `/#flash`… | La page demandée |
 | `/#fiche-r8` | Une fiche, sur la page de sa classe |
 | `/#carte-r8` | Un chapitre sur la carte |
+| `/#exemple-r8-12` | Un exemple corrigé ; un autre nombre donne un autre exemple |
+| `/#feuille-b2-17` | Une feuille précise et son corrigé (fiche, test ou brevet blanc) |
 | `/?feuille=…` | L'entraînement, avec la demande d'accord pour la feuille du professeur |
 
 Le rôle, la classe, le nombre de fiches et une séance commencée (gardée deux jours) restent sur l'appareil.
@@ -110,10 +112,11 @@ Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modi
 
 `node tests/tout.js` lance tout, en une à deux minutes. Il faut Node, Playwright avec Chromium, Python 3 et poppler.
 
-- **Les maths** : `tests/etapes.js` et `tests/problemes.js` tirent des questions au hasard, puis des programmes Python séparés (`etapes_verif.py`, `problemes_verif.py`) refont chaque calcul sans utiliser le code du site. `tests/memoire.js` compare les révisions à la bibliothèque ts-fsrs.
+- **Les maths** : `tests/etapes.js` et `tests/problemes.js` tirent des questions au hasard, puis des programmes Python séparés (`etapes_verif.py`, `problemes_verif.py`) refont chaque calcul sans utiliser le code du site. `tests/memoire.js` compare les révisions à la bibliothèque ts-fsrs. `tests/site/brevets.js` refait chaque égalité écrite dans les brevets blancs.
 - **Le site** : `tests/site/` joue de vrais trajets dans Chromium : accueil, 44 trajets d'élève, de parent et d'enseignant (téléphone, ordinateur, bouton Retour, clavier seul, sans réseau), test de niveau avec et sans la classe, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
 - **Le compte** : `tests/essai-sans-compte.js` suit un élève, du lien du professeur à un autre appareil. L'option `--en-ligne` fait le même essai sur le site publié. Le script Google est toujours exécuté sur place, dans un faux Google : rien n'est envoyé.
 - **Sans connexion** : `tests/hors-connexion.js`.
+- **Les textes** : `node tests/textes.js <dossier hors du dépôt>` fait afficher tout le site et relève chaque phrase une seule fois, avec un exemple rempli quand les nombres changent. Il faut en plus le paquet npm `acorn`.
 - **Les avis** : `tests/site/avis.js` écrit et signale devant un faux formulaire Google. Aucun message ne part vraiment.
 
 Ce que ces tests ne disent pas : si les élèves progressent. Le site n'a pas encore été essayé avec de vrais élèves, ni sur de vrais iPad anciens, ni avec un vrai compte Google.

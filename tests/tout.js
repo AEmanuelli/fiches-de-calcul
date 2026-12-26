@@ -7,7 +7,7 @@ const TESTS = [
   ["site/script-google.js"], ["site/robustesse.js"], ["site/envoi.js"], ["site/entrainement.js", "mois"], ["site/entrainement.js", "trois_jours", "tables", "problemes", "choisir"], ["site/entrainement.js", "reprendre", "seul"],
   ["site/guide.js", "parent", "mois", "eleve", "avant"], ["site/guide.js", "prof", "retour", "ecran"], ["site/guide.js", "liens", "chantier"], ["site/guide.js", "tout", "plusdevisite", "clavier"],
   ["site/niveau.js"], ["site/comptes.js", "cycle", "ancien", "vieux"], ["site/comptes.js", "code", "prof", "hostile", "raz"], ["site/flash.js", "trajet"], ["site/flash.js", "tailles"],
-  ["site/avis.js", "sans", "envoi", "brouillon"], ["site/avis.js", "role", "coupure"], ["site/avis.js", "question", "ailleurs", "vieux"]
+  ["site/avis.js", "sans", "envoi", "brouillon"], ["site/avis.js", "role", "coupure"], ["site/avis.js", "question", "ailleurs", "vieux"], ["site/trajets.js"], ["site/brevets.js"]
 ];
 let mal = 0; const debut = Date.now(), file = TESTS.slice();
 const un = ([f, ...a]) => new Promise(fin => {

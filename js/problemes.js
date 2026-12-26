@@ -197,7 +197,7 @@ const MODELES = {
   }],
   ["r8", ({ un }) => {
     const h = un([1.5, 1.6, 1.2, 1.8]), o = un([2, 1.5, 3]), k = un([3, 4]), D = o * (k - 1), T = o * k, v = rd(h * k, 2);
-    return { t: `Un enfant de ${nf(h)} m se tient debout à ${nf(D)} m d'un lampadaire. Son ombre mesure ${nf(o)} m. Quelle est la hauteur du lampadaire ?`, v, u: "m", e: [["Du bout de l'ombre au pied du lampadaire :", `${nf(o)} + ${nf(D)} = ${nf(T)}`], ["L'enfant et le lampadaire sont parallèles. D'après le théorème de Thalès :", `{hauteur/${nf(h)}} = {${nf(T)}/${nf(o)}}`], ["Produit en croix.", `hauteur = ${nf(h)} × ${nf(T)} ÷ ${nf(o)} = ${nf(v)}`]], s: `Le lampadaire mesure ${nf(v)} m.`,
+    return { t: `Un enfant de ${nf(h)} m se tient debout à ${nf(D)} m d'un lampadaire. Son ombre mesure ${nf(o)} m. Quelle est la hauteur du lampadaire ?`, v, u: "m", e: [["Du bout de l'ombre au pied du lampadaire :", `${nf(o)} + ${nf(D)} = ${nf(T)}`], ["L'enfant et le lampadaire sont verticaux, donc parallèles. D'après le théorème de Thalès :", `{hauteur/${nf(h)}} = {${nf(T)}/${nf(o)}}`], ["Produit en croix.", `hauteur = ${nf(h)} × ${nf(T)} ÷ ${nf(o)} = ${nf(v)}`]], s: `Le lampadaire mesure ${nf(v)} m.`,
       x: [[h * D / o, "La grande longueur va du bout de l'ombre au pied du lampadaire : il faut compter l'ombre aussi."]].filter(z => z[0] !== v), d: ["lampe", `${nf(h)} m`, `${nf(o)} m`, `${nf(D)} m`, k] };
   }],
   ["r17", ({ e }) => {
@@ -248,7 +248,7 @@ const MODELES = {
   }],
   ["r7", ({ e }) => {
     const D = 500 * e(4, 12), g = e(8, 15), z = D * Math.tan(g * Math.PI / 180), v = Math.round(z);
-    return { t: `Un avion décolle et monte tout droit, avec un angle de ${g}° par rapport au sol. Quelle est son altitude quand il a survolé ${nf(D)} m de sol ? Arrondir au mètre.`, v, ex: z, pas: 1, u: "m", e: [["On connaît le côté adjacent à l'angle et on cherche le côté opposé : c'est la tangente.", `tan(${g}°) = {altitude/${nf(D)}}`], [`On multiplie par ${nf(D)}, puis on arrondit au mètre.`, `altitude = ${nf(D)} × tan(${g}°) ≈ ${nf(v)}`]], s: `Son altitude est d'environ ${nf(v)} m.`,
+    return { t: `Un avion décolle et monte en ligne droite, avec un angle de ${g}° par rapport au sol. Quelle est son altitude quand il a survolé ${nf(D)} m de sol ? Arrondir au mètre.`, v, ex: z, pas: 1, u: "m", e: [["On connaît le côté adjacent à l'angle et on cherche le côté opposé : c'est la tangente.", `tan(${g}°) = {altitude/${nf(D)}}`], [`On multiplie par ${nf(D)}, puis on arrondit au mètre.`, `altitude = ${nf(D)} × tan(${g}°) ≈ ${nf(v)}`]], s: `Son altitude est d'environ ${nf(v)} m.`,
       x: [[Math.round(D * Math.sin(g * Math.PI / 180)), "Le sinus utilise la longueur de la trajectoire. Ici, on connaît la distance au sol : c'est la tangente."], [Math.round(D * Math.tan(g)), "Ta calculatrice semble être en radians. Mets-la en degrés."], [Math.round(D / Math.tan(g * Math.PI / 180)), "Avec un si petit angle, l'altitude est bien plus petite que la distance au sol."]], d: ["tri", `${nf(D)} m`, "?", "", `${g}°`] };
   }],
   ["r14", ({ un }) => {
@@ -276,7 +276,7 @@ const MODELES = {
 2: [
   ["s4", ({ un }) => {
     const [a, b] = un([[25, 20], [100, 50], [60, 37.5], [300, 75], [150, 60]]), c = 1 + a / 100, i = rd(1 / c, 4);
-    return { t: `Un prix augmente de ${a} %. De quel pourcentage doit-il ensuite baisser pour revenir au prix de départ ?`, v: b, u: "%", sg: 1, e: [[`Augmenter de ${a} %, c'est multiplier par :`, `1 + ${nf(a / 100)} = ${nf(c)}`], ["Pour revenir au départ, on multiplie par l'inverse.", `1 ÷ ${nf(c)} = ${nf(i)}`], ["On enlève 1 pour lire l'évolution.", `${nf(i)} – 1 = ${nf(rd(i - 1, 4))}`]], s: `Le prix doit baisser de ${nf(b)} %.`, x: [[a, `${a} % du nouveau prix, c'est plus que ${a} % de l'ancien : le prix descendrait trop.`], [i, "C'est le coefficient. Quelle baisse cela fait-il, en pourcentage ?"], [i * 100, "C'est ce qui reste du prix. On cherche la baisse."]].filter(z => rd(z[0], 4) !== b) };
+    return { t: `Un prix augmente de ${a} %. De quel pourcentage doit-il ensuite baisser pour revenir au prix de départ ?`, v: b, u: "%", sg: 1, e: [[`Augmenter de ${a} %, c'est multiplier par :`, `1 + ${nf(a / 100)} = ${nf(c)}`], ["Pour revenir au départ, on multiplie par l'inverse.", `1 ÷ ${nf(c)} = ${nf(i)}`], ["On enlève 1 pour lire l'évolution.", `${nf(i)} – 1 = ${nf(rd(i - 1, 4))}`]], s: `Le prix doit baisser de ${nf(b)} %.`, x: [[a, a < 100 ? `${a} % du nouveau prix, c'est plus que ${a} % de l'ancien : le prix descendrait trop.` : a === 100 ? "Avec une baisse de 100 %, le prix serait nul." : `Un prix ne peut pas baisser de ${a} % : il deviendrait négatif.`], [i, "C'est le coefficient. Quelle baisse cela fait-il, en pourcentage ?"], [i * 100, "C'est ce qui reste du prix. On cherche la baisse."]].filter(z => rd(z[0], 4) !== b) };
   }],
   ["s10", ({ e }) => {
     const a = e(20, 60), b = e(3, 9), n = e(8, 20), T = a + b * n + e(1, b - 1), R = T - a;
@@ -310,7 +310,7 @@ const MODELES = {
   }],
   ["s4", ({ un }) => {
     const a = un([60, 40, 80, 70, 25]), b = un([45, 30, 35, 20, 60, 40].filter(z => z !== a)), v = rd(a * b / 100, 2);
-    return { t: `Dans un lycée, ${a} % des élèves sont en filière générale. Parmi eux, ${b} % étudient l'espagnol. Quel pourcentage des élèves du lycée sont en filière générale et étudient l'espagnol ?`, v, u: "%", e: [[`On cherche ${b} % de ${a} % : on multiplie.`, `${nf(a / 100)} × ${nf(b / 100)} = ${nf(v / 100)}`], ["On écrit le résultat en pourcentage.", `${nf(v / 100)} × 100 = ${nf(v)}`]], s: `Cela fait ${nf(v)} % des élèves du lycée.`, x: [[a + b, `On n'ajoute pas : les ${b} % se prennent sur une partie des élèves seulement.`], [b, `Ces ${b} % ne portent que sur la filière générale.`], [v / 100, "Il reste à l'écrire en pourcentage."]], d: ["barre", "tout le lycée : 100 %", [[a, `générale : ${a} %`], [100 - a, "", "vide"]]] };
+    return { t: `Dans un lycée, ${a} % des élèves sont en voie générale. Parmi eux, ${b} % étudient l'espagnol. Quel pourcentage des élèves du lycée sont en voie générale et étudient l'espagnol ?`, v, u: "%", e: [[`On cherche ${b} % de ${a} % : on multiplie.`, `${nf(a / 100)} × ${nf(b / 100)} = ${nf(v / 100)}`], ["On écrit le résultat en pourcentage.", `${nf(v / 100)} × 100 = ${nf(v)}`]], s: `Cela fait ${nf(v)} % des élèves du lycée.`, x: [[a + b, `On n'ajoute pas : les ${b} % se prennent sur une partie des élèves seulement.`], [b, `Ces ${b} % ne portent que sur la voie générale.`], [v / 100, "Il reste à l'écrire en pourcentage."]], d: ["barre", "tout le lycée : 100 %", [[a, `générale : ${a} %`], [100 - a, "", "vide"]]] };
   }],
   ["p1", ({ un }) => {
     const t = un([2, 3, 4, 5]), h = 5 * t * t;
