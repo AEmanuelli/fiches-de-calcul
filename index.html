@@ -503,6 +503,8 @@ const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const land=c=>META[c]?!!META[c][0]:"edlpE".includes(c[0]);
 const dec=(v,n)=>n?Math.floor(v/10**n)+","+String(v%10**n).padStart(n,"0"):String(v); /* v entier, n décimales */
 
+/* une question commence par une majuscule, à l'écran comme sur le papier */
+const maj=t=>t.replace(/^[a-zéà](?=[a-zéèê]{2}|[a-zéèê] | \d+ km)/,c=>c.toUpperCase());
 /* une opération = jetons : ["n",texte,rôle] ["s",symbole] ["f",num,den,rôle] ; rôle "q" question, "a" réponse */
 function pool(c){
  const P=[],enc=(lo,x,hi)=>P.push([["n",lo,"a"],["s","<"],["n",x,"q"],["s","<"],["n",hi,"a"]]);
@@ -520,10 +522,10 @@ function pool(c){
    if(seen.has(x))continue;seen.add(x);const L=Math.floor(v/10);enc(dec(L,n),x,dec(L+1,n));}
  }else if(S2[c]){
   const g=S2[c],seen=new Set();
-  while(seen.size<ncol(c)*NL){const q=g();if(!q||seen.has(q[0])||RES.has(q[0])||em(q[0])>(CAPS[c]||99))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a"]])}
+  while(seen.size<ncol(c)*NL){const q=g();if(!q||seen.has(q[0])||RES.has(q[0])||em(q[0])>(CAPS[c]||99))continue;seen.add(q[0]);P.push([["n",maj(q[0]),"q"],["n",q[1],"a"]])}
  }else if(c[0]==="l"||c[0]==="p"){
   const seen=new Set();
-  while(seen.size<ncol(c)*NL){const q=eqn(c);if(!q||seen.has(q[0])||RES.has(q[0]))continue;seen.add(q[0]);P.push([["n",q[0],"q"],["n",q[1],"a",q[2]||""]])}
+  while(seen.size<ncol(c)*NL){const q=eqn(c);if(!q||seen.has(q[0])||RES.has(q[0]))continue;seen.add(q[0]);P.push([["n",maj(q[0]),"q"],["n",q[1],"a",q[2]||""]])}
  }else{
   const adv=c==="f2",B=[];
   for(let b=2;b<=(adv?12:10);b++)for(let a=1;a<(adv?2*b:b);a++)if(gcd(a,b)===1)B.push([a,b]);
@@ -1551,7 +1553,7 @@ function planSeances(codes,n){const c={};
  return JOURS.slice(0,n).map(j=>{const r=k=>c[k]?fsR(j-c[k].j,c[k].S):-1,l=codes.slice().sort((a,b)=>r(a)-r(b)).slice(0,PARS);l.forEach(k=>{c[k]=fsBon(c[k],j)});return l})}
 function ordreMele(l,n){const o=[];while(o.length<n){let t=shuf(l);if(o.length&&t[0]===o[o.length-1])t.push(t.shift());o.push(...t)}return o.slice(0,n)}
 const CALC={r5:1,r7:1,r17:1};
-const clair=t=>t.replace(/^\(MN\) \/\/ \(BC\), /,"Triangle ABC, M sur [AB], N sur [AC], (MN) // (BC), ").replace(/^(\S+) = (\d+ %) de$/,"$1, c'est $2 de quel nombre ?").replace(/^f affine, (.*), (f\(.*) : f\(x\) =$/,"f est une fonction affine, $1 et $2. Expression de f(x) :").replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :").replace(/^[a-zéà](?=[a-zéèê]{2}|[a-zéèê] | \d+ km)/,c=>c.toUpperCase());
+const clair=t=>maj(t.replace(/^\(MN\) \/\/ \(BC\), /,"Triangle ABC, M sur [AB], N sur [AC], (MN) // (BC), ").replace(/^(\S+) = (\d+ %) de$/,"$1, c'est $2 de quel nombre ?").replace(/^f affine, (.*), (f\(.*) : f\(x\) =$/,"f est une fonction affine, $1 et $2. Expression de f(x) :").replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :"));
 /* un problème à la fin de chaque séance (js/problemes.js) ; un chapitre décoché n'amène pas son problème */
 const PB=window.Problemes||null,PBK={sixieme:6,cinquieme:5,quatrieme:4,troisieme:3,seconde:2};
 const probleme=cls=>{if(!PB)return["Invente un problème qui se résout avec 3 × 8 – 5, puis résous-le.","3 × 8 – 5 = 19. Vérifie que ta question a bien 19 pour réponse."];const p=PB.lire(PB.tire(PBK[cls],c=>!MIX.off[cls+c],1));return[p.t,PB.corrige(p)]};
@@ -1740,7 +1742,7 @@ const MODE={
  s1:["Appliquer les règles : aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁻ⁿ = 1 ÷ aⁿ. Écriture scientifique : a × 10ⁿ avec 1 ≤ a < 10.","20 min"],
  s2:["Simplifier sous la forme a√b avec b le plus petit possible : chercher le plus grand carré qui divise le nombre. (a + b)(a – b) = a² – b².","25 min"],
  s3:["Donner le résultat en fraction irréductible. Addition : même dénominateur d'abord. Division : multiplier par l'inverse. Attention aux signes.","25 min"],
- s4:["t % de N : N × t ÷ 100. Augmenter de t % : multiplier par CM = 1 + t ÷ 100 ; baisser : par 1 – t ÷ 100. Évolutions successives : multiplier les coefficients. taux(×k) : retrouver l'évolution qui correspond au coefficient k.","20 min"],
+ s4:["t % de N : N × t ÷ 100. Augmenter de t % : multiplier par CM = 1 + t ÷ 100 ; baisser : par 1 – t ÷ 100. Évolutions successives : multiplier les coefficients. Taux(×k) : retrouver l'évolution qui correspond au coefficient k.","20 min"],
  s5:["Traduire chaque inégalité en intervalle (crochet fermé si la borne est comprise) ; |x – a| ≤ r donne [a – r ; a + r]. Calculer les valeurs absolues.","20 min"],
  s6:["Convertir dans l'unité demandée. Pour les m² et m³, décaler de 2 ou 3 rangs par unité. 1 L = 1 dm³. km/h vers m/s : diviser par 3,6.","20 min"],
  s7:["Développer puis réduire. Identités : (a + b)² = a² + 2ab + b², (a – b)² = a² – 2ab + b², (a + b)(a – b) = a² – b².","25 min"],
@@ -2378,9 +2380,9 @@ function renderCart(){
 }
 /* chaque page à côté de son corrigé, comme à l'impression */
 function paires(G){
- const out=[];let page=1;
+ const out=[],lot=(p,n)=>n>1?`Pages ${p} à ${p+n-1}`:`Page ${p}`;let page=1;
  for(const g of G){const c=g[0].code,L=land(c),gs=g.map(x=>x.ops),noms=[...new Set(g.map(x=>ITEM[x.code].nom))].join(" + ");
-  if(gs[0].doc){const[a,b]=docPages(gs[0]);out.push(`<div class="pair"><div><p class="side">Pages ${page} à ${page+a-1} · ${noms}, sujet n° ${gs[0].id}</p>${sheetHTML(g,false)}</div><div><p class="side">Pages ${page+a} à ${page+a+b-1} · corrigé</p>${sheetHTML(g,true)}</div></div>`);page+=a+b;continue}
+  if(gs[0].doc){const[a,b]=docPages(gs[0]);out.push(`<div class="pair"><div><p class="side">${lot(page,a)} · ${noms}${c[0]==="b"?`, sujet n° ${gs[0].id}`:""}</p>${sheetHTML(g,false)}</div><div><p class="side">${lot(page+a,b)} · corrigé</p>${sheetHTML(g,true)}</div></div>`);page+=a+b;continue}
   out.push(`<div class="pair${L?" l":""}"><div><p class="side">Page ${page} · ${noms}</p>${sheetHTML(g,false,pp)}</div><div><p class="side">Page ${page+1} · corrigé</p>${sheetHTML(g,true,pp)}</div></div>`);page+=2}
  return{h:out.join(""),n:page-1}}
 function renderPreview(){
@@ -2455,7 +2457,7 @@ function mkDraw(doc,R){
  return{T,Ln,Rc,El,TR};
 }
 const CONS={a1:"Donner l'écriture à virgule.",a13:"Écrire <, > ou =.",c13:"Écrire <, > ou =.",a6:"Donner une fraction simplifiée, ou le numérateur manquant.",c4:"Donner une fraction simplifiée.",s3:"Donner une fraction simplifiée.",a10:"Écrire l'unité.",c10:"Écrire l'unité.",a12:"Donner une fraction simplifiée.",c12:"Donner une fraction simplifiée.",r9:"Donner une fraction simplifiée.",c3:"Écrire un produit de nombres premiers.",r6:"Écrire un produit de nombres premiers.",
- r5:"Longueurs en cm. Calculatrice permise. Donner aussi la valeur exacte.",r7:"Longueurs en cm. Calculatrice en degrés. Arrondir au dixième, ou au degré.",r17:"Longueurs en cm. Calculatrice en degrés. Arrondir au dixième, ou au degré.",r8:"ABC est un triangle, M est sur [AB], N est sur [AC]. Longueurs en cm.",r12:"Calculer l'image, l'antécédent ou l'expression.",r14:"CM : coefficient multiplicateur. taux : évolution en %.",s4:"CM : coefficient multiplicateur. taux : évolution en %.",s5:"Écrire l'intervalle, ou calculer la valeur absolue.",s6:"Convertir.",r4:"Développer et réduire.",s7:"Développer et réduire.",s8:"Factoriser au maximum.",r16:"Factoriser.",s9:"Isoler la lettre demandée, ou calculer.",s10:"Donner l'intervalle des solutions.",s11:"Repère orthonormé.",q10:"Calculer de tête.",f1:"Simplifier.",f2:"Simplifier."};
+ r5:"Longueurs en cm. Calculatrice permise. Donner aussi la valeur exacte.",r7:"Longueurs en cm. Calculatrice en degrés. Arrondir au dixième, ou au degré.",r17:"Longueurs en cm. Calculatrice en degrés. Arrondir au dixième, ou au degré.",r8:"ABC est un triangle, M est sur [AB], N est sur [AC]. Longueurs en cm.",r12:"Calculer l'image, l'antécédent ou l'expression.",r14:"CM : coefficient multiplicateur. Taux : évolution en %.",s4:"CM : coefficient multiplicateur. Taux : évolution en %.",s5:"Écrire l'intervalle, ou calculer la valeur absolue.",s6:"Convertir.",r4:"Développer et réduire.",s7:"Développer et réduire.",s8:"Factoriser au maximum.",r16:"Factoriser.",s9:"Isoler la lettre demandée, ou calculer.",s10:"Donner l'intervalle des solutions.",s11:"Repère orthonormé.",q10:"Calculer de tête.",f1:"Simplifier.",f2:"Simplifier."};
 const consigne=c=>CONS[c]||(c[0]==="x"?"Calculer de tête.":isEnc(c)||c[0]==="E"?"Encadrer chaque nombre.":"lp".includes(c[0])||c==="c7"?"Résoudre.":"Calculer.");
 function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
  if(EXON&&!"bmt".includes(code[0])&&ops._ex===undefined)ops._ex=exOf(code);

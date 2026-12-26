@@ -21,7 +21,7 @@ const mot = (id) => String.fromCodePoint(DEB + id);
 /* lit un morceau de HTML caractère par caractère : le texte entre deux balises est une phrase, la valeur d'un attribut lu par les gens aussi.
    etat passe d'un morceau de gabarit au suivant : un ${…} peut couper une balise en deux */
 const LUS = /^(aria-label|placeholder|alt|title)$/;
-const marque = (texte, fichier, ligne, etat = { balise: false, attr: null, q: "" }) => {
+const marque = (texte, fichier, ligne, etat = { balise: false, attr: null, q: "" }, gabarit = false) => {
   const pose = (t) => {
     if (!(force ? LETTRES.test(t) : phrase(t)) || technique(t)) return t;
     const [, a, c, z] = t.match(/^(\s*)([\s\S]*?)(\s*)$/);
@@ -41,7 +41,7 @@ const marque = (texte, fichier, ligne, etat = { balise: false, attr: null, q: ""
         if (m && !/[\w-]/.test(texte[i - 1] || " ")) { buf += m[0]; vide(false); etat.attr = m[1]; etat.q = m[2]; i += m[0].length; continue; }
         buf += c;
       }
-    } else if (c === "<" && /[a-zA-Z/!]/.test(texte[i + 1] || "")) { vide(true); etat.balise = true; buf = c; }
+    } else if (c === "<" && (/[a-zA-Z/!]/.test(texte[i + 1] || "") || (gabarit && i === texte.length - 1))) { /* `<${h}>` : la balise est coupée */ vide(true); etat.balise = true; buf = c; }
     else buf += c;
     i++;
   }
@@ -51,7 +51,7 @@ const marque = (texte, fichier, ligne, etat = { balise: false, attr: null, q: ""
 /* endroits où une chaîne sert à la machine : clés, comparaisons, sélecteurs */
 const FONCTIONS = /^(getElementById|querySelector|querySelectorAll|closest|matches|addEventListener|removeEventListener|createElement|setAttribute|getAttribute|hasAttribute|toggle|contains|includes|indexOf|startsWith|endsWith|split|join|test|match|matchAll|exec|getItem|setItem|removeItem|use|open|dispatchEvent|supports|matchMedia|setProperty|getPropertyValue|insertAdjacentHTML|charCodeAt|\$|nrm|regMix|nom|Error|RegExp)$/;
 /* fonctions dont le texte est relu par le programme : énoncés des questions (relevés à part, par leur affichage) */
-let EXCLUES = new Set(["trou", "clair", "avecPref", "trainQ", "mkQ", "poly", "search", "buildIdx", "chapitres", "aFinir", "banal", "durete", "forme", "check", "norm", "parseRich"]);
+let EXCLUES = new Set(["trou", "clair", "avecPref", "trainQ", "mkQ", "poly", "search", "chapitres", "aFinir", "banal", "durete", "forme", "check", "norm", "parseRich"]);
 const EXCLUS_VAR = new Set(["PREF", "PREFM", "FORM", "KW", "SYN", "STOP", "GAS", "CSS", "MOTS", "LET3", "CALC", "HW", "QUI"]);
 function marquerScript(code, fichier, decalage, exclues) {
   /* une phrase que le programme compare (x.t !== "On rassemble.") ne reçoit pas de marque */
@@ -75,7 +75,7 @@ function marquerScript(code, fichier, decalage, exclues) {
     }
     if (n.type === "TemplateLiteral") {
       const etat = { balise: false, attr: null, q: "" };
-      n.quasis.forEach((q) => { if (hors) return; const x = marque(q.value.cooked, fichier, q.loc.start.line + decalage, etat); if (x !== q.value.cooked) C.push([q.start, q.end, x.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${")]); });
+      n.quasis.forEach((q) => { if (hors) return; const x = marque(q.value.cooked, fichier, q.loc.start.line + decalage, etat, true); if (x !== q.value.cooked) C.push([q.start, q.end, x.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${")]); });
       n.expressions.forEach((e) => va(e, n, "expressions", hors));
       return;
     }
@@ -87,7 +87,9 @@ function marquerScript(code, fichier, decalage, exclues) {
       if (n.type === "MemberExpression" && k === "property") h = true;
       if (n.type === "BinaryExpression" && /^(===|!==|==|!=|in|instanceof)$/.test(n.operator)) h = true;
       if (n.type === "SwitchCase" && k === "test") h = true;
-      if (n.type === "CallExpression" && k === "arguments") { const f = nomAppel(n); if (FONCTIONS.test(f)) h = true; if (f === "replace") { v.forEach((a, i) => va(a, n, k, i === 0 ? true : hors)); continue; } }
+      if (n.type === "CallExpression" && k === "arguments") { const f = nomAppel(n);
+        /* le nom d'un événement ou d'un sélecteur n'est pas un texte, mais la fonction qui réagit au clic en contient */
+        if (FONCTIONS.test(f)) { v.forEach((a, i) => va(a, n, k, /^(Arrow)?Function/.test(a.type) || (f === "insertAdjacentHTML" && i === 1) || (f === "setAttribute" && i === 1 && LUS.test(v[0].value || "")) ? hors : true)); continue; } if (f === "replace") { v.forEach((a, i) => va(a, n, k, i === 0 ? true : hors)); continue; } }
       if (n.type === "NewExpression" && k === "arguments") h = true;
       if (Array.isArray(v)) v.forEach((x) => va(x, n, k, h));
       else va(v, n, k, h);
@@ -98,5 +100,32 @@ function marquerScript(code, fichier, decalage, exclues) {
   for (const [a, b, x] of C) code = code.slice(0, a) + x + code.slice(b);
   return code;
 }
-module.exports = { marque, marquerScript, inventaire, DEB, FIN, RACINE };
+/* Les messages brefs (toast, état de la sauvegarde, texte posé dans la page) dépendent souvent d'une panne : on les lit dans le code marqué.
+   Une partie calculée devient « … » ; un choix (oui ? "a" : "b") donne les deux phrases. */
+function messages(code) {
+  const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", allowReturnOutsideFunction: true }), out = [];
+  const croise = (A, B) => A.flatMap((a) => B.map((b) => a + b)).slice(0, 24);
+  const formes = (n) => {
+    if (!n) return ["…"];
+    if (n.type === "Literal") return [String(n.value)];
+    if (n.type === "TemplateLiteral") return n.quasis.reduce((A, q, i) => croise(croise(A, [q.value.cooked]), i < n.expressions.length ? formes(n.expressions[i]) : [""]), [""]);
+    if (n.type === "ConditionalExpression") return formes(n.consequent).concat(formes(n.alternate));
+    if (n.type === "LogicalExpression") return formes(n.left).concat(formes(n.right));
+    if (n.type === "BinaryExpression" && n.operator === "+") return croise(formes(n.left), formes(n.right));
+    if (n.type === "ParenthesizedExpression") return formes(n.expression);
+    if (n.type === "CallExpression" && n.callee.name === "V") return n.arguments.flatMap(formes);
+    if (n.type === "CallExpression" && n.callee.name === "esc") return formes(n.arguments[0]);
+    return ["…"];
+  };
+  const va = (n) => {
+    if (!n || typeof n !== "object") return;
+    if (Array.isArray(n)) return n.forEach(va);
+    if (n.type === "CallExpression" && /^(toast|syTxt|say)$/.test(n.callee.name || "")) formes(n.arguments[0]).forEach((t) => out.push({ t, ou: n.callee.name }));
+    if (n.type === "AssignmentExpression" && n.left.type === "MemberExpression" && n.left.property.name === "textContent") formes(n.right).forEach((t) => out.push({ t, ou: "page" }));
+    for (const k in n) if (k !== "type") va(n[k]);
+  };
+  va(ast);
+  return out;
+}
+module.exports = { messages, marque, marquerScript, inventaire, DEB, FIN, RACINE };
 if (require.main === module) require("./textes-liste.js");

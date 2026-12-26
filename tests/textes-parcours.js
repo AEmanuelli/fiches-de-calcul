@@ -16,6 +16,8 @@ function copie() {
   html = html.slice(0, i) + "\nwindow.__T=c=>eval(c);" + html.slice(i);
   const js = {};
   for (const f of ["etapes", "dessins", "memoire", "problemes"]) js[f] = M.marquerScript(lire("js/" + f + ".js"), "js/" + f + ".js", 0, new Set());
+  /* adresse des comptes ouverts à tous : vide aujourd'hui, les scènes peuvent la remplir pour lire les textes prévus */
+  html = html.replace('const BASE=""', 'let BASE=""');
   return { html, js };
 }
 
@@ -43,11 +45,13 @@ function collecteur() {
       return !haut && /^(block|flex|grid|list-item)$/.test(getComputedStyle(n).display) ? "\n" + s + "\n" : s;
     };
     const genre = (e) => (/^H\d$/.test(e.tagName) ? "titre" : /^(BUTTON|A|SUMMARY)$/.test(e.tagName) ? "bouton" : e.tagName === "OPTION" ? "choix" : e.closest("[role=alert],[role=status],.fb,.terr,.ask,.gok") ? "message" : "texte");
-    const attrs = (e) => ["aria-label", "placeholder", "alt", "title"].forEach((a) => { const v = e.getAttribute(a); if (v && /[A-Za-zÀ-ÿ]{2}/.test(v)) out.push({ m: v, s: a === "placeholder" ? "champ" : "lecteur" }); });
+    /* le tirage d'où vient un dessin, pour pouvoir le revoir */
+    const tirage = (e) => { const d = e.closest("[data-g]"); return d ? { g: d.dataset.g } : {}; };
+    const attrs = (e) => ["aria-label", "placeholder", "alt", "title"].forEach((a) => { const v = e.getAttribute(a); if (v && /[A-Za-zÀ-ÿ]{2}/.test(v)) out.push({ m: v, s: a === "placeholder" ? "champ" : "lecteur", ...tirage(e) }); });
     const va = (e) => {
       if (ote(e) || !vu(e)) return;
       attrs(e);
-      if (e.tagName === "svg") return e.querySelectorAll("text").forEach((t) => /[A-Za-zÀ-ÿ]{3}/.test(t.textContent) && out.push({ m: t.textContent, s: "dessin" }));
+      if (e.tagName === "svg") return e.querySelectorAll("text").forEach((t) => /[A-Za-zÀ-ÿ]{3}/.test(t.textContent) && out.push({ m: t.textContent, s: "dessin", ...tirage(e) }));
       if (NOYAU.test(e.tagName) || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) {
         const m = texte(e, 1).replace(/[ \u00a0]*\n[\s\u00a0]*/g, "\n").trim();
         if (/[A-Za-zÀ-ÿ]{2}/.test(m)) out.push({ m, s: genre(e) });
@@ -111,11 +115,13 @@ let br, base;
 const rates = [];
 async function scene(nom, { memoire = {}, vp = { width: 1280, height: 900 }, google, vrai } = {}, f) {
   const ctx = await br.newContext({ viewport: vp, locale: "fr-FR", acceptDownloads: true, serviceWorkers: "block" });
-  const net = { off: false };
+  const net = { off: false }, T = []; tampons.set(nom, T);
   await ctx.route((u) => !u.href.startsWith(base), async (r) => {
     const q = r.request();
     if (!google || net.off || !q.url().startsWith("https://script.google.com/")) return r.abort();
     r.fulfill({ headers: { "access-control-allow-origin": "*", "content-type": "application/json" }, body: JSON.stringify(q.method() === "GET" ? google.get() : google.post(q.postData().replace(/[\u{F0000}-\u{10FFFD}]/gu, ""))) });
+    /* ce qui part vers la feuille du professeur se lit aussi */
+    if (q.method() === "POST") try { JSON.parse(q.postData(), (k, v) => { if (typeof v === "string" && [...v].some(estMarque) && v.length < 400 && !/^[[{]/.test(sansMarque(v))) T.push({ m: v, s: "texte", partie: "comptes", lieu: "Feuille Google, résultats reçus", lien: "#suivi" }); return v; }); } catch (e) {}
   });
   await ctx.addInitScript(collecteur);
   /* un hasard qui se répète d'un relevé à l'autre */
@@ -133,19 +139,18 @@ async function scene(nom, { memoire = {}, vp = { width: 1280, height: 900 }, goo
     const joue = (x) => x.evaluate(`(()=>{const T=__T;let z=document.getElementById("zone");if(!z){z=document.createElement("div");z.id="zone";z.style.cssText="position:absolute;left:0;top:0;width:900px;background:#fff";document.body.appendChild(z)}z.innerHTML=(()=>{${code}})()})()`).then(() => x.evaluate((o) => __releve(o), { racine: "#zone", ...opt }));
     const [A, B] = await Promise.all([joue(p), joue(p.z)]), pareil = A.length === B.length;
     if (!pareil) rates.push(nom + " : " + lieu + ", " + A.length + " textes dans la copie, " + B.length + " dans le vrai site");
-    A.forEach((x, i) => ajoute({ ...x, ...(pareil ? { vrai: B[i].m } : {}), partie, lieu, lien }));
+    A.forEach((x, i) => ajoute({ ...x, ...(pareil ? { vrai: B[i].m } : {}), partie, lieu, lien: x.g ? lien.replace(/\d+$/, x.g) : lien }));
   };
   p.T = (code) => p.evaluate(`(()=>{const T=__T;${code}})()`);
   p.lis = async (partie, lieu, lien = "", opt = {}) => {
     await p.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
     (await p.evaluate((o) => __releve(o), { sauf: "#qb,.qbox,.nvn,.avq,.viq", ...opt })).forEach((x) => ajoute({ ...x, partie, lieu, lien }));
   };
-  const T = []; tampons.set(nom, T);
   try { await ici.run(T, () => f(p, ctx)); } catch (e) { rates.push(nom + " : " + String(e.message || e).split("\n")[0].slice(0, 200)); }
   await ctx.close();
 }
 module.exports = { NOMS, ecarts, fusionneTout: (noms) => noms.forEach((n) => (tampons.get(n) || []).forEach(fusionne)), sansMarque, copie, collecteur, ajoute, scene, U, vues, rates, lire, EXEC, TYPES, RACINE, F, inventaire, nombre, demarre: async () => {
-  const { html, js } = copie(), v0 = lire("index.html"), iv = v0.lastIndexOf("\n}\n</script>"), vraie = v0.slice(0, iv) + "\nwindow.__T=c=>eval(c);" + v0.slice(iv);
+  const { html, js } = (module.exports.marquee = copie()), v0 = lire("index.html"), iv = v0.lastIndexOf("\n}\n</script>"), vraie = v0.slice(0, iv) + "\nwindow.__T=c=>eval(c);" + v0.slice(iv);
   const srv = http.createServer((q, r) => {
     const u = decodeURIComponent(q.url.split("?")[0]), m = /^\/js\/(\w+)\.js$/.exec(u);
     if (u === "/") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(html); }

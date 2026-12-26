@@ -1,4 +1,5 @@
 /* Les textes que le site fabrique : méthodes, corrections, énoncés, conseils, problèmes, feuilles imprimées ; puis les documents du dépôt. */
+const PARCOURS = require("./textes-parcours.js");
 const { scene, ajoute, lire, inventaire, ecarts, sansMarque } = require("./textes-parcours.js"), M = require("./textes.js");
 const G = [];
 const gen = (nom, f) => G.push([nom, { vp: { width: 1000, height: 900 } }, f]);
@@ -23,7 +24,7 @@ gen("sources", async (p) => {
   for (const [g, L] of await p.T(`return T("SRC").map(x=>[x[0],x[2]])`)) {
     const titres = [];
     for (const [t, , n] of L) { titres.push(t); if (n) ajoute({ m: n, s: "note", partie: "sources", lieu: "Sources › " + sansMarque(g), lien: "#sources", q: sansMarque(t), unique: sansMarque(t) }); }
-    ajoute({ m: titres.join("\n"), vrai: sansMarque(titres.join("\n")), s: "référence", partie: "apart", lieu: "Titres des ouvrages cités › " + sansMarque(g), lien: "#sources" });
+    ajoute({ m: titres.join("\n"), vrai: sansMarque(titres.join("\n")).replace(/<\/?i>/g, "").replace(/&amp;/g, "&"), s: "référence", partie: "apart", lieu: "Titres des ouvrages cités › " + sansMarque(g), lien: "#sources" });
   }
 });
 gen("énoncés", async (p) => {
@@ -37,6 +38,27 @@ gen("énoncés", async (p) => {
     if (proche) continue;
     F[c].push(f);
     ajoute({ m: e, s: "énoncé", partie: "enonces", lieu: "Énoncé › " + n.replace(/[\u{F0000}-\u{10FFFD}]/gu, ""), lien: lien(c, g), q: "réponse : " + a });
+  }
+});
+/* sur le papier, les questions sont écrites plus court qu'à l'écran */
+gen("énoncés imprimés", async (p) => {
+  await p.va("#entrainement");
+  const L = await p.vrai(`const o=[],nu=t=>t.toLowerCase().replace(/[^a-zà-ÿ]+/g," ").trim();for(const c of Object.keys(T("ITEM")))if(/^\\w+$/.test(c)&&!/^[bt]/.test(c)){const vu={};for(let g=1;g<40;g++){let O=[];try{O=T("seeded")(g,()=>T("fiche")(c))}catch(e){}for(const q of Array.isArray(O)?O:[]){const z=Array.isArray(q)?q[0]:"",t=Array.isArray(z)?z[1]:z,a=Array.isArray(q[1])?q[1][1]:q[1];if(typeof t!=="string"||!/[a-zà-ÿ]{3}| en /.test(t.replace(/calculatrice/,"")))continue;let e="";try{e=T("enonce")([t,a,c])}catch(x){}const k=t.replace(/\\{[^{}]*\\}/g,"#").replace(/\\d+(?:[ \u202f]\\d{3})*(?:,\\d+)?/g,"#").replace(/[A-Z]{1,3}(?![a-zà-ÿ])/g,"P").replace(/[–+] /g,"±").replace(/–/g,"").replace(/x²|\\bx\\b/g,"x").replace(/s\\b/g,"");if(vu[k])continue;vu[k]=1;o.push([c,T("ITEM")[c].nom,g,t,a,nu(e)===nu(t)&&e[0]===t[0]])}}}return o`);
+  const F = {};
+  for (const [c, n, g, t, a, meme] of L) {
+    if (meme && /[a-zà-ÿ]{3}/.test(t.replace(/calculatrice/, ""))) continue; /* écrit pareil à l'écran : déjà relevé */
+    const f = t.replace(/\{[^{}]*\}|\d+(?:,\d+)?|[A-Z]{1,3}(?![a-zà-ÿ])|[=:;,.<>×÷+–()[\]≈?%€²³]/g, " ").replace(/(^| )(?!en )[a-zA-Z/]{1,4}(?= |$)/g, (x, b) => (c === "s6" ? b + "u" : x)).replace(/\s+/g, " ").trim(), W = f.split(" ");
+    if ((F[c] = F[c] || []).some((x) => { const Y = x.split(" "); return Y.length === W.length && W.filter((w, i) => w !== Y[i]).length <= Math.max(0, Math.min(2, Math.floor(W.length / 4))); })) continue;
+    F[c].push(f);
+    ajoute({ m: t, s: "énoncé", partie: "enonces", lieu: "Sur la feuille imprimée › " + n, lien: `#feuille-${c}-${g}`, q: "réponse : " + a, unique: "papier" + c });
+  }
+});
+/* hasard : tout ce qui peut s'écrire entre les parenthèses de P(…) */
+gen("événements", async (p) => {
+  await p.va("#entrainement");
+  for (const c of ["a12", "c12", "r9"]) {
+    const [n, L] = await p.vrai(`const s=new Set();for(let g=1;g<6000;g++){const q=T("seeded")(g,()=>T("mkQ")("${c}"));const m=q&&/P\\((.*)\\) =/.exec(T("enonce")(q));if(m)s.add(m[1].replace(/\\d+/g,"3"))}return[T("thN")("${c}"),[...s].sort()]`);
+    if (L.length) ajoute({ m: L.map((x) => "P(" + x + ")").join("\n"), s: "énoncé", partie: "enonces", lieu: "Tous les événements possibles › " + n, lien: lien(c, 1), unique: "P" + c });
   }
 });
 gen("conseils", async (p) => {
@@ -73,7 +95,7 @@ gen("problèmes", async (p) => {
 /* les dessins : leurs mots, et leur description pour les lecteurs d'écran */
 gen("dessins", async (p) => {
   await p.va("#entrainement");
-  for (const c of await p.T(`return Object.keys(T("POS"))`)) await p.lisDeux(`const D=T("DS");let h="";for(let g=1;g<160;g++){const q=T("seeded")(g,()=>T("mkQ")("${c}"));if(!q)continue;try{h+=D.enonce(q[3],q[2])||"";h+=D.solution(q[3],q[1],q[2])||""}catch(e){}}return h`, "dessins", "Dessin d'une question", lien(c, 1));
+  for (const c of await p.T(`return Object.keys(T("POS"))`)) await p.lisDeux(`const D=T("DS");let h="";for(let g=1;g<160;g++){const q=T("seeded")(g,()=>T("mkQ")("${c}"));if(!q)continue;let d="";try{d+=D.enonce(q[3],q[2])||"";d+=D.solution(q[3],q[1],q[2])||""}catch(e){}if(d)h+='<div data-g="'+g+'">'+d+"</div>"}return h`, "dessins", "Dessin d'une question", lien(c, 1));
 });
 gen("modes d'emploi des fiches", async (p) => {
   await p.va("#fiches");
@@ -93,6 +115,9 @@ gen("feuilles", async (p) => {
 for (const n of [1, 2, 3]) gen("brevets " + n, async (p) => {
   await p.va("#brevet");
   for (let g = 1; g <= 56; g++) for (const corr of [false, true]) await p.lisDeux(`return T("sheetHTML")([{code:"b${n}",ops:T("seeded")(${g},()=>T("fiche")("b${n}"))}],${corr})`, "brevet", corr ? "Brevet blanc, corrigé" : "Brevet blanc, sujet", `#feuille-b${n}-${g}`, { feuilles: true });
+  /* phrase rare : le prix revient bien à son point de départ */
+  const g = await p.vrai(`for(let g=1;g<3000;g++)if(JSON.stringify(T("seeded")(g,()=>T("fiche")("b${n}"))).includes("il revient bien"))return g;return 0`);
+  if (g) await p.lisDeux(`return T("sheetHTML")([{code:"b${n}",ops:T("seeded")(${g},()=>T("fiche")("b${n}"))}],true)`, "brevet", "Brevet blanc, corrigé", `#feuille-b${n}-${g}`, { feuilles: true });
 });
 
 /* ---- documents ---- */
@@ -108,10 +133,21 @@ function documents() {
       ajoute({ m: t, s: h ? "titre" : "texte", partie, lieu: f + (titre && !h ? " › " + titre : ""), lien: "https://github.com/AEmanuelli/fiches-de-calcul/blob/main/" + f });
     }
   }
+  for (const [, f, t, lv] of lire("index.html").matchAll(/\{f:"([\w-]+)",t:"([^"]+)",lv:"([^"]+)"/g)) ajoute({ m: t + " (PDF, " + lv + ")", s: "cours", partie: "apart", lieu: "Votre cours", lien: "https://aemanuelli.github.io/fiches-de-calcul/cours/" + f + ".pdf" });
   const W = JSON.parse(lire("site.webmanifest"));
   for (const k of ["name", "description"]) if (W[k]) ajoute({ m: W[k], s: "texte", partie: "carte", lieu: "Icône du site sur le téléphone", lien: "" });
   const d = /<meta name="(?:description|claude:search)" content="([^"]+)"/.exec(lire("index.html"));
   if (d) ajoute({ m: d[1].replace(/&#39;|&apos;/g, "'"), s: "texte", partie: "carte", lieu: "Description pour les moteurs de recherche", lien: "" });
+  const ns = /<noscript>([\s\S]*?)<\/noscript>/.exec(lire("index.html"));
+  if (ns) for (const [, t] of ns[1].matchAll(/<(?:h1|h2|p)[^>]*>([\s\S]*?)<\/(?:h1|h2|p)>/g)) ajoute({ m: t.replace(/<[^>]+>/g, "").trim(), s: "texte", partie: "carte", lieu: "Quand JavaScript est désactivé", lien: "" });
+  /* messages brefs, lus dans le code marqué */
+  const scripts = [...PARCOURS.marquee.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).sort((a, b) => b.length - a.length);
+  for (const { t, ou } of M.messages(scripts[0])) {
+    const nu = sansMarque(t);
+    if (t === nu) continue; /* rien d'écrit par nous : un nombre, un nom de chapitre */
+    const partie = /compte|progression|identifiant|connecté|sauvegard|feuille du prof|résultat|note-les|Bonjour|case pour continuer|Carte téléchargée|script|liaison/i.test(nu) ? "comptes" : /message|envoy/i.test(nu) ? "aide" : /Lien copié|Copie impossible\.$/.test(nu) ? "carte" : /PDF|fiche|feuille|chapitres|précision|notions|tirage|Imprim/i.test(nu) ? "fiches" : "entrainer";
+    ajoute({ m: t, s: "message", partie, lieu: ou === "toast" ? "Message bref, en bas de l'écran" : ou === "syTxt" ? "État de la sauvegarde du compte" : "Message dans la page", lien: "" });
+  }
   /* script Google : ce que l'enseignant lit dans sa feuille */
   const n0 = inventaire.length;
   M.marquerScript(lire("google/script.gs"), "google/script.gs", 0, new Set());
