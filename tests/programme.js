@@ -39,6 +39,10 @@ t("aucun chapitre inconnu dans les ressources", Object.keys(voir).every((c) => C
 /* tous les liens, une seule fois */
 const TOUS = new Map();
 for (const r of [...Object.values(voir).flat(), ...L.flatMap((x) => x.r)]) if (r) TOUS.set(r.u, r);
+/* les nombres écrits dans les documents sont ceux de la page : les lignes « petits problèmes » n'y sont pas comptées */
+const NOTIONS = L.filter((x) => !x.pb), ICI = NOTIONS.filter((x) => !x.id).length, doc = (f) => fs.readFileSync(path.join(R, f), "utf8");
+t("README.md donne les bons nombres", doc("README.md").includes(`les ${NOTIONS.length} notions des programmes officiels, de la 6e à la 2nde. Le site en entraîne ${ICI}`));
+t("RECHERCHE.md aussi", doc("RECHERCHE.md").includes(`Le site entraîne ${ICI} des ${NOTIONS.length} notions du programme`) && doc("RECHERCHE.md").includes(`les ${TOUS.size} adresses`));
 const HOTES = /^https:\/\/(www\.lumni\.fr\/video\/[a-z0-9-]+|www\.youtube\.com\/watch\?v=[\w-]{11}|phet\.colorado\.edu\/sims\/html\/[a-z-]+\/latest\/[a-z-]+_fr\.html|scaleofuniverse\.com\/fr|educmat\.fr\/categories\/exercices_maths\/(6eme|5eme|4eme|3eme|2de)\/[\w%-]+\.pdf)$/;
 t("que des sites choisis, en https", [...TOUS.keys()].every((u) => HOTES.test(u)), [...TOUS.keys()].filter((u) => !HOTES.test(u)).join(" "));
 t("un titre court pour chaque lien", [...TOUS.values()].every((r) => r.t.length <= 40 && r.t.length > 3), [...TOUS.values()].filter((r) => r.t.length > 40).map((r) => r.t).join(" ; "));
@@ -114,6 +118,6 @@ const curl = (u, extra = []) => new Promise((fin) => execFile("curl", ["-sSL", "
     const Q = [...U]; await Promise.all(Array.from({ length: 8 }, async () => { while (Q.length) await un(Q.shift()); }));
     console.log(`${bons} liens bons sur ${U.length}`);
   }
-  console.log((mal ? "ÉCHEC  " : "OK     ") + `programme : ${L.length} notions, ${L.filter((x) => x.c.length).length} avec un chapitre du site, ${TOUS.size} liens` + (mal ? " : " + mal + " défaut(s)" : ""));
+  console.log((mal ? "ÉCHEC  " : "OK     ") + `programme : ${NOTIONS.length} notions, dont ${ICI} entraînées ici, ${TOUS.size} liens` + (mal ? " : " + mal + " défaut(s)" : ""));
   process.exit(mal ? 1 : 0);
 })();

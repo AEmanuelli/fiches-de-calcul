@@ -21,7 +21,7 @@ La première phrase du site parle de réflexes : ce qui vient tout seul laisse l
 
 ## Pourquoi envoyer vers d'autres sites
 
-Le site entraîne 76 des 194 notions du programme, de la 6e à la 2nde. Pour les autres, et pour voir une notion autrement, il donne des liens (`js/programme.js`).
+Le site entraîne 76 des 191 notions du programme, de la 6e à la 2nde. Pour les autres, et pour voir une notion autrement, il donne des liens (`js/programme.js`).
 
 - **Choix** : court, gratuit, en français, et si possible avec un dessin qui bouge ou quelque chose à manipuler.
 - **Vérifié** : les 308 adresses ont été ouvertes et leur titre comparé au vrai ; les pages de Lumni ont été lues ; les simulations ont été essayées.
