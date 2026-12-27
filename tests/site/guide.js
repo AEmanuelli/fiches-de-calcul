@@ -49,7 +49,7 @@ const T = {
       await o.close();
     }
     const o = await go(), p = o.page, g = (await p.innerText("#guide")).replace(/\s+/g, " ");
-    t("le pitch choisi, mot pour mot", g.includes("2 + 2 ? La réponse est venue toute seule : c'est un réflexe. Ici, tu entraînes tes réflexes en maths, à ton rythme, en plus des cours. Ils laissent la tête libre pour réfléchir."));
+    t("le pitch choisi, mot pour mot", g.includes("2 + 2 ? La réponse est venue toute seule : c'est un réflexe. Ici, tu entraînes tes réflexes en maths, à ton rythme, en plus des cours. Les réflexes laissent la tête libre pour réfléchir."));
     t("une seule question", (g.match(/\?/g) || []).length === 3 && /Qu'est-ce qui t'aiderait \?/.test(g)); /* 2 + 2 ?, le lien « Pourquoi », la question */
     t("six besoins au même niveau, et « Autre chose »", (await p.$$eval("#guide .gch button", (B) => B.map((b) => b.dataset.v))).join() === SIX.join() && (await p.locator('#guide [data-v="tout"]').isVisible()) && !(await p.locator("#guide .fort").count()));
     t("personne n'est trié : ni élève, ni parent, ni enseignant", !/élève|parent|enseignant|professeur/i.test(g));
@@ -164,7 +164,7 @@ const T = {
     await v(q, "chap", "r5");
     await q.waitForSelector("#qb");
     t("la leçon de Pythagore commence", (await q.evaluate(() => __T("TS").les.code)) === "r5");
-    t("à savoir avant, avant et après, papier : tout est sous l'exemple", /À savoir avant : Carrés et cubes, Aires et volumes/.test(await q.innerText(".av")) && (await q.locator('.av a[href="#carte-r5"]').isVisible()) && (await q.locator('.av [data-print="r5"]').isVisible()));
+    t("à savoir avant, avant et après, papier : tout est sous l'exemple", /À savoir avant\s: Carrés et cubes, Aires et volumes/.test(await q.innerText(".av")) && (await q.locator('.av a[href="#carte-r5"]').isVisible()) && (await q.locator('.av [data-print="r5"]').isVisible()));
     await q.locator('.av [data-les="c5"]').click();
     t("une touche, et on est sur la base qui manque", (await q.evaluate(() => __T("TS").les.code)) === "c5");
     t("0 erreur " + c.errs, !c.errs.length);
@@ -201,8 +201,7 @@ const T = {
     t("le nombre d'élèves est retenu, le mode d'emploi ne revient pas", (await p.inputValue('[data-gs="nb"]')) === "26" && !(await p.locator(".gok").count()));
     await p.click('[data-g="ajout"]');
     await v(p, "r5");
-    await p.click('[data-g="ajout"]');
-    t("plusieurs chapitres dans la même feuille", /52 fiches/.test(await p.innerText("#fbar")));
+    t("plusieurs chapitres dans la même feuille, sans quitter la liste", /52 fiches/.test(await p.innerText("#fbar")));
     await p.goto(o.url + "?z=2");
     await v(p, "prep");
     await p.click('[data-g="feuille"]');
@@ -216,7 +215,11 @@ const T = {
     t("test A de 2nde", /Test A/.test(txt(L.tmp("t4.pdf"))));
     await a.page.goto(a.url + "?z=1");
     await autre(a.page, "Tests A et B");
-    t("la fois suivante : test B", /Test B/.test(await titre(a.page)));
+    t("le jour même : encore le test A", /Test A/.test(await titre(a.page)));
+    await a.page.evaluate(() => { const H = JSON.parse(localStorage.getItem("fiches-historique")), d = new Date(Date.now() - 28 * 864e5); H.tA2.last = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); localStorage.setItem("fiches-historique", JSON.stringify(H)); });
+    await a.page.goto(a.url + "?z=2");
+    await autre(a.page, "Tests A et B");
+    t("quatre semaines après : le test B", /Test B/.test(await titre(a.page)));
     await a.page.click('[data-g="ab"]');
     t("le test A reste à une touche", /Test A/.test(await titre(a.page)) && /Test A/.test(await a.page.innerText(".pap:not(.bk)")));
     await a.close();
@@ -298,7 +301,7 @@ const T = {
     await p.waitForSelector("[data-plan]");
     t("passer : tout le site, et le menu", p.url().endsWith("#tout") && (await p.locator("#nav").isVisible()) && (await p.locator("[data-plan]").count()) >= 15);
     await p.goBack();
-    t("retour depuis une autre page : on retrouve l'étape", /Quel chapitre/.test(await titre(p)));
+    t("retour depuis une autre page : on retrouve l'étape", /Quel chapitre ajouter/.test(await titre(p)));
     await p.goto(o.url + "?z=1");
     t("la question s'ouvre à chaque arrivée", (await guide(p)) && /aujourd'hui/.test(await titre(p)));
     /* un aller-retour par le programme : la carte d'un chapitre, puis retour à la fiche */

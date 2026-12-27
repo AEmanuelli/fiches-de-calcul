@@ -45,7 +45,9 @@ exports.ouvrir = async ({ vu, avis, ...opt } = {}) => {
       if (!localStorage.getItem("fiches-accueil")) localStorage.setItem("fiches-accueil", '{"vu":1}');
     });
   const page = await ctx.newPage(),
-    errs = [];
+    errs = [],
+    lu = page.innerText.bind(page);
+  page.innerText = async (...a) => (await lu(...a)).replace(/\u00a0/g, " "); /* une espace insécable se lit comme une espace */
   page.on("pageerror", (e) => errs.push(String(e)));
   return {
     srv,

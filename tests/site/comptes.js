@@ -105,6 +105,11 @@ const T = {
     await p.click("#cpsav");
     await p.waitForTimeout(300);
     t("réessai : sauvegardée", /"c6"/.test(g.SS.s.Comptes.r[1][17]));
+    await p.evaluate(() => __T("startLesson")("c6"));
+    await p.fill("#tans", "987654");
+    await p.press("#tans", "Enter");
+    await p.click("#tquit");
+    t("une séance commencée est gardée", (await p.evaluate(() => localStorage.getItem("fiches-lecon") || "")).includes(id));
     await p.click("#cpout");
     await p.waitForSelector(".cpt");
     t("déconnexion : rien ne reste sur l'appareil", !(await p.evaluate(() => JSON.stringify(localStorage))).includes(id));

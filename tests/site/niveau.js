@@ -54,7 +54,7 @@ const T = {
       }
       t("profil irrégulier retrouvé (écarts : " + e + ")", e <= 1);
       t("questions de plusieurs classes : " + [...new Set(x.seen.map((q) => q.ci))].sort(), new Set(x.seen.map((q) => q.ci)).size >= 3);
-      t("conseil : classe la plus basse d'abord", /Commencer : (Ajouter des fractions|Fractions|Calcul littéral|Équations)/.test(await x.p.innerText("#tin")));
+      t("conseil : classe la plus basse d'abord", /Commencer\s: (Ajouter des fractions|Fractions|Calcul littéral|Équations)/.test(await x.p.innerText("#tin")));
       await x.p.click("#tpath");
       await x.p.click("#dniv .note2 a");
       await x.p.waitForTimeout(300);
@@ -136,7 +136,7 @@ const T = {
       await L.joue(p);
     }
     await p.evaluate(() => 0);
-    t("deux leçons, deux jours : Fractions passe en 4e", /Tu as gagné la case 4e en « Fractions »/.test(await p.innerText("#tin")));
+    t("deux leçons, deux jours : Fractions passe en 4e", /Tu as gagné la case 4e en «\sFractions\s»/.test(await p.innerText("#tin")));
     t("0 erreur", !x.o.errs.length);
     await x.o.close();
   },

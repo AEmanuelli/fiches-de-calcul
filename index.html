@@ -77,7 +77,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .nav .sep{flex:none;width:1px;background:#fff3;margin:4px 6px}
 .hero{background:var(--deep);color:#fff;padding:18px max(4vw,16px) 34px}
 .hero .in{max-width:1320px;margin:0 auto}
-.hero h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance;margin-bottom:8px}
+.hero h1{outline:none;font-size:clamp(30px,4.4vw,46px);text-wrap:balance;margin-bottom:8px}
 .hero p{margin:0;max-width:64ch;color:#d5dcf7}
 </style>
 <header class="bar">
@@ -91,7 +91,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 <aside class="chan" id="chan" aria-label="À propos du site" hidden><p><b>Site en chantier.</b> <span data-avl></span></p><button id="chanx" aria-label="Fermer ce message">×</button></aside>
 <main id="contenu">
 <section class="hero" id="hero"><div class="in">
- <h1 id="h1">Composez votre PDF de fiches, corrigé au dos</h1>
+ <h1 id="h1" tabindex="-1">Entraîne tes réflexes en maths</h1>
  <p id="hp"></p>
  <nav class="niv" id="niv" aria-label="Niveau" hidden></nav>
 </div></section>
@@ -126,7 +126,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .ann-b{display:flex;flex-wrap:wrap;gap:8px}.ann-b a{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;flex:1 1 auto}
 .mode{font-size:15px;border-top:1px solid var(--line);padding-top:8px}.mode summary{cursor:pointer;font-weight:700;color:var(--lien);min-height:32px;display:flex;align-items:center}.mode p{margin:6px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}.mode .du{color:var(--soft)}
 .fmt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:26px;font-size:15px}.fmt p{margin:0;flex:1 1 320px;color:var(--soft)}
-.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.opt button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}.opt button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.avk{margin:0 0 6px;font-weight:700}.opt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.opt button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer}.opt button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .buy{flex-wrap:wrap}.pn.go{flex:1 1 auto;padding:0 12px;border:0;background:var(--hi);color:var(--deep)}
 .pn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;font-weight:700;color:var(--lien)}
 </style>
@@ -187,7 +187,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 </style>
 <div class="vieux" id="vieux" hidden><h2>Ce navigateur est trop ancien</h2><p>Le site ne peut pas s'ouvrir ici. Deux solutions : mettre à jour le navigateur ou l'appareil, ou ouvrir la même adresse sur un autre ordinateur, téléphone ou tablette.</p><p>Les cours en PDF restent lisibles : <a href="cours/parentheses-calcul-litteral-equations.pdf">parenthèses, calcul littéral et équations</a>, <a href="cours/ensembles-de-nombres-et-fractions.pdf">ensembles de nombres et fractions</a>.</p></div>
 <noscript><div class="vieux"><h2>JavaScript est désactivé</h2><p>Le site fabrique les feuilles dans le navigateur : il a besoin de JavaScript. Active-le dans les réglages, puis recharge la page.</p></div></noscript>
-<section class="guide" id="guide" hidden aria-label="Que cherchez-vous ?"></section>
+<section class="guide" id="guide" hidden aria-label="Accueil"></section>
 <section class="proj" id="proj" hidden tabindex="-1" aria-label="Questions projetées" aria-live="polite"></section>
 <section class="train" id="train" hidden aria-label="Entraînement en ligne"><div id="tin"></div></section>
 <section class="mix" id="mix" hidden aria-labelledby="mixt"></section>
@@ -319,7 +319,7 @@ body.guided .nav,body.guided .foot{display:none}
 .gch .fort{background:var(--hi)}.gch .fort small{color:#3d3a1c}.gch .fort .ic{background:var(--deep);color:var(--hi)}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}.gchips button{min-height:44px;padding:0 15px;border:0;border-radius:999px;background:#fff;color:#141a33;font-weight:700;cursor:pointer;font-size:16px}.gchips small{font-weight:400;font-size:13px;color:#5b6484;margin-left:3px}
 .gchips.gros button{min-height:64px;min-width:84px;font-size:21px;border-radius:14px}.guide .lk{color:#d5dcf7;font-size:16px;min-height:44px;padding:0;display:inline-flex;align-items:center}.guide h1+.gpl{margin-top:-10px}.guide .gq+.gpl{margin-top:-6px}
-.mur{column-gap:40px}.mur section{break-inside:avoid;-webkit-column-break-inside:avoid;padding-bottom:20px}.mur h2{font-size:18px;margin:0 0 8px}.guide .mur .gchips button{background:#ffffff14;border:1px solid #ffffff3d;color:#fff;font-weight:400}.guide .mur .gchips small{color:#b9c4ee}@media(min-width:700px){.mur{columns:2}}@media(min-width:1040px){.guide .mur{columns:3}}.mur.un{columns:auto}
+.mur{column-gap:40px}.mur section{break-inside:avoid;-webkit-column-break-inside:avoid;padding-bottom:20px}.mur h2{font-size:18px;margin:0 0 8px}.guide .mur .gchips button{background:#ffffff14;border:1px solid #ffffff3d;color:#fff;font-weight:400}.guide .mur .gchips small{color:#b9c4ee}.guide .mur .gchips [aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:#141a33;font-weight:700}.guide .mur .gchips [aria-pressed=true] small{color:#4d5677}@media(min-width:700px){.mur{columns:2}}@media(min-width:1040px){.guide .mur{columns:3}}.mur.un{columns:auto}
 .plan .gchips button{border:1px solid var(--line);background:var(--card);color:var(--ink)}.plf{margin-top:26px;font-size:16px}
 .guide .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 6px}.guide a.go2{display:inline-flex;align-items:center;text-decoration:none}.gln{min-height:48px;padding:0 20px;border:1px solid #fff8;border-radius:999px;background:none;color:#fff;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
 .gpl{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0}.gpl a{display:inline-flex;align-items:center}.gok{background:#ffffff14;border-radius:12px;padding:12px 16px;margin:0 0 16px;max-width:52ch;line-height:1.5;font-size:16px}
@@ -345,12 +345,12 @@ body.guided .nav,body.guided .foot{display:none}
 .kw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}.kg{position:relative;min-width:960px;padding:0 26px 18px 46px}.kg>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .kc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 44px}.kh{position:sticky;top:0;background:var(--card);padding:12px 0 6px;font-weight:700;font-size:19px;text-align:center}
 .kb{border-top:1px solid var(--line);padding:8px 0 12px}.kb h2{font-size:15px;position:sticky;left:14px;width:max-content;margin-bottom:6px;z-index:2;background:var(--card);padding-right:8px;color:hsl(var(--h) var(--kt))}.kcell{display:grid;gap:8px;align-content:center}
-.kn{position:relative;z-index:2;min-height:44px;padding:7px 12px;border:3px solid transparent;border-radius:12px;background:hsl(var(--h) var(--kf));color:inherit;font-size:15px;line-height:1.2;cursor:pointer;text-align:center;transition:opacity .15s}
+.kn{position:relative;z-index:2;min-height:44px;padding:7px 12px;border:3px solid transparent;border-radius:12px;background:hsl(var(--h) var(--kf));color:inherit;font-size:15px;line-height:1.2;cursor:pointer;text-align:center}
 .kn:hover{border-color:hsl(var(--h) 60% 55%)}.kn.acq::after{content:"✓";position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:14px;line-height:22px;font-weight:700}.kn.est{border:3px dashed var(--ok)}.klg .e{border:3px dashed var(--ok)}.kn.nxt{border-color:var(--hi)}
-.kg path{fill:none;stroke-width:3;opacity:.75;transition:opacity .15s}.kg path.s{stroke-width:1.500;opacity:.3;stroke-dasharray:5 5}.kg.sel path{opacity:.07}.kg.sel path.on{opacity:1;stroke-width:3.500;stroke-dasharray:none}.kg.sel .kn{opacity:.28}.kg.sel .kn.on{opacity:1}.kn.me{outline:4px solid var(--deep);outline-offset:1px}:root[data-theme=dark] .kn.me{outline-color:#fff}@media(prefers-color-scheme:dark){.kn.me{outline-color:#fff}}
+.kg path{fill:none;stroke-width:3;opacity:.75;transition:opacity .15s}.kg path.s{stroke-width:1.500;opacity:.3;stroke-dasharray:5 5}.kg.sel path{opacity:.07}.kg.sel path.on{opacity:1;stroke-width:3.500;stroke-dasharray:none}.kg.sel .kn:not(.on){background:none;border-color:transparent;color:var(--soft)}.kg.sel .kn:not(.on)::after{opacity:.35}.kn.me{outline:4px solid var(--deep);outline-offset:1px}:root[data-theme=dark] .kn.me{outline-color:#fff}@media(prefers-color-scheme:dark){.kn.me{outline-color:#fff}}
 .kd{position:sticky;bottom:10px;z-index:5;background:var(--deep);color:#fff;border-radius:16px;padding:14px 18px;display:grid;gap:8px;box-shadow:0 14px 36px -12px #000a}body.hasf .kd{bottom:86px}.kd h3{font-size:20px}.kd p{margin:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.kd p>span{color:#d5dcf7;font-size:15px;min-width:118px}
 .kd .kl{min-height:36px;padding:0 12px;border:1px solid #fff6;border-radius:999px;background:none;color:#fff;cursor:pointer;font-size:15px}.kd .act{display:flex;flex-wrap:wrap;gap:8px}.kd .go2{min-height:44px;font-size:16px;padding:0 18px}.kd .gln{min-height:44px}.kd:empty{display:none}.kd .att{color:#d5dcf7;font-size:15px}.kd .att summary{cursor:pointer;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.kd .att p{display:block;margin:0 0 8px;max-width:75ch}.kd .att a{color:#fff}.kg.ke{min-width:0;padding:0;display:grid;gap:10px}.ke section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}.ke h2{font-size:17px;margin:0 0 8px}.ke section>div{display:flex;flex-wrap:wrap;gap:7px}.ke .kn{min-height:40px;padding:5px 10px;font-size:15px;scroll-margin-top:150px}.av{margin-top:18px;line-height:1.9}
-@media(max-width:640px){.kd{padding:12px 14px;gap:6px;max-height:62vh;overflow-y:auto;overscroll-behavior:contain}.kd h3{font-size:18px}.kd p:not(.att p){flex-wrap:nowrap;overflow-x:auto}.kd p>span{min-width:0;flex:none}.kd .kl{flex:none}.kd .nb0{display:none}.kd .act{flex-wrap:nowrap}.kd .go2,.kd .gln{font-size:15px;padding:0 11px;white-space:nowrap}}
+@media(max-width:640px){.kd{padding:12px 14px;gap:6px;max-height:62vh;overflow-y:auto;overscroll-behavior:contain}.kd h3{font-size:18px}.kd p:not(.att p){flex-wrap:nowrap;overflow-x:auto}.kd p>span{min-width:0;flex:none}.kd .kl{flex:none}.kd .nb0{display:none}.kd .act{flex-wrap:nowrap}.kd .go2,.kd .gln{font-size:15px;padding:0 11px;white-space:nowrap}}@media(max-width:374px){.kd .act{flex-wrap:wrap}.kd .act>*{flex:1 1 auto;justify-content:center}}
 .cid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:14px 0;padding:16px 18px;background:var(--bg);border-radius:12px;align-items:baseline}.cid dt{color:var(--soft)}.cid dd{margin:0;font-size:24px;font-weight:700;overflow-wrap:anywhere}
 .cpl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.chips+.cpl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cpl p{margin:0}.cpl span{color:var(--soft)}.acc15{display:flex;gap:10px;align-items:center;margin:0 0 14px;min-height:44px}.acc15 input{width:22px;height:22px;flex:none}.terr{color:var(--rouge);min-height:1.5em;margin:8px 0}.cpt .tf.row{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.cpt .tf.row{grid-template-columns:minmax(0,1fr)}}.cpt>.chips{margin-bottom:18px}
 .non{margin:0 0 18px;color:var(--soft)}.non summary{cursor:pointer;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.non p{margin:4px 0;max-width:75ch}
@@ -692,7 +692,7 @@ function eqn(c){const q=EQ[c]();return q&&em(q[0])<=CAP[c[0]]?q:null}
 
 /* ---- écriture enrichie : ^{exposant}, {num/den} en hauteur, √n ou √{…}, →{AB}, ≤ ≥ ∞ ---- */
 function parseRich(t){
- const re=/\^\{([^}]*)\}|\{([^{}\/]+)\/([^{}]+)\}|√\{([^}]*)\}|√(\d+)|→\{([^}]*)\}|([≤≥∞π≈])/g,out=[];let last=0,m;
+ const re=/\^\{([^}]*)\}|\{([^{}\/]+)\/([^{}]+)\}|√\{([^}]*)\}|√(\d+|[a-z])|→\{([^}]*)\}|([≤≥∞π≈])/g,out=[];let last=0,m;
  while((m=re.exec(t))){if(m.index>last)out.push({k:"t",s:t.slice(last,m.index)});
   if(m[1]!==undefined)out.push({k:"sup",s:m[1]});
   else if(m[2]!==undefined)out.push({k:"frac",n:m[2],d:m[3]});
@@ -1458,8 +1458,10 @@ function brevet(d){
 }
 
 /* mesures communes à l'aperçu et au PDF (em Helvetica, mm) */
-const CW={" ":.278,",":.278,"x":.5,"²":.333,"(":.333,")":.333,"/":.278,";":.278,"–":.556,"a":.556,"u":.556,"c":.5,"n":.556,"e":.556,"√":.52,"t":.278,"o":.556};
+const CW={" ":.278,",":.278,"x":.5,"²":.333,"(":.333,")":.333,"/":.278,";":.278,"–":.556,"a":.556,"u":.556,"c":.5,"n":.556,"e":.556,"√":.52,"t":.278,"o":.556,"·":.278,"î":.278,"ï":.278,"Œ":1,"µ":.556};
+const GRAS={};[["bdghnopquL?",.611],["cksvxyJ",.556],["ft;:![]",.333],["ijl’",.278],["ABK",.722],["m",.889],["r",.389],["w",.778],["'",.238]].forEach(([t,w])=>{for(const c of t)GRAS[c]=w});
 const W1=ch=>/\d/.test(ch)?.556:CW[ch]??HW[ch]??HW[ch.normalize("NFD")[0]]??.584;
+const largeur=(s,gras)=>{let w=0;for(const c of String(s))w+=gras&&(GRAS[c]||GRAS[c.normalize("NFD")[0]])||W1(c);return w};
 const isA=t=>t[0]==="f"?t[3]==="a":t[2]==="a";
 const slotsEm=ops=>ops[0].map((t,i)=>t[0]==="s"?.584:t[0]==="n"?Math.max(...ops.map(o=>em(o[i][1]))):Math.max(...ops.map(o=>Math.max(em(o[i][1]),em(o[i][2]))))*.85);
 function writeMM(ops,i){
@@ -1478,7 +1480,7 @@ function plan(ops,cw,rh){
 /* ---- documents paginés (brevets blancs) ---- */
 function splitW(s){const out=[];let cur="",dep=0;for(const ch of s){if(ch==="{")dep++;if(ch==="}")dep--;if(ch===" "&&dep===0){if(cur)out.push(cur);cur=""}else cur+=ch}if(cur)out.push(cur);return out}
 function wrapT(s,sz,w,bold){const e=sz*PT*(bold?1.05:1),sp=.278*e,L=[];let line="",lw=0;
- for(const m of splitW(unBloc(s))){const wd=m.replace(/\u2060/g,"").replace(/\u00a0/g," "),ww=em(wd)*e;if(line&&lw+sp+ww>w){L.push(line);line=wd;lw=ww}else if(line){line+=" "+wd;lw+=sp+ww}else{line=wd;lw=ww}}if(line)L.push(line);return L}
+ for(const m of splitW(unBloc(s.replace(/Ω/g,"ohms")))){ /* la police du papier n'a pas Ω */const wd=m.replace(/\u2060/g,"").replace(/\u00a0/g," "),ww=em(wd)*e;if(line&&lw+sp+ww>w){L.push(line);line=wd;lw=ww}else if(line){line+=" "+wd;lw+=sp+ww}else{line=wd;lw=ww}}if(line)L.push(line);return L}
 function layoutDoc(B){
  const M=18,W=174,BOT=297-17,pages=[[]];let y=M;
  const add=o=>pages[pages.length-1].push(o),need=h=>{if(y+h>BOT){pages.push([]);y=M}},lh=(sz,t)=>sz*PT*(hasFrac(t)?2.15:1.45);
@@ -1641,11 +1643,11 @@ const coursHTML=pg=>{const L=COURS.filter(c=>pg==="cours"||c.pg.includes(pg));if
 /* ton du site : « tu » partout ; « vous » seulement dans les parties écrites pour un parent ou pour la classe */
 const AIDE=[
  ["debut","Par où commencer","L'accueil pose une seule question : « Qu'est-ce qui t'aiderait ? ». Voici où mène chaque réponse. Le bouton « Me guider » y ramène.",()=>`<ul class="ou">${[["point","Savoir où j'en suis","une vingtaine de questions trouvent ton point de départ."],["jour","M'entraîner chaque jour","une courte séance, avec ce que tu risques d'oublier, puis la suite."],["chap","Reprendre un chapitre qui coince","un exemple, puis des questions de plus en plus difficiles, et ce qu'il faut savoir avant."],["feuille","Imprimer une feuille","12 questions mélangées, ou un seul chapitre, avec le corrigé et les méthodes au dos."],["prep","Préparer un contrôle ou le brevet","les chapitres du contrôle, des brevets blancs, les annales."],["flash","Projeter des questions","une série au tableau, avec la solution pas à pas ; pratique en classe."]].map(([k,t,d])=>`<li><button class="lk" data-plan="" data-x="${k}">${t}</button> : ${d}</li>`).join("")}<li><button class="lk" data-plan="tout" data-x="">Autre chose</button> : toutes les pages du site, sur un seul écran.</li></ul>`],
- ["projet","Le projet","",()=>`<p>Fiches de calcul est un projet gratuit, sans publicité. Son but : entraîner les réflexes en maths, brique par brique, à son rythme et en plus des cours.</p><p><b>Il est en chantier.</b> Le site change souvent et peut contenir des erreurs. Son effet sur les élèves n'a pas encore été mesuré.</p>${avisPret()?`<p><b>Tes retours sont les bienvenus</b> : une erreur, une question mal posée, une idée.</p><p>${avisLien("Donner mon avis","go2")}</p><p class="note2">Pas de compte à créer. Le message arrive en privé à l'auteur du site : n'écris aucun nom d'élève.</p>`:""}`],
+ ["projet","Le projet","",()=>`<p>Fiches de calcul est un projet gratuit, sans publicité. Son but : entraîner les réflexes en maths, brique par brique, à son rythme et en plus des cours.</p><p><b>Il est en chantier.</b> Le site change souvent et peut contenir des erreurs. Son effet sur les élèves n'a pas encore été mesuré.</p>${avisPret()?`<p><b>Tes retours sont les bienvenus</b> : une erreur, une question mal posée, une idée.</p><p>${avisLien("Donner mon avis","go2")}</p><p class="note2">Pas de compte à créer. Le message arrive en privé à l'auteur du site : n'écris aucun nom d'élève.</p>`:""}<p class="note2">Site hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p>`],
  ["impr","Trouver et imprimer une fiche","",()=>`<ol><li>Touche <a href="#fiches">Fiches</a>, puis une classe. Ou tape un chapitre dans la recherche : « fractions », « Thalès », « table de 7 ».</li><li>Choisis le nombre d'exemplaires, puis <b>Imprimer</b>. Chaque exemplaire a d'autres questions.</li><li>Ouvre le PDF téléchargé et imprime-le en <b>recto-verso, bord long</b> : le corrigé tombe au dos.</li></ol>
  <h3>Les réglages</h3><ul><li><b>2 fiches par feuille</b> (réglage de départ) : coupe la feuille sur le pointillé. <b>1 fiche par feuille</b> : tout est écrit plus grand.</li><li><b>Exemple corrigé en haut de chaque fiche</b> : utile pour découvrir un chapitre. À enlever quand il est compris.</li><li><b>Ajouter à ma feuille</b> : réunit plusieurs fiches dans un seul PDF. La barre du bas permet de changer l'ordre, le nombre et les questions, puis d'imprimer.</li></ul>
  <h3>Sur téléphone</h3><p>Le PDF arrive dans les téléchargements. Ouvre-le, puis touche Partager et Imprimer. Tu peux aussi l'envoyer vers un ordinateur.</p>`],
- ["mix","La séance mélangée","La feuille à choisir en premier.",()=>`<p>Les questions passent d'un chapitre à l'autre. Il faut donc reconnaître la méthode avant de calculer : c'est plus difficile, et on retient mieux.</p><ul><li><b>Courte</b> : 11 questions et un problème, méthodes au dos.</li><li><b>Longue</b> : 30 questions.</li><li><b>4 semaines</b> : 8 feuilles, deux par semaine. Le jour est écrit en haut de chacune, et chaque chapitre revient plusieurs fois.</li><li><b>Un chapitre pas encore vu en classe</b> : décoche-le sous les boutons. Le site s'en souvient. Il faut garder au moins trois chapitres.</li></ul><p><button class="go2" data-go="mix">Imprimer une séance</button></p>`],
+ ["mix","La séance mélangée","La feuille à choisir en premier.",()=>`<p>Les questions passent d'un chapitre à l'autre. Il faut donc reconnaître la méthode avant de calculer : c'est plus difficile, et on retient mieux.</p><ul><li><b>Courte</b> : 11 questions et un problème, méthodes au dos.</li><li><b>Longue</b> : 30 questions.</li><li><b>Un mois</b> : 8 feuilles, deux par semaine. Chacune dit quand la faire, et chaque chapitre revient plusieurs fois.</li><li><b>Un chapitre pas encore vu en classe</b> : décoche-le sous les boutons. Le site s'en souvient. Il faut garder au moins trois chapitres.</li></ul><p><button class="go2" data-go="mix">Imprimer une séance</button></p>`],
  ["corr","Corriger, puis choisir la suite","",()=>`<p>Corriger tout de suite, avec le dos de la feuille. Refaire chaque question manquée sans regarder la réponse.</p><table class="atab"><thead><tr><th>Erreurs</th><th>Que faire ensuite</th></tr></thead><tbody><tr><td>Moins d'une question sur dix</td><td>Passer au chapitre suivant, ou à la séance mélangée.</td></tr><tr><td>Entre une et trois sur dix</td><td>Refaire une fiche du même chapitre : les questions changent.</td></tr><tr><td>Plus de trois sur dix</td><td>Relire la méthode, ou revenir au chapitre d'avant. La <a href="#carte">carte</a> dit lequel.</td></tr></tbody></table><p><b>Revenir plus tard</b> : le site propose « À refaire aujourd'hui » les fiches imprimées il y a 3 jours, puis 1 semaine, 3 semaines et 2 mois. C'est ce retour qui évite d'oublier.</p>`],
  ["test","Savoir où tu en es","Comme un guide de montagne : d'abord où tu en es, ensuite le chemin.",()=>`<ul><li>Une vingtaine de questions, <b>de la 6e à la 2nde</b>, quelle que soit ta classe.</li><li>Tu ne sais pas ? Touche <b>Je ne sais pas</b>. C'est normal : les questions vont chercher plus haut que ce que tu as appris.</li><li><b>Faire une pause</b> garde tes réponses. Tu reprends quand tu veux.</li></ul>
  <h3>Lire le résultat</h3><p>Il y a une ligne par compétence et une case par classe.</p><ul class="aleg"><li><i class="ok"></i>Déjà su, d'après le test ou les leçons</li><li><i class="go"></i>La prochaine case</li><li><i></i>Pour plus tard</li><li><i class="no"></i>Pas de chapitre de cette compétence dans cette classe</li></ul><p>On peut être en 3e pour les équations et en 5e pour les fractions, et c'est normal. « À confirmer » veut dire que le test a eu peu de réponses pour décider. Il peut se tromper d'une classe ; les leçons corrigent. <a href="#pourquoi">Pourquoi reprendre en arrière ?</a></p>`],
@@ -1654,7 +1656,7 @@ const AIDE=[
  <h3>Quand tu bloques</h3><ul><li><b>Je ne sais pas</b> : c'est une vraie réponse. Le site montre comment faire, étape par étape, avec un dessin quand il aide.</li><li><b>Voir la méthode</b> : elle s'ouvre sous la question, sans rien compter de faux.</li><li><b>Après une erreur</b>, tu refais une question du même genre avant la fin. Elle reviendra aussi un autre jour.</li><li><b>Quitter</b> garde ta séance deux jours : tu la reprends où tu t'es arrêté.</li><li>« La valeur est juste, mais… » n'est pas une faute : corrige l'écriture et valide encore.</li></ul>
  <h3>Valider un chapitre</h3><p>Il faut 4 bonnes réponses sur 5, <b>à deux jours différents</b>. Le même jour, ça ne compte qu'une fois : c'est en revenant qu'on retient. Quand tous les chapitres d'une classe sont validés, tu gagnes la case.</p>
  <h3>Choisir toi-même</h3><p>« Choisir un chapitre » ouvre les 60 chapitres, de la 6e à la 2nde. La <b>séance mélangée</b> pose 10 questions sur ce que tu as déjà travaillé : c'est elle qui ressemble le plus à un contrôle.</p>
- <h3>Les problèmes</h3><p>Un jour sur deux environ, la séance finit par un problème, sur des chapitres que tu connais. Tu peux aussi en faire trois de suite : « Problèmes », en bas de la liste des chapitres. <b>Voir un schéma</b> t'aide à démarrer. Écris le résultat, avec ou sans l'unité.</p>`],
+ <h3>Les problèmes</h3><p>Un jour sur deux environ, la séance finit par un problème, sur des chapitres que tu connais. Tu peux aussi en faire trois de suite : « Problèmes », dans « Choisir un chapitre ». <b>Voir un schéma</b> t'aide à démarrer. Écris le résultat, avec ou sans l'unité.</p>`],
  ["tab","Les tables","",()=>`<ul><li>Il y a <b>36 produits</b> à savoir, de 2 × 2 à 9 × 9. Les autres s'en déduisent : 8 × 7, c'est 7 × 8.</li><li>Une série est courte, avec 5 produits nouveaux au plus. Chacun revient quand tu risques de l'oublier.</li><li><b>Après une erreur</b>, le site donne un moyen de retrouver le résultat, puis tu l'écris.</li><li><b>La carte</b> se remplit : jaune, tu apprends ; vert clair, tu sais ; vert foncé, c'est bien ancré.</li><li><b>Le défi d'une minute</b> apparaît quand tu sais 24 produits. Tu te mesures à toi, pas aux autres.</li></ul>`],
  ["ecr","Écrire une réponse","Le site comprend plusieurs écritures.",()=>`<table class="atab"><thead><tr><th>Pour écrire</th><th>Tape</th></tr></thead><tbody><tr><td>Une fraction</td><td><kbd>3/4</kbd> et, si elle est négative, <kbd>-3/4</kbd></td></tr><tr><td>Un nombre à virgule</td><td><kbd>2,5</kbd> ou <kbd>2.5</kbd></td></tr><tr><td>Un carré, une puissance</td><td><kbd>x²</kbd> ou <kbd>x^2</kbd> ; <kbd>10^-3</kbd></td></tr><tr><td>Une racine</td><td><kbd>√5</kbd> ou <kbd>r5</kbd> ; <kbd>3√2</kbd></td></tr><tr><td>Un produit de facteurs</td><td><kbd>2² × 3</kbd>, <kbd>2^2*3</kbd> ou <kbd>2 x 2 x 3</kbd></td></tr><tr><td>Deux solutions</td><td><kbd>-3 ; 3</kbd></td></tr><tr><td>Un intervalle</td><td><kbd>[-2 ; 5[</kbd> ; l'infini est dans les touches</td></tr><tr><td>Pas de solution</td><td><kbd>aucune</kbd></td></tr><tr><td>Une unité</td><td>Facultative : <kbd>40</kbd> ou <kbd>40 cm²</kbd>. Si tu l'écris, elle doit être juste.</td></tr></tbody></table>`],
  ["cpte","Ton compte","",()=>`<p>Le compte garde ta progression et te la rend sur n'importe quel appareil. Il ne demande <b>ni nom, ni e-mail</b>.</p><ol><li>Choisis ta classe et écris tes initiales.</li><li>Le site te donne un <b>identifiant</b> (par exemple AB417) et un <b>code secret</b> de trois mots. Note-les, ou télécharge ta carte.</li><li>Sur un autre appareil : <b>J'ai déjà un compte</b>, puis l'identifiant et les trois mots.</li></ol><ul><li><b>Code perdu</b> : demande un nouveau code à ton professeur.</li><li><b>Appareil partagé</b> : touche <b>Me déconnecter</b> en partant. Rien ne reste dessus.</li><li><b>Tout supprimer</b> : le bouton est au même endroit. C'est immédiat.</li></ul><p>${DB()?"":"Les comptes ne sont pas encore ouverts à tous : il faut pour l'instant le lien d'un professeur. "}Sans compte, l'entraînement marche aussi, mais la progression reste sur l'appareil.</p>`],
@@ -1666,8 +1668,8 @@ const AIDE=[
  <h3>Donner le lien aux élèves</h3><p>Donnez aussi le <b>code de la feuille</b>, 6 caractères écrits sous le lien. Le site le montre à l'élève avant d'envoyer quoi que ce soit. Gardez dans vos papiers la liste « identifiant, élève » : elle ne doit pas aller dans la feuille.</p>
  <h3>Un élève a perdu son code</h3><p>Écrivez trois mots dans la colonne « Nouveau code » de sa ligne et donnez-les-lui. Ils remplacent l'ancien code à sa prochaine connexion.</p>
  <h3>Vos obligations</h3><p>Même sans nom, ce sont des données d'élèves mineurs, hébergées par Google. Dans un établissement, demandez d'abord l'accord du chef d'établissement : il est responsable du traitement, qui doit figurer au registre. Le délégué à la protection des données de votre académie peut vous dire si cet usage est permis. Informez les familles, limitez l'accès au classeur et supprimez-le en fin d'année.</p>`],
- ["vie","Vie privée","",()=>`<ul><li><b>Imprimer ne demande rien</b> : aucun compte, aucune publicité, aucun cookie, aucune mesure d'audience.</li><li><b>Sur cet appareil</b> sont gardés tes réglages, tes impressions, ta progression en ligne et une copie du site, pour qu'il marche sans connexion.</li><li><b>Dans une feuille Google</b>, seulement si l'élève crée un compte ou accepte le lien de son professeur : identifiant ou initiales, groupe, classe, niveaux, scores et erreurs. Jamais de nom ni d'e-mail. Supprimer le compte supprime tout.</li><li><b>Le code secret</b> n'est gardé nulle part en clair.</li>${avisPret()?"<li><b>Un avis ou une question signalée</b> part dans un formulaire Google lu par l'auteur du site, avec la page ou la question et le type d'appareil. Aucun nom n'est demandé.</li>":""}<li><b>Un compte sans visite pendant 12 mois</b> est effacé.</li></ul><p><button class="lk2" data-raz="1">Effacer ce que cet appareil a gardé</button></p><p class="note2">Ce bouton n'efface pas un compte. Pour cela, connecte-toi et touche « Supprimer mon compte ».</p>`],
- ["pb","En cas de problème","",()=>`<dl class="afaq"><dt>Le corrigé n'est pas au dos de la bonne fiche.</dt><dd>Dans la fenêtre d'impression, choisis recto-verso et « bord long », et une seule page par feuille.</dd><dt>Le site dit que le navigateur est trop ancien.</dt><dd>Mets l'appareil à jour. Sur iPhone et iPad, il faut iOS 15 ou plus récent ; changer de navigateur n'y change rien. Sur un ordinateur, installe la dernière version de Firefox ou de Chrome.</dd><dt>L'imprimante ne fait pas le recto-verso.</dt><dd>Imprime les pages impaires, remets les feuilles dans le bac, puis imprime les pages paires.</dd><dt>Le texte est trop petit.</dt><dd>Choisis « 1 fiche par feuille ».</dd><dt>Le PDF ne s'ouvre pas.</dt><dd>Cherche « fiches-de-calcul » dans tes téléchargements. Dans une application comme Instagram, ouvre d'abord le site dans Safari ou Chrome.</dd><dt>Ma réponse est juste et le site dit non.</dt><dd>Regarde l'écriture attendue, au-dessus.${avisPret()?" Si tu es sûr de toi, touche « La signaler » sous la correction : la question part avec le message.":""}</dd><dt>Je n'ai pas de connexion.</dt><dd>Une fois ouvert, le site marche aussi sans réseau : séance du jour, tables et fiches. Les résultats partent au professeur à la prochaine connexion.</dd><dt>Ma progression a disparu.</dt><dd>Sans compte, elle reste sur l'appareil et le navigateur où tu as travaillé. Avec un compte, reconnecte-toi.</dd><dt>Le professeur ne reçoit rien.</dt><dd>L'élève doit avoir accepté le lien. Dans Apps Script, l'accès doit être « tout le monde ». Après un changement du script, il faut déployer une nouvelle version.</dd></dl>`]
+ ["vie","Vie privée","",()=>`<ul><li><b>Imprimer ne demande rien</b> : aucun compte, aucune publicité, aucun cookie, aucune mesure d'audience.</li><li><b>L'hébergeur du site</b>, GitHub (États-Unis), garde l'adresse IP des visiteurs, par sécurité.</li><li><b>Sur cet appareil</b> sont gardés tes réglages, tes impressions, ta progression en ligne et une copie du site, pour qu'il marche sans connexion.</li><li><b>Dans une feuille Google</b>, seulement si l'élève crée un compte ou accepte le lien de son professeur : identifiant ou initiales, groupe, classe, niveaux, scores et erreurs. Jamais de nom ni d'e-mail. Supprimer le compte supprime tout.</li><li><b>Le code secret</b> n'est gardé nulle part en clair.</li>${avisPret()?"<li><b>Un avis ou une question signalée</b> part dans un formulaire Google lu par l'auteur du site, avec la page ou la question et le type d'appareil. Aucun nom n'est demandé.</li>":""}<li><b>Un compte sans visite pendant 12 mois</b> est effacé.</li></ul><p><button class="lk2" data-raz="1">Effacer ce que cet appareil a gardé</button></p><p class="note2">Ce bouton n'efface pas un compte. Pour cela, connecte-toi et touche « Supprimer mon compte ».</p>`],
+ ["pb","En cas de problème","",()=>`<dl class="afaq"><dt>Le corrigé n'est pas au dos de la bonne fiche.</dt><dd>Dans la fenêtre d'impression, choisis recto-verso et « bord long », et une seule page par feuille.</dd><dt>Le site dit que le navigateur est trop ancien.</dt><dd>Mets l'appareil à jour. Sur iPhone et iPad, il faut iOS 15 ou plus récent ; changer de navigateur n'y change rien. Sur un ordinateur, installe la dernière version de Firefox ou de Chrome.</dd><dt>L'imprimante ne fait pas le recto-verso.</dt><dd>Imprime les pages impaires, remets les feuilles dans le bac, puis imprime les pages paires.</dd><dt>Le texte est trop petit.</dt><dd>Choisis « 1 fiche par feuille ».</dd><dt>Le PDF ne s'ouvre pas.</dt><dd>Cherche-le dans tes téléchargements : son nom finit par la date du jour. Dans une application comme Instagram, ouvre d'abord le site dans Safari ou Chrome.</dd><dt>Ma réponse est juste et le site dit non.</dt><dd>Regarde l'écriture attendue, au-dessus.${avisPret()?" Si tu es sûr de toi, touche « La signaler » sous la correction : la question part avec le message.":""}</dd><dt>Je n'ai pas de connexion.</dt><dd>Une fois ouvert, le site marche aussi sans réseau : séance du jour, tables et fiches. Les résultats partent au professeur à la prochaine connexion.</dd><dt>Ma progression a disparu.</dt><dd>Sans compte, elle reste sur l'appareil et le navigateur où tu as travaillé. Avec un compte, reconnecte-toi.</dd><dt>Le professeur ne reçoit rien.</dt><dd>L'élève doit avoir accepté le lien. Dans Apps Script, l'accès doit être « tout le monde ». Après un changement du script, il faut déployer une nouvelle version.</dd></dl>`]
 ];
 /* espaces insécables avant « : ; ? ! » et dans les guillemets */
 const insec=h=>h.replace(/ (?=[:;?!»](?:[\s<,.)]|$))/g,"\u00a0").replace(/« /g,"«\u00a0");
@@ -1712,7 +1714,7 @@ const MODE={
  c9:["Dans tout triangle, les trois angles font 180° en tout. Isocèle : les deux angles à la base sont égaux.","15 min"],
  c10:["Triangle : base × hauteur ÷ 2. Pavé : longueur × largeur × hauteur. Prisme : aire de la base × hauteur. Disque : π × rayon × rayon.","25 min"],
  c11:["Moyenne : tout ajouter, puis diviser par le nombre de valeurs. Fréquence : la partie divisée par le total.","15 min"],
- x7:["Écrire le résultat de chaque produit, de tête, sans poser l'opération. Chronométrer, puis refaire une autre fiche pour battre son temps. Après la correction, recopier trois fois chaque produit raté.","5 min (objectif : 3 min)"],
+ x7:["Écrire le résultat de chaque produit, de tête, sans poser l'opération. Chronométrer, puis refaire une autre fiche pour battre son temps. Après la correction, recopier trois fois chaque produit manqué.","5 min (objectif : 3 min)"],
  x11:["Même principe que les tables jusqu'à 7, avec les tables de 8 à 11 en plus. Astuce pour 11 : 11 × n, c'est 10 × n + n.","6 min (objectif : 4 min)"],
  x12:["Toutes les tables de 0 à 12. Astuce pour 12 : 12 × n, c'est 10 × n + 2 × n.","6 min (objectif : 4 min)"],
  q10:["Trouver le quotient en remontant la table : 56 ÷ 7, c'est « 7 fois combien font 56 ? ». 0 divisé par un nombre non nul donne 0.","6 min"],
@@ -1818,10 +1820,10 @@ const exempleHTML=q=>{const c=q[2],r=rapDe(c);return`<div class="exv"><section c
 /* une feuille imprimée a aussi la sienne : #feuille-b2-17 (fiche, test ou brevet blanc, tirage), sujet et corrigé */
 function feuilleDe(h){const m=/^feuille-(\w+)-(\d+)$/.exec(h);return m&&aCle(ITEM,m[1])?{code:m[1],n:+m[2],ops:seeded(+m[2],()=>fiche(m[1]))}:null}
 const feuilleHTML=f=>`<div class="fvue"><p class="dact"><button class="go2" id="fvi">Imprimer cette feuille</button>${f.code[0]==="t"?"":`<a class="lk2 lka" href="#feuille-${f.code}-${f.n+1}">Une autre feuille</a>`}</p><div class="pages">${paires([[f]]).h}</div></div>`;
-function renderCatalog(){
+function renderCatalog(){const frais=FRAIS;FRAIS=false;
  /* adresses : #page, #carte-r8 (un chapitre sur la carte), #fiche-r8 (une fiche, sur la page de sa classe), #exemple-r8-12 (un exemple corrigé), #feuille-b2-17 (une feuille et son corrigé) */
  const h0=location.hash.slice(1),mk=/^carte-(\w+)$/.exec(h0),mf=/^(?:fiche|p)-(\w+)$/.exec(h0),qx=exempleDe(h0),fx=qx?null:feuilleDe(h0),h=mk?"carte":mf?pageDe(mf[1]):qx||fx?"exemple":h0==="exemple"?"":h0,pg=aCle(PAGES,h)?h:"",P=PAGES[pg],tr=pg==="entrainement"||pg==="suivi",home=pg==="",ray=aCle(TRAIN,pg)||pg==="fiches";
- if(aCle(TRAIN,pg)&&AC.cls!==pg){AC.cls=pg;saveAC()}
+ if(aCle(TRAIN,pg)&&!aCle(TRAIN,AC.cls)){AC.cls=pg;saveAC()}
  document.title=(home?"":P.h+" · ")+"Fiches de calcul";
  document.body.classList.toggle("guided",home&&!AC.vu);if(!tr)document.body.classList.remove("lecon");$("hero").hidden=home;$("guide").hidden=!home;$("skip").hidden=home&&!!AC.vu;$("skip").textContent=home?"Passer":"Me guider";
  $("h1").textContent=insec(P.h);$("hp").textContent=insec(P.p);$("hp").hidden=!P.p;$("hero").classList.remove("court");
@@ -1829,7 +1831,7 @@ function renderCatalog(){
  $("nav").innerHTML=TABS.map(([k,n])=>`<a class="tab" href="#${k==="fiches"&&aCle(TRAIN,AC.cls)?AC.cls:k}"${k===pg||k==="fiches"&&ray||k==="aide"&&pg==="sources"?' aria-current="page"':""}>${n}</a>`).join("");
  {const a=$("nav").querySelector("[aria-current]");if(a)$("nav").scrollLeft=a.offsetLeft-($("nav").clientWidth-a.offsetWidth)/2}document.querySelector(".shop").hidden=tr||home;$("train").hidden=!tr;renderMix(pg);
  if(home){const k=TS.besoin;TS.besoin="";if(k){G.step="debut";try{history.replaceState({g:"debut"},"")}catch(e){}vers(k)}else renderGuide();return}
- if(tr){const f=pg==="entrainement"&&TS.go;TS.go=null;if(f)f();else renderTrain();return}
+ if(tr){const f=pg==="entrainement"&&(TS.go||frais&&rouvre());TS.go=null;if(f)f();else{TS.suite=null;renderTrain()}return}
  if(pg==="tout"){$("catalog").innerHTML=insec(toutHTML());return}
  if(fx||qx)document.title=(fx?ITEM[fx.code].nom:thN(qx[2]))+" · Fiches de calcul";
  if(fx){$("h1").textContent=ITEM[fx.code].nom;$("catalog").innerHTML=feuilleHTML(fx);$("fvi").onclick=()=>savePDF([{code:fx.code,f:[fx.ops]}],toast);return}
@@ -2010,7 +2012,7 @@ const ET=Object.assign({etapes:()=>null,aFinir:()=>null,banal:()=>false,durete:(
 /* classe jamais dite (nc) : on ne l'invente pas dans les résultats envoyés */
 const nomCl=u=>u.nc?"":TRAIN[u.cls].nom;
 const seul=()=>!SHEET&&!ASK&&!Object.keys(PR.list).length; /* un seul élève ici, rien à envoyer : inutile de demander ses initiales */
-const nouveau=(id,grp)=>{const dit=aCle(TRAIN,AC.cls);PR.cur=id;PR.list[id]=PR.list[id]||{grp:grp||"",cls:dit?AC.cls:"troisieme",...(dit?{}:{nc:1}),xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[id].grp=grp;saveP()};
+const nouveau=(id,grp)=>{const dit=aCle(TRAIN,AC.cls)&&!Object.keys(PR.list).some(k=>k!==id); /* la classe retenue est celle du premier élève */PR.cur=id;PR.list[id]=PR.list[id]||{grp:grp||"",cls:dit?AC.cls:"troisieme",...(dit?{}:{nc:1}),xp:0,streak:0,last:"",day:null,sk:{}};if(grp)PR.list[id].grp=grp;saveP()};
 const estPb=c=>typeof c==="string"&&/^pb[2-6]$/.test(c)&&!!PB;
 const pbQ=id=>{const p=PB&&PB.lire(id);if(!p)return null;const q=[p.t,p.r,"pb"+p.cl,id];q.pb=p;return q};
 const RAPPB=["Quatre étapes : 1. Qu'est-ce qu'on cherche ? 2. Un schéma. 3. Les calculs. 4. Une phrase de réponse, puis un coup d'œil : est-ce possible ?","Léo a 30 €, c'est 12 € de plus que Sam. On cherche ce qu'a Sam. Il a moins que Léo : 30 – 12 = 18. Sam a 18 €."];
@@ -2101,7 +2103,7 @@ const chD=d=>CN.flatMap((n,ci)=>(d.r[ci]||[]).filter(c=>POS[c].d===d&&POS[c].ci=
 function chapitresHTML(u){const pc=prochain(u),dk=TS.ccl||(pc?POS[pc].d.k:"nb"),L=dk==="pb"?[6,5,4,3,2].map(k=>["pb"+k,"Problèmes",CN[6-k]]):chD(DOM.find(d=>d.k===dk));
  return`<div class="tcard" id="tch"><h2>Choisir un chapitre</h2><div class="chips sm" id="tccl" role="group" aria-label="Compétence">${[...DOM.map(d=>[d.k,d.nom]),...(PB?[["pb","Problèmes"]]:[])].map(([k,n])=>`<button data-ccl="${k}" aria-pressed="${k===dk}">${n}</button>`).join("")}</div><ul class="lch">${L.map(([c,n,cl])=>{const[k,t]=etatCh(u,c),o=TS.open===c;return`<li><button class="chb" data-node="${c}" aria-expanded="${o}"><span>${esc(n)} <small>${cl}</small></span>${t?`<small class="e-${k}">${t}</small>`:""}</button>${o?`<div class="chp">${rapHTML(c)}<div class="dact"><button class="go2" data-les="${c}">${aDecouvrir(u,c)?"Découvrir ce chapitre":"Faire une leçon"}</button>${printsOf(c).map(pc=>`<button class="lk2" data-print="${pc}">Imprimer ${printsOf(c).length>1?`« ${esc(ITEM[pc].nom)} »`:"la fiche"}</button>`).join("")}${estPb(c)?"":`<button class="lk2" data-addf="${c}">Ajouter à ma feuille</button>`}</div></div>`:""}</li>`}).join("")}</ul></div>`}
 function renderTrain(){
- const u=me();let h="";if(u)ancienne(u);if(u&&TS.view==="les")gardeLec();
+ const u=me();let h="";if(u)ancienne(u);if(u&&TS.view==="les")gardeLec();ouvert(!u?"":TS.view==="les"&&TS.les?TS.les.code||(TS.les.jour?"jour":""):TS.view==="tab"?"x7":"");
  if(location.hash==="#suivi"){$("tin").innerHTML=teacherPanel();document.body.classList.remove("lecon");return}
  $("h1").textContent=u?"Ton parcours":PAGES.entrainement.h;$("hero").classList.toggle("court",!!u);
  const V2=DB()?baseV():0;
@@ -2109,10 +2111,10 @@ function renderTrain(){
  else if(!u&&V2===2&&TS.vc!=="sans")h=compteHTML()+`<p class="note2"><a href="#suivi">En classe : suivre un groupe</a></p>`;
  else if(u&&TS.carte)h=carteCompte();
  else if(!u){const K=Object.keys(PR.list),I=(x,p)=>`<label>${x}<input id="tini" maxlength="4" autocomplete="off" placeholder="${p}" autocapitalize="characters"></label>`;
-  h=`<div class="tcard"><h2>${TS.apres?TS.apres[0]==="x"?"Les tables":esc(thN(TS.apres)):"Trouve ton point de départ"}</h2>${TS.apres?"":`<p>Une vingtaine de questions. Ne pas savoir est normal : passe à la suite.</p>`}
+  h=`<div class="tcard"><h2>${TS.apres?TS.apres[0]==="x"?"Les tables":esc(thN(TS.apres)):TS.suite===chaqueJour?"Qui s'entraîne ?":"Trouve ton point de départ"}</h2>${TS.apres||TS.suite===chaqueJour?"":`<p>Une vingtaine de questions. Ne pas savoir est normal : passe à la suite.</p>`}
   ${K.length?`<p class="note2">Déjà venu ? ${K.map(k=>`<button class="lk2" data-prof="${esc(k)}">${esc(nomE(k))}</button>`).join("")}</p>`:""}
   ${seul()?`<button class="go2" id="tstart">Commencer</button><details class="voir"><summary>Plusieurs personnes sur cet appareil ?</summary><div class="tf row">${I("Tes initiales","ex. AB")}</div></details>`:`<div class="tf row">${I("Tes initiales","ex. AB")}${SHEET?`<label>Ton groupe<input id="tgrp" maxlength="12" autocomplete="off" placeholder="ex. 3B"></label>`:""}</div><button class="go2" id="tstart">Commencer</button>`}
-  <p class="terr" id="terr" role="alert"></p><p class="note2">Ta progression reste sur cet appareil. N'écris jamais ton nom.</p></div><p class="note2"><a href="#suivi">En classe : suivre un groupe</a></p>`}
+  <p class="terr" id="terr" role="alert"></p><p class="note2">${SHEET?"":"Ta progression reste sur cet appareil. "}N'écris jamais ton nom.</p></div><p class="note2"><a href="#suivi">En classe : suivre un groupe</a></p>`}
  else if(TS.view==="path"){
   h=`${TS.msg?`<p class="fb good">${esc(TS.msg)}</p>`:""}
   ${u.niv?"":`<div class="tcard hero2"><h2>Trouve ton point de départ</h2><p>Une vingtaine de questions. Ne pas savoir est normal : passe à la suite.</p><button class="go2" id="tplace">${u.enc?`Reprendre le test (${plural(u.enc.n,"question")} déjà faite${u.enc.n>1?"s":""})`:"Faire le test"}</button></div>`}
@@ -2142,7 +2144,7 @@ function renderTrain(){
  else if(TS.view==="tabend")h=bilanTables(u);
  else h=bilanLecon(u);
  if(/^(les|pl|tab)$/.test(TS.view)&&u&&!TS.carte)h=`<h1 class="sr">${TS.view==="les"?esc(TS.les.title):TS.view==="pl"?"Trouver ton point de départ":"Tables de multiplication"}</h1>`+h;
- $("tin").innerHTML=(!u||TS.view==="path"?sheetHTMLask():"")+(u&&TS.view==="path"&&!TS.carte&&SY.ko?compteSouci():"")+h;
+ $("tin").innerHTML=((!u||TS.view==="path"?sheetHTMLask():"")+(u&&TS.view==="path"&&!TS.carte&&SY.ko?compteSouci():"")+h).replace(/>[^<]+/g,insec);
  document.body.classList.toggle("lecon",!!u&&!$("train").hidden&&/^(les|pl|tab)$/.test(TS.view));
  {const X=TS.view==="les"?TS.les:TS.view==="pl"?TS.pl:null,q=X&&(X.qs?X.qs[X.i]:X.q);$("live").textContent=!X?(TS.view==="tab"&&!TS.tab.defi?(TS.tab.fb?"La réponse : "+TS.tab.q.join(" "):TS.tab.q[0]):""):X.fb?(X.fb.ok?"Bonne réponse.":"La réponse : "+plainT(q[1])+". "+(X.fb.nsp||X===TS.pl?"":piste(q,X.fb.g))):X.hint||""}
  if(/^(les|pl|tab)$/.test(TS.view))setTimeout(()=>{const i=$("tans"),b=document.querySelector("#tform .go2"),e=i&&!i.disabled?i:b;if(e)e.focus({preventScroll:true})},0);
@@ -2242,6 +2244,10 @@ const taille=c=>estPb(c)?3:LESSON;
 function bloc(u,c,deja){const lvl=(u.sk[c]||{}).lvl||0,V=deja||[];if(aDecouvrir(u,c)){const a=exemple(c),b=a&&jumelle(a,V);if(b)return[genre(a,"ex"),genre(b,"co"),...lot(c,taille(c)-1,0,[a[3],b[3],...V]).map(q=>genre(q,"q"))]}
  return lot(c,taille(c),Math.max(1,lvl),V).map(q=>genre(q,"q"))}
 /* leçon en cours : gardée deux jours sur l'appareil, pour la reprendre après « Quitter », une panne ou une page rechargée */
+/* chapitre ouvert, rien encore répondu : une page rechargée le rouvre */
+const ouvert=v=>{try{if(v)sessionStorage.setItem("fiches-ouvert",v);else sessionStorage.removeItem("fiches-ouvert")}catch(e){}};
+let FRAIS=true;
+const rouvre=()=>{let c="";try{c=sessionStorage.getItem("fiches-ouvert")||""}catch(e){}return ASK||!me()||lecGardee()?null:c==="jour"?startJour:aCle(POS,c)||estPb(c)||c==="x7"?()=>lanceChap(c):null};
 const oubliLec=()=>{try{localStorage.removeItem("fiches-lecon")}catch(e){}};
 function gardeLec(){const L=TS.les;if(!L||!L.i&&!L.fb&&!L.log.length)return;try{localStorage.setItem("fiches-lecon",JSON.stringify({id:PR.cur,d:today(),code:L.code||null,jour:L.jour||0,title:L.title,i:L.fb?L.i+1:L.i,ok:L.ok,rat:L.rat,log:L.log,ch:L.ch,vi:L.vi,t:Date.now()-L.t0,qs:L.qs.map(q=>[q[0],q[1],q[2],q[3],q.k,q.x])}))}catch(e){}}
 function lecGardee(){try{const z=JSON.parse(localStorage.getItem("fiches-lecon")||"null");return z&&z.id===PR.cur&&me()&&dayN(today())-dayN(z.d)<2&&z.i>=0&&Array.isArray(z.log)&&Array.isArray(z.vi)&&z.ch&&Array.isArray(z.qs)&&z.qs.length&&z.qs.every(x=>Array.isArray(x)&&(aCle(POS,x[2])||estPb(x[2])))?z:null}catch(e){return null}}
@@ -2313,7 +2319,7 @@ function bilanTables(u){const T=TS.tab,n=tbN(u,2),D=u.df||[],J=Object.values(tbT
 $("tin").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;const u=me();
  if(b.closest("#tcls")){if(u){u.cls=b.dataset.v;delete u.nc;saveP();TS.open=null;TS.ccl=null;garde()}else TS.cls=b.dataset.v;const vi=$("tini")&&$("tini").value,vg=$("tgrp")&&$("tgrp").value,vc=$("c15")&&$("c15").checked;renderTrain();if(vi&&$("tini"))$("tini").value=vi;if(vg&&$("tgrp"))$("tgrp").value=vg;if(vc&&$("c15"))$("c15").checked=true;return}
- if(b.dataset.prof){PR.cur=b.dataset.prof;saveP();TS.view="path";renderTrain();return}
+ if(b.dataset.prof){PR.cur=b.dataset.prof;saveP();TS.view="path";const f=TS.suite;TS.suite=null;if(f)f();else renderTrain();return}
  if(b.dataset.k){const i=$("tans");const k=b.dataset.k,st=i.selectionStart??i.value.length;i.value=i.value.slice(0,st)+k+i.value.slice(i.selectionEnd??st);i.focus();i.setSelectionRange(st+k.length,st+k.length);return}
  if(b.dataset.ccl){TS.ccl=b.dataset.ccl;TS.open=null;renderTrain();$("tin").querySelector(`[data-ccl="${TS.ccl}"]`).focus();return}
  if(b.dataset.node){const c=b.dataset.node;TS.open=TS.open===c?null:c;renderTrain();$("tin").querySelector(`[data-node="${c}"]`).focus();return}
@@ -2329,7 +2335,7 @@ $("tin").addEventListener("click",async e=>{
  if(b.id==="tstart"){const ini=($("tini").value||"").trim().toUpperCase()||(seul()?"MOI":""),grp=($("tgrp")?$("tgrp").value:"").trim().replace(/[^\w À-ÿ-]/g,"").slice(0,12);
   if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(ini)){$("terr").textContent="Écris tes initiales, une à quatre lettres.";$("tini").focus();return}
   if(PR.list[ini]&&TS.deja!==ini){TS.deja=ini;$("terr").textContent="« "+ini+" » existe déjà sur cet appareil. C'est bien toi ? Touche encore le bouton. Sinon, change une lettre.";return}
-  TS.deja="";nouveau(ini,grp);const u2=me();TS.ccl=null;if(TS.apres)lanceChap(TS.apres);else if(!u2.niv&&!u2.xp)startPlace();else{TS.view="path";renderTrain()}return}
+  TS.deja="";nouveau(ini,grp);const u2=me();TS.ccl=null;const f=TS.suite;TS.suite=null;if(TS.apres)lanceChap(TS.apres);else if(f)f();else if(!u2.niv&&!u2.xp)startPlace();else{TS.view="path";renderTrain()}return}
  if(b.id==="tswitch"){PR.cur="";TS.vc="";saveP();renderTrain();return}
  if(b.id==="tmix"){startLesson(null);return}
  if(b.id==="trep"){reprendLec();return}
@@ -2338,7 +2344,7 @@ $("tin").addEventListener("click",async e=>{
  if(b.id==="cgas"||b.id==="clink"){try{await navigator.clipboard.writeText(b.id==="cgas"?GAS:location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement");b.textContent="Copié"}catch(err){b.textContent="Copie impossible : sélectionnez le texte"}return}
  if(b.id==="tsave"){const v=$("turl").value.trim();if(!okURL(v)){$("tlink").textContent="Cette adresse ne ressemble pas à une URL d'application Web Apps Script (…/macros/s/…/exec).";return}
   setSheet(v);DBV.url=v;DBV.v=null;$("tlink").innerHTML=linkHTML();DBV.v=await sonde(v);if($("tlink"))$("tlink").innerHTML=linkHTML();return}
- if(b.id==="askok"){if(me()&&PR.cur==="MOI"){const v=($("aini").value||"").trim().toUpperCase();if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(v)||v==="MOI"){$("aini").focus();toast("Écris d'abord tes initiales.");return}PR.list[v]=PR.list[v]?fusion(PR.list[v],PR.list.MOI):PR.list.MOI;delete PR.list.MOI;PR.cur=v;saveP();oubliLec()}setSheet(ASK);renderTrain();toast("C'est noté : tes résultats partiront à cette feuille.");return}
+ if(b.id==="askok"){if(me()&&PR.cur==="MOI"){const v=($("aini").value||"").trim().toUpperCase();if(!/^[A-ZÀ-Ÿ]{1,4}$/.test(v)||v==="MOI"){$("aini").focus();toast("Écris d'abord tes initiales.");return}PR.list[v]=PR.list[v]?fusion(PR.list[v],PR.list.MOI):PR.list.MOI;delete PR.list.MOI;PR.cur=v;saveP();try{const z=JSON.parse(localStorage.getItem("fiches-lecon")||"null");if(z&&z.id==="MOI"){z.id=v;localStorage.setItem("fiches-lecon",JSON.stringify(z))}}catch(x){}}setSheet(ASK);renderTrain();toast("C'est noté : tes résultats partiront à cette feuille.");return}
  if(b.id==="askno"){if(SHEET){ASK="";dropQ()}else setSheet("");renderTrain();toast("Rien ne sera envoyé à cette feuille.");return}
  if(b.id==="askoff"){setSheet("");renderTrain();toast("Plus aucun résultat ne sera envoyé.");return}
 });
@@ -2443,15 +2449,15 @@ $("fprint2").addEventListener("click",()=>printAll($("fprint2"),msg));
 
 /* ---- PDF : versos en paysage tournés de 180° pour que tout s'imprime en bord long ---- */
 function mkDraw(doc,R){
- const T=(t,x,y,al)=>{if(!R.rot){doc.text(t,x,y,al?{align:al}:{});return}
-  const w=doc.getTextWidth(t),xl=al==="center"?x-w/2:al==="right"?x-w:x;doc.text(t,R.PW-xl,R.PH-y,{angle:180})};
+ const W=s=>largeur(s,doc.getFont().fontStyle==="bold")*doc.getFontSize()*PT;
+ const T=(t,x,y,al)=>{const xl=al?x-W(t)*(al==="center"?.5:1):x;if(R.rot)doc.text(t,R.PW-xl,R.PH-y,{angle:180});else doc.text(t,xl,y)};
  const Ln=(a,b,c,d)=>R.rot?doc.line(R.PW-a,R.PH-b,R.PW-c,R.PH-d):doc.line(a,b,c,d);
  const Rc=(x,y,w,h)=>R.rot?doc.rect(R.PW-x-w,R.PH-y-h,w,h,"S"):doc.rect(x,y,w,h,"S");
  const El=(x,y,rx,ry)=>R.rot?doc.ellipse(R.PW-x,R.PH-y,rx,ry,"S"):doc.ellipse(x,y,rx,ry,"S");
  /* écriture enrichie : exposants, fractions en hauteur, racines, vecteurs, ≤ ≥ ∞ sont dessinés (absents des polices standard du PDF) */
  const TR=(t,x,y,al)=>{t=String(t).replace(/[²³]/g,m=>"^{"+(m==="²"?2:3)+"}"); /* ² et ³ ne s'affichent pas avec la police standard du PDF : on les dessine en exposant */
   const parts=parseRich(t);if(parts.length===1&&parts[0].k==="t"){T(t,x,y,al);return}
-  const f0=doc.getFontSize(),e=f0*PT,W=s=>doc.getTextWidth(s),sz=(k,fn)=>{doc.setFontSize(f0*k);const r=fn();doc.setFontSize(f0);return r};
+  const f0=doc.getFontSize(),e=f0*PT,sz=(k,fn)=>{doc.setFontSize(f0*k);const r=fn();doc.setFontSize(f0);return r};
   const ws=parts.map(p=>p.k==="t"?W(p.s):p.k==="sup"?sz(.62,()=>W(p.s)):p.k==="frac"?sz(.85,()=>Math.max(W(p.n),W(p.d)))+.1*e:p.k==="rad"?.56*e+W(p.s):p.k==="vec"?W(p.s):p.k==="∞"?.75*e:p.k==="π"?.55*e:.584*e);
   let cx=x-(al==="center"?.5:al==="right"?1:0)*ws.reduce((a,b)=>a+b,0);doc.setLineWidth(e*.06);
   parts.forEach((p,i)=>{const w=ws[i];
@@ -2476,7 +2482,7 @@ function pdfSheet(doc,code,ops,x0,top,W,H,corr,R){
  const ex=EXON&&!"bmt".includes(code[0])?ops._ex:"",hd=10+(ex?14:0);
  const NC=ncol(code),cw=W/NC,rh=Math.min((H-hd)/NL,22),y0=top+hd+(H-hd-rh*NL)/2,stp=ops.some(o=>o.some(t=>t[0]==="n"&&t[3])),{fs,u,slots}=plan(ops,cw,stp?rh*1.25/2.45:rh);
  const{T,Ln,Rc,El,TR}=mkDraw(doc,R);
- doc.setTextColor(0);doc.setFont("helvetica","bold");doc.setFontSize(10.5);T((corr?"Corrigé · ":"")+ITEM[code].nom,x0,top+3.6);doc.setFont("helvetica","normal");doc.setFontSize(9);if(!corr)T("Prénom : …………………………   Date : ……………",x0+W,top+3.6,"right");doc.setTextColor(95);TR(consigne(code),x0,top+7.8);doc.setTextColor(0);
+ doc.setTextColor(0);doc.setFont("helvetica","bold");doc.setFontSize(10.5);TR((corr?"Corrigé · ":"")+nomG(code),x0,top+3.6);doc.setFont("helvetica","normal");doc.setFontSize(9);if(!corr)T("Prénom : …………………………   Date : ……………",x0+W,top+3.6,"right");doc.setTextColor(95);TR(consigne(code),x0,top+7.8);doc.setTextColor(0);
  if(ex){top+=10;doc.setTextColor(corr?140:0);doc.setDrawColor(corr?140:0);doc.setLineWidth(.25);Rc(x0,top,W,11);let f=10;while(f>6&&(em(ex)+5)*f*PT>W-6)f-=.5;
   doc.setFont("helvetica","bold");doc.setFontSize(f);T("Exemple",x0+3,top+7);doc.setFont("helvetica","normal");TR(ex,x0+3+5.2*f*PT*1.1,top+7);top-=10}
  for(let j=0;j<NC;j++){
@@ -2551,14 +2557,14 @@ const KW={a13:"comparer ranger ordre decimaux fractions plus grand petit",c12:"p
  s1:"puissances exposants notation scientifique",s2:"racines carrees radicaux",s3:"fractions operations",s4:"pourcentages evolutions coefficient multiplicateur taux",s5:"intervalles valeur absolue inegalites",s6:"conversions unites aires volumes vitesses",s7:"developper identites remarquables calcul litteral",s8:"factoriser identites remarquables calcul litteral",s9:"isoler variable formule",s10:"inequations resoudre intervalles",s11:"repere vecteurs milieu distance coordonnees",s12:"droites equation systemes",s13:"fonctions images calculer",
  b1:"brevet blanc dnb examen",b2:"brevet blanc dnb examen",b3:"brevet blanc dnb examen"};
 const STOP=new Set("de des du la le les l d a au aux et en un une pour sur avec fiche fiches exercice exercices je veux faire sur".split(" "));
-const SYN={trigo:"trigonometrie",thales:"thales",proba:"probabilites",stat:"statistiques",stats:"statistiques",pct:"pourcentages",pourcent:"pourcentages",negatif:"relatifs",negatifs:"relatifs",fois:"multiplication",calc:"calcul",equa:"equations",inequa:"inequations",frac:"fractions",dnb:"brevet",annale:"annales",aide:"mode emploi",tuto:"mode emploi",tutoriel:"mode emploi",comment:"mode emploi",melange:"revision melangee",revision:"revision melangee",evaluation:"test",diagnostic:"test",flash:"questions flash",automatisme:"automatismes",probleme:"problemes"};
+const SYN={trigo:"trigonometrie",thales:"thales",proba:"probabilites",stat:"statistiques",stats:"statistiques",pct:"pourcentages",pourcent:"pourcentages",negatif:"relatifs",negatifs:"relatifs",fois:"multiplication",calc:"calcul",equa:"equations",inequa:"inequations",frac:"fractions",dnb:"brevet",annale:"annales",aide:"mode emploi",tuto:"mode emploi",tutoriel:"mode emploi",comment:"mode emploi",melange:"revision melangee",revision:"revision melangee",evaluation:"test",diagnostic:"test","6eme":"6e","5eme":"5e","4eme":"4e","3eme":"3e","2de":"2nde",flash:"questions flash",automatisme:"automatismes",probleme:"problemes"};
 const nrm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\{([^{}\/]+)\/([^{}]+)\}/g,"$1 $2").replace(/[^a-z0-9%²]+/g," ").trim();
 let IDX=null;
 function buildIdx(){
  const lvOf=c=>[[CAT6,"6e","sixieme"],[CAT5,"5e","cinquieme"],[CAT4,"4e","quatrieme"],[CAT3,"3e","troisieme"],[CAT2,"2nde","seconde"],[CAT,"","fiches"]].filter(([K])=>K.some(r=>r.items.some(i=>i[0]===c)));
  const out=[];
  for(const c in ITEM){if(c.startsWith("m:"))continue;const it=ITEM[c],L=c[0]==="t"?[[0,TNOM[c[2]],TLV[c[2]]]]:lvOf(c);if(!L.length)continue;
-  out.push({k:"f",c,nom:it.nom,ex:it.ex,ray:it.ray,lv:L.map(x=>x[1]).filter(Boolean).concat(L.every(x=>!x[1])?["toutes classes"]:[]),pg:L[0][2],a:nrm(it.nom),b:nrm((KW[c]||"")+" "+it.ray+(c[0]==="t"?" test evaluation avant apres progres":"")),z:nrm(it.ex+" "+(MODE[c]?MODE[c][0]:""))})}
+  out.push({k:"f",c,nom:it.nom,ex:it.ex,ray:it.ray,lv:L.map(x=>x[1]).filter(Boolean).concat(L.every(x=>!x[1])?["toutes classes"]:[]),pg:L[0][2],a:nrm(it.nom),b:nrm((KW[c]||"")+" "+it.ray+" "+L.map(x=>x[1]+" "+x[2]).join(" ")+(c[0]==="t"?" test evaluation avant apres progres":"")),z:nrm(it.ex+" "+(MODE[c]?MODE[c][0]:""))})}
  for(const lv of[6,5,4,3,2])out.push({k:"m",nom:"Séance mélangée · "+TNOM[lv],ex:"12 ou 30 questions de plusieurs chapitres",lv:[TNOM[lv]],pg:TLV[lv],a:nrm("seance melangee revision"),b:nrm("melanger melange espacee planning semaines entrelacement toutes notions "+TRAIN[TLV[lv]].th.map(x=>x[1]).join(" ")),z:""});
  COURS.forEach(c=>out.push({k:"c",f:c.f,nom:"Cours · "+c.t,ex:c.lv,lv:[],a:nrm(c.t+" cours"),b:nrm("cours lecon pdf "+c.fi.map(x=>KW[x]||"").join(" ")),z:nrm(c.d)}));
  out.push({k:"a",nom:"Annales officielles du brevet",ex:"vrais sujets et corrigés en PDF",lv:["3e"],a:nrm("annales officielles brevet"),b:nrm("dnb sujets corriges examen 2025 2026"),z:""});
@@ -2635,7 +2641,7 @@ const avisNote=()=>AV.q?"N'écris pas ton nom. Partent aussi : la question, ta r
 function avisRend(){const q=AV.q,fin=AV.s==="ok"||AV.s==="garde";
  $("avf").innerHTML=`<div class="fhead"><h2 id="avt" tabindex="-1">${fin?"Merci":q?"Signaler cette question":"Donner mon avis"}</h2><button type="button" class="x" data-avx aria-label="Fermer">×</button></div>`+(fin?`<p class="fb ${AV.s==="ok"?"good":"form"}" role="status">${AV.s==="ok"?`Ton message est parti.${q?" Tu peux continuer.":""}`:`Pas de connexion pour l'instant. Ton message est gardé sur cet appareil et partira tout seul.`}</p><div class="fact"><span></span><button type="button" class="go2" data-avx>${q?"Continuer":"Fermer"}</button></div>`
  :`${q?`<div class="avq">${q.h}<small>${q.g?`Ta réponse : ${esc(q.g)}`:"Tu n'as pas répondu."}</small></div>`:`<p class="fsub">Une erreur, une question mal posée, une idée ?</p>`}
- <div class="opt" role="group" aria-label="${q?"Le problème":"Je suis"}">${(q?AVP.slice(q.g?0:1):AVR).map(x=>`<button type="button" data-avr="${x}" aria-pressed="${AV.r===x}">${x}</button>`).join("")}</div>
+ <p class="avk" id="avk">${q?"Le problème":"Je suis"}</p><div class="opt" role="group" aria-labelledby="avk">${(q?AVP.slice(q.g?0:1):AVR).map(x=>`<button type="button" data-avr="${x}" aria-pressed="${AV.r===x}">${x}</button>`).join("")}</div>
  <label for="avm" id="avlb">${q?"Ton message, si tu veux en dire plus":"Ton message"}</label><textarea id="avm" rows="${q?3:5}" maxlength="2000" aria-describedby="avno">${esc(AV.t)}</textarea>
  <p class="note2" id="avno">${avisNote()}</p><p class="fb form" id="ave" role="alert" hidden></p>
  <div class="fact"><button type="button" class="lk" data-avx>Annuler</button><button class="go2" id="avgo">Envoyer</button></div>`)}
@@ -2708,7 +2714,7 @@ async function creerCompte(ini,grp,cls){const R=await poste({action:"creer",init
  const old=PR.cur&&me()?PR.cur:"";PR.list[R.id]=old?PR.list[old]:propre({grp,cls});if(old&&old!==R.id)delete PR.list[old];PR.cur=R.id;saveP();setCpt({url:DB(),id:R.id,jeton:R.jeton});SY.lu=true;TS.carte={id:R.id,code:R.code};garde();return R}
 async function entrerCompte(id,code){const R=await poste({action:"entrer",id,code});if(!R.ok)return R;let d=null;try{d=R.data?JSON.parse(R.data):null}catch(e){}
  PR.list[R.id]=PR.list[R.id]?fusion(PR.list[R.id],d||{}):propre(d||{});PR.cur=R.id;saveP();setCpt({url:DB(),id:R.id,jeton:R.jeton,rev:R.rev||""});SY.lu=true;garde();return R}
-const oubli=()=>{const id=PR.cur;FILE=FILE.filter(x=>x.p.initiales!==id);saveFile();delete PR.list[id];PR.cur="";saveP();setCpt(null);SY.lu=false;SY.sale=false;SY.txt="";TS.vc="entrer";TS.carte=null};
+const oubli=()=>{oubliLec();TS.les=null;TS.view="path";const id=PR.cur;FILE=FILE.filter(x=>x.p.initiales!==id);saveFile();delete PR.list[id];PR.cur="";saveP();setCpt(null);SY.lu=false;SY.sale=false;SY.txt="";TS.vc="entrer";TS.carte=null};
 /* essais sans compte déjà faits sur cet appareil : des initiales seules, alors qu'un identifiant de compte a des chiffres */
 const essaisIci=()=>Object.keys(PR.list).filter(k=>!/\d/.test(k));
 /* écrans */
@@ -2818,7 +2824,7 @@ const ico=d=>`<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" f
 const IC={point:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",jour:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4",chap:"M3 20h6v-5h6v-5h6V5M9 15H3M15 10H9",prep:"M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13.500 7.500 21l4.500-2.500 4.500 2.500L15 13.500",feuille:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7",flash:"M3 4h18v12H3zM12 16v4M8 21l4-3 4 3M10 7l5 3-5 3z",suite:"M8 5v14l11-7z"};
 /* les six besoins, au même niveau ; tout le reste du site est derrière « Autre chose » */
 const BES=[["point","Savoir où j'en suis"],["jour","M'entraîner chaque jour"],["chap","Reprendre un chapitre qui coince"],["feuille","Imprimer une feuille"],["prep","Préparer un contrôle ou le brevet"],["flash","Projeter des questions","pratique en classe"]];
-const nomE=k=>k==="MOI"?"Moi":k; /* un seul élève sur l'appareil : pas d'initiales à donner */
+const nomE=k=>k!=="MOI"?k:PR.cur==="MOI"&&Object.keys(PR.list).length<2?"Moi":"Premier élève"; /* un seul élève sur l'appareil : pas d'initiales à donner */
 const pour=()=>Object.keys(PR.list).length<2||PR.cur==="MOI"?"":(/^[AEIOUYÀ-Ý]/.test(PR.cur)?" d'":" de ")+PR.cur;
 /* ce qui est commencé passe devant tout le reste, et il n'y en a jamais qu'un */
 function reprise(){const u=me(),L=lecGardee();
@@ -2826,41 +2832,46 @@ function reprise(){const u=me(),L=lecGardee();
  if(u&&u.enc)return["enc","Reprendre mon test"+pour(),`${plural(u.enc.n,"question")} déjà ${u.enc.n>1?"faites":"faite"}`];
  if(cart.length)return["panier","Finir ma feuille",plural(cart.reduce((n,x)=>n+x.f.length,0),"fiche")+" dedans"];
  if(u&&u.niv&&!planJour(u).fait)return["jour","Ma séance du jour"+pour()];
- const d=AC.der;if(d&&aCle(ITEM,d))return["der",esc(ITEM[d].nom),"de nouvelles questions"];
+ const d=AC.der;if(d&&aCle(ITEM,d))return["der",esc(nomG(d)),"de nouvelles questions"];
  return null}
 /* un besoin déjà proposé en tête n'est pas répété plus bas */
 const besoins=R=>BES.filter(x=>!R||!({lec:"jour",jour:"jour",enc:"point"}[R[0]]===x[0]));
-const quitte=(pg,ancre)=>{AC.vu=1;saveAC();openPage(pg);if(ancre)setTimeout(()=>goTo(ancre),90)};
+const quitte=(pg,ancre)=>{AC.vu=1;saveAC();openPage(pg);if(ancre)setTimeout(()=>goTo(ancre),90);else if(pg&&pg!=="entrainement")setTimeout(()=>{if(!$("hero").hidden)$("h1").focus({preventScroll:true})},60)};
 const alEcran=f=>{TS.go=f;quitte("entrainement")}; /* f se lance quand la page est affichée */
 /* seul sur l'appareil : on commence sans rien demander ; sinon, la page demande d'abord qui travaille */
-const pret=()=>{if(!me()){if(!seul()){TS.apres=null;TS.view="path";renderTrain();return false}nouveau("MOI")}return true};
+const pret=f=>{if(!me()){if(!seul()){TS.apres=null;TS.suite=f;TS.view="path";renderTrain();return false}nouveau("MOI")}return true};
 /* le point de départ, ou le résultat s'il est déjà trouvé */
-function ouJenSuis(){if(!pret())return;const u=me();if(!u.niv||u.enc){startPlace();return}TS.view="path";renderTrain();const d=$("dniv");if(d){d.open=true;setTimeout(()=>d.closest(".tcard").scrollIntoView({block:"start"}),60)}}
-function chaqueJour(){if(!pret())return;if(lecGardee())reprendLec();else if(planJour(me()).fait){TS.view="path";renderTrain()}else startJour()}
+function ouJenSuis(){if(!pret(ouJenSuis))return;const u=me();if(!u.niv||u.enc){startPlace();return}TS.view="path";renderTrain();const d=$("dniv");if(d){d.open=true;setTimeout(()=>d.closest(".tcard").scrollIntoView({block:"start"}),60)}}
+/* on ne connaît ni la classe ni le niveau : la première leçon serait prise au hasard */
+const aSituer=u=>!!u.nc&&!u.niv&&!u.xp&&!lecGardee();
+function chaqueJour(){if(!pret(chaqueJour))return;if(aSituer(me())){TS.besoin="jour";openPage("");return}if(lecGardee())reprendLec();else if(planJour(me()).fait){TS.view="path";renderTrain()}else startJour()}
 function reprendre(k){if(k==="panier"){$("fopen").click();return}
  if(k==="der"){G.need="fiche";G.chap=AC.der;makeSheet();etape("pret");return}
  alEcran({lec:reprendLec,enc:startPlace,jour:startJour}[k])}
 function vers(k){G.need=k;G.chap="";G.L=null;
  if(k==="flash"&&TRAIN[AC.cls])FL.cls=AC.cls;
  if(k==="point")alEcran(ouJenSuis);
- else if(k==="jour"){if(!me()&&seul())etape("classe");else alEcran(chaqueJour)}
+ else if(k==="jour"){const u=me();if(u?aSituer(u):seul())etape("classe");else alEcran(chaqueJour)}
  else if(/^(tout|flash|cours|suivi|brevet)$/.test(k))quitte(k);
  else if(/^(chap|prep|fiche|classe)$/.test(k))etape("chap");
- else if(k==="blanc"||TRAIN[AC.cls]){makeSheet();etape("pret")}
- else etape("classe")}
+ else{const u=me();if(!TRAIN[AC.cls]&&u&&u.niv&&!u.enc)prendCls(u.cls); /* « je ne sais pas » : le test a trouvé la classe */
+  if(k==="blanc"||TRAIN[AC.cls]){makeSheet();etape("pret")}else etape("classe")}}
 const lvOf=cls=>+Object.keys(TLV).find(k=>TLV[k]===cls);
 const prendCls=c=>{AC.cls=MIX.cls=TS.cls=c;saveAC();try{localStorage.setItem("fiches-seances",JSON.stringify({cls:MIX.cls,off:MIX.off,fmt:MIX.fmt}))}catch(e){}};
+const nomG=c=>/^[ed]\d/.test(c)?"Encadrer "+ITEM[c].nom.replace(/ · .*/,"").replace(/^./,x=>x.toLowerCase()):ITEM[c].nom;
 const deChap=()=>G.need==="chap"||G.need==="fiche"||G.need==="classe"||G.need==="prep"; /* la feuille d'un seul chapitre */
 const combien=()=>AC.nb||(G.need==="classe"?30:2);
 /* la feuille montrée est exactement celle qui sera imprimée */
 function makeSheet(){const g=G.need;if(G.url)URL.revokeObjectURL(G.url);G.url="";G.fait=G.back=false;
  if(deChap())G.L=[{code:G.chap,f:range(1,combien()).map(()=>fiche(G.chap))}];
  else if(g==="blanc"){const c="b"+(G.bn||2);G.L=[{code:c,f:[fiche(c)]}]}
- else if(g==="test"){const l=lvOf(AC.cls),c=(G.ab||(HIST["tA"+l]?"tB":"tA"))+l;G.L=[{code:c,f:[fiche(c)]}]}
+ else if(g==="test"){const l=lvOf(AC.cls),h=HIST["tA"+l],c=(G.ab||(h&&dayN(today())-dayN(h.last)>20?"tB":"tA"))+l;G.L=[{code:c,f:[fiche(c)]}]}
  else{MIX.cls=AC.cls;const l=mixCodes(),n=g==="mois"?8:1;G.L=[{code:"seance",f:seances(MIX.cls,n>1?l:shuf(l),n)}]}}
 function viewHTML(corr){const{code,f}=G.L[0];
  return code==="seance"?sheetHTML([{code,ops:f[0]}],corr):sheetHTML(f.slice(0,land(code)||code[0]==="b"?1:pp).map(ops=>({code,ops})),corr)}
-const figHTML=()=>{const c=G.back,{code}=G.L[0],ls=code!=="seance"&&land(code)?" ls":"";return`<div class="gv${ls}"><figure><figcaption><span>${c?"Le corrigé, au dos":"La feuille"}</span><button class="gflip" data-g="flip">${c?"Voir le devant":"Voir le dos"}</button></figcaption><div class="pap bk" aria-hidden="true"></div><div class="pap" aria-hidden="true">${viewHTML(c)}</div></figure></div>`};
+/* tests et brevets blancs : le corrigé commence sur une nouvelle feuille */
+const aPart=()=>{const f=G.L[0].f[0];return!!f.doc&&!f.rv};
+const figHTML=()=>{const c=G.back,{code}=G.L[0],p=aPart(),ls=code!=="seance"&&land(code)?" ls":"";return`<div class="gv${ls}"><figure><figcaption><span>${c?p?"Le corrigé, à part":"Le corrigé, au dos":"La feuille"}</span><button class="gflip" data-g="flip">${p?c?"Voir la feuille":"Voir le corrigé":c?"Voir le devant":"Voir le dos"}</button></figcaption><div class="pap bk" aria-hidden="true"></div><div class="pap" aria-hidden="true">${viewHTML(c)}</div></figure></div>`};
 const choix=(k,L,cl="")=>`<div class="gch ${cl}">${L.map(([v,t,d,i,c])=>`<button data-g="${k}" data-v="${v}"${c?` class="${c}"`:""}>${ico(IC[i||v])}<span><b>${t}</b>${d?`<small>${d}</small>`:""}</span></button>`).join("")}</div>`;
 const listeS=(k,nom,L,v)=>`<label><span class="sr">${nom}</span><select data-gs="${k}">${L.map(([x,t])=>`<option value="${x}"${x===v?" selected":""}>${t}</option>`).join("")}</select></label>`;
 const NIV=[["sixieme","6e"],["cinquieme","5e"],["quatrieme","4e"],["troisieme","3e"],["seconde","2nde"]];
@@ -2871,28 +2882,29 @@ const COURT={nb:"Nombres",fr:"Fractions",pr:"Proportionnalité, pourcentages",do
 /* la classe n'est écrite que pour départager deux chapitres de même nom */
 const MUR=()=>{const D=["nb","fr","pr","li","eq","fo","ge","do"].map(k=>DOM.find(d=>d.k===k)),N={};DOM.forEach(d=>chD(d).forEach(x=>{N[x[1]]=(N[x[1]]||0)+1}));
  return[["Tables",[["x7","Jusqu'à 7"],["x11","Jusqu'à 11"],["q10","Divisions"],["e1","Encadrements"]]],...D.map(d=>[COURT[d.k],chD(d).filter(x=>printsOf(x[0]).length).map(([c,n,cl])=>[c,n,N[n]>1?cl:""])])]};
-const murHTML=(k,L)=>`<div class="mur">${L.map(([n,C])=>`<section><h2>${n}</h2><div class="gchips">${C.map(([c,t,cl])=>`<button data-g="${k}" data-v="${c}">${esc(t)}${cl?` <small>${cl}</small>`:""}</button>`).join("")}</div></section>`).join("")}</div>`;
+const murHTML=(k,L,sel)=>`<div class="mur">${L.map(([n,C])=>`<section><h2>${n}</h2><div class="gchips">${C.map(([c,t,cl])=>`<button data-g="${k}" data-v="${c}"${sel?` aria-pressed="${cart.some(x=>x.code===printsOf(c)[0])}"`:""}>${esc(t)}${cl?` <small>${cl}</small>`:""}</button>`).join("")}</div></section>`).join("")}</div>`;
 const coursDe=c=>COURS.find(x=>x.fi.includes(c));
 const enLigne=c=>!!POS[c]||/^x(7|11)$/.test(c);
 /* premier écran : un mur en construction, la brique jaune est la prochaine à poser */
-const briques=()=>{let h="";[21,21,16,8,3].forEach((n,l)=>{for(let i=0;i<n;i++)h+=`<rect x="${(l%2?-49:0)+i*98}" y="${170-l*40}" width="92" height="34" rx="6" fill="#fff" fill-opacity="${.13-l*.018}"/>`});return`<svg class="briques" width="2010" height="210" aria-hidden="true">${h.replace(/<rect x="196" y="10"[^>]*>/,'<rect x="196" y="10" width="92" height="34" rx="6" fill="#ffd23f"/>')}</svg>`};
+const briques=()=>{let h="";[21,21,16,8,2].forEach((n,l)=>{for(let i=0;i<n;i++)h+=`<rect x="${(l%2?-49:0)+i*98}" y="${170-l*40}" width="92" height="34" rx="6" fill="#fff" fill-opacity="${.13-l*.018}"/>`});return`<svg class="briques" width="2010" height="210" aria-hidden="true">${h.replace(/<rect x="98" y="10"[^>]*>/,'<rect x="98" y="10" width="92" height="34" rx="6" fill="#ffd23f"/>')}</svg>`};
 /* le pitch : à la première visite seulement. Qui revient sait déjà où il est */
-const PITCH=`<h1 class="pi" tabindex="-1" id="gh"><span>2 + 2 ?</span> La réponse est venue toute seule : c'est un réflexe.</h1><p class="pit"><b>Ici, tu entraînes tes réflexes en maths</b>, à ton rythme, en plus des cours. Ils laissent la tête libre pour réfléchir.</p><a class="lk" href="#pourquoi">Pourquoi reprendre en arrière ?</a>`;
+const PITCH=`<h1 class="pi" tabindex="-1" id="gh"><span>2 + 2 ?</span> La réponse est venue toute seule : c'est un réflexe.</h1><p class="pit"><b>Ici, tu entraînes tes réflexes en maths</b>, à ton rythme, en plus des cours. Les réflexes laissent la tête libre pour réfléchir.</p><a class="lk" href="#pourquoi">Pourquoi reprendre en arrière ?</a>`;
 function renderGuide(foc){
  if(!/^(debut|classe|chap|pret)$/.test(G.step)){G.step="debut";try{history.replaceState({g:"debut"},"")}catch(e){}}
  if(G.step==="pret"&&!G.L){if(G.need&&(G.chap||G.need==="blanc"||!deChap()&&TRAIN[AC.cls]))makeSheet();else G.step="debut"}
- const s=G.step,g=G.need;let q="",v="";const tete=(t,p)=>`<h1 tabindex="-1" id="gh">${t}</h1>${p?`<p class="sm">${p}</p>`:""}`,nsp=`<button class="lk" data-g="nsp">Je ne sais pas</button>`;
+ const s=G.step,g=G.need;let q="",v="";if(s==="debut"){document.body.classList.toggle("guided",!AC.vu);$("skip").hidden=!!AC.vu}const tete=(t,p)=>`<h1 tabindex="-1" id="gh">${t}</h1>${p?`<p class="sm">${p}</p>`:""}`,nsp=`<button class="lk" data-g="nsp">Je ne sais pas</button>`;
  if(s==="debut"){const R=reprise(),un=!AC.vu;
   q=(un?PITCH+`<h2 class="gq">Qu'est-ce qui t'aiderait ?</h2>`:tete("Qu'est-ce qui t'aiderait aujourd'hui ?"))+(R?choix("suite",[[...R,"suite","fort"].length<5?[R[0],R[1],"","suite","fort"]:[...R,"suite","fort"]]):"")+choix("besoin",besoins(R),"duo")
    +`<p class="bas"><button class="gln" data-g="besoin" data-v="tout">Autre chose</button>${un?"<span>Gratuit et sans publicité !</span>":`<a class="lk" href="#pourquoi">Pourquoi reprendre en arrière ?</a>`}</p>`}
- else if(s==="classe")q=tete(g==="jour"?"On commence par quelle classe ?":g==="feuille"?"Quelle feuille ?":"Quelle classe ?",g==="feuille"?"Un mélange de chapitres, corrigé au dos. Jusqu'à quelle classe ?":"")+`<div class="gchips gros">${NIV.map(([k,n])=>`<button data-g="cls" data-v="${k}">${n}</button>`).join("")}</div><p class="gpl">${nsp}${g==="feuille"?`<button class="lk" data-g="unchap">Un seul chapitre, ou les tables</button>`:""}</p>`;
+ else if(s==="classe")q=tete(g==="jour"?"On commence par quelle classe ?":g==="feuille"?"Quelle feuille ?":"Quelle classe ?",g==="feuille"?"Un mélange de chapitres, corrigé au dos. De quelle classe ?":"")+`<div class="gchips gros">${NIV.map(([k,n])=>`<button data-g="cls" data-v="${k}">${n}</button>`).join("")}</div><p class="gpl">${nsp}${g==="feuille"?`<button class="lk" data-g="unchap">Un seul chapitre, ou les tables</button>`:""}</p>`;
  else if(s==="chap")q=g==="prep"?tete("Qu'est-ce que tu prépares ?")+`<div class="mur un"><section><h2>Le brevet</h2><div class="gchips"><button data-g="blanc">Un brevet blanc</button><button data-g="ann">Les annales officielles</button></div></section></div><h2 class="gq">Un contrôle : sur quel chapitre ?</h2><p class="gpl"><button class="lk" data-g="feuille">Plusieurs chapitres à la fois</button></p>`+murHTML("chap",MUR())
+  :g==="ajout"?tete("Quel chapitre ajouter ?","Touche-les un par un. Ta feuille se prépare en bas de l'écran.")+murHTML("chap",MUR(),1)
   :tete("Quel chapitre ?")+(g==="chap"?`<p class="gpl">${nsp}</p>`:"")+murHTML("chap",MUR());
- else{const{code,f}=G.L[0],it=ITEM[code],ch=deChap(),n=f.length,co=ch&&coursDe(G.chap);
-  const t=ch?esc(it.nom):g==="blanc"?"Un brevet blanc":g==="mois"?"Tes 8 feuilles":g==="test"?(code[1]==="A"?"Test A, pour commencer":"Test B, un mois après"):"Ta feuille";
-  const d=(ch?n>2?`${n} fiches, toutes différentes.`:n>1?"Deux fiches différentes.":"Une fiche.":g==="blanc"?"Le format de l'épreuve, en 2 heures.":g==="mois"?"Deux par semaine, chacune avec sa date.":g==="test"?"30 questions, 30 minutes, sans aide.":"12 questions de 6 chapitres.")+(g==="blanc"?" Corrigé détaillé.":" Corrigé au dos.");
+ else{const{code,f}=G.L[0],ch=deChap(),n=f.length,co=ch&&coursDe(G.chap);
+  const t=ch?esc(nomG(code)):g==="blanc"?"Un brevet blanc":g==="mois"?"Tes 8 feuilles":g==="test"?(code[1]==="A"?"Test A, pour commencer":"Test B, un mois après"):"Ta feuille";
+  const d=(ch?n>2?`${n} fiches, toutes différentes.`:n>1?"Deux fiches différentes.":"Une fiche.":g==="blanc"?"Le format de l'épreuve, en 2 heures.":g==="mois"?"Deux par semaine. Chacune dit quand la faire.":g==="test"?"30 questions, 30 minutes, sans aide.":"12 questions de 6 chapitres.")+(g==="blanc"?" Corrigé détaillé.":g==="test"?" Corrigé sur une feuille à part.":" Corrigé au dos.");
   const haut=ch?"":g==="blanc"?`<p class="gmoi">${listeS("bn","Difficulté",[["1","Plus facile"],["2","Comme le jour J"],["3","Plus difficile"]],String(G.bn||2))}</p>`:moi();
-  q=haut+tete(t,d)+(G.fait?`<div class="gok" role="status"><b>C'est dans tes téléchargements.</b> Recto-verso, bord long.${ch&&pp===2&&!land(code)?" Une coupe au milieu.":""}<br>${g==="test"?code[1]==="A"?"Le test B, dans un mois, montrera les progrès.":"Le progrès, c'est la différence avec le test A.":g==="blanc"?"Corriger ensuite avec le barème.":"Chercher sans regarder le dos, corriger aussitôt, refaire dans 3 jours."}</div><div class="act">${G.url?`<a class="go2" href="${G.url}" target="_blank" rel="noopener">Ouvrir le PDF</a>`:""}<button class="gln" data-g="fin">Autre chose</button></div>`
+  q=haut+tete(t,d)+(G.fait?`<div class="gok" role="status"><b>C'est dans tes téléchargements.</b> Recto-verso, bord long.${ch&&pp===2&&!land(code)?" Une coupe au milieu.":""}<br>${g==="test"?code[1]==="A"?"Le test B, dans un mois, montrera les progrès.":"Le progrès, c'est la différence avec le test A.":g==="blanc"?"Corriger ensuite avec le barème.":g==="mois"?"La première aujourd'hui, la deuxième dans 3 jours.":"Chercher sans regarder le dos, corriger aussitôt, refaire dans 3 jours."}</div><div class="act">${G.url?`<a class="go2" href="${G.url}" target="_blank" rel="noopener">Ouvrir le PDF</a>`:""}<button class="gln" data-g="fin">Autre chose</button></div>`
    :`<div class="act">${ch?`<label class="gnb">Fiches <select data-gs="nb">${[...new Set([1,2,4,6,10,15,20,24,26,28,30,32,34,n])].sort((a,b)=>a-b).map(x=>`<option${x===n?" selected":""}>${x}</option>`).join("")}</select></label>`:""}<button class="go2" data-g="print">Imprimer</button>${ch&&enLigne(G.chap)?`<button class="gln" data-g="ecran">M'entraîner à l'écran</button>`:""}</div>`)
    +`<p class="gpl">${[ch?`<button class="lk" data-g="ajout">Ajouter un autre chapitre</button>`:"",ch&&POS[G.chap]?`<a class="lk" href="#carte-${G.chap}">Avant et après ce chapitre</a>`:"",co?`<a class="lk" href="cours/${co.f}.pdf" target="_blank" rel="noopener">Lire le cours</a>`:"",ch&&POS[G.chap]?`<button class="lk" data-g="proj">Projeter ce chapitre</button>`:"",g==="feuille"?`<button class="lk" data-g="unchap">Un seul chapitre</button><button class="lk" data-g="mois">Un mois de feuilles</button>`:"",g==="blanc"?`<button class="lk" data-g="ann">Les annales officielles</button>`:"",g==="test"?`<button class="lk" data-g="ab">Voir le test ${code[1]==="A"?"B":"A"}</button>`:""].filter(Boolean).join("")}</p>`
    +(g==="feuille"||g==="mois"?`<details${G.det?" open":""}><summary>Retirer un chapitre pas encore vu</summary><div class="chs">${mixTh(MIX.cls).map(([c,n])=>`<label><input type="checkbox" data-gch="${c}"${MIX.off[MIX.cls+c]?"":" checked"}>${esc(n)}</label>`).join("")}</div></details>`:"");v=figHTML()}
@@ -2908,18 +2920,20 @@ const openPage=h=>{if(location.hash.slice(1)===h)renderCatalog();else location.h
 $("guide").addEventListener("click",async e=>{const b=e.target.closest("[data-g]");if(!b)return;const k=b.dataset.g,v=b.dataset.v;
  if(k==="besoin")vers(v);
  else if(k==="suite")reprendre(v);
- else if(k==="cls"){prendCls(v);if(G.need==="jour")alEcran(chaqueJour);else{makeSheet();etape("pret")}}
+ else if(k==="cls"){prendCls(v);if(G.need==="jour"){const u=me();if(u&&u.nc){u.cls=v;delete u.nc;saveP()}alEcran(chaqueJour)}else{makeSheet();etape("pret")}}
  else if(k==="nsp")alEcran(ouJenSuis);
  else if(k==="unchap")vers("fiche");
  else if(k==="feuille"||k==="mois"||k==="blanc")vers(k);
  else if(k==="ann")quitte("brevet","r-ann");
- else if(k==="chap"){const c=printsOf(v)[0];if((G.need==="chap"||G.need==="prep")&&enLigne(v)){TS.apres=v;alEcran(()=>lanceChap(v))}else{G.chap=c;makeSheet();etape("pret")}}
+ else if(k==="chap"){const c=printsOf(v)[0];
+  if(G.need==="ajout"){const l=cart.find(x=>x.code===c);if(l){setN(l,0);toast("Retiré : "+ITEM[c].nom+".")}else add(c,combien());const y=scrollY;renderGuide();scrollTo(0,y);$("guide").querySelector(`[data-v="${v}"]`).focus({preventScroll:true})}
+  else if((G.need==="chap"||G.need==="prep")&&enLigne(v)){TS.apres=v;alEcran(()=>lanceChap(v))}else{G.chap=c;makeSheet();etape("pret")}}
  else if(k==="back"){if(history.state&&history.state.g&&history.state.s)history.back();else{G.step="";renderGuide(true)}}
  else if(k==="flip"){G.back=!G.back;renderGuide();$("guide").querySelector(".gflip").focus()}
  else if(k==="ab"){G.ab=G.L[0].code[1]==="A"?"tB":"tA";makeSheet();G.ab="";renderGuide();$("guide").querySelector('[data-g="ab"]').focus()}
  else if(k==="ecran"){const c=G.chap;TS.apres=c;alEcran(()=>lanceChap(c))}
  else if(k==="proj"){const c=G.chap,cl=TRAIN[AC.cls]&&flCh(AC.cls).some(x=>x[0]===c)?AC.cls:Object.keys(TRAIN).find(x=>flCh(x).some(y=>y[0]===c));if(cl){FL.cls=cl;flCh(cl).forEach(x=>{FL.ch[cl+x[0]]=x[0]===c?1:0});saveFL()}quitte("flash")}
- else if(k==="ajout"){add(G.chap,G.L[0].f.length);G.need="fiche";etape("chap")}
+ else if(k==="ajout"){if(!cart.some(x=>x.code===G.chap))add(G.chap,G.L[0].f.length);G.need="ajout";etape("chap")}
  else if(k==="fin"){G.step="debut";G.need=G.chap="";G.L=null;try{history.pushState({g:"debut"},"")}catch(x){}renderGuide(true)}
  else if(k==="print"){b.disabled=true;let ok=false;await savePDF(G.L,t=>{ok=/^PDF/.test(t);if(!ok)toast(t)});b.disabled=false;if(!ok)return;$("toast").classList.remove("on");AC.vu=1;if(deChap())AC.der=G.chap;saveAC();
   if(G.need==="test"){HIST[G.L[0].code]={n:1,last:today(),off:1};try{localStorage.setItem("fiches-historique",JSON.stringify(HIST))}catch(x){}}
@@ -2950,7 +2964,7 @@ const pourquoiHTML=()=>`<div class="pq"><p>Ce site ne remplace pas les cours. Il
  <div class="tour" role="img" aria-label="Trois étages : les équations de 3e reposent sur les fractions de 5e, qui reposent sur celles de 6e."><i>Équations <small>3e</small></i><i class="m">Ajouter des fractions <small>5e</small></i><i>Premières fractions <small>6e</small></i></div>
  <p class="act"><button class="go2" data-pq="c4">Revoir les fractions de 5e</button> <a class="lk" href="#carte-l2">Tous les étages en dessous</a></p>
  <h2>Est-ce pareil dans les autres matières ?</h2>
- <p>Moins. On peut comprendre la Révolution française en ayant raté le Moyen Âge. Mais une langue ou la physique s'empilent aussi : ce n'est qu'une question de degré. Et les maths ne sont pas une seule tour : on peut être à l'aise en géométrie et reprendre les fractions.</p>
+ <p>Moins. On peut comprendre la Révolution française en ayant raté le Moyen Âge. Mais les langues et la physique se construisent aussi étage par étage : ce n'est qu'une question de degré. Et les maths ne sont pas une seule tour : on peut être à l'aise en géométrie et reprendre les fractions.</p>
  <h2>Faut-il tout reprendre ?</h2>
  <p>Non. Reviens juste à l'étage qui manque, puis remonte.</p>
  <p class="act"><button class="go2" data-pq="">Trouver mon point de départ</button></p>
