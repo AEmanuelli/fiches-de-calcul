@@ -59,7 +59,7 @@ La classe, le nombre de fiches et une séance commencée (gardée deux jours) re
   - *Tables* : 36 produits, chacun revient quand l'élève risque de l'oublier. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
   - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
 - **Questions flash** (pratique en classe) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
-- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 109 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
+- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 110 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
 - **Carte des chapitres** : les 60 chapitres de la 6e à la 2nde et leurs liens. Un chapitre touché montre ce qu'il faut savoir avant, ce qu'il ouvre et la phrase du programme en vigueur, avec un lien vers la bonne page (`js/attendus.js`). Sur téléphone, la carte devient un immeuble, la 6e en bas ; après le test, la carte coche les chapitres acquis. Les liens sont décrits dans `PRE` (dans `index.html`) : le premier de chaque liste est le lien principal. Ils ont été établis à partir des programmes et sont à relire par un enseignant.
 
 ### Comment le test choisit ses questions
@@ -112,6 +112,7 @@ Partent avec le message : la page ouverte (ou la question) et le type d'appareil
 | `js/etapes.js` | La solution pas à pas de chaque question des 60 chapitres, et l'exemple à finir |
 | `js/dessins.js` | Les dessins des questions, des solutions et des problèmes |
 | `js/problemes.js` | Les 58 modèles de problèmes, leurs étapes et les erreurs fréquentes |
+| `js/erreurs.js` | Les erreurs fréquentes, reconnues à leur résultat, avec la part d'élèves qui les font à l'entrée en 2nde (DEPP) |
 | `js/attendus.js` | Pour chaque chapitre, la phrase du programme en vigueur et la page du texte officiel |
 | `js/memoire.js` | Quand revoir un chapitre ou un produit (FSRS-6), et les astuces des tables |
 | `google/script.gs` | Le script Google, recopié dans `index.html` |
@@ -128,6 +129,7 @@ Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modi
 - **Le compte** : `tests/essai-sans-compte.js` suit un élève, du lien du professeur à un autre appareil. L'option `--en-ligne` fait le même essai sur le site publié. Le script Google est toujours exécuté sur place, dans un faux Google : rien n'est envoyé.
 - **Les détails** : `tests/site/details.js` rejoue chaque défaut trouvé en relisant le site écran par écran : corrigé à part, deuxième élève, page rechargée, contraste de la carte, caractères et largeurs sur le papier.
 - **Sans connexion** : `tests/hors-connexion.js`.
+- **Les erreurs fréquentes** : `tests/erreurs.js` fabrique exprès 51 erreurs sur de vraies questions, vérifie que le bon conseil arrive et recalcule chaque égalité écrite dedans. `--liste` montre les mauvaises réponses comptées par le ministère et le conseil donné.
 - **Le programme** : `tests/attendus.js` contrôle que chaque chapitre a sa phrase officielle ; avec `--textes`, il télécharge les six textes en vigueur et vérifie chaque phrase, mot pour mot, à la bonne page.
 - **Les textes** : `node tests/textes.js <dossier hors du dépôt>` fait afficher tout le site et relève chaque phrase une seule fois, avec un exemple rempli quand les nombres changent. Il faut en plus le paquet npm `acorn`.
 - **Les avis** : `tests/site/avis.js` écrit et signale devant un faux formulaire Google. Aucun message ne part vraiment.

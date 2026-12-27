@@ -213,6 +213,7 @@ La même liste est sur le site, page « Sources ». Entre parenthèses : ce qui 
 - [LearnLM et Eedi, octobre 2026](https://services.google.com/fh/files/misc/learnlm_oct26.pdf) : 1 179 élèves : pas d'avantage clair au test standardisé. Auteurs salariés des entreprises concernées. (texte lu)
 - [LearnLM et Eedi, décembre 2025](https://arxiv.org/abs/2512.23633) : 165 élèves, 5 écoles. (résumé lu)
 - [Wang et coll. (2024), *Tutor CoPilot: A Human-AI Approach for Scaling Real-Time Expertise*](https://doi.org/10.21203/rs.3.rs-5363154/v1) : L'IA aide des tuteurs humains : +4 points de maîtrise. Prépublication. (résumé lu)
+- [DEPP (2026), *Test de positionnement de début de seconde générale et technologique 2025 : analyses détaillées en mathématiques*, document de travail n° 2025-E15](https://www.education.gouv.fr/sites/default/files/document/evaluation-de-debut-de-seconde-gt-2025-analyses-detaillees-en-mathematiques-517658.pdf) : Le ministère compte les mauvaises réponses, question par question, et dit d'où elles viennent. Le site reconnaît 24 des 27 mauvaises réponses qui touchent ses chapitres (`node tests/erreurs.js --liste`). (lu en partie : les 19 questions)
 - [Brown et Burton (1978), *Diagnostic Models for Procedural Bugs in Basic Mathematical Skills*, Cognitive Science](https://doi.org/10.1207/s15516709cog0202_4) : 1978 : repérer les erreurs typiques de calcul se faisait déjà avec des règles, sans IA. (résumé lu)
 
 ### Parents

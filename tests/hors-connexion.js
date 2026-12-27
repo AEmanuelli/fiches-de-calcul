@@ -22,7 +22,7 @@ const essai = (n, c) => { assert(c, n); console.log("OK     " + n); };
   /* la page ne s'enregistre qu'en https : ici, on fait la même chose à la main */
   await p.evaluate(async () => { await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise(f => navigator.serviceWorker.addEventListener("controllerchange", f)); });
   const gardes = await p.evaluate(async () => { const L = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) L.push(new URL(r.url).pathname); return L.sort(); });
-  for (const f of ["/", "/js/etapes.js", "/js/dessins.js", "/js/memoire.js", "/js/problemes.js", "/js/attendus.js", "/lib/jspdf.umd.min.js", "/lib/fs-Regular.woff"]) essai("gardé dès la première visite : " + f, gardes.includes(f));
+  for (const f of ["/", "/js/etapes.js", "/js/dessins.js", "/js/memoire.js", "/js/problemes.js", "/js/attendus.js", "/js/erreurs.js", "/lib/jspdf.umd.min.js", "/lib/fs-Regular.woff"]) essai("gardé dès la première visite : " + f, gardes.includes(f));
 
   coupe = true; await p.goto(url + "?x=1#entrainement"); await p.waitForSelector("#tstart");
   essai("réseau coupé : la page s'ouvre", await p.evaluate(() => !!(window.FICHES && window.Etapes && window.Problemes && window.Memoire && window.Dessins && window.jspdf)));
