@@ -149,7 +149,7 @@ details.rayon:not([open]){border-bottom:1px solid var(--line);margin-bottom:4px}
 .prog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}.prog .lk2{margin:0;flex:none;white-space:nowrap}
 .bar2{height:6px;border-radius:3px;background:var(--line);margin:8px 0 18px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--da)}
 .qbox{font:clamp(24px,4.4vw,36px)/1.5 Helvetica,Arial,sans-serif;text-align:center;padding:20px 8px;background:var(--bg);border-radius:12px;margin-bottom:16px}
-.qbox sup,.errs sup,.fb sup{font-size:.62em;vertical-align:.5em;line-height:0}
+.cx{display:inline-block}.qbox sup,.errs sup,.fb sup{font-size:.62em;vertical-align:.5em;line-height:0}
 .qbox .f,.errs .f,.fb .f,.docs .f{vertical-align:middle;margin:0 .1em}
 #tform{display:flex;gap:10px}#tans{flex:1;font-size:22px}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
@@ -1478,7 +1478,7 @@ function plan(ops,cw,rh){
 /* ---- documents paginés (brevets blancs) ---- */
 function splitW(s){const out=[];let cur="",dep=0;for(const ch of s){if(ch==="{")dep++;if(ch==="}")dep--;if(ch===" "&&dep===0){if(cur)out.push(cur);cur=""}else cur+=ch}if(cur)out.push(cur);return out}
 function wrapT(s,sz,w,bold){const e=sz*PT*(bold?1.05:1),sp=.278*e,L=[];let line="",lw=0;
- for(const wd of splitW(s)){const ww=em(wd)*e;if(line&&lw+sp+ww>w){L.push(line);line=wd;lw=ww}else if(line){line+=" "+wd;lw+=sp+ww}else{line=wd;lw=ww}}if(line)L.push(line);return L}
+ for(const m of splitW(unBloc(s))){const wd=m.replace(/\u2060/g,"").replace(/\u00a0/g," "),ww=em(wd)*e;if(line&&lw+sp+ww>w){L.push(line);line=wd;lw=ww}else if(line){line+=" "+wd;lw+=sp+ww}else{line=wd;lw=ww}}if(line)L.push(line);return L}
 function layoutDoc(B){
  const M=18,W=174,BOT=297-17,pages=[[]];let y=M;
  const add=o=>pages[pages.length-1].push(o),need=h=>{if(y+h>BOT){pages.push([]);y=M}},lh=(sz,t)=>sz*PT*(hasFrac(t)?2.15:1.45);
@@ -1554,7 +1554,7 @@ function planSeances(codes,n){const c={};
  return JOURS.slice(0,n).map(j=>{const r=k=>c[k]?fsR(j-c[k].j,c[k].S):-1,l=codes.slice().sort((a,b)=>r(a)-r(b)).slice(0,PARS);l.forEach(k=>{c[k]=fsBon(c[k],j)});return l})}
 function ordreMele(l,n){const o=[];while(o.length<n){let t=shuf(l);if(o.length&&t[0]===o[o.length-1])t.push(t.shift());o.push(...t)}return o.slice(0,n)}
 const CALC={r5:1,r7:1,r17:1};
-const clair=t=>maj(t.replace(/^\(MN\) \/\/ \(BC\), /,"Triangle ABC, M sur [AB], N sur [AC], (MN) // (BC), ").replace(/^(\S+) = (\d+ %) de$/,"$1, c'est $2 de quel nombre ?").replace(/^f affine, (.*), (f\(.*) : f\(x\) =$/,"f est une fonction affine, $1 et $2. Expression de f(x) :").replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :"));
+const clair=t=>maj(t.replace(/^\(MN\) \/\/ \(BC\), /,"Triangle ABC, M sur [AB], N sur [AC], (MN) // (BC), ").replace(/^(\S+) = (\d+ %) de$/,"$1, c'est $2 de quel nombre ?").replace(/^f affine, (.*), (f\(.*) : f\(x\) =$/,"f est une fonction affine, $1 et $2. Expression de f(x) :").replace(/^CM\(([^)]*)\) =$/,"Coefficient multiplicateur pour une évolution de $1 :").replace(/^(A\(.*\), B\(.*\)) : \(AB\)$/,"$1. Équation de la droite (AB) :").replace(/^taux\(×(.*)\) =$/,"Évolution en % qui correspond à un coefficient multiplicateur de $1 :"));
 /* un problème à la fin de chaque séance (js/problemes.js) ; un chapitre décoché n'amène pas son problème */
 const PB=window.Problemes||null,PBK={sixieme:6,cinquieme:5,quatrieme:4,troisieme:3,seconde:2};
 const probleme=cls=>{if(!PB)return["Invente un problème qui se résout avec 3 × 8 – 5, puis résous-le.","3 × 8 – 5 = 19. Vérifie que ta question a bien 19 pour réponse."];const p=PB.lire(PB.tire(PBK[cls],c=>!MIX.off[cls+c],1));return[p.t,PB.corrige(p)]};
@@ -2048,7 +2048,15 @@ function teacherPanel(){return`<section class="teach tcard"><h2>Relier une feuil
 function linkHTML(){const L=location.href.split(/[?#]/)[0]+"?feuille="+encodeURIComponent(SHEET)+"#entrainement";return`Lien pour les élèves : <a href="${esc(L)}">${esc(L)}</a> <button class="lk2" id="clink">Copier le lien</button><br>Code de votre feuille : <b>${esc(codeF(SHEET))}</b>. Donnez-le aux élèves avec le lien : le site le leur montre avant d'accepter l'envoi.<br><span id="tetat">${{2:"Liaison vérifiée : les comptes et les résultats fonctionnent.",0:"La feuille ne répond pas comme prévu. Vérifiez que l'accès est « tout le monde » et que le script est la dernière version, puis déployez une nouvelle version."}[DBV.url===SHEET?DBV.v:null]||"Vérification de la liaison…"}</span>${DBV.url===SHEET&&DBV.v===2&&DBV.n<3?`<br><b>Une nouvelle version du script</b> ajoute deux onglets : les chapitres à reprendre et les élèves à aider. Collez-la à la place de l'ancienne (bouton « Copier le script »), enregistrez, puis Déployer › Gérer les déploiements › crayon › Version : Nouvelle version › Déployer. L'adresse ne change pas, rien n'est perdu.`:""}`}
 const PRINT={s3:["s3","f1"],r6:["r6","f2"],s5:["s5","d2"]};
 const nbsp=t=>String(t).replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0").replace(/(\d) (?=(?:€|%|°C|km|kg|cm|cL|mm|m|g|L|h|min|V|Go|Ω)(?![a-zà-ÿ]))/g,"$1\u00a0").replace(/ (?=[?!:;])/g,"\u00a0").replace(/-(?=t-|il\b|elle\b|on\b)/g,"-\u2060");
-const richP=t=>richE(nbsp(t));
+/* un calcul ne se coupe pas au milieu : il passe à la ligne en entier ; un très long se coupe après « = », sinon avant « + », « – », « × » ou « ÷ » */
+const REL=/^[=≈<>≤≥]$/,OPE=/^[+–×÷…]$/,LET=/^(?:[A-Za-z]|[A-Z]{2,4}|[cmkdh]m|dam|[km]?g|[cmdh]?L|min|cos|sin|tan)$/;
+const estCalc=x=>/^P\(/.test(x)||!/['’]/.test(x)&&(x.replace(/\{[^{}]*\}/g,"1").match(/[A-Za-zÀ-ÖØ-öø-ÿœŒ]+/g)||[]).every(l=>LET.test(l)); /* × et ÷ ne sont pas des lettres */
+function unBloc(t){const T=nbsp(t).replace(/\{[^{}]*\}|P\([^()]{1,18}\)|\([^() ]{1,9}; [^() ]{1,9}\)|[[\]][^[\] ]{1,9}; [^[\] ]{1,9}[[\]]|< , > ou/g,m=>m.replace(/ /g,"\u00a0")).split(" "),n=T.length,K=T.map(estCalc),
+  tient=T.map((x,i)=>i+1<n&&(REL.test(T[i+1])||K[i]&&K[i+1]&&(REL.test(x)||OPE.test(x)||OPE.test(T[i+1])))),long=(a,b)=>plainT(T.slice(a,b+1).join(" ")).length>20;
+ for(let a=0;a<n;a++){let b=a;while(tient[b])b++;if(b>a&&long(a,b)){let d=a,p=0;const M=[];for(let i=a;i<b;i++)if(REL.test(T[i])){tient[i]=false;M.push([d,i]);d=i+1}M.push([d,b]);
+   for(const[u,v]of M)if(long(u,v)){p=0;for(let i=u;i<v;i++){for(const c of T[i])p+=c==="("?1:c===")"?-1:0;if(!p&&i>u-1&&OPE.test(T[i+1]))tient[i]=false}}}a=b}
+ return T.map((x,i)=>(K[i]?x.split(/(\{[^{}]*\})/).map(y=>y[0]==="{"?y:y.replace(/–(?=[^\s\u00a0])/g,"–\u2060")).join(""):x)+(i+1<n?tient[i]?x==="–"?"\u2060\u00a0":"\u00a0":" ":"")).join("")}
+const richP=t=>richE(unBloc(t));
 const printsOf=c=>(PRINT[c]||[c]).filter(x=>ITEM[x]);
 function rapHTML(c,h="h3"){const r=rapDe(c);return r?`<div class="rap"><${h}>Méthode · ${esc(thN(c))}</${h}><p>${richE(r[0])}</p><p class="rex"><b>Exemple</b> ${richE(r[1])}</p></div>`:""}
 /* ---- écrans ---- */
@@ -2056,7 +2064,7 @@ const eHTML=S=>`<ol class="et">${S.map(e=>`<li>${e.t?`<span>${richP(e.t)}</span>
 function solHTML(q){const p=q.pb||estPb(q[2])&&PB.lire(q[3]);if(p)return`<div class="sol">${DS.schema(p.d)}${eHTML(p.e)}<p class="phr">${richP(p.s)}</p></div>`;
  const S=ET.etapes(q[3],q[1],q[2]),d=DS.solution(q[3],q[1],q[2]);return S||d?`<div class="sol">${d}${S?eHTML(S):""}</div>`:RAP[q[2]]?`<div class="rap"><p><b>Méthode.</b> ${richE(RAP[q[2]][0])}</p><p class="rex"><b>Exemple</b> ${richE(RAP[q[2]][1])}</p></div>`:""}
 /* sol : la solution est affichée juste en dessous, avec son propre dessin ; on ne montre pas la figure deux fois */
-const qHTML=(q,sol)=>{if(q.pb)return`<div class="qbox pbt" id="qb">${richP(q.pb.t)}</div>`;const t=enonce(q),d=sol&&DS.solution(q[3],q[1],q[2])?"":DS.enonce(q[3],q[2]);return`<div class="qbox${plainT(t).length>44?" long":""}" id="qb">${flT(t)}</div>${d}`};
+const qHTML=(q,sol)=>{if(q.pb)return`<div class="qbox pbt" id="qb">${richP(q.pb.t)}</div>`;const t=enonce(q),d=sol&&DS.solution(q[3],q[1],q[2])?"":DS.enonce(q[3],q[2]);return`<div class="qbox${plainT(t).length>44?" long":""}" id="qb">${flG(t)}</div>${d}`};
 const RAPPEL={pb:()=>`<p class="kq"><b>Un problème.</b> Lis-le deux fois. Qu'est-ce qu'on cherche ?</p>`,ex:()=>`<p class="kq"><b>Un exemple d'abord</b></p>`,co:()=>`<p class="kq"><b>À toi de finir.</b> Le début est fait.</p>`,rev:x=>`<p class="kq"><b>Tu t'en souviens ?</b> ${esc(thN(x[2]))}${x.x.j>0?`, vu il y a ${plural(x.x.j,"jour")}`:""}.</p>`,er:x=>`<p class="kq"><b>Nouvel essai.</b> Tu as déjà croisé cette question le ${dateFr(x.x.d)}.</p>`,ju:()=>`<p class="kq"><b>On reprend.</b> Une question du même genre.</p>`};
 const retour=(q,fb,test)=>{const v=q.k==="er"&&fb.ok?q.x:null;
  if(fb.ok)return`<div class="fb good"><b>${v?"Rattrapée !":"Bonne réponse."}</b>${v?` Le ${dateFr(v.d)}, tu avais répondu « ${esc(v.g)||"rien"} ».`:""}</div>${test?"":`<details class="voir"><summary>Voir une façon de faire</summary>${solHTML(q)}</details>`}`;
@@ -2747,8 +2755,10 @@ const flOn=(cl,c)=>{const v=FL.ch[cl+c];return v===undefined?c!=="tb"&&!estPb(c)
 function flQ(c){if(c!=="tb")return lot(c,1,Math.random()<.5?0:1)[0];const k=pick(ME.PRODUITS),[a,b]=shuf(ME.facteurs(k)),q=[`${a} × ${b} =`,""+a*b,"tb",`${a} × ${b} =`];q.tb=k;return q}
 const flSol=q=>q.tb?`<div class="sol">${eHTML([{t:ME.astuce(q.tb)[0],c:ME.astuce(q.tb)[1]}])}</div>`:solHTML(q);
 const flNom=c=>c==="tb"?"Tables de multiplication":thN(c);
-const flT=t=>richE(t.replace(/([A-Z]{2,3}) = (?=\d)/g,"$1\u00a0=\u00a0").replace(/ (?=[=≈:])/g,"\u00a0"));
-const flQH=q=>q.pb?qHTML(q):`<div class="qbox">${flT(q.tb?q[0]:enonce(q))}</div>${q.tb?"":DS.enonce(q[3],q[2])}`;
+const flT=richP;
+/* la question en grand : la consigne, puis le calcul d'un seul tenant */
+const flG=t=>{const m=t.match(/^([^:]*[a-zà-ÿ)] ?:) (.+?)( \(calculatrice\))?$/);return m&&m[2].split(" ").every(estCalc)?`${flT(m[1])} <span class="cx">${flT(m[2])}</span>${m[3]||""}`:flT(t)};
+const flQH=q=>q.pb?qHTML(q):`<div class="qbox">${flG(q.tb?q[0]:enonce(q))}</div>${q.tb?"":DS.enonce(q[3],q[2])}`;
 /* une série : chapitres tous différents tant que c'est possible */
 function flSerie(){const cl=flCls(),C=flCh(cl).map(x=>x[0]).filter(c=>flOn(cl,c)),L=[];if(!C.length)return[];let P=[];const vus=new Set();while(L.length<FL.n){if(!P.length)P=shuf(C);const c=P.pop();let q=null;for(let k=0;k<30&&(!q||vus.has(q[3])||q.pb&&L.some(x=>x.pb&&fmq(x)===fmq(q)));k++)q=flQ(c);vus.add(q[3]);L.push(q)}
  return L.sort((a,b)=>(estPb(a[2])?1:0)-(estPb(b[2])?1:0))}

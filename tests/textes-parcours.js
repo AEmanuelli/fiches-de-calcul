@@ -53,7 +53,7 @@ function collecteur() {
       attrs(e);
       if (e.tagName === "svg") return e.querySelectorAll("text").forEach((t) => /[A-Za-zÀ-ÿ]{3}/.test(t.textContent) && out.push({ m: t.textContent, s: "dessin", ...tirage(e) }));
       if (NOYAU.test(e.tagName) || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) {
-        const m = texte(e, 1).replace(/[ \u00a0]*\n[\s\u00a0]*/g, "\n").trim();
+        const m = texte(e, 1).replace(/\u2060/g, "").replace(/[ \u00a0]*\n[\s\u00a0]*/g, "\n").trim();
         if (/[A-Za-zÀ-ÿ]{2}/.test(m)) out.push({ m, s: genre(e) });
         const plus = (c) => { if (aPart(c)) va(c); else if (!ote(c)) { attrs(c); [...c.children].forEach(plus); } };
         return [...e.children].forEach(plus);

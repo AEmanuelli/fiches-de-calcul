@@ -128,6 +128,84 @@ const T = {
       t(n + " : rien ne déborde (" + r.trop.length + ") " + r.trop.slice(0, 3), !r.trop.length && !e.length);
     }
   },
+  /* un calcul ne se coupe pas au milieu : à l'écran projeté, au téléphone et sur papier, une ligne ne finit ni ne commence par un signe
+     (sauf un calcul très long, coupé après « = » ou avant « + ») */
+  async coupures(t) {
+    const R = await Promise.all(
+      [
+        [1280, 720],
+        [390, 844],
+      ].map(async ([w, h]) => {
+        const o = await L.ouvrir({ vu: true, viewport: { width: w, height: h } }),
+          p = o.page;
+        await p.goto(o.url + "#flash");
+        await p.waitForSelector("#flgo");
+        await p.evaluate(() => document.fonts.ready);
+        const r = await p.evaluate(() => {
+          const T = __T, FE = T("FE"), FL = T("FL"), out = [];
+          let n = 0;
+          FE.on = true;
+          FL.mode = "une";
+          document.getElementById("proj").hidden = false;
+          document.body.classList.add("proj");
+          for (const cl of Object.keys(T("TRAIN"))) {
+            FL.cls = cl;
+            for (const [c] of T("flCh")(cl))
+              for (let k = 0; k < 6; k++) {
+                const q = T("flQ")(c);
+                if (q.pb) continue;
+                Object.assign(FE, { L: [q], i: 0, rep: false, sol: false, fin: false, seule: false });
+                T("flRend")();
+                const el = document.querySelector("#proj .qbox"), M = [], z = document.createRange(), W = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                if (el.querySelector(".f")) continue;
+                n++;
+                while (W.nextNode())
+                  for (let i = 0; i < W.currentNode.data.length; i++) {
+                    z.setStart(W.currentNode, i);
+                    z.setEnd(W.currentNode, i + 1);
+                    const b = z.getClientRects()[0];
+                    if (b && b.width) M.push([W.currentNode.data[i], b.left, b.top, b.bottom]);
+                  }
+                for (let i = 1; i < M.length; i++)
+                  if (M[i][1] < M[i - 1][1] - 5 && M[i][2] > M[i - 1][3] - 4) {
+                    const av = M.slice(0, i).map((x) => x[0]).join("").trim(), ap = M.slice(i).map((x) => x[0]).join("").trim();
+                    if (/[+–×÷(…]$/.test(av) || /^[=≈<>≤≥)]/.test(ap) && !/^< , >/.test(ap.replace(/\u00a0/g, " ")) || (av.match(/\(/g) || []).length > (av.match(/\)/g) || []).length && !/[a-zà-ÿ]{2}/.test(av.slice(av.lastIndexOf("(")))) out.push(c + " : " + av.slice(-20) + " / " + ap.slice(0, 20));
+                  }
+              }
+          }
+          return { n, out };
+        });
+        await o.close();
+        return [w + "×" + h, r, o.errs];
+      }),
+    );
+    for (const [n, r, e] of R) t(`${n} : ${r.n} questions, aucun calcul coupé au milieu ${r.out.slice(0, 4).join(" ; ")}`, r.n > 250 && !r.out.length && !e.length);
+    const o = await L.ouvrir({ vu: true }),
+      p = o.page;
+    await p.goto(o.url + "#brevet");
+    await p.waitForFunction(() => !!__T("fiche"));
+    const F = await p.evaluate(() => {
+      const T = __T, out = [];
+      let n = 0;
+      for (let s = 0; s < 12; s++)
+        for (const k of ["b1", "b2", "b3"]) {
+          const d = T("fiche")(k);
+          for (const part of [d.sujet, d.corr])
+            for (const b of part) {
+              if (!b.s || b.t === "m") continue;
+              const X = T("wrapT")(b.s, b.sz || 10.5, b.t === "q" ? 166 : 174);
+              if (X.join(" ").replace(/\s+/g, " ").trim() !== b.s.replace(/\s+/g, " ").trim()) out.push("texte changé : " + b.s.slice(0, 50));
+              X.forEach((x, i) => {
+                n++;
+                if (X[i + 1] && (/[+–×÷=≈(]$/.test(x) || /^[=≈+×÷)]/.test(X[i + 1])) && T("plainT")(x + X[i + 1]).length < 60) out.push(x.slice(-24) + " / " + X[i + 1].slice(0, 20));
+              });
+            }
+        }
+      return { n, out };
+    });
+    t(`sur papier : ${F.n} lignes, même texte, aucun calcul coupé au milieu ${F.out.slice(0, 4).join(" ; ")}`, F.n > 2000 && !F.out.length);
+    await o.close();
+  },
 };
 
 L.lance(T, "questions flash");

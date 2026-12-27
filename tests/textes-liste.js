@@ -5,7 +5,7 @@ const { U, vues, inventaire, rates, ecarts, RACINE } = P;
 
 /* du plus vu et du plus risqué en maths au moins vu */
 const PARTIES = [["accueil", "Accueil"], ["methodes", "Méthodes « À retenir »"], ["entrainer", "S'entraîner"], ["conseils", "Conseils après une réponse"], ["etapes", "Corrections pas à pas"], ["problemes", "Problèmes"], ["enonces", "Énoncés des questions"], ["noms", "Noms des chapitres"], ["fiches", "Fiches à imprimer"], ["brevet", "Brevet"], ["flash", "Questions flash"], ["comptes", "Comptes et suivi"], ["carte", "Carte, recherche, plan"], ["aide", "Mode d'emploi"], ["dessins", "Mots des dessins"], ["sources", "Sources"], ["readme", "Documents du dépôt"], ["apart", "À part"]];
-const nu = (t) => t.replace(/⟦[\s\S]*?⟧/g, "⟦⟧").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+const nu = (t) => t.replace(/\u2060/g, "").replace(/⟦[\s\S]*?⟧/g, "⟦⟧").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 const mots = (t) => (nu(t).match(/[A-Za-zÀ-ÿœ']{2,}/g) || []).length;
 const ouDans = (d, f) => (/etapes/.test(f) ? "etapes" : /problemes/.test(f) ? "problemes" : /dessins/.test(f) ? "dessins" : /memoire/.test(f) ? "entrainer" : /^(CAT|MODE|regMix|mixHTML|mixOps|seance|doc30|testOps|encHTML|encSync|add|savePDF|pdfSheet|buildPDF|render(Cart|Preview|Mix)|sheetHTML|fmtHTML|modeHTML|cartePDF)/.test(d) ? "fiches" : /^(ANN|annHTML|brevet|[pq]\d|probleme|ex[A-Z0-9])/.test(d) ? "brevet" : /^(avis|AV|AIDE)/.test(d) ? "aide" : /^(fl|renderFlash|FL)/.test(d) ? "flash" : /^(compte|carteCompte|ERR|RES_OK|noSheet|garde|sheetHTML|link|teacher|envoyer|endLesson|nivTxt|recharge)/.test(d) ? "comptes" : /^(render(Guide|Catalog)|BES|PITCH|pourquoi|reprise|moi|MUR|PLAN)/.test(d) ? "accueil" : "entrainer");
 
