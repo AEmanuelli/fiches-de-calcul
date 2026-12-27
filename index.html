@@ -2604,7 +2604,7 @@ const ouvreD=D=>{if(D.showModal)D.showModal();else{D.classList.add("sansd");D.se
    Le message part dans un formulaire Google, lu par l'auteur du site : f est l'identifiant du formulaire, q le numéro de sa question.
    Pour le relier : node tests/avis.js --relier "lien du formulaire". Tant qu'il n'est pas relié, « Donner mon avis » mène à GitHub.
    Google ne répond pas aux autres sites : on sait que le message est parti, pas qu'il est lu. Hors connexion, il attend ici et repart seul. */
-const AVIS={f:"",q:""};
+const AVIS={f:"1FAIpQLSecHs7MIgc2RXE1PGhL5I3f7yMwMy6BCIPHao9w0Be_XosZAw",q:"2038345672"};
 const avisPret=()=>!!(AVIS.f&&AVIS.q);
 const avisLien=(t,c)=>avisPret()?`<button type="button" class="${c}" data-avis="">${t}</button>`:`<a class="${c}" href="https://github.com/AEmanuelli/fiches-de-calcul/issues/new?title=Avis%20sur%20le%20site&amp;body=Je%20suis%20%28%C3%A9l%C3%A8ve%2C%20parent%2C%20enseignant%29%20%3A%0A%0AMon%20avis%2C%20ou%20l%27erreur%20trouv%C3%A9e%20%3A%0A%0A%0A%28Ce%20message%20est%20public%20%3A%20pas%20de%20nom%20d%27%C3%A9l%C3%A8ve.%29" target="_blank" rel="noopener">${t}</a>`;
 const avisQ=fb=>!avisPret()||fb.ok?"":`<p class="note2 avl">${fb.av?"Question signalée, merci.":`Question fausse ou pas claire ? <button type="button" class="lk" data-avis="q">La signaler</button>`}</p>`;

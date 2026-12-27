@@ -5,8 +5,8 @@ const L = require("./outils.js"),
 const txt = (f) => x("pdftotext -layout " + f + " -").toString(),
   pg = (f) => +x("pdfinfo " + f).toString().match(/Pages:\s+(\d+)/)[1];
 /* memoire : ce que l'appareil a gardé d'une visite précédente */
-const go = async (vp, memoire = {}, adresse = "") => {
-  const o = await L.ouvrir(vp ? { viewport: vp } : {});
+const go = async (vp, memoire = {}, adresse = "", plus = {}) => {
+  const o = await L.ouvrir({ ...(vp ? { viewport: vp } : {}), ...plus });
   o.page.setDefaultTimeout(4000);
   await o.ctx.addInitScript((m) => {
     if (sessionStorage.getItem("mémoire posée")) return;
@@ -324,7 +324,17 @@ const T = {
       }
   },
   async chantier(t) {
-    const o = await go({ width: 390, height: 844 }), p = o.page;
+    const relie = /const AVIS=(\{[^}]*\})/.exec(require("fs").readFileSync(require("path").join(L.RACINE, "index.html"), "utf8"))[1];
+    t("formulaire du site : bien écrit, ou aucun", /^\{f:"",q:""\}$|^\{f:"1FAIpQL[\w-]{40,}",q:"\d+"\}$/.test(relie));
+    /* formulaire Google relié : « Donner mon avis » ouvre la case, sans quitter le site */
+    const a = await go({ width: 390, height: 844 }, {}, "", { avis: true }), q = a.page;
+    t("formulaire relié : le bandeau se voit, sans lien vers GitHub", (await q.locator("#chan").isVisible()) && /en chantier/.test(await q.innerText("#chan")) && !(await q.locator("#chan a").count()));
+    t("il tient sur une ligne", (await q.locator("#chan").boundingBox()).height < 50);
+    await q.click("#chan [data-avis]");
+    t("… et il ouvre la case où écrire", (await q.locator("#avd #avm").isVisible()) && !a.errs.length);
+    await a.close();
+    /* sans formulaire : le lien vers GitHub */
+    const o = await go({ width: 390, height: 844 }, {}, "", { avis: false }), p = o.page;
     t("première visite : le bandeau « en chantier » se voit", (await p.locator("#chan").isVisible()) && /en chantier/.test(await p.innerText("#chan")) && /issues\/new/.test(await p.getAttribute("#chan a", "href")));
     t("il tient sur une ligne", (await p.locator("#chan").boundingBox()).height < 50);
     await p.goto(o.url + "?z=1#brevet");
