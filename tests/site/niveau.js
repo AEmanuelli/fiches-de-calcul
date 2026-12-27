@@ -136,7 +136,7 @@ const T = {
       await L.joue(p);
     }
     await p.evaluate(() => 0);
-    t("deux leçons, deux jours : Fractions passe en 4e", /Niveau 4e gagné en « Fractions »/.test(await p.innerText("#tin")));
+    t("deux leçons, deux jours : Fractions passe en 4e", /Tu as gagné la case 4e en « Fractions »/.test(await p.innerText("#tin")));
     t("0 erreur", !x.o.errs.length);
     await x.o.close();
   },

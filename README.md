@@ -1,8 +1,8 @@
 # Fiches de calcul
 
-Un site gratuit, sans publicité, pour avancer en maths **brique par brique**, de la 6e à la 2nde : https://aemanuelli.github.io/fiches-de-calcul/
+Un site gratuit, sans publicité, pour entraîner ses **réflexes en maths**, brique par brique, à son rythme et en plus des cours, de la 6e à la 2nde : https://aemanuelli.github.io/fiches-de-calcul/
 
-**En chantier.** Le site change souvent et peut contenir des erreurs. Une erreur, une idée ? [Vos retours sont les bienvenus](https://github.com/AEmanuelli/fiches-de-calcul/issues/new).
+**En chantier.** Le site change souvent et peut contenir des erreurs. Une erreur, une idée ? « Donner mon avis », en haut du site, suffit.
 
 - **À l'écran** : une séance courte chaque jour, préparée pour l'élève, avec un exemple d'abord et chaque erreur corrigée pas à pas.
 - **Sur papier** : des fiches et des séances mélangées en PDF, recto-verso, corrigé au dos. « Ajouter à ma feuille » réunit plusieurs fiches dans un seul PDF.
@@ -12,25 +12,35 @@ Tout se passe dans le navigateur : pas de serveur, pas de base de données. Une 
 
 ## L'accueil
 
-L'accueil pose une question à la fois, et mène à la bonne page ou à la bonne feuille.
+L'accueil dit d'abord à quoi sert le site, puis pose une seule question : « Qu'est-ce qui t'aiderait ? ». Il ne demande jamais qui est là.
 
-- **Première visite** : élève, parent ou enseignant, puis « Que cherchez-vous ? », puis un niveau ou un chapitre, seulement si cela change la feuille. Trois choix au plus.
-- **Au retour** : une seule question. Le rôle et la classe sont gardés et se changent d'un geste. Ce qui est commencé (séance, test, feuille) ou la dernière fiche imprimée vient en premier.
-- **« Améliorer mon niveau en maths »** ne demande ni classe, ni initiales, ni compte.
-- **« Autre chose »** montre tout le site sur un écran, et propose d'écrire si rien ne convient.
-- **« Passer »**, la recherche et les onglets évitent le guide. Le bouton « Me guider » y ramène depuis les autres pages.
+| Réponse | Où elle mène | Choix |
+| --- | --- | --- |
+| Savoir où j'en suis | La première question du test de départ, ou le résultat s'il est déjà fait | 1 |
+| M'entraîner chaque jour | La classe par laquelle commencer, puis la première leçon ; ensuite, la séance du jour | 2, puis 1 |
+| Reprendre un chapitre qui coince | Le chapitre, puis un exemple corrigé | 2 |
+| Imprimer une feuille | La classe, puis la feuille prête et son bouton « Imprimer » ; ou un seul chapitre | 3, puis 2 |
+| Préparer un contrôle ou le brevet | Un chapitre, un brevet blanc ou les annales | 2 |
+| Projeter des questions | La série à projeter (pratique en classe) | 2 |
+
+- **« Je ne sais pas »** est toujours une réponse possible quand une classe est demandée : elle mène au test de départ.
+- **Au retour** : plus de présentation. Ce qui est commencé (séance, test, feuille) ou le dernier chapitre imprimé vient en premier. La classe et le nombre de fiches sont gardés, et se changent sur la feuille.
+- **« Autre chose »** montre tout le site sur un écran.
+- **« Passer »**, la recherche et les onglets évitent la question. Le bouton « Me guider » y ramène depuis les autres pages.
+- **Pourquoi reprendre en arrière ?** (`/#pourquoi`) explique en un écran l'idée des étages, avec une équation de 3e qui bloque à cause des fractions de 5e.
 
 | Adresse | Ce qu'on voit |
 | --- | --- |
-| `/` | Le guide, à chaque arrivée |
+| `/` | La présentation à la première visite, puis la question |
 | `/#troisieme`, `/#brevet`, `/#flash`… | La page demandée |
 | `/#fiche-r8` | Une fiche, sur la page de sa classe |
-| `/#carte-r8` | Un chapitre sur la carte |
+| `/#carte-r8` | Un chapitre sur la carte : avant, après, et ce que demande le programme |
+| `/#pourquoi` | Pourquoi reprendre en arrière ? |
 | `/#exemple-r8-12` | Un exemple corrigé ; un autre nombre donne un autre exemple |
 | `/#feuille-b2-17` | Une feuille précise et son corrigé (fiche, test ou brevet blanc) |
 | `/?feuille=…` | L'entraînement, avec la demande d'accord pour la feuille du professeur |
 
-Le rôle, la classe, le nombre de fiches et une séance commencée (gardée deux jours) restent sur l'appareil.
+La classe, le nombre de fiches et une séance commencée (gardée deux jours) restent sur l'appareil. Le site dit « tu » partout ; « vous » est réservé aux parties écrites pour un parent ou pour la classe.
 
 ## Rubriques
 
@@ -42,15 +52,15 @@ Le rôle, la classe, le nombre de fiches et une séance commencée (gardée deux
 - **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : 9 automatismes dont 4 QCM pour 6 points sans calculatrice, puis problèmes pour 12 points et 2 points de rédaction, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. La page **Brevet** réunit les sujets blancs et les annales : elle renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
 - **S'entraîner** :
-  - *Test de niveau* : une vingtaine de questions, de la 6e à la 2nde, sans demander la classe, pour situer l'élève **dans chaque compétence** (« Fractions : niveau 5e, Équations : niveau 4e »). Il se met en pause, se reprend, et peut s'arrêter dès la 12e question.
-  - *Séance du jour* : un ou deux essais sur des questions ratées, les chapitres qui risquent d'être oubliés, puis le chapitre suivant. Un chapitre nouveau commence par un exemple, puis un exemple à finir, puis des questions de la plus simple à la plus difficile. Après une erreur ou « Je ne sais pas » : la solution de cette question, étape par étape, un dessin quand il aide, un conseil si l'erreur est connue, et une question jumelle avant la fin.
+  - *Test de départ* : une vingtaine de questions, de la 6e à la 2nde, sans demander la classe, pour situer l'élève **dans chaque compétence** (« Fractions : jusqu'en 5e, Équations : jusqu'en 4e »). Il se met en pause, se reprend, et peut s'arrêter dès la 12e question.
+  - *Séance du jour* : un ou deux essais sur des questions manquées, les chapitres qui risquent d'être oubliés, puis le chapitre suivant. Un chapitre nouveau commence par un exemple, puis un exemple à finir, puis des questions de la plus simple à la plus difficile. Après une erreur ou « Je ne sais pas » : la solution de cette question, étape par étape, un dessin quand il aide, un conseil si l'erreur est connue, et une question jumelle avant la fin.
   - *Reprendre* : une séance commencée est gardée deux jours sur l'appareil, à la question près.
   - *Valider* : 4 bonnes réponses sur 5, à deux jours différents. Une compétence gagne une classe quand tous les chapitres de cette classe sont validés.
   - *Tables* : 36 produits, chacun revient juste avant d'être oublié. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
   - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
-- **Questions flash** (pour les enseignants) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
-- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 95 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
-- **Carte des chapitres** : les 60 chapitres de la 6e à la 2nde et leurs liens. Un chapitre touché montre ce qu'il faut savoir avant et ce qu'il ouvre ; après le test, la carte coche les chapitres acquis. Les liens sont décrits dans `PRE` (dans `index.html`) : le premier de chaque liste est le lien principal. Ils ont été établis à partir des programmes et sont à relire par un enseignant.
+- **Questions flash** (pratique en classe) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
+- **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 109 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
+- **Carte des chapitres** : les 60 chapitres de la 6e à la 2nde et leurs liens. Un chapitre touché montre ce qu'il faut savoir avant, ce qu'il ouvre et la phrase du programme en vigueur, avec un lien vers la bonne page (`js/attendus.js`). Sur téléphone, la carte devient un immeuble, la 6e en bas ; après le test, la carte coche les chapitres acquis. Les liens sont décrits dans `PRE` (dans `index.html`) : le premier de chaque liste est le lien principal. Ils ont été établis à partir des programmes et sont à relire par un enseignant.
 
 ### Comment le test choisit ses questions
 
@@ -84,7 +94,7 @@ jsPDF et la police Andika sont servis par le site (dossier `lib/`) ; jsPDF est r
 
 ## Avis et questions signalées
 
-« Donner mon avis » (bandeau, bas de page, mode d'emploi) ouvre une case et un bouton Envoyer, sans compte. Après une réponse fausse, « La signaler » joint la question, la réponse attendue et la réponse donnée. Les messages arrivent dans **un formulaire Google de l'auteur du site**. Tant qu'aucun n'est relié, « Donner mon avis » mène à GitHub et « La signaler » ne s'affiche pas.
+« Donner mon avis » (bandeau, bas de page, mode d'emploi) ouvre une case et un bouton Envoyer, sans compte. Après une réponse fausse, « La signaler » joint la question, la réponse attendue et la réponse donnée. Les messages arrivent dans **un formulaire Google de l'auteur du site**. Tant qu'aucun n'est relié, « Donner mon avis » et « La signaler » ne s'affichent pas.
 
 1. Créez [un formulaire Google](https://forms.new) avec une seule question, de type **Paragraphe**.
 2. Cliquez sur **Publier**, puis copiez le lien pour les répondants.
@@ -102,6 +112,7 @@ Partent avec le message : la page ouverte (ou la question) et le type d'appareil
 | `js/etapes.js` | La solution pas à pas de chaque question des 60 chapitres, et l'exemple à finir |
 | `js/dessins.js` | Les dessins des questions, des solutions et des problèmes |
 | `js/problemes.js` | Les 58 modèles de problèmes, leurs étapes et les erreurs fréquentes |
+| `js/attendus.js` | Pour chaque chapitre, la phrase du programme en vigueur et la page du texte officiel |
 | `js/memoire.js` | Quand revoir un chapitre ou un produit (FSRS-6), et les astuces des tables |
 | `google/script.gs` | Le script Google, recopié dans `index.html` |
 | `sw.js` | La copie du site pour les moments sans connexion |
@@ -113,9 +124,10 @@ Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modi
 `node tests/tout.js` lance tout, en une à deux minutes. Il faut Node, Playwright avec Chromium, Python 3 et poppler.
 
 - **Les maths** : `tests/etapes.js` et `tests/problemes.js` tirent des questions au hasard, puis des programmes Python séparés (`etapes_verif.py`, `problemes_verif.py`) refont chaque calcul sans utiliser le code du site. `tests/memoire.js` compare les révisions à la bibliothèque ts-fsrs. `tests/site/brevets.js` refait chaque égalité écrite dans les brevets blancs.
-- **Le site** : `tests/site/` joue de vrais trajets dans Chromium : accueil, 44 trajets d'élève, de parent et d'enseignant (téléphone, ordinateur, bouton Retour, clavier seul, sans réseau), test de niveau avec et sans la classe, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
+- **Le site** : `tests/site/` joue de vrais trajets dans Chromium : accueil, 46 trajets d'élève, de parent et d'enseignant (téléphone, ordinateur, bouton Retour, clavier seul, sans réseau), appareils qui gardaient un ancien rôle, carte et programme, test de départ avec et sans la classe, séances sur plusieurs jours et sur un mois simulé, comptes, envoi des résultats, questions flash, vieil iPhone simulé.
 - **Le compte** : `tests/essai-sans-compte.js` suit un élève, du lien du professeur à un autre appareil. L'option `--en-ligne` fait le même essai sur le site publié. Le script Google est toujours exécuté sur place, dans un faux Google : rien n'est envoyé.
 - **Sans connexion** : `tests/hors-connexion.js`.
+- **Le programme** : `tests/attendus.js` contrôle que chaque chapitre a sa phrase officielle ; avec `--textes`, il télécharge les six textes en vigueur et vérifie chaque phrase, mot pour mot, à la bonne page.
 - **Les textes** : `node tests/textes.js <dossier hors du dépôt>` fait afficher tout le site et relève chaque phrase une seule fois, avec un exemple rempli quand les nombres changent. Il faut en plus le paquet npm `acorn`.
 - **Les avis** : `tests/site/avis.js` écrit et signale devant un faux formulaire Google. Aucun message ne part vraiment.
 

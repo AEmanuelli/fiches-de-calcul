@@ -1,7 +1,7 @@
 {
   "name": "Fiches de calcul",
   "short_name": "Fiches",
-  "description": "S'entraîner en maths de la 6e à la 2nde : séance du jour, tables, problèmes et fiches à imprimer.",
+  "description": "Entraîne tes réflexes en maths, de la 6e à la 2nde : séance du jour, tables, problèmes et fiches à imprimer.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

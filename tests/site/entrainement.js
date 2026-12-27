@@ -30,7 +30,7 @@ const T = {
     t("bilan : 3 sur 5, on reviendra demain", /3 \/ 5/.test(await p.innerText(".score")) && /reviendra demain/.test(await p.innerText("#tin")));
     await p.click("#tpath"); t("séance du jour faite, rien n'oblige à continuer", /Séance du jour faite/.test(await p.innerText(".jour")));
 
-    await p.clock.fastForward(JOUR); await p.reload(); t("le lendemain : les questions ratées sont annoncées", /Retenter deux questions ratées/.test(await p.innerText(".jour")));
+    await p.clock.fastForward(JOUR); await p.reload(); t("le lendemain : les deux questions manquées sont annoncées, avec leur chapitre", /Retenter deux questions\s: \S/.test(await p.innerText(".jour")));
     await p.click("#tjour"); const er = await etat(p); t("la même question revient, avec sa date", er.k === "er" && er.q === rate.q && /4 janvier/.test(await p.innerText("#tin")));
     await juste(p); t("rattrapée !", /Rattrapée/.test(await p.innerText(".fb.good"))); await suivant(p); await L.joue(p);
     t("réussi une fois", /Réussi une fois/.test(await p.innerText("#tin"))); await p.click("#tpath");

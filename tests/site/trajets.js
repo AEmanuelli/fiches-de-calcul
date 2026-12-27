@@ -1,7 +1,8 @@
 /* Trajets complets, de l'arrivée à la bonne page ou à la bonne feuille : au doigt, à la souris, au clavier seul, et sans réseau.
    Pour chacun : le nombre de choix, et une estimation du temps d'une personne qui découvre l'écran.
    Estimation (ce n'est pas une mesure sur de vraies personnes) : lire le titre et la moitié des choix à 4 mots par seconde,
-   1,2 seconde pour se décider, 1 seconde pour toucher, 0,8 seconde par défilement d'un écran. */
+   1,2 seconde pour se décider, 1 seconde pour toucher, 0,8 seconde par défilement d'un écran.
+   Deux limites : la présentation de la première visite, lue en entier, tient en moins de 10 secondes ; ensuite, on trouve en moins de 20 secondes. */
 const L = require("./outils.js");
 const deja = (role, cls, plus = {}) => ({ "fiches-accueil": { vu: 1, role, ...(cls ? { cls } : {}), ...plus } });
 /* mémoire d'un élève déjà placé ; enc : test en pause ; lec : séance commencée */
@@ -22,33 +23,34 @@ const eleve = (p, quoi) =>
     }
   }, quoi);
 
-/* [nom, mémoire, préparation, étapes (sélecteurs), arrivée, choix au plus, secondes au plus] */
+/* [nom, mémoire, préparation, étapes (sélecteurs), arrivée, choix au plus] ; le nom dit qui on imagine, le site ne le demande jamais */
 const R = {
   premiere: [
-    ["élève : améliorer son niveau", {}, null, ['[data-v="eleve"]', '[data-v="ecran"]'], "#tstart"],
-    ["élève : revoir Pythagore", {}, null, ['[data-v="eleve"]', '[data-v="chap"]', '[data-v="r5"]'], '[data-g="ecran"]'],
-    ["élève : préparer le brevet", {}, null, ['[data-v="eleve"]', '[data-v="brevet"]'], "#r-ann"],
-    ["élève : lire un cours", {}, null, ['[data-v="eleve"]', '[data-v="cours"]'], ".ccard"],
-    ["parent : une feuille pour ce soir", {}, null, ['[data-v="parent"]', '[data-v="feuille"]', '[data-v="cinquieme"]'], '[data-g="print"]'],
-    ["parent : les fractions coincent", {}, null, ['[data-v="parent"]', '[data-v="chap"]', '[data-v="c4"]'], '[data-g="print"]'],
-    ["parent : un mois de feuilles", {}, null, ['[data-v="parent"]', '[data-v="mois"]', '[data-v="sixieme"]'], '[data-g="print"]'],
-    ["enseignant : une fiche par élève, Thalès", {}, null, ['[data-v="prof"]', '[data-v="classe"]', '[data-v="r8"]'], '[data-gs="nb"]'],
-    ["enseignant : questions à projeter", {}, null, ['[data-v="prof"]', '[data-v="flash"]'], "#flgo"],
-    ["enseignant : mesurer les progrès en 4e", {}, null, ['[data-v="prof"]', '[data-v="test"]', '[data-v="quatrieme"]'], '[data-g="print"]'],
-    ["enseignant : annales du brevet", {}, null, ['[data-v="prof"]', '[data-v="brevet"]'], "#r-ann"],
-    ["enseignant : suivre ses élèves", {}, null, ['[data-v="prof"]', '[data-v="suivi"]'], "#cgas"],
-    ["n'importe qui : autre chose", {}, null, ["#skip"], "[data-plan]"],
+    ["élève : savoir où j'en suis", {}, null, ['[data-v="point"]'], "#tans", 1],
+    ["élève : m'entraîner chaque jour, en 3e", {}, null, ['[data-v="jour"]', '[data-v="troisieme"]'], "#qb", 2],
+    ["élève : m'entraîner, sans savoir par quelle classe commencer", {}, null, ['[data-v="jour"]', '[data-g="nsp"]'], "#tans", 2],
+    ["élève : revoir Pythagore", {}, null, ['[data-v="chap"]', '[data-v="r5"]'], "#qb", 2],
+    ["élève : un contrôle sur les équations", {}, null, ['[data-v="prep"]', '[data-v="l1"]'], "#qb", 2],
+    ["élève : préparer le brevet", {}, null, ['[data-v="prep"]', '[data-g="blanc"]'], '[data-g="print"]', 2],
+    ["parent : une feuille pour ce soir", {}, null, ['[data-v="feuille"]', '[data-v="cinquieme"]'], '[data-g="print"]', 2],
+    ["parent : les fractions coincent, sur papier", {}, null, ['[data-v="feuille"]', '[data-g="unchap"]', '[data-v="c4"]'], '[data-g="print"]', 3],
+    ["parent : comprendre l'idée avant de commencer", {}, null, ['a[href="#pourquoi"]'], ".pq", 1],
+    ["enseignant : Thalès, pour la classe", {}, null, ['[data-v="feuille"]', '[data-g="unchap"]', '[data-v="r8"]'], '[data-gs="nb"]', 3],
+    ["enseignant : questions à projeter", {}, null, ['[data-v="flash"]'], "#flgo", 1],
+    ["enseignant : annales du brevet", {}, null, ['[data-v="prep"]', '[data-g="ann"]'], "#r-ann", 2],
+    ["n'importe qui : autre chose", {}, null, ['[data-v="tout"]'], "[data-plan]", 1],
+    ["pressé : passer", {}, null, ["#skip"], "[data-plan]", 1],
   ],
   retour: [
-    ["élève : reprendre la séance commencée", deja("eleve"), "lec", ['[data-v="lec"]'], "#tform"],
-    ["élève : reprendre le test en pause", deja("eleve"), "enc", ['[data-v="enc"]'], "#tans"],
-    ["élève : la séance du jour", deja("eleve"), "jour", ['[data-v="jour"]'], "#tform"],
-    ["parent : une nouvelle feuille", deja("parent", "cinquieme"), null, ['[data-v="feuille"]'], '[data-g="print"]'],
-    ["parent : la séance du jour de l'enfant", deja("parent", "cinquieme"), "jour", ['[data-v="jour"]'], "#tform"],
-    ["enseignant : le même chapitre que la dernière fois", deja("prof", "troisieme", { der: "r8", nb: 26 }), null, ['[data-v="der"]'], '[data-g="print"]'],
-    ["enseignant : questions à projeter, sa classe déjà choisie", deja("prof", "troisieme"), null, ['[data-v="flash"]'], "#flgo"],
-    ["enseignant : le test", deja("prof", "troisieme"), null, ['[data-v="test"]'], '[data-g="print"]'],
-    ["enseignant : le suivi", deja("prof", "troisieme"), null, ['[data-v="suivi"]'], "#turl"],
+    ["élève : reprendre la séance commencée", deja("eleve"), "lec", ['[data-v="lec"]'], "#tform", 1],
+    ["élève : reprendre le test en pause", deja("eleve"), "enc", ['[data-v="enc"]'], "#tans", 1],
+    ["élève : la séance du jour", deja("eleve"), "jour", ['[data-v="jour"]'], "#tform", 1],
+    ["élève : revoir où j'en suis", deja("eleve"), "jour", ['[data-v="point"]'], "#dniv[open]", 1],
+    ["parent : une nouvelle feuille", deja("parent", "cinquieme"), null, ['[data-v="feuille"]'], '[data-g="print"]', 1],
+    ["parent : la séance du jour de l'enfant", deja("parent", "cinquieme"), "jour", ['[data-v="jour"]'], "#tform", 1],
+    ["enseignant : le même chapitre que la dernière fois", deja("prof", "troisieme", { der: "r8", nb: 26 }), null, ['[data-v="der"]'], '[data-g="print"]', 1],
+    ["enseignant : questions à projeter, sa classe déjà choisie", deja("prof", "troisieme"), null, ['[data-v="flash"]'], "#flgo", 1],
+    ["enseignant : le suivi, les tests, tout le reste", deja("prof", "troisieme"), null, ['[data-v="tout"]'], '[data-plan="suivi"]', 1],
   ],
 };
 const ECRANS = { téléphone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, ordinateur: { viewport: { width: 1280, height: 800 } } };
@@ -64,10 +66,11 @@ const temps = (p, s) =>
     /* longue liste rangée par thèmes : on lit les titres, puis les chapitres du bon thème */
     const sec = b.closest(".mur section"),
       lire = sec ? titres.reduce((n, h) => n + mots(h), 0) / 2 + [...sec.querySelectorAll("button")].reduce((n, x) => n + mots(x), 0) / 2 : B.reduce((n, x) => n + mots(x), 0) / 2;
-    return { s: (mots(document.getElementById("gh")) + lire) / 4 + 1.2 + 1 + 0.8 * Math.max(0, Math.ceil((b.getBoundingClientRect().bottom - innerHeight) / innerHeight)), y: Math.round(b.getBoundingClientRect().bottom) };
+    const pit = G.querySelector(".pit"); /* première visite : le titre fait partie de la présentation */
+    return { pitch: pit ? (mots(document.getElementById("gh")) + mots(pit)) / 4 : 0, s: ((pit ? 0 : mots(document.getElementById("gh"))) + mots(G.querySelector(".gq")) + lire) / 4 + 1.2 + 1 + 0.8 * Math.max(0, Math.ceil((b.getBoundingClientRect().bottom - innerHeight) / innerHeight)), y: Math.round(b.getBoundingClientRect().bottom) };
   }, s);
 
-const suivre = async (t, [nom, memoire, prepa, etapes, arrivee], quand, ecran, facon) => {
+const suivre = async (t, [nom, memoire, prepa, etapes, arrivee, max], quand, ecran, facon) => {
   const o = await L.ouvrir(ECRANS[ecran]), p = o.page;
   p.setDefaultTimeout(5000);
   await o.ctx.addInitScript((m) => {
@@ -80,10 +83,13 @@ const suivre = async (t, [nom, memoire, prepa, etapes, arrivee], quand, ecran, f
     await eleve(p, prepa);
     await p.goto(o.url + "?z=1");
   }
-  let sec = 0;
+  let sec = 0, pitch = 0;
   for (const s of etapes) {
-    if (s !== "#skip") sec += (await temps(p, "#guide " + s)).s;
-    else sec += 3;
+    if (s !== "#skip") {
+      const x = await temps(p, "#guide " + s);
+      sec += x.s;
+      pitch += x.pitch;
+    } else sec += 3;
     if (facon === "clavier") {
       /* Tabulation jusqu'au choix, puis Entrée : rien d'autre */
       let k = 0;
@@ -97,11 +103,11 @@ const suivre = async (t, [nom, memoire, prepa, etapes, arrivee], quand, ecran, f
   /* bouton Retour : on revient d'où l'on vient, jusqu'à la première question */
   for (const _ of etapes) await p.goBack();
   await p.waitForSelector("#gh");
-  const debut = await p.locator(etapes[0] === "#skip" ? '[data-v="eleve"]' : etapes[0]).isVisible();
-  const n = etapes.length, max = quand === "premiere" ? 3 : 1;
-  t(`${nom} · ${ecran}${facon ? ", " + facon : ""} : ${n} choix, environ ${Math.round(sec)} s, retour au départ`, n <= max && sec < 20 && debut && !o.errs.length);
+  const debut = await p.locator(etapes[0] === "#skip" ? '[data-v="chap"]' : "#guide " + etapes[0]).isVisible();
+  const n = etapes.length;
+  t(`${nom} · ${ecran}${facon ? ", " + facon : ""} : ${n} choix, environ ${Math.round(sec)} s${pitch ? `, après ${pitch.toFixed(1)} s de présentation` : ""}, retour au départ`, n <= max && sec < 20 && pitch < 10 && debut && !o.errs.length);
   await o.close();
-  return sec;
+  return sec + pitch;
 };
 
 const T = {};
@@ -112,9 +118,9 @@ for (const quand of ["premiere", "retour"])
       for (const r of R[quand]) S.push(await suivre(t, r, quand, ecran));
       t(`${quand === "premiere" ? "première visite" : "retour"}, ${ecran} : ${S.length} trajets, ${Math.round(Math.min(...S))} à ${Math.round(Math.max(...S))} s`, true);
     };
-/* au clavier seul, un trajet par rôle et par visite */
+/* au clavier seul */
 T.clavier = async (t) => {
-  for (const [quand, i] of [["premiere", 1], ["premiere", 4], ["premiere", 7], ["retour", 0], ["retour", 3], ["retour", 5]]) await suivre(t, R[quand][i], quand, "ordinateur", "clavier");
+  for (const [quand, i] of [["premiere", 1], ["premiere", 3], ["premiere", 5], ["premiere", 7], ["premiere", 10], ["retour", 0], ["retour", 4], ["retour", 6]]) await suivre(t, R[quand][i], quand, "ordinateur", "clavier");
 };
 /* sans réseau, après une première ouverture : le guide marche, et la feuille se fabrique */
 T.sansreseau = async (t) => {
@@ -136,15 +142,27 @@ T.sansreseau = async (t) => {
   await p.evaluate(async () => { await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((f) => navigator.serviceWorker.addEventListener("controllerchange", f, { once: true })); });
   coupe = true;
   await p.goto(url + "?x=1");
-  for (const s of ["parent", "feuille", "quatrieme"]) await p.tap(`#guide [data-v="${s}"]`);
+  const vide = async (n) => { await p.evaluate(() => localStorage.clear()); await p.goto(url + "?x=" + n); };
+  for (const s of ["feuille", "quatrieme"]) await p.tap(`#guide [data-v="${s}"]`);
   const [d] = await Promise.all([p.waitForEvent("download"), p.tap('[data-g="print"]')]);
-  t("sans réseau, première visite : une feuille de 4e en 3 choix", fs.statSync(await d.path()).size > 8000);
-  await p.goto(url + "?x=2");
-  await p.tap('#guide [data-v="chap"]');
-  await p.tap('#guide [data-v="r5"]');
-  await p.tap('[data-g="ecran"]');
-  await p.waitForSelector("#qb");
-  t("sans réseau, au retour : une leçon commence", !errs.length);
+  t("sans réseau, première visite : une feuille de 4e", fs.statSync(await d.path()).size > 8000);
+  /* chacun des six besoins, sans réseau */
+  for (const [nom, E, fin] of [
+    ["savoir où j'en suis", ['[data-v="point"]'], "#tans"],
+    ["chaque jour", ['[data-v="jour"]', '[data-v="sixieme"]'], "#qb"],
+    ["un chapitre", ['[data-v="chap"]', '[data-v="r5"]'], "#qb"],
+    ["un brevet blanc", ['[data-v="prep"]', '[data-g="blanc"]'], ".pap .docs"],
+    ["projeter", ['[data-v="flash"]', "#flgo"], "#proj .pjq"],
+    ["pourquoi", ['a[href="#pourquoi"]'], ".pqe .f"],
+  ]) {
+    await vide(nom.length);
+    for (const s of E) await p.tap(s === "#flgo" ? s : "#guide " + s);
+    t(`sans réseau : ${nom}`, await p.waitForSelector(fin).then(() => true, () => false));
+  }
+  await p.goto(url + "?x=99#carte-r8");
+  await p.tap(".att summary");
+  t("sans réseau : la carte et la phrase du programme", /Thalès, il sait calculer/.test(await p.innerText("#kd")));
+  t("sans réseau : 0 erreur " + errs, !errs.length);
   await br.close();
   srv.close();
 };

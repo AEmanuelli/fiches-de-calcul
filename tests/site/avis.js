@@ -45,8 +45,9 @@ const T = {
     const o = await go({ avis: false }),
       p = o.page;
     await p.goto(o.url);
-    const h = await p.getAttribute("#chan p a", "href");
-    t("sans formulaire relié, le lien mène à GitHub", /github\.com\/AEmanuelli\/fiches-de-calcul\/issues\/new/.test(h) && /issues\/new/.test(await p.locator(".foot a", { hasText: "Donner mon avis" }).getAttribute("href")));
+    t("sans formulaire relié : ni bouton mort, ni renvoi vers GitHub", (await p.locator("[data-avis], [data-avl], a[href*='issues']").count()) === 0 && !/Donner mon avis/.test(await p.innerText("body")) && (await p.locator("#chan").isVisible()));
+    await p.goto(o.url + "?z=1#aide");
+    t("« Le projet » ne propose rien qu'il ne puisse tenir", !/retours sont les bienvenus|GitHub/.test(await p.innerText("#a-projet").catch(() => "")) && (await p.locator("#a-projet a, #a-projet button").count()) === 0);
     await rate(o);
     t("et la leçon ne propose pas de signaler", (await p.locator("[data-avis]").count()) === 0);
     t("0 erreur", !o.errs.length);
@@ -60,7 +61,7 @@ const T = {
     await p.click("#chan [data-avis]");
     t("la case s'ouvre dans la page", (await o.ouverte()) && (await p.locator("#avm").isVisible()) && (await p.locator("#avgo").isVisible()));
     await p.click("#avgo");
-    t("vide : on le dit, rien ne part", /d'abord votre message/.test(await p.innerText("#ave")) && !o.recu.length);
+    t("vide : on le dit, rien ne part", /d'abord ton message/.test(await p.innerText("#ave")) && !o.recu.length);
     await p.click('[data-avr="Parent"]');
     const m = "Bonjour & merci !\nLa fiche <b>« aires »</b> : 5 cm² + 100 % = ? entry.1=x ; é €";
     await p.evaluate(() => __T("avisPart")()); /* ce que fait la page cinq secondes après l'ouverture, pendant qu'on écrit */
@@ -74,9 +75,9 @@ const T = {
       x = o.texte();
     t("au bon formulaire, dans la bonne question, et rien d'autre", r.url === GOOGLE && r.methode === "POST" && Object.keys(r.champs).join() === "entry.123456");
     t("le message arrive tel quel", x.startsWith(m + "\n"));
-    t("avec qui, quelle page, quel appareil", /De : Parent\nPage : Accueil, qui êtes-vous\nAppareil : \S+, Chrome \d+$/.test(x));
+    t("avec qui, quelle page, quel appareil", /De : Parent\nPage : Accueil, première question\nAppareil : \S+, Chrome \d+$/.test(x));
     t("ni cookie, ni adresse de la page", !r.entetes.cookie && !r.entetes.referer);
-    t("on remercie", /Votre message est parti/.test(await p.innerText("#avf")) && (await o.focus()) === "Fermer");
+    t("on remercie", /Ton message est parti/.test(await p.innerText("#avf")) && (await o.focus()) === "Fermer");
     t("rien ne reste sur l'appareil", (await p.evaluate(() => localStorage.getItem("fiches-avis"))) === null);
     await p.keyboard.press("Enter");
     t("la case se ferme, le bouton est repris", !(await o.ouverte()) && (await o.focus()) === "Donner mon avis");
@@ -107,18 +108,22 @@ const T = {
     const o = await go(),
       p = o.page;
     await p.goto(o.url);
-    for (const [role, puce, mot] of [["eleve", "Élève", "N'écris pas ton nom"], ["prof", "Enseignant", "laissez votre e-mail"]]) {
+    /* un appareil d'avant gardait un rôle : il ne coche plus rien */
+    for (const role of ["eleve", "prof"]) {
       await p.evaluate((r) => localStorage.setItem("fiches-accueil", JSON.stringify({ vu: 1, role: r })), role);
       await p.reload();
       await p.click("#chan [data-avis]");
-      t(`${puce} : déjà coché, et la consigne suit`, (await p.getAttribute(`[data-avr="${puce}"]`, "aria-pressed")) === "true" && (await p.innerText("#avno")).includes(mot));
-      if (role === "eleve") {
-        t("à un élève, on ne demande jamais son e-mail", !/e-mail/.test(await p.innerText("#avf")) && /Ton message/.test(await p.innerText("#avlb")));
-        await p.click('[data-avr="Parent"]');
-        t("la consigne change avec la puce", /laissez votre e-mail/.test(await p.innerText("#avno")) && /Votre message/.test(await p.innerText("#avlb")));
-        await p.click('[data-avr="Parent"]');
-        t("une puce se décoche", (await p.locator('[data-avr][aria-pressed="true"]').count()) === 0);
+      t(`ancien rôle ${role} : rien n'est coché d'avance`, (await p.locator('[data-avr][aria-pressed="true"]').count()) === 0 && (await p.innerText("#avno")).includes("N'écris pas ton nom"));
+      t("à un élève, on ne demande jamais son e-mail", !/e-mail/.test(await p.innerText("#avf")) && /Ton message/.test(await p.innerText("#avlb")));
+      await p.click('[data-avr="Élève"]');
+      t("Élève : toujours pas d'e-mail", !/e-mail/.test(await p.innerText("#avf")) && /demande à un adulte/.test(await p.innerText("#avno")));
+      for (const adulte of ["Parent", "Enseignant"]) {
+        await p.click(`[data-avr="${adulte}"]`);
+        t(`${adulte} : la consigne change avec la puce`, /laisse ton e-mail/.test(await p.innerText("#avno")) && /aucun nom d'élève/.test(await p.innerText("#avno")) && (await p.locator('[data-avr][aria-pressed="true"]').count()) === 1);
       }
+      await p.click('[data-avr="Enseignant"]');
+      t("une puce se décoche, et la consigne revient", (await p.locator('[data-avr][aria-pressed="true"]').count()) === 0 && !/e-mail/.test(await p.innerText("#avno")));
+      t("aucun « vous » dans la case", !/\b(vous|votre|vos)\b/i.test(await p.innerText("#avf")));
     }
     t("0 erreur", !o.errs.length);
     await o.close();
@@ -129,7 +134,7 @@ const T = {
     await g.page.fill("#avm", "Vu au premier écran");
     await g.page.click("#avgo");
     await g.page.waitForSelector("#avf .good");
-    t("l'étape de l'accueil se reconnaît", /De : non précisé\nPage : Accueil, qui êtes-vous/.test(g.texte()) && !g.errs.length);
+    t("l'étape de l'accueil se reconnaît", /De : non précisé\nPage : Accueil, première question/.test(g.texte()) && !g.errs.length);
     await g.close();
   },
   async coupure(t) {

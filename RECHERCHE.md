@@ -1,6 +1,6 @@
 # Sur quoi s'appuie Fiches de calcul
 
-Les études utilisées pour concevoir le site, ce qu'elles montrent et ce que le site en fait. Mis à jour le 25 décembre 2026.
+Les études utilisées pour concevoir le site, ce qu'elles montrent et ce que le site en fait. Mis à jour le 27 décembre 2026.
 
 ## En bref
 
@@ -9,6 +9,15 @@ Le site s’appuie sur trois leviers solides en maths : mélanger les types d’
 - **Prouvé, dans d’autres études** : l’entrelacement en maths au collège, avec des essais randomisés répliqués jusqu’à 54 classes.
 - **Probable** : l’espacement, les exemples corrigés, les exemples à finir, les schémas et le corrigé immédiat aident, avec des effets plus faibles en vraie classe qu’en laboratoire.
 - **Non vérifié** : l’effet du site lui-même, fiches et séance du jour ; le temps réel pour imprimer ; l’usage par les familles.
+
+## Pourquoi « réflexes », et pourquoi reprendre en arrière
+
+La première phrase du site dit qu'un réflexe laisse la tête libre pour réfléchir. La page « Pourquoi reprendre en arrière ? » dit qu'en maths, chaque étage porte le suivant. Voici ce qui soutient ces deux idées, et ce qui les contredit.
+
+- **Pour les réflexes** : le programme du collège dit que les automatismes libèrent la mémoire de travail ; après entraînement, des multiplications ne l'occupent presque plus (Tronsky 2005).
+- **Contre** : s'entraîner aux calculs de base améliore les calculs, pas les problèmes (Fuchs et coll. 2009). Le site ajoute donc des problèmes, et ne dit nulle part que les réflexes suffisent. Il ne promet pas non plus moins d'anxiété (Sammallahti et coll. 2026).
+- **Pour les étages** : l'aisance avec les fractions vers 10 ans annonce celle en algèbre vers 16 ans, dans deux pays (Siegler et coll. 2012).
+- **Contre** : une avance prise tôt s'efface presque entièrement en quelques années (Bailey et coll. 2018) ; tout reprendre du début aide moins que revenir juste sur ce qui manque (TNTP et Zearn 2021) ; et le sociologue qui a opposé savoirs « verticaux » et « horizontaux » range les maths du côté horizontal (Bernstein 1999). Le site dit donc : reviens juste à l'étage qui manque, puis remonte ; et les maths ne sont pas une seule tour.
 
 ## Leviers d’apprentissage retenus
 
@@ -69,7 +78,7 @@ Ces idées s’inspirent d’autres domaines. Aucune n’a d’étude relue ici 
 - **Limite importante** : ces réglages viennent de cartes mémoire, surtout de vocabulaire. Rien ne prouve qu’ils conviennent à des méthodes de calcul. Le plafond de 30 jours est une précaution, pas un résultat.
 - **Sur papier, intervalles fixes** : 3, 7, 21 puis 60 jours après chaque impression, car le site ne sait pas si la fiche a été réussie.
 - **Difficulté** : les questions d’une leçon sont rangées par travail demandé (nombre d’étapes, taille des nombres, nombres négatifs, fractions). C’est une estimation, pas une mesure sur des élèves.
-- **Test de niveau** : modèle bayésien, décrit dans le README. Il s’inspire de [Klinkenberg et coll. 2011](https://dare.uva.nl/id/de65bb65-d198-4dbc-ac7b-bc25ca23e627) et de [Pelánek 2016](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf), sans utiliser leurs notes Elo, que [Bolsinova et coll. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12784335) trouvent biaisées en général.
+- **Test de départ** : modèle bayésien, décrit dans le README. Il s’inspire de [Klinkenberg et coll. 2011](https://dare.uva.nl/id/de65bb65-d198-4dbc-ac7b-bc25ca23e627) et de [Pelánek 2016](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf), sans utiliser leurs notes Elo, que [Bolsinova et coll. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12784335) trouvent biaisées en général.
 
 ## Choix qui ne viennent d’aucune étude
 
@@ -77,7 +86,7 @@ Ces idées s’inspirent d’autres domaines. Aucune n’a d’étude relue ici 
 - Au plus quatre questions de rappel par séance, dont deux erreurs anciennes ; un problème les jours sans chapitre nouveau.
 - Après deux échecs, laisser le chapitre se reposer trois jours et avancer ailleurs.
 - Refaire une question jumelle juste après une erreur.
-- Les liens de la carte des chapitres, à relire par des enseignants.
+- Les liens de la carte des chapitres, et cinq correspondances partielles avec le programme (nombres premiers, ratios, priorités en 4e, expression d'une fonction affine, images en 2nde), à relire par des enseignants.
 
 Ces réglages ont été essayés sur des élèves simulés : les séances font 5 à 13 écrans et aucun élève simulé ne reste bloqué. Ce n’est pas une preuve d’efficacité.
 
@@ -95,13 +104,15 @@ La même liste est sur le site, page « Sources ». Entre parenthèses : ce qui 
 
 ### Programmes officiels
 
-- [Programme de mathématiques du cycle 3 (6e), BO n° 16 du 17 avril 2025](https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A) : Chapitres de 6e. Lu dans la version publiée par le ministère, le Bulletin officiel n'étant pas accessible à nos outils. (lu en partie)
-- [Version du programme de cycle 3 lue](https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf) : Objectifs et automatismes de 6e. (lu en partie)
-- [Exemples pour la mise en œuvre des programmes, 6e, éduscol](https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-mathpdf-111549.pdf) : Niveau attendu des questions de 6e. (lu en partie)
-- [Programme de 5e en vigueur à la rentrée 2026, académie de Bordeaux](https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/07/Le-programme-de-5e.pdf) : Chapitres de 5e. Reprend le programme du cycle 4, BO n° 10 du 5 mars 2026. (texte lu)
-- [Programme de mathématiques du cycle 4, BO n° 10 du 5 mars 2026](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A) : S'applique en 5e en 2026, en 4e en 2027, en 3e en 2028. (vu dans une recherche)
-- [Programme du cycle 4, BO n° 31 du 30 juillet 2020](https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm) : Encore en vigueur en 4e et en 3e en 2026-2027. (vu dans une recherche)
-- [Programme de seconde, BO n° 14 du 2 avril 2026](https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A) : Chapitres de 2nde. (vu dans une recherche)
+- [Arrêté du 10 avril 2025, programme de 6e (cycle 3), BO n° 16 du 17 avril 2025](https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2025_04_17_BO16-1744875208.pdf) : En vigueur en 6e depuis la rentrée 2025 (article 3). (lu en partie)
+- [Programme de mathématiques du cycle 3](https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf) : Chapitres et attendus de 6e. La partie de 6e a été lue en entier. (lu en partie)
+- [Exemples pour la mise en œuvre des programmes, 6e, éduscol](https://eduscol.education.gouv.fr/sites/default/files/document/exemplesmiseenoeuvre6e-mathpdf-111549.pdf) : Difficulté attendue des questions de 6e. (lu en partie)
+- [Arrêté du 18 février 2026, programme du cycle 4, BO n° 10 du 5 mars 2026](https://www.education.gouv.fr/sites/default/files/document/boenjs_10_ok_2.pdf-481076.pdf) : Le nouveau programme s'applique en 5e à la rentrée 2026, en 4e en 2027, en 3e en 2028 (article 3). (lu en partie)
+- [Programme de mathématiques du cycle 4 (2026), annexe 2](https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf) : Chapitres et attendus de 5e. (lu en partie)
+- [Attendus de fin d'année de 4e, éduscol (2019)](https://eduscol.education.fr/document/14056/download) : Attendus de 4e, encore en vigueur cette année. (texte lu)
+- [Attendus de fin d'année de 3e, éduscol (2019)](https://eduscol.education.fr/document/14068/download) : Attendus de 3e, encore en vigueur cette année. (lu en partie)
+- [Programme du cycle 4, BO n° 31 du 30 juillet 2020](https://eduscol.education.fr/document/621/download) : Encore en vigueur en 4e et en 3e en 2026-2027. (lu en partie)
+- [Arrêté du 26 février 2026, programme de 2nde, BO n° 14 du 2 avril 2026](https://www.education.gouv.fr/sites/default/files/document/boenjs_14_ok.pdf-515480.pdf) : Chapitres et attendus de 2nde, en vigueur depuis la rentrée 2026 (article 2). (lu en partie)
 
 ### Sujets et corrigés du brevet
 
@@ -109,6 +120,24 @@ La même liste est sur le site, page « Sources ». Entre parenthèses : ce qui 
 - [Sujets de référence 2026, éduscol](https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-mathematiques-serie-generale-n01-129658.pdf) : Format des brevets blancs du site. (lu en partie)
 - [Corrigés de Fabrice Arnaud](https://pi.ac3j.fr/) : Licence CC BY-NC-SA. Liens seulement. (notice seulement)
 - [Corrigés de freemaths.fr](https://www.freemaths.fr/) : Liens seulement. (notice seulement)
+
+### Des réflexes pour garder la tête libre
+
+- [Programme de mathématiques du cycle 4 (2026), « La mémorisation et l'automatisation »](https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf#page=4) : Les automatismes libèrent la mémoire de travail pour raisonner. Le texte ajoute qu'un entraînement mécanique ne suffit pas. (lu en partie)
+- [Tronsky (2005), *Strategy use, the development of automaticity, and working memory involvement in complex multiplication*, Memory & Cognition](https://doi.org/10.3758/bf03193086) : Après entraînement, des multiplications n'occupent presque plus la mémoire de travail. (résumé lu)
+- [McNeil et coll. (2025), *What the Science of Learning Teaches Us About Arithmetic Fluency*, Psychological Science in the Public Interest](https://doi.org/10.1177/15291006241287726) : Comprendre et s'entraîner vont ensemble. Le temps limité ne vient qu'une fois la réponse sûre. (résumé lu)
+- [Fuchs et coll. (2009), *Remediating Number Combination and Word Problem Deficits Among Students With Mathematics Difficulties*, Journal of Educational Psychology](https://pmc.ncbi.nlm.nih.gov/articles/PMC2768320/) : **Contre** : 133 élèves de CE2 en difficulté. S'entraîner aux calculs de base améliore les calculs, pas les problèmes. D'où les problèmes dans la séance du jour. (lu en partie)
+- [Sammallahti et coll. (2026), *Developmental relations between math anxiety and arithmetic fluency in elementary school students across six time points*, Developmental Psychology](https://doi.org/10.1037/dev0002257) : **Contre** : 866 élèves en Finlande. Mieux calculer ne fait pas forcément baisser l'anxiété ensuite. Le site ne le promet donc pas. Prépublication lue. (lu en partie)
+- [Direction de l'évaluation (DEPP), note d'information n° 26.31, *fluence de lecture* (2026)](https://www.education.gouv.fr/sites/default/files/document/deppni-2026-31fluence-de-lecturepdf-518870.pdf) : À l'entrée en 6e, un élève lit en moyenne 128 mots par minute à voix haute. L'accueil doit donc se comprendre en une vingtaine de mots. (lu en partie)
+- [Lété, Sprenger-Charolles et Colé (2004), *MANULEX: A grade-level lexical database from French elementary school readers*, Behavior Research Methods, Instruments, & Computers](http://www.lexique.org/databases/Lete_2004_Manulex/) : Fréquence des mots dans les manuels du CP au CM2 : elle a servi à écarter les mots trop rares. (données consultées)
+
+### Reprendre une base
+
+- [Siegler et coll. (2012), *Early Predictors of High School Mathematics Achievement*, Psychological Science](https://files.eric.ed.gov/fulltext/ED552898.pdf) : 3 677 élèves au Royaume-Uni et 599 aux États-Unis : l'aisance avec les fractions vers 10 ans annonce celle en algèbre vers 16 ans, même à milieu et capacités comparables. (lu en partie)
+- [Stodolsky et Grossman (1995), *The Impact of Subject Matter on Curricular Activity: An Analysis of Five Academic Subjects*, American Educational Research Journal](https://eric.ed.gov/?id=EJ511001) : 399 professeurs de cinq matières : tous ne voient pas leur matière comme une suite d'étapes obligées. (résumé lu)
+- [Bernstein (1999), *Vertical and Horizontal Discourse: An essay*, British Journal of Sociology of Education](https://doi.org/10.1080/01425699995380) : **Contre** : l'auteur range la physique du côté vertical, et les maths du côté horizontal, comme plusieurs langages côte à côte (page 164). (lu en partie)
+- [Bailey et coll. (2018), *Risky Business: Correlation and Causation in Longitudinal Studies of Skill Development*, American Psychologist](https://pmc.ncbi.nlm.nih.gov/articles/PMC5776753/) : **Contre** : une avance prise tôt en maths s'efface presque entièrement en quelques années. Une base compte, elle ne décide pas de tout. (lu en partie)
+- [TNTP et Zearn (2021), *Accelerate, Don't Remediate*](https://tntp.org/wp-content/uploads/2023/02/TNTP_Accelerate_Dont_Remediate_FINAL.pdf) : **Contre** : tout reprendre du début aide moins que revenir juste sur ce qui manque. Rapport de TNTP sur les données de la plateforme Zearn, pas un article relu par des pairs. (lu en partie)
 
 ### Mélanger les chapitres
 

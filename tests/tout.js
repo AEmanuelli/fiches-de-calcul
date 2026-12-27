@@ -2,11 +2,11 @@
    Il faut Node, Playwright avec Chromium, Python 3, et poppler (pdftotext, pdfinfo) pour les PDF du guide. */
 const { spawn } = require("child_process"), path = require("path");
 const TESTS = [ /* les plus longs d'abord : l'ensemble finit plus tôt */
-  ["site/guide.js", "liens"], ["site/niveau.js"], ["site/guide.js", "tout", "plusdevisite"], ["site/guide.js", "parent", "mois"], ["site/guide.js", "prof", "retour"], ["site/envoi.js"],
-  ["essai-sans-compte.js", "trajet"], ["site/trajets.js"], ["site/comptes.js", "cycle", "ancien", "vieux"], ["site/entrainement.js", "mois"], ["site/flash.js", "tailles"], ["site/guide.js", "clavier", "ecran"], ["site/guide.js", "eleve", "avant"], ["site/guide.js", "chantier"],
+  ["site/niveau.js"], ["site/guide.js", "choix", "brevet"], ["site/guide.js", "ancien"], ["site/guide.js", "tout", "avant"], ["site/envoi.js"], ["site/guide.js", "liens", "place"],
+  ["essai-sans-compte.js", "trajet"], ["site/trajets.js", "premiere_téléphone", "clavier"], ["site/trajets.js", "premiere_ordinateur", "sansreseau"], ["site/trajets.js", "retour_téléphone", "retour_ordinateur"], ["site/comptes.js", "cycle", "ancien", "vieux"], ["site/entrainement.js", "mois"], ["site/flash.js", "tailles"], ["site/guide.js", "premier", "feuille", "mois"], ["site/guide.js", "ecran", "retour", "chantier"], ["site/guide.js", "classe", "pourquoi"], ["site/guide.js", "largeurs", "clavier"], ["site/guide.js", "carte", "plusdevisite"],
   ["etapes.js", "120"], ["essai-sans-compte.js", "milieu", "leçons sans"], ["site/avis.js", "role", "coupure"], ["essai-sans-compte.js", "Changer", "neuf"], ["site/entrainement.js", "reprendre", "seul"], ["hors-connexion.js"],
   ["site/entrainement.js", "trois_jours", "tables", "problemes", "choisir"], ["site/robustesse.js"], ["site/comptes.js", "code", "prof", "hostile", "raz"], ["site/avis.js", "question", "ailleurs", "vieux"], ["site/brevets.js"], ["site/flash.js", "trajet"],
-  ["site/avis.js", "sans", "envoi", "brouillon"], ["problemes.js", "60"], ["site/script-google.js"], ["versions.js"], ["memoire.js"]
+  ["site/avis.js", "sans", "envoi", "brouillon"], ["problemes.js", "60"], ["site/script-google.js"], ["versions.js"], ["memoire.js"], ["attendus.js"]
 ];
 let mal = 0; const debut = Date.now(), file = TESTS.slice();
 const un = ([f, ...a]) => new Promise(fin => {
