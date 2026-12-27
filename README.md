@@ -56,7 +56,7 @@ La classe, le nombre de fiches et une séance commencée (gardée deux jours) re
   - *Séance du jour* : un ou deux essais sur des questions manquées, les chapitres qui risquent d'être oubliés, puis le chapitre suivant. Un chapitre nouveau commence par un exemple, puis un exemple à finir, puis des questions de la plus simple à la plus difficile. Après une erreur ou « Je ne sais pas » : la solution de cette question, étape par étape, un dessin quand il aide, un conseil si l'erreur est connue, et une question jumelle avant la fin.
   - *Reprendre* : une séance commencée est gardée deux jours sur l'appareil, à la question près.
   - *Valider* : 4 bonnes réponses sur 5, à deux jours différents. Une compétence gagne une classe quand tous les chapitres de cette classe sont validés.
-  - *Tables* : 36 produits, chacun revient juste avant d'être oublié. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
+  - *Tables* : 36 produits, chacun revient quand l'élève risque de l'oublier. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
   - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
 - **Questions flash** (pratique en classe) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
 - **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 109 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
