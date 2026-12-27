@@ -41,6 +41,20 @@ const go = async (cls, prof, shot, vp) => {
 };
 const cap = { fr: 2, do: 2 };
 const T = {
+  /* multiplier par 10 pour s'échauffer (presque tout en dépend), puis les carrefours : proportionnalité 5e, relatifs, équations, Pythagore ; un raté ne fait pas poser plus dur */
+  async carrefours(t) {
+    const tout = Object.fromEntries("nb fr pr do li eq fo ge".split(" ").map((k) => [k, 4])), rien = Object.fromEntries(Object.keys(tout).map((k) => [k, -1]));
+    const [x, y, z] = await Promise.all([go(null, tout), go(null, rien), go("sixieme", tout)]), C = ["c8", "r1", "l1", "r5", "a3"], d = (r) => r.seen.map((q) => q.c);
+    t("du plus abordable au plus dur, puis les carrefours " + d(x).slice(0, 5), d(x).slice(0, 5).sort().join() === [...C].sort().join() && d(x)[0] === "a3" && d(x)[1] === "c8" && d(y)[0] === "a3");
+    t("aucun carrefour posé deux fois au départ", new Set(d(x).slice(0, 5)).size === 5);
+    t("après un raté, pas d'équation ni de Pythagore " + d(y).slice(0, 4), !d(y).slice(1, 4).some((c) => ["l1", "r5"].includes(c)));
+    t("un élève de 6e ne commence pas par un chapitre de 4e " + d(z).slice(0, 2), z.seen.slice(0, 2).every((q) => q.ci <= 1));
+    t("vingt-quatre questions au plus", [x, y, z].every((r) => r.n <= 24));
+    const g = await x.p.evaluate(() => { const T = __T, P = T("newTest")(0.9, 1), D = T("DOM").find((d) => d.k === "eq"); T("noter")(P, D, 1, true, false, "l1"); const li = T("post")(P, T("DOM").find((d) => d.k === "li")), Q = T("newTest")(0.9, 1), l0 = T("post")(Q, T("DOM").find((d) => d.k === "li")); const o = T("propre")({ cls: "quatrieme", enc: { ...P, vu: ["l1", "<b>"] } }).enc; return [li[0] < l0[0], P.nd.li, o.vu.join(), Object.keys(o.nl).length > 0]; });
+    t("une équation réussie rend le calcul littéral plus probable, sans compter comme une question", g[0] && g[1] === 0);
+    t("la pause garde les carrefours déjà posés", g[2] === "l1" && g[3]);
+    for (const r of [x, y, z]) { t("0 erreur", !r.o.errs.length); await r.o.close(); }
+  },
   async profils(tt) {
     for (const k of ["troisieme", null]) {
       const t = (n, v) => tt((k ? "classe connue : " : "classe inconnue : ") + n, v);

@@ -1988,25 +1988,33 @@ const manque=(u,S)=>rung(u,S.d)?null:(PRE[S.c]||[]).find(c=>POS[c].d!==S.d&&!acq
 
 /* ---- test de niveau : toutes les classes, compétence par compétence ----
    Pour chaque compétence, on garde la vraisemblance de chaque niveau. Chaque réponse la met à jour ; les autres compétences donnent un a priori.
-   On pose la question la plus utile, en préférant une question que l'élève a de bonnes chances de réussir, surtout s'il vient d'en rater. Les deux premières sont faciles. */
-const PLT={ok:.88,next:.2,far:.07,max:24,sur:.8,tot0:.62,tot1:.75,moral:.6,doux:.25};
+   Il commence par les carrefours de la carte, du plus facile au plus dur pour cet élève : une réponse y renseigne sur ce qui vient avant et après.
+   Ensuite, on pose la question la plus utile, en préférant une question que l'élève a de bonnes chances de réussir, surtout s'il vient d'en rater.
+   Les liens de la carte servent aussi : un chapitre réussi rend probable ce qu'il faut savoir avant ; un chapitre raté, l'inverse pour ce qu'il ouvre. */
+const PLT={ok:.88,next:.2,far:.07,max:24,sur:.8,tot0:.62,tot1:.75,moral:.6,doux:.25,lien:.25};
+const CARREF=["c8","r1","l1","r5","a3"]; /* beaucoup de chapitres avant et après ; a3 porte presque tout */
+const avantT=(c,A=new Set())=>{(PRE[c]||[]).forEach(p=>{if(!A.has(p)){A.add(p);avantT(p,A)}});return A},apresT=c=>new Set(Object.keys(PRE).filter(x=>avantT(x).has(c)));
 const pOk=(s,j)=>s>j?PLT.ok:s===j?PLT.next:PLT.far;
 const ciOf=(d,s)=>s?d.R[s-1]:d.R[0]-1;
 const nrmz=a=>{const t=a.reduce((x,y)=>x+y,0);return a.map(x=>x/t)};
 /* libre : classe inconnue ; on part d'un niveau moyen et rien ne limite les questions vers le haut */
-const newTest=(ci,libre)=>({c0:ci,libre:libre?1:0,haut:0,lk:Object.fromEntries(DOM.map(d=>[d.k,Array(d.R.length+1).fill(1)])),nd:Object.fromEntries(DOM.map(d=>[d.k,0])),n:0,ok:0,log:[],vus:{},last:""});
+const newTest=(ci,libre)=>({c0:ci,libre:libre?1:0,haut:0,lk:Object.fromEntries(DOM.map(d=>[d.k,Array(d.R.length+1).fill(1)])),nd:Object.fromEntries(DOM.map(d=>[d.k,0])),n:0,ok:0,log:[],vus:{},last:"",vu:[],nl:{}});
 function post(P,d){let m=0,w=0;for(const o of DOM){if(o===d||!P.nd[o.k])continue;const p=nrmz(P.lk[o.k]),e=p.reduce((s,x,i)=>s+x*ciOf(o,i),0),v=P.nd[o.k];m+=e*v;w+=v}
  m=(m+P.c0*2)/(w+2);const sd=w?1.25:1.5;return nrmz(P.lk[d.k].map((l,s)=>l*Math.exp(-((ciOf(d,s)-m)**2)/(2*sd*sd))))}
 const ent=p=>-p.reduce((s,x)=>s+(x>0?x*Math.log(x):0),0);
 function fini(P,d){const p=post(P,d),mx=Math.max(...p),n=P.nd[d.k];
- return n>=4||n>=2&&mx>=PLT.sur||d.R[0]>0&&(n?p[0]>=PLT.tot1:p[0]>=PLT.tot0)} /* compétence qui commence plus tard dans la scolarité : inutile d'insister */
-/* prochaine question : {d, j} = compétence et rang de la classe ; null quand le test est fini */
-function choisir(P){if(P.n>=PLT.max)return null;let L=DOM.filter(d=>!fini(P,d));if(!L.length)return null;if(L.length>1)L=L.filter(d=>d.k!==P.last);
+ return n>=4||(n>=2||n&&(P.nl||{})[d.k])&&mx>=PLT.sur||d.R[0]>0&&(n?p[0]>=PLT.tot1:p[0]>=PLT.tot0)} /* compétence qui commence plus tard dans la scolarité : inutile d'insister */
+/* prochaine question : {d, j} = compétence et rang de la classe, c = chapitre imposé pour un carrefour ; null quand le test est fini */
+function carrefour(P){const cl=Math.round(P.c0+.6);let bon=null;for(const c of CARREF){const{d,ci}=POS[c],j=d.R.indexOf(ci);if((P.vu||[]).includes(c)||!P.libre&&ci>cl||fini(P,d))continue;
+  const py=post(P,d).reduce((s,x,i)=>s+x*pOk(i,j),0);if(py>=.45&&py<=.95&&(!bon||py>bon.py))bon={d,j,c,py}}return bon} /* trop dur ou presque sûr : on passe */
+function choisir(P){if(P.n>=PLT.max)return null;const K=carrefour(P);if(K)return K;let L=DOM.filter(d=>!fini(P,d));if(!L.length)return null;if(L.length>1)L=L.filter(d=>d.k!==P.last);
  const fac=o=>Math.abs(o.py-.78),cl=Math.round(P.c0+.6),bas=P.haut>1?L.filter(d=>d.R[0]<=cl):[];if(bas.length)L=bas;const mn=Math.min(...L.map(d=>P.nd[d.k]));L=L.filter(d=>P.nd[d.k]===mn);let best=null;
  for(const d of L){const p=post(P,d),h=ent(p),O=(bas.length?d.R.filter(c=>c<=cl):d.R).map((_,j)=>{const py=p.reduce((s,x,i)=>s+x*pOk(i,j),0),a=nrmz(p.map((x,i)=>x*pOk(i,j))),b=nrmz(p.map((x,i)=>x*(1-pOk(i,j))));return{d,j,py,g:h-py*ent(a)-(1-py)*ent(b)}}),mg=Math.max(...O.map(o=>o.g)),
   o=P.n<2?O.sort((a,b)=>fac(a)-fac(b))[0]:O.filter(o=>o.g>=mg*(P.ok<P.n*.55?PLT.doux:PLT.moral)).sort((a,b)=>b.py-a.py)[0];if(!best||(P.n<2?fac(o)<fac(best):o.g>best.g))best=o}
  return best}
-function noter(P,d,j,ok,skip){P.lk[d.k]=nrmz(P.lk[d.k].map((l,s)=>l*(ok?pOk(s,j):skip?(s>j?.05:s===j?.6:.85):1-pOk(s,j))));P.nd[d.k]++;P.n++;P.last=d.k;P.haut=!P.libre&&d.R[j]>Math.round(P.c0+.6)?(P.haut||0)+1:0;if(ok)P.ok++}
+function noter(P,d,j,ok,skip,c){P.lk[d.k]=nrmz(P.lk[d.k].map((l,s)=>l*(ok?pOk(s,j):skip?(s>j?.05:s===j?.6:.85):1-pOk(s,j))));P.nd[d.k]++;P.n++;P.last=d.k;P.haut=!P.libre&&d.R[j]>Math.round(P.c0+.6)?(P.haut||0)+1:0;if(ok)P.ok++;if(!c)return;
+ P.vu=[...new Set([...(P.vu||[]),c])];P.nl=P.nl||{};const m={};for(const x of ok?avantT(c):apresT(c)){const q=POS[x],k=q.d.k;if(q.d!==d&&(!(k in m)||(ok?q.ci>m[k]:q.ci<m[k])))m[k]=q.ci}
+ for(const k in m){const i=DOM.find(x=>x.k===k).R.indexOf(m[k]);P.lk[k]=nrmz(P.lk[k].map((l,s)=>l*Math.pow(ok?pOk(s,i):1-pOk(s,i),PLT.lien)));P.nl[k]=1}} /* indice faible, donc un quart du poids d'une réponse */
 const bilan=P=>Object.fromEntries(DOM.map(d=>{const p=post(P,d),k=p.indexOf(Math.max(...p));return[d.k,{k,sur:p[k]>=.7}]}));
 const thN=c=>{if(/^pb[2-6]$/.test(c))return"Problèmes de "+CN[6-c[2]];for(const k in TRAIN){const t=TRAIN[k].th.find(x=>x[0]===c);if(t)return t[1]}return c};
 /* progression enregistrée sur l'appareil, par élève (initiales) */
@@ -2192,7 +2200,7 @@ function bilanLecon(u){const L=TS.les,er=L.log.filter(l=>!l.ok&&l.k!=="ju"),n=L.
 /* déroulé du test ; il se met en pause et reprend plus tard (u.enc) */
 function startPlace(){const u=me(),e=u.enc;TS.pl=Object.assign(newTest(u.nc?.9:CK.indexOf(u.cls)-.6,u.nc),e?JSON.parse(JSON.stringify(e)):{},{fb:null,q:null,hint:"",t0:Date.now()});TS.view="pl";plNext();enHaut()}
 function plNext(){const P=TS.pl,o=choisir(P);if(!o){endPlace();return}
- const ci=o.d.R[o.j],T=(o.d.t&&o.d.t[ci])||o.d.r[ci].map(c=>[c]),t=shuf(T).sort((a,b)=>(P.vus[a[0]]||0)-(P.vus[b[0]]||0))[0];let q=null;
+ const ci=o.d.R[o.j],T0=(o.d.t&&o.d.t[ci])||o.d.r[ci].map(c=>[c]),T=o.c?[T0.find(x=>x[0]===o.c)||[o.c]]:T0,t=shuf(T).sort((a,b)=>(P.vus[a[0]]||0)-(P.vus[b[0]]||0))[0];let q=null;
  for(let k=0;k<400&&!q;k++){const x=mkQ(t[0]);if(x&&(!t[1]||t[1](x)||k>390)&&!P.log.some(l=>l.q===x[0]))q=x}
  P.vus[t[0]]=(P.vus[t[0]]||0)+1;P.q=q;P.dk=o.d.k;P.j=o.j;P.fb=null;P.hint="";renderTrain()}
 const nivTxt=u=>DOM.map(d=>{const k=rung(u,d);return d.nom+" : "+(k?CN[d.R[k-1]]:d.R[0]?"pas commencé":"6e en cours")}).join(" ; ");
@@ -2205,8 +2213,8 @@ async function endPlace(){const P=TS.pl,u=me(),B=bilan(P);u.niv={};u.sur={};for(
  else P.sent=RES_OK(await envoyer(p));
  renderTrain();}
 function plAnswer(g,skip){const P=TS.pl,u=me(),q=P.q;if(!skip&&!g.trim()){P.hint=VIDE;P.last_="";renderTrain();return}const ok=!skip&&check(q[1],g),s=skill(q[2]),d=DOM.find(x=>x.k===P.dk);P.hint=ok?forme(q[1],g,q[2]):"";P.last_=g;if(P.hint){renderTrain();return}
- P.fb={ok,nsp:!!skip,g:skip?"(je ne sais pas)":g};P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});if(ok)s.v=1;s.h=[...s.h,ok].slice(-20);noter(P,d,P.j,ok,skip);
- u.enc={c0:P.c0,haut:P.haut,lk:P.lk,nd:P.nd,n:P.n,ok:P.ok,log:P.log,vus:P.vus,last:P.last};saveP();renderTrain();}
+ P.fb={ok,nsp:!!skip,g:skip?"(je ne sais pas)":g};P.log.push({q:q[0],a:q[1],g:P.fb.g,ok});if(ok)s.v=1;s.h=[...s.h,ok].slice(-20);noter(P,d,P.j,ok,skip,q[2]);
+ u.enc={c0:P.c0,haut:P.haut,lk:P.lk,nd:P.nd,n:P.n,ok:P.ok,log:P.log,vus:P.vus,last:P.last,vu:P.vu,nl:P.nl};saveP();renderTrain();}
 /* touches utiles au chapitre, pas plus */
 const TOUCH={a13:["<",">","="],c13:["<",">","="],r14:["%",","],r13:["%"],r15:["/"],r16:["x","²","–","(",")"],r17:["°"],c12:["/","%"],a:["/","%"],c:["–","/"],c3:["×","²","³"],c6:["x","–","(",")"],r1:["–"],r2:["–"],r3:["×","^","–"],r4:["x","²","–"],r5:["√"],r6:["×","²","³","^"],r7:["°"],r8:["/"],r9:["/"],r10:["/"],r11:["/"],r12:["–","/","x"],s3:["–","/"],s4:["–","%"],l1:["–","/"],l2:["–","/"],s7:["x","²","–"],s8:["x","²","–","(",")"]};
 const touches=c=>`<div class="keys">${(TOUCH[c]||TOUCH[c[0]]||["–","/","√","²","x","(",")",";","[","]","∞","="]).map(k=>`<button type="button" data-k="${k}" aria-label="insérer ${k}">${k}</button>`).join("")}</div>`;
@@ -2720,7 +2728,7 @@ function propre(d){d=d&&typeof d==="object"?d:{};const o={grp:String(d.grp||"").
  {const n=ntPropre(d.nt);if(Object.keys(n).length)o.nt=n}
  if(Array.isArray(d.br)){const b=[...new Set(d.br)].filter(x=>/^(neg|hausse|dix|frac)$/.test(x));if(b.length)o.br=b} /* félicitations déjà données */
  if(d.niv&&typeof d.niv==="object"){o.niv={};o.sur={};DOM.forEach(x=>{o.niv[x.k]=borne(d.niv[x.k],0,x.R.length);o.sur[x.k]=borne((d.sur||{})[x.k],0,2)});o.nivD=J.test(d.nivD)?d.nivD:today()}
- const e=d.enc;if(e&&e.lk&&DOM.every(x=>Array.isArray(e.lk[x.k])&&e.lk[x.k].length===x.R.length+1&&e.lk[x.k].every(isFinite)))o.enc={c0:+e.c0||0,haut:borne(e.haut,0,99),lk:e.lk,nd:Object.fromEntries(DOM.map(x=>[x.k,borne((e.nd||{})[x.k],0,9)])),n:borne(e.n,0,99),ok:borne(e.ok,0,99),log:(Array.isArray(e.log)?e.log:[]).slice(-40).map(l=>({q:String(l.q),a:String(l.a),g:String(l.g),ok:!!l.ok})),vus:{},last:String(e.last||"")};
+ const e=d.enc;if(e&&e.lk&&DOM.every(x=>Array.isArray(e.lk[x.k])&&e.lk[x.k].length===x.R.length+1&&e.lk[x.k].every(isFinite)))o.enc={c0:+e.c0||0,haut:borne(e.haut,0,99),lk:e.lk,nd:Object.fromEntries(DOM.map(x=>[x.k,borne((e.nd||{})[x.k],0,9)])),n:borne(e.n,0,99),ok:borne(e.ok,0,99),log:(Array.isArray(e.log)?e.log:[]).slice(-40).map(l=>({q:String(l.q),a:String(l.a),g:String(l.g),ok:!!l.ok})),vus:{},last:String(e.last||""),vu:(Array.isArray(e.vu)?e.vu:[]).filter(c=>aCle(POS,c)).slice(0,60),nl:Object.fromEntries(DOM.filter(x=>(e.nl||{})[x.k]).map(x=>[x.k,1]))};
  return o}
 /* deux appareils : on garde le meilleur des deux, rien ne se perd */
 function fusion(a,b){a=propre(a);b=propre(b);const n=(a.nivD||"")>(b.nivD||"")?a:b,v=n===a?b:a,o=propre(n);o.xp=Math.max(a.xp,b.xp);o.last=a.last>b.last?a.last:b.last;
