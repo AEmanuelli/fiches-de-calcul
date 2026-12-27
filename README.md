@@ -60,6 +60,7 @@ La classe, le nombre de fiches et une séance commencée (gardée deux jours) re
   - *Reprendre* : une séance commencée est gardée deux jours sur l'appareil, à la question près.
   - *Valider* : 4 bonnes réponses sur 5, à deux jours différents. Une compétence gagne une classe quand tous les chapitres de cette classe sont validés.
   - *Tables* : 36 produits, chacun revient quand l'élève risque de l'oublier. *Problèmes* : 58 modèles, avec schéma et phrase de réponse.
+  - *Bravo !* : à la première bonne réponse d'une sorte de question où beaucoup d'élèves se trompent en arrivant en 2nde (–2x = 3, + 3 %, 10³ × 10⁵, 4/5 – 1/3), l'élève lit ce qu'il sait faire, puis le chiffre du ministère. Une fois par sorte (`bravo`, dans `js/erreurs.js`).
   - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
 - **Questions flash** (pratique en classe) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
 - **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 110 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.

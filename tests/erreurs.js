@@ -103,6 +103,16 @@ const OFFICIELLES = [
     t(`officielle : ${q} ${g} (${part} % des élèves)`, !ok && (m ? m.test(z) : !z), z || "aucun conseil");
     if (process.argv.includes("--liste")) console.log(`${String(part).padStart(5)} %  ${q} ${g}  →  ${z || "—"}${autre ? "  (question différente, non comptée)" : ""}`);
   }
+  /* « Bravo ! » : les chiffres sont ceux du ministère, et seules les questions qui demandent la même chose, ou plus, le reçoivent */
+  const br = await p.evaluate(() => {
+    const T = __T, B = (q) => window.Erreurs.bravo(q), vus = {};
+    for (const c of Object.keys(T("POS"))) for (let i = 0; i < 500; i++) { const q = T("mkQ")(c), b = T("bravoDe")(q); if (b) (vus[b.k] = vus[b.k] || {})[c] = q[0]; }
+    return { vus, oui: ["Résoudre : –2x = 3", "Résoudre : 15 – 2x = –19", "Résoudre : –2 = –3x + 19", "CM(+3 %) =", "10^3 × 10^5 =", "10^6 × 10^–4 =", "4/5 – 1/3 ="].map((x) => B(x)), non: ["Résoudre : 2x = 3", "Résoudre : –x + 13 = 13", "Résoudre : –2x = –4x – 16", "Résoudre : –9 = –4x²", "Résoudre : –3(2x + 7) = 5", "Résoudre : x/2 = –9", "CM(+20 %) =", "CM(–3 %) =", "10^7 × 10^1 =", "10^8 ÷ 10^3 =", "2/3 – 5/9 =", "7/6 + 7/4 ="].map((x) => B(x)) };
+  });
+  t("bravo : les bonnes questions", br.oui.map((b) => b && b.k).join() === "neg,neg,neg,hausse,dix,dix,frac", JSON.stringify(br.oui));
+  t("bravo : rien sur une question plus facile", br.non.every((b) => b === null), JSON.stringify(br.non));
+  t("bravo : seulement dans les chapitres prévus", JSON.stringify(Object.entries(br.vus).map(([k, v]) => k + ":" + Object.keys(v).sort().join("+")).sort()) === JSON.stringify(["dix:r3+s1", "frac:c4+s3", "hausse:r14+s4", "neg:l1"]), JSON.stringify(br.vus));
+  for (const [i, part, mots, dit] of [[0, 17.9 + 20.5 + 13.4, /plus de la moitié/, 50], [3, 40.7 + 13.8 + 12.7, /deux élèves sur trois/, 66.7], [4, 9.9 + 14.5 + 18.2, /quatre élèves sur dix/, 40], [6, 23.3 + 4.9 + 5.9, /un élève sur trois/, 33.4]]) { const b = br.oui[i]; t(`bravo : ${b.k}, ${b.part} % des élèves se trompent`, Math.abs(b.part - part) < 0.06 && part >= dit && mots.test(b.qui)); }
   t("la page n'a pas d'erreur", !o.errs.length, o.errs.join());
   await o.close();
   console.log((mal ? "ÉCHEC  " : "OK     ") + `erreurs fréquentes : ${CAS.length} erreurs, ${essais} essais ; ${vues} des ${tout} mauvaises réponses comptées par la DEPP sur ${OFFICIELLES.filter((x) => !x[4]).length} questions ont leur conseil` + (mal ? ` : ${mal} défaut(s)` : ""));

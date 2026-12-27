@@ -154,6 +154,24 @@ const T = {
     await p.goto(o.url + "?feuille=" + encodeURIComponent("https://script.google.com/macros/s/AKfycbPROF_aaaaaaaPROF01/exec") + "#entrainement"); await p.click("#askok"); t("lien d'un professeur : d'abord les initiales", (await p.locator(".ask").count()) === 1 && (await p.evaluate(() => localStorage.getItem("fiches-feuille-ok"))) === null);
     const avant = (await u()).u.enc.n; await p.fill("#aini", "zo"); await p.click("#askok"); const z = await u(); t("la progression suit les initiales", z.cur === "ZO" && z.noms.join() === "ZO" && z.u.enc.n === avant && (await p.evaluate(() => localStorage.getItem("fiches-feuille-ok"))) !== null);
     t("aucune erreur " + o.errs, !o.errs.length); await o.close();
+  },
+  /* « Bravo ! », avec le chiffre du ministère : une fois par sorte de question, jamais après une erreur ni sur un exemple commencé */
+  async bravo(t) {
+    const o = await ouvre("quatrieme", NIV), p = o.page, n = () => p.locator(".bravo").count();
+    const pose = (q, a, c, k = "q") => p.evaluate(([q, a, c, k]) => { const T = __T; T("startLesson")(c); const l = T("TS").les; l.qs = [Object.assign([q, a, c, q], { k }), ...l.qs.slice(1)]; l.i = 0; l.fb = null; T("renderTrain")(); }, [q, a, c, k]);
+    await pose("Résoudre : –2x = 3", "–3/2", "l1"); await repond(p, "3/2"); t("après une erreur : rien", !(await n()) && (await p.locator(".fb.bad").count()) === 1);
+    await pose("Résoudre : –2x = 3", "–3/2", "l1", "co"); await p.evaluate(() => __T("repondre")("–3/2")); t("exemple déjà commencé : rien", !(await n()) && (await p.locator(".fb.good").count()) === 1);
+    await pose("Résoudre : 2x = 3", "3/2", "l1"); await repond(p, "3/2"); t("question plus facile : rien", !(await n()));
+    await pose("Résoudre : –2x = 3", "–3/2", "l1"); await repond(p, "–3/2"); const b = (await p.innerText(".bravo")).replace(/\s+/g, " ");
+    t("bonne réponse : ce qu'il sait faire, puis le chiffre " + b, b === "Bravo ! Tu sais diviser par un nombre négatif. En arrivant en 2nde, plus de la moitié des élèves s'y trompent encore. Test du ministère, 2nde générale et technologique, 2025");
+    t("lu par un lecteur d'écran", /Bonne réponse\. Bravo ! Tu sais diviser/.test(await p.locator("#live").textContent()));
+    await p.evaluate(() => __T("renderTrain")()); t("il reste tant qu'on n'a pas continué", (await n()) === 1);
+    t("rien ne dépasse", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await pose("Résoudre : –5x = 7", "–7/5", "l1"); await repond(p, "–7/5"); t("la deuxième fois : plus rien", !(await n()));
+    await pose("{4/5} – {1/3} =", "{7/15}", "c4"); await repond(p, "7/15"); t("une autre sorte de question a le sien", /un élève sur trois s'y trompe encore/.test(await p.innerText(".bravo")));
+    const g = await p.evaluate(() => { const T = __T, u = T("me")(); return [T("propre")(u).br, T("propre")({ ...u, br: ["neg", "<b>", "neg", 4] }).br, T("fusion")(u, { cls: "quatrieme", sk: {}, br: ["dix"] }).br.sort()]; });
+    t("gardé, contrôlé, réuni entre deux appareils " + JSON.stringify(g), g[0].join() === "neg,frac" && g[1].join() === "neg" && g[2].join() === "dix,frac,neg");
+    t("aucune erreur " + o.errs, !o.errs.length); await o.close();
   }
 };
 L.lance(T, "séance du jour, tables, problèmes");

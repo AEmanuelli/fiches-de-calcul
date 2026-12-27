@@ -183,5 +183,22 @@
     if ((r = m(/^\((\d+) ([+–]) (\d+)\)² =$/))) { const a = n(r[1]), b = n(r[3]); return b && a && est(r[2] === "+" ? a * a + b * b : a * a - b * b) ? "D'abord la parenthèse, ensuite le carré." : ""; }
     return "";
   }
-  window.Erreurs = { trouve };
+
+  /* Féliciter avec un vrai chiffre. Le même test compte ceux qui se trompent, sans ceux qui n'ont pas répondu :
+     –2x = 3 : 51,8 % (p. 17) ; x augmenté de 3 % : 67,2 % (p. 22) ; 10³ × 10⁵ : 42,6 % (p. 18) ; 4/5 – 1/3 : 34,1 % (p. 19).
+     Une question du site n'est retenue que si elle demande la même chose, ou plus. On dit d'abord ce que l'élève sait faire :
+     se comparer seulement aux autres peut baisser la motivation (Corpus, Ogle et Love-Geiger, 2006). */
+  function bravo(t) {
+    let r;
+    if (/^Résoudre : [^()²]+$/.test(t) && (t.match(/x/g) || []).length === 1 && (r = /–\s?(\d+)x(?!\/)/.exec(t)) && +r[1] > 1)
+      return { k: "neg", sait: "Tu sais diviser par un nombre négatif.", part: 51.8, qui: "plus de la moitié des élèves s'y trompent" };
+    if ((r = /^CM\(\+(\d+(?:,\d+)?) %\) =$/.exec(t)) && n(r[1]) < 10)
+      return { k: "hausse", sait: `Tu sais qu'augmenter de ${r[1]} %, c'est multiplier par ${A(1 + n(r[1]) / 100)}.`, part: 67.2, qui: "deux élèves sur trois s'y trompent" };
+    if ((r = /^10\^(–?\d+) × 10\^(–?\d+) =$/.exec(t)) && abs(n(r[1])) > 1 && abs(n(r[2])) > 1)
+      return { k: "dix", sait: "Tu sais multiplier deux puissances de 10.", part: 42.6, qui: "quatre élèves sur dix s'y trompent" };
+    if ((r = /^(\d+)\/(\d+) – (\d+)\/(\d+) =$/.exec(t)) && +r[2] % +r[4] && +r[4] % +r[2])
+      return { k: "frac", sait: "Tu sais soustraire deux fractions qui n'ont pas le même dénominateur.", part: 34.1, qui: "un élève sur trois s'y trompe" };
+    return null;
+  }
+  window.Erreurs = { trouve, bravo };
 })();
