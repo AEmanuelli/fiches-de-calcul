@@ -19,6 +19,15 @@ La première phrase du site parle de réflexes : ce qui vient tout seul laisse l
 - **Pour les étages** : l'aisance avec les fractions vers 10 ans annonce celle en algèbre vers 16 ans, dans deux pays (Siegler et coll. 2012).
 - **Contre** : une avance prise tôt s'efface presque entièrement en quelques années (Bailey et coll. 2018) ; tout reprendre du début aide moins que revenir juste sur ce qui manque (TNTP et Zearn 2021) ; et le sociologue qui a opposé savoirs « verticaux » et « horizontaux » range les maths du côté horizontal (Bernstein 1999). Le site dit donc : si tes bases tiennent, tu avances directement ; s'il manque un étage, le site te le propose, et c'est toi qui choisis. Et les maths ne sont pas une seule tour.
 
+## Pourquoi envoyer vers d'autres sites
+
+Le site entraîne 76 des 194 notions du programme, de la 6e à la 2nde. Pour les autres, et pour voir une notion autrement, il donne des liens (`js/programme.js`).
+
+- **Choix** : court, gratuit, en français, et si possible avec un dessin qui bouge ou quelque chose à manipuler.
+- **Vérifié** : les 308 adresses ont été ouvertes et leur titre comparé au vrai ; les pages de Lumni ont été lues ; les simulations ont été essayées.
+- **Non vérifié** : ce qui est dit dans les vidéos, du début à la fin. La plupart de celles de Lumni ne s'ouvrent que depuis la France.
+- **Écarté** : quatre vidéos de Lumni, car leur page contient une erreur, et les cours d'educmat.fr, qui sont à trous.
+
 ## Leviers d’apprentissage retenus
 
 L’entrelacement a les preuves les plus nettes au collège ; l’espacement et les exemples corrigés suivent avec des effets moyens. Les âges sont ceux des études, pas ceux du site.
