@@ -68,7 +68,7 @@ const OFFICIELLES = [
   ["l1", "Résoudre : –2x = 3", "{–3/2}", [["5", 17.9, /on divise par –2/], ["3/2", 20.5, /avec son signe/], ["–6", 13.4, /ne multiplie pas/]]],
   ["r3", "10^{3} × 10^{5} =", "10^{8}", [["10^15", 18.2, /On ajoute les exposants/], ["100^8", 14.5, /La base ne change pas/], ["100^15", 9.9, /La base ne change pas/]]],
   ["c4", "{4/5} – {1/3} =", "{7/15}", [["3/2", 23.3, /On ne soustrait pas/], ["1/5", 5.9, /le numérateur change aussi/], ["3/8", 4.9, /On n'ajoute pas/]]],
-  ["r14", "CM(+3 %) =", "1,03", [["0,03", 40.7, /hausse seule/], ["3", 13.8, /÷ 100/], ["1,3", 12.7, /pas 0,3/]]],
+  ["r14", "CM(+3 %) =", "1,03", [["0,03", 40.7, /hausse seule/], ["3", 13.8, /÷ 100/], ["1,3", 12.7, /pas 0,3/]], "autre"], /* le ministère demande « x augmenté de 3 % » (x + 0,03…) : trop différent pour être compté */
   ["a9", "5 kg coûtent 8 € ; 10 kg :", "16 €", [["4", 11.5, /d'abord le prix/], ["13", 6.6, /on multiplie/], ["6,25", 2.4, ""]]],
 ];
 (async () => {
@@ -97,14 +97,14 @@ const OFFICIELLES = [
   t(`${bon[0]} bonnes réponses : aucun conseil`, !bon[1].length, bon[1].slice(0, 5).join(" | "));
   /* les mauvaises réponses comptées par le ministère */
   let vues = 0, tout = 0;
-  for (const [c, q, a, D] of OFFICIELLES) for (const [g, part, m] of D) {
+  for (const [c, q, a, D, autre] of OFFICIELLES) for (const [g, part, m] of D) {
     const [ok, z] = await p.evaluate(([q, g]) => [__T("juger")(q, g).ok, __T("enMots")(__T("piste")(q, g)).replace(/\u00a0/g, " ")], [[q, a, c, q], g]);
-    tout++; if (z) vues++;
+    if (!autre) { tout++; if (z) vues++; }
     t(`officielle : ${q} ${g} (${part} % des élèves)`, !ok && (m ? m.test(z) : !z), z || "aucun conseil");
-    if (process.argv.includes("--liste")) console.log(`${String(part).padStart(5)} %  ${q} ${g}  →  ${z || "—"}`);
+    if (process.argv.includes("--liste")) console.log(`${String(part).padStart(5)} %  ${q} ${g}  →  ${z || "—"}${autre ? "  (question différente, non comptée)" : ""}`);
   }
   t("la page n'a pas d'erreur", !o.errs.length, o.errs.join());
   await o.close();
-  console.log((mal ? "ÉCHEC  " : "OK     ") + `erreurs fréquentes : ${CAS.length} erreurs, ${essais} essais ; ${vues} des ${tout} mauvaises réponses comptées par la DEPP ont leur conseil` + (mal ? ` : ${mal} défaut(s)` : ""));
+  console.log((mal ? "ÉCHEC  " : "OK     ") + `erreurs fréquentes : ${CAS.length} erreurs, ${essais} essais ; ${vues} des ${tout} mauvaises réponses comptées par la DEPP sur ${OFFICIELLES.filter((x) => !x[4]).length} questions ont leur conseil` + (mal ? ` : ${mal} défaut(s)` : ""));
   process.exit(mal ? 1 : 0);
 })();
