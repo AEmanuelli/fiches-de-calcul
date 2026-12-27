@@ -382,13 +382,44 @@ const SCHEMA = {
 };
 function schema(d) { const f = d && SCHEMA[d[0]]; if (!f) return ""; try { return f(...d.slice(1)) || ""; } catch (x) { return ""; } }
 
+/* ---------- puissances : un escalier de 10, ou des tuiles qu'on compte ---------- */
+const haut = (b, n) => `${b}<tspan dy="-7" font-size="11.5">${n < 0 ? "–" + -n : n}</tspan>`;
+function puiss(q) {
+  let m;
+  if ((m = /^10\^\{(–?\d+)\} =$/.exec(q))) { /* 1, puis × 10 ou ÷ 10 à chaque marche */
+    const n = pn(m[1]), N = abs(n), s = n < 0 ? "÷ 10" : "× 10"; if (N < 2 || N > 7) return "";
+    const val = k => (n < 0 ? (k ? "0," + "0".repeat(k - 1) + "1" : "1") : esp("1" + "0".repeat(k))), K = N < 5 ? Array.from({ length: N + 1 }, (_, k) => k) : [0, 1, -1, N - 1, N];
+    const L = K.map(k => (k < 0 ? 26 : Math.max(40, larg(val(k)) * .9 + 12))), g = Math.max(8, (320 - 8 - L.reduce((a, b) => a + b, 0)) / (K.length - 1)), W = 8 + L.reduce((a, b) => a + b, 0) + g * (K.length - 1); let x = 4, c = ""; const X = [];
+    K.forEach((k, i) => { X.push(x + L[i] / 2); c += k < 0 ? txt(x + 13, 70, "…", "middle", "b") : rect(x, 50, L[i], 30, "t1 " + (k === N ? "cle" : "c1"), 4) + txt(x + L[i] / 2, 70, val(k), "middle", k === N ? "ck" : "") + txt(x + L[i] / 2, 100, haut("10", n < 0 ? -k : k), "middle", k === N ? "b" : "g"); x += L[i] + g; });
+    K.forEach((k, i) => { if (i && k >= 0 && K[i - 1] >= 0) c += bond(X[i - 1], X[i], 46, 11, s); });
+    return svg(W, 108, c, `On part de 1 et on ${n < 0 ? "divise" : "multiplie"} par 10, ${N} fois : ${val(1)}, ${N > 2 ? "puis " + val(2) + ", " : ""}${N > 3 ? "et ainsi de suite, " : ""}jusqu'à ${val(N)}.`);
+  }
+  if ((m = /^(\d+|[a-z])\^\{(\d+)\} ([×÷]) \1\^\{(\d+)\} =$/.exec(q))) { /* on compte les facteurs */
+    const a = +m[2], b = +m[4], f = m[3] === "×", n = f ? a + b : a, w = 30; if (!a || !b || n > 9 || !f && b >= a) return "";
+    let c = "", x = (320 - n * w - 14) / 2; const x0 = x, t = i => (f ? (i < a ? "c1" : "c3") : i < a - b ? "c1" : "ote"), r = f ? n : a - b;
+    for (let i = 0; i < n; i++) { if (i === (f ? a : a - b)) x += 14; c += rect(x, 36, w, 28, "t1 " + t(i), 3) + txt(x + w / 2, 55, m[1], "middle", !f && i >= a - b ? "g" : ""); x += w; }
+    const k = f ? a : a - b, xm = x0 + k * w;
+    c += f ? accolade(x0 + 1, xm - 1, 28, "", false) + txt((x0 + xm) / 2, 18, haut(m[1], a)) + accolade(xm + 15, x - 1, 28, "", false) + txt((xm + 14 + x) / 2, 18, haut(m[1], b)) + sous(x0 + 1, x - 1, 72, "") + txt(160, 92, haut(m[1], r), "middle", "b")
+      : accolade(x0 + 1, x - 1, 28, "", false) + txt((x0 + x) / 2, 18, haut(m[1], a)) + sous(x0 + 1, xm - 1, 72, "") + txt((x0 + xm) / 2, 92, haut(m[1], r), "middle", "b") + txt((xm + 14 + x) / 2, 84, "enlevés", "middle", "g");
+    return svg(320, 100, c, f ? `${a} fois ${m[1]}, puis ${b} fois ${m[1]} : en tout ${n} fois ${m[1]}.` : `${a} fois ${m[1]}, on en enlève ${b} : il en reste ${r}.`);
+  }
+  return "";
+}
+/* un nombre au carré : un carré de petits carreaux */
+function auCarre(q) {
+  const m = /^(\d+)² =$/.exec(q), n = m && +m[1]; if (!n || n < 2 || n > 12) return "";
+  const s = Math.min(16, 132 / n), T = n * s, x = 160 - T / 2, y = 6; let c = rect(x, y, T, T, "t c1");
+  for (let i = 1; i < n; i++) c += ligne([x + i * s, y], [x + i * s, y + T], "f") + ligne([x, y + i * s], [x + T, y + i * s], "f");
+  return svg(320, T + 34, c + txt(160, y + T + 20, String(n)) + txt(x + T + 14, y + T / 2 + 5, String(n)), `Un carré de ${n} carreaux sur ${n}.`);
+}
+
 /* ---------- ce que le site appelle ---------- */
 const QUESTION = { r5: triRect, r7: triRect, r17: triRect, r8: thales, c9: angles, a10: plan, c10: plan, a12: hasard, c12: hasard, r9: hasard };
 const SOLUTION = {
   a1: decimaux, a2: posee, a3: decimaux, a6: fractions, a7: fractions, c4: fractions, s3: fractions, a8: pourcents, a9: proportion, a11: duree,
   a13: (q, r) => { const m = /^(.*) … (.*) : /.exec(q); return /\{/.test(q) ? fractions(q, r) : deuxPoints(m[1], m[2]); }, c13: (q, r) => { const m = /^(.*) … (.*) : /.exec(q); return /\{/.test(q) ? fractions(q, r) : deuxPoints(m[1], m[2]); },
   c2: relatifs, r1: relatifs, c8: (q, r) => (/%/.test(q) ? pourcents(q, r) : proportion(q, r)), c11: pourcents, r11: proportion, r13: pourcents, r14: pourcents, s4: pourcents,
-  r10: mediane, r15: mediane, s5: (q, r) => (/^[\[\]]/.test(r) ? intervalle(r) : ""), s10: (q, r) => intervalle(r), s7: distrib, s11: repere, s12: repere
+  r10: mediane, r15: mediane, s5: (q, r) => (/^[\[\]]/.test(r) ? intervalle(r) : ""), s10: (q, r) => intervalle(r), s7: distrib, s11: repere, s12: repere, r3: puiss, s1: puiss, c5: auCarre
 };
 function enonce(q, code) { const f = QUESTION[code]; if (!f) return ""; try { return f(q) || ""; } catch (x) { return ""; } }
 function solution(q, rep, code) { const f = SOLUTION[code] || QUESTION[code]; if (!f) return ""; try { return f(q, rep) || ""; } catch (x) { return ""; } }

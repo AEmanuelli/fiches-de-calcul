@@ -27,7 +27,7 @@ L'accueil dit d'abord à quoi sert le site, puis pose une seule question : « Qu
 - **Au retour** : plus de présentation. Ce qui est commencé (séance, test, feuille) ou le dernier chapitre imprimé vient en premier. La classe et le nombre de fiches sont gardés, et se changent sur la feuille.
 - **« Autre chose »** montre tout le site sur un écran.
 - **« Passer »**, la recherche et les onglets évitent la question. Le bouton « Me guider » y ramène depuis les autres pages.
-- **Pourquoi reprendre en arrière ?** (`/#pourquoi`) explique en un écran l'idée des étages, avec une équation de 3e qui bloque à cause des fractions de 5e.
+- **Comment on avance ici** (`/#pourquoi`) explique en un écran l'idée des étages, avec une équation de 3e et les fractions de 5e : on part de ce que l'élève sait, et rien n'est obligatoire.
 
 | Adresse | Ce qu'on voit |
 | --- | --- |
@@ -35,7 +35,8 @@ L'accueil dit d'abord à quoi sert le site, puis pose une seule question : « Qu
 | `/#troisieme`, `/#brevet`, `/#flash`… | La page demandée |
 | `/#fiche-r8` | Une fiche, sur la page de sa classe |
 | `/#carte-r8` | Un chapitre sur la carte : avant, après, et ce que demande le programme |
-| `/#pourquoi` | Pourquoi reprendre en arrière ? |
+| `/#pourquoi` | Comment on avance ici |
+| `/#programme-quatrieme` | Tout le programme d'une classe : ce qui s'entraîne ici, où apprendre le reste, ce qu'il reste |
 | `/#exemple-r8-12` | Un exemple corrigé ; un autre nombre donne un autre exemple |
 | `/#feuille-b2-17` | Une feuille précise et son corrigé (fiche, test ou brevet blanc) |
 | `/?feuille=…` | L'entraînement, avec la demande d'accord pour la feuille du professeur |
@@ -51,6 +52,8 @@ La classe, le nombre de fiches et une séance commencée (gardée deux jours) re
 - **Quatrième** : relatifs, priorités, fractions, puissances de 10, réduire et développer, équations, Pythagore, proportionnalité, statistiques, pourcentages.
 - **Troisième** : brevets blancs d'entraînement générés (sujets inédits, pas des annales) en trois niveaux (format 2026 : 9 automatismes dont 4 QCM pour 6 points sans calculatrice, puis problèmes pour 12 points et 2 points de rédaction, avec figures, Scratch et corrigé détaillé), facteurs premiers, notation scientifique, identités remarquables, équations, Thalès, trigonométrie, fonctions affines, probabilités. La page **Brevet** réunit les sujets blancs et les annales : elle renvoie aux PDF des vrais sujets (sessions 2026 et 2025, sujets de référence éduscol) et à leurs corrigés, sans les recopier.
 - **Seconde** : automatismes du programme 2026 (puissances, racines, fractions, pourcentages, intervalles, conversions, développer, factoriser, isoler une variable, inéquations, repère, droites et systèmes, images).
+- **Programme de l'année** (à la demande : bas de page, page de chaque classe, carte, recherche) : les 194 notions des programmes officiels, de la 6e à la 2nde. Le site en entraîne 76 ; elles se remplissent avec les résultats de l'élève. Les autres renvoient à une vidéo, une simulation ou des exercices corrigés, et l'élève les coche lui-même. « Ce qu'il me reste » cache ce qui est su. Chaque notion cite sa phrase officielle et sa page.
+- **Voir en images** : pour chaque chapitre, des vidéos courtes ou des simulations d'autres sites (Lumni, PhET, Yvan Monka, Paul Olivier, Hedacademy…), repliées sous l'exemple, sous la solution après une erreur, et sur la carte. Rien n'est chargé avant de toucher un lien.
 - **S'entraîner** :
   - *Test de départ* : une vingtaine de questions, de la 6e à la 2nde, sans demander la classe, pour situer l'élève **dans chaque compétence** (« Fractions : jusqu'en 5e, Équations : jusqu'en 4e »). Il se met en pause, se reprend, et peut s'arrêter dès la 12e question.
   - *Séance du jour* : un ou deux essais sur des questions manquées, les chapitres qui risquent d'être oubliés, puis le chapitre suivant. Un chapitre nouveau commence par un exemple, puis un exemple à finir, puis des questions de la plus simple à la plus difficile. Après une erreur ou « Je ne sais pas » : la solution de cette question, étape par étape, un dessin quand il aide, un conseil si l'erreur est connue, et une question jumelle avant la fin.
@@ -114,6 +117,7 @@ Partent avec le message : la page ouverte (ou la question) et le type d'appareil
 | `js/problemes.js` | Les 58 modèles de problèmes, leurs étapes et les erreurs fréquentes |
 | `js/erreurs.js` | Les erreurs fréquentes, reconnues à leur résultat, avec la part d'élèves qui les font à l'entrée en 2nde (DEPP) |
 | `js/attendus.js` | Pour chaque chapitre, la phrase du programme en vigueur et la page du texte officiel |
+| `js/programme.js` | Tout le programme de la 6e à la 2nde, notion par notion, et les liens vers des vidéos, des simulations et des exercices corrigés |
 | `js/memoire.js` | Quand revoir un chapitre ou un produit (FSRS-6), et les astuces des tables |
 | `google/script.gs` | Le script Google, recopié dans `index.html` |
 | `sw.js` | La copie du site pour les moments sans connexion |
@@ -130,7 +134,7 @@ Si un fichier de `js/` ne charge pas, le site marche sans lui. Après avoir modi
 - **Les détails** : `tests/site/details.js` rejoue chaque défaut trouvé en relisant le site écran par écran : corrigé à part, deuxième élève, page rechargée, contraste de la carte, caractères et largeurs sur le papier.
 - **Sans connexion** : `tests/hors-connexion.js`.
 - **Les erreurs fréquentes** : `tests/erreurs.js` fabrique exprès 51 erreurs sur de vraies questions, vérifie que le bon conseil arrive et recalcule chaque égalité écrite dedans. `--liste` montre les mauvaises réponses comptées par le ministère et le conseil donné.
-- **Le programme** : `tests/attendus.js` contrôle que chaque chapitre a sa phrase officielle ; avec `--textes`, il télécharge les six textes en vigueur et vérifie chaque phrase, mot pour mot, à la bonne page.
+- **Le programme** : `tests/attendus.js` contrôle que chaque chapitre a sa phrase officielle ; avec `--textes`, il télécharge les six textes en vigueur et vérifie chaque phrase, mot pour mot, à la bonne page. `tests/programme.js --textes` fait de même pour tout le programme, puis cherche dans l'autre sens : aucun objectif officiel ne doit manquer. `tests/programme.js --liens` ouvre chacun des liens vers un autre site ; à relancer de temps en temps, car un lien meurt sans prévenir.
 - **Les textes** : `node tests/textes.js <dossier hors du dépôt>` fait afficher tout le site et relève chaque phrase une seule fois, avec un exemple rempli quand les nombres changent. Il faut en plus le paquet npm `acorn`.
 - **Les avis** : `tests/site/avis.js` écrit et signale devant un faux formulaire Google. Aucun message ne part vraiment.
 

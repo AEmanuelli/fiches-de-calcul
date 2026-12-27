@@ -300,27 +300,27 @@ function decale(t, n) {
 function puissances(q, A) {
   let m;
   if ((m = /^(\S+?)\^\{(–?\d+)\} ([×÷]) \1\^\{(–?\d+)\} =$/.exec(q))) {
-    const a = pn(m[2]), b = pn(m[4]), f = m[3] === "×", r = f ? a + b : a - b, S = [e(f ? "On multiplie deux puissances du même nombre : on ajoute les exposants." : "On divise deux puissances du même nombre : on soustrait les exposants.", nf(a) + (f ? " + " : " – ") + P(b) + " = " + nf(r))];
-    S.push(e(r === 0 ? "Un nombre à la puissance 0 vaut 1." : r === 1 ? "La puissance 1, c'est le nombre lui-même." : "On garde " + m[1] + " et on écrit le nouvel exposant.", m[1] + ex(a) + " " + m[3] + " " + m[1] + ex(b) + " = " + (r === 0 || r === 1 ? m[1] + ex(r) + " = " : "") + A));
+    const a = pn(m[2]), b = pn(m[4]), f = m[3] === "×", r = f ? a + b : a - b, S = [e(f ? "On multiplie : on ajoute les exposants, les petits chiffres en haut." : "On divise : on soustrait les exposants, les petits chiffres en haut.", nf(a) + (f ? " + " : " – ") + P(b) + " = " + nf(r))];
+    S.push(e(r === 0 ? "Un nombre à la puissance 0 vaut 1." : r === 1 ? "La puissance 1, c'est le nombre lui-même." : "On garde " + m[1] + ", avec ce nouveau petit chiffre.", m[1] + ex(a) + " " + m[3] + " " + m[1] + ex(b) + " = " + (r === 0 || r === 1 ? m[1] + ex(r) + " = " : "") + A));
     return S;
   }
   if ((m = /^\((\d+|[ax])\^\{(–?\d+)\}\)\^\{(–?\d+)\} =$/.exec(q))) {
     const a = pn(m[2]), b = pn(m[3]);
-    return [e("Une puissance de puissance : on multiplie les exposants.", P(a) + " × " + P(b) + " = " + nf(a * b)), e("On garde " + m[1] + ".", "(" + m[1] + ex(a) + ")" + ex(b) + " = " + A)];
+    return [e((b > 1 && b < 5 ? m[1] + ex(a) + " est écrit " + b + " fois. " : "") + "On multiplie les exposants, les petits chiffres en haut.", P(a) + " × " + P(b) + " = " + nf(a * b)), e("On garde " + m[1] + ".", "(" + m[1] + ex(a) + ")" + ex(b) + " = " + A)];
   }
   if ((m = /^\((\d+)([ax])\)\^\{(\d)\} =$/.exec(q))) return [e("L'exposant porte sur les deux facteurs.", "(" + m[1] + m[2] + ")" + ex(+m[3]) + " = " + m[1] + ex(+m[3]) + " × " + m[2] + ex(+m[3])), e("On calcule le nombre.", m[1] + ex(+m[3]) + " = " + nf(Math.pow(+m[1], +m[3])) + ", donc " + A)];
   if ((m = /^10\^\{(–?\d+)\} =$/.exec(q))) {
     const a = pn(m[1]);
     if (a === 0) return [e("Un nombre à la puissance 0 vaut 1.", "10^{0} = 1")];
-    if (a < 0) return [e("Un exposant négatif : c'est l'inverse.", "10" + ex(a) + " = {1/" + esp("1" + "0".repeat(-a)) + "}"), e("Le 1 est au " + (a === -1 ? "1er" : -a + "e") + " rang après la virgule.", "10" + ex(a) + " = " + A)];
-    return [e("10" + ex(a) + ", c'est 1 suivi de " + pl(a, "zéro") + ".", "10" + ex(a) + " = " + A)];
+    if (a < 0) return [e("Le signe – en haut veut dire « on divise ». On part de 1 et on divise " + (a === -1 ? "une" : -a) + " fois par 10.", "10" + ex(a) + " = " + (a > -5 ? "1" + " ÷ 10".repeat(-a) + " = " : "") + "{1/" + esp("1" + "0".repeat(-a)) + "}"), e("Le 1 est le " + (a === -1 ? "1er" : -a + "e") + " chiffre après la virgule.", "10" + ex(a) + " = " + A)];
+    return (a > 1 && a < 7 ? [e("Le petit " + a + " en haut dit combien de fois on écrit 10.", "10" + ex(a) + " = " + Array(a).fill("10").join(" × "))] : []).concat(e("C'est 1 suivi de " + pl(a, "zéro") + ".", "10" + ex(a) + " = " + A));
   }
   if ((m = /^(–?)(\(–\d+\)|\d+)\^\{(–?\d+)\} =$/.exec(q))) {
     const b = pn(m[2].replace(/[()]/g, "")), n = pn(m[3]), dv = pn(m[3].replace(M, "")), v = Math.pow(b, dv), S = [];
     if (n === 0) return [e("Un nombre non nul à la puissance 0 vaut 1.", m[2] + "^{0} = 1")].concat(m[1] ? [e("Le signe – est devant la puissance.", m[1] + m[2] + "^{0} = –1")] : []);
     if (n === 1) return [e("La puissance 1, c'est le nombre lui-même.", m[2] + "^{1} = " + nf(b))].concat(m[1] ? [e("Le signe – est devant.", A)] : []);
-    if (dv > 1) S.push(e((n < 0 ? "On calcule d'abord avec l'exposant positif. " : "") + (b < 0 ? (dv % 2 ? "Un nombre impair de signes – : le résultat est négatif." : "Un nombre pair de signes – : le résultat est positif.") : "On multiplie " + b + " par lui-même : " + dv + " facteurs."), m[2] + ex(dv) + " = " + Array(dv).fill(P(b)).join(" × ") + " = " + nf(v)));
-    if (n < 0) S.push(e("Un exposant négatif : c'est l'inverse.", m[2] + ex(n) + " = " + (v < 0 ? "{1/–" + esp(-v) + "} = " : "") + A));
+    if (dv > 1) S.push(e((n < 0 ? "On calcule d'abord sans le signe – du haut. " : "") + (b < 0 ? (dv % 2 ? "Un nombre impair de signes – : le résultat est négatif." : "Un nombre pair de signes – : le résultat est positif.") : "On multiplie " + b + " par lui-même : " + dv + " facteurs."), m[2] + ex(dv) + " = " + Array(dv).fill(P(b)).join(" × ") + " = " + nf(v)));
+    if (n < 0) S.push(e("Le signe – en haut veut dire « 1 divisé par ce résultat ».", m[2] + ex(n) + " = " + (v < 0 ? "{1/–" + esp(-v) + "} = " : "") + A));
     if (m[1]) S.push(e("La puissance passe avant le signe –. Le signe – reste devant.", M + b + ex(n) + " = " + A));
     return S;
   }
@@ -330,7 +330,7 @@ function puissances(q, A) {
   }
   if ((m = /^([\d ]+(?:,\d+)?) =$/.exec(q))) {
     const r = /^(\S+) × 10\^\{(–?\d+)\}$/.exec(A), n = pn(r[2]);
-    return [e("On place la virgule après le premier chiffre qui n'est pas zéro.", r[1]), e("Pour revenir à " + m[1] + ", il faut décaler la virgule de " + rangs(abs(n)) + " vers la " + (n > 0 ? "droite : l'exposant est positif." : "gauche : l'exposant est négatif."), m[1] + " = " + A)];
+    return [e("On place la virgule après le premier chiffre qui n'est pas zéro.", r[1]), e("Pour revenir à " + m[1] + ", il faut décaler la virgule de " + rangs(abs(n)) + " vers la " + (n > 0 ? "droite : pas de signe – en haut." : "gauche : on met un signe – en haut."), m[1] + " = " + A)];
   }
   return null;
 }

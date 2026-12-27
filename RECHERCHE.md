@@ -10,14 +10,14 @@ Le site s’appuie sur trois leviers solides en maths : mélanger les types d’
 - **Probable** : l’espacement, les exemples corrigés, les exemples à finir, les schémas et le corrigé immédiat aident, avec des effets plus faibles en vraie classe qu’en laboratoire.
 - **Non vérifié** : l’effet du site lui-même, fiches et séance du jour ; le temps réel pour imprimer ; l’usage par les familles.
 
-## Pourquoi « réflexes », et pourquoi reprendre en arrière
+## Pourquoi « réflexes », et pourquoi avancer par étages
 
-La première phrase du site dit qu'un réflexe laisse la tête libre pour réfléchir. La page « Pourquoi reprendre en arrière ? » dit qu'en maths, chaque étage porte le suivant. Voici ce qui soutient ces deux idées, et ce qui les contredit.
+La première phrase du site parle de réflexes : ce qui vient tout seul laisse la tête libre pour réfléchir. La page « Comment on avance ici » dit qu'en maths, chaque étage porte le suivant. Voici ce qui soutient ces deux idées, et ce qui les contredit.
 
 - **Pour les réflexes** : le programme du collège dit que les automatismes libèrent la mémoire de travail ; après entraînement, des multiplications ne l'occupent presque plus (Tronsky 2005).
 - **Contre** : s'entraîner aux calculs de base améliore les calculs, pas les problèmes (Fuchs et coll. 2009). Le site ajoute donc des problèmes, et ne dit nulle part que les réflexes suffisent. Il ne promet pas non plus moins d'anxiété (Sammallahti et coll. 2026).
 - **Pour les étages** : l'aisance avec les fractions vers 10 ans annonce celle en algèbre vers 16 ans, dans deux pays (Siegler et coll. 2012).
-- **Contre** : une avance prise tôt s'efface presque entièrement en quelques années (Bailey et coll. 2018) ; tout reprendre du début aide moins que revenir juste sur ce qui manque (TNTP et Zearn 2021) ; et le sociologue qui a opposé savoirs « verticaux » et « horizontaux » range les maths du côté horizontal (Bernstein 1999). Le site dit donc : reviens juste à l'étage qui manque, puis remonte ; et les maths ne sont pas une seule tour.
+- **Contre** : une avance prise tôt s'efface presque entièrement en quelques années (Bailey et coll. 2018) ; tout reprendre du début aide moins que revenir juste sur ce qui manque (TNTP et Zearn 2021) ; et le sociologue qui a opposé savoirs « verticaux » et « horizontaux » range les maths du côté horizontal (Bernstein 1999). Le site dit donc : si tes bases tiennent, tu avances directement ; s'il manque un étage, le site te le propose, et c'est toi qui choisis. Et les maths ne sont pas une seule tour.
 
 ## Leviers d’apprentissage retenus
 

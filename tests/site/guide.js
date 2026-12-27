@@ -49,8 +49,8 @@ const T = {
       await o.close();
     }
     const o = await go(), p = o.page, g = (await p.innerText("#guide")).replace(/\s+/g, " ");
-    t("le pitch choisi, mot pour mot", g.includes("2 + 2 ? La réponse est venue toute seule : c'est un réflexe. Ici, tu entraînes tes réflexes en maths, à ton rythme, en plus des cours. Les réflexes laissent la tête libre pour réfléchir."));
-    t("une seule question", (g.match(/\?/g) || []).length === 3 && /Qu'est-ce qui t'aiderait \?/.test(g)); /* 2 + 2 ?, le lien « Pourquoi », la question */
+    t("le pitch choisi, mot pour mot", g.includes("2 + 2 ? La réponse est venue toute seule : c'est un réflexe. Ici, tu entraînes les autres : fractions, équations, Pythagore. Chaque erreur est expliquée, pas à pas. À ton rythme, en plus des cours."));
+    t("une seule question", (g.match(/\?/g) || []).length === 2 && /Qu'est-ce qui t'aiderait \?/.test(g)); /* 2 + 2 ?, puis la question */
     t("six besoins au même niveau, et « Autre chose »", (await p.$$eval("#guide .gch button", (B) => B.map((b) => b.dataset.v))).join() === SIX.join() && (await p.locator('#guide [data-v="tout"]').isVisible()) && !(await p.locator("#guide .fort").count()));
     t("personne n'est trié : ni élève, ni parent, ni enseignant", !/élève|parent|enseignant|professeur/i.test(g));
     t("tutoiement, sans aucun « vous »", /t'aiderait/.test(g) && !/\b(vous|votre|vos)\b/i.test(g));
@@ -58,7 +58,7 @@ const T = {
     t("on peut passer ou chercher tout de suite, sans menu", (await p.locator("#skip").isVisible()) && (await p.locator("#q").isVisible()) && !(await p.locator("#nav").isVisible()));
     await p.click('#guide a[href="#pourquoi"]');
     await p.waitForSelector(".pq");
-    t("« Pourquoi reprendre en arrière ? » : à un clic", /Pourquoi reprendre en arrière/.test(await p.innerText("#h1")) && (await p.locator(".pq").isVisible()));
+    t("« Comment on avance ici » : à un clic", /Comment on avance ici/.test(await p.innerText("#h1")) && (await p.locator(".pq").isVisible()));
     await p.goBack();
     await p.waitForSelector("#guide .pit");
     t("et retour au même écran", /2 \+ 2/.test(await titre(p)));
@@ -360,7 +360,7 @@ const T = {
       ["une fiche, ancienne forme", "#p-c4", (p) => p.locator("#p-c4 .buy .pn").isVisible()],
       ["un encadrement", "#fiche-d2", (p) => p.locator("#p-enc").isVisible()],
       ["un chapitre de la carte", "#carte-r8", async (p) => /Thalès/.test(await p.innerText("#kd")) && (await p.locator('#kg [data-kn="r8"]').isVisible())],
-      ["pourquoi reprendre en arrière", "#pourquoi", (p) => p.locator(".pq").isVisible()],
+      ["comment on avance ici", "#pourquoi", (p) => p.locator(".pq").isVisible()],
       ["un exemple corrigé", "#exemple-r8-12", async (p) => /Thalès/.test(await p.innerText("#h1")) && (await p.locator(".exv .sol").isVisible())],
       ["un problème corrigé", "#exemple-pb4-4-7", (p) => p.locator(".exv .phr").isVisible()],
       ["une feuille et son corrigé", "#feuille-b2-17", async (p) => /Brevet blanc/.test(await p.innerText("#h1")) && (await p.locator(".fvue .sheet").count()) === 2 && (await p.locator("#fvi").isVisible())],
@@ -410,7 +410,7 @@ const T = {
     }
     t(`plan du site : ${bons} entrées sur ${n} mènent quelque part`, bons === n && n >= 19);
     const plan = await p.evaluate(() => { location.hash = "#tout"; return new Promise((f) => setTimeout(() => f(document.getElementById("catalog").innerText), 120)); });
-    t("cours, annales, brevets blancs, flash, suivi : tout y est", ["Cours", "Annales", "Brevets blancs", "Questions flash", "Suivre mes élèves", "Tables", "Carte", "Tests A et B", "Un mois de feuilles", "Une fiche par élève", "Pourquoi reprendre"].every((k) => plan.includes(k)));
+    t("cours, annales, brevets blancs, flash, suivi : tout y est", ["Cours", "Annales", "Brevets blancs", "Questions flash", "Suivre mes élèves", "Tables", "Carte", "Tests A et B", "Un mois de feuilles", "Une fiche par élève", "Comment on avance ici", "Programme de l'année"].every((k) => plan.includes(k)));
     t("et quelqu'un à qui écrire", /Il manque quelque chose/.test(plan));
     /* « Par où commencer » suit les six mêmes besoins, et chaque lien y mène */
     for (const k of [...SIX, "tout"]) {
@@ -471,10 +471,11 @@ const T = {
     t("la carte montre ses étages sus et la suite", (await p.locator(".kn.est").count()) > 8 && (await p.locator(".kn.nxt").count()) > 0 && !o.errs.length);
     await o.close();
   },
-  /* « Pourquoi reprendre en arrière ? » : l'exemple est juste, la limite est dans la même phrase, les liens marchent */
+  /* « Comment on avance ici » : l'exemple est juste, la limite est dans la même phrase, les liens marchent */
   async pourquoi(t) {
     const o = await go({ width: 390, height: 844 }, {}, "#pourquoi"), p = o.page, s = (await p.innerText(".pq")).replace(/\s+/g, " ");
     t("il ne remplace pas les cours", /Ce site ne remplace pas les cours/.test(s));
+    t("rien ne dit qu'il faut revenir en arrière : on part de ce qu'on sait, et on choisit", /part de ce que tu sais déjà/.test(s) && /tu avances directement/.test(s) && /toujours toi qui choisis/.test(s) && !/en arrière|en dessous|remonte|reviens|il faut/i.test(s));
     const f = await p.$$eval(".pqe .f", (F) => F.map((x) => [...x.querySelectorAll("span")].map((y) => +y.textContent)));
     const [a, b, c, d] = f.map(([n, m]) => n / m), X = c + d;
     t(`l'équation est juste : x = ${f[2].join("/")} + ${f[3].join("/")}`, f.length === 4 && Math.abs(5 * X - a - (4 * X + b)) < 1e-12);
@@ -488,10 +489,10 @@ const T = {
     await p.goto(o.url + "?z=1#pourquoi");
     await p.click('[data-pq="c4"]');
     await p.waitForSelector("#qb");
-    t("revoir les fractions de 5e : la leçon commence", (await p.evaluate(() => __T("TS").les.code)) === "c4");
+    t("entraîner les fractions : la leçon commence", (await p.evaluate(() => __T("TS").les.code)) === "c4");
     await p.goto(o.url + "?z=2#pourquoi");
     await p.click('.pq a[href="#carte-l2"]');
-    t("tous les étages en dessous : la carte", /Équations · 3e/.test(await p.innerText("#kd h3")));
+    t("voir tous les étages : la carte", /Équations · 3e/.test(await p.innerText("#kd h3")));
     t("0 erreur " + o.errs, !o.errs.length);
     await o.close();
   },
@@ -542,7 +543,7 @@ const T = {
     t("Échap referme la recherche", !(await p.locator("#sres").isVisible()));
     await p.fill("#q", "pourquoi");
     await p.waitForSelector(".hit");
-    t("« pourquoi » se trouve aussi par la recherche", /Pourquoi reprendre en arrière/.test(await p.innerText("#sres")));
+    t("« pourquoi » se trouve aussi par la recherche", /Comment on avance ici/.test(await p.innerText("#sres")));
     t("0 erreur " + o.errs, !o.errs.length);
     await o.close();
   },
