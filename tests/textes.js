@@ -14,6 +14,8 @@ const DEB = 0xf0000, FIN = 0x10fffd; /* zone privée d'Unicode : un signe par ph
 const inventaire = []; /* { fichier, ligne, t, dans } ; l'indice est la marque, « dans » la table ou la fonction qui contient la phrase */
 let dans = "", force = false;
 const LETTRES = /[A-Za-zÀ-ÿœŒ]{2,}/;
+/* js/programme.js : une phrase officielle, avec sa page, ne se corrige pas ; une liste de clés (« dec arr », « prio|6 07-02 ») sert à la machine */
+const autre = (t, f) => /programme\.js$/.test(f) && (/^~?(\w+\/)?\d+:/.test(t) || /\|/.test(t) || /^[\w-]{11}$/.test(t) || /^[a-z]\w*( \w+)*$/.test(t));
 /* un mot isolé en minuscules sans accent est presque toujours un nom de code (« quatrieme », « click ») */
 const phrase = (t) => LETTRES.test(t) && (/\s/.test(t.trim()) || /[À-ÿœŒ’']/.test(t) || /^[A-ZÀ-Þ][a-zà-ÿœ]/.test(t.trim())) && !/^[\s\d.,:;(){}#%-]*$/.test(t);
 const technique = (t) => /^(https?:|data:|M\d|#[\w-]+$|\.[\w-]+|[\w-]+:[\w#(]|[a-z-]+=)|^[\w./-]+\.(js|png|svg|pdf|woff|webmanifest)$|xmlns|viewBox/.test(t.trim()) || /^[\w-]+(\s+[\w-]+)*\s*\{/.test(t.trim());
@@ -23,7 +25,7 @@ const mot = (id) => String.fromCodePoint(DEB + id);
 const LUS = /^(aria-label|placeholder|alt|title)$/;
 const marque = (texte, fichier, ligne, etat = { balise: false, attr: null, q: "" }, gabarit = false) => {
   const pose = (t) => {
-    if (!(force ? LETTRES.test(t) : phrase(t)) || technique(t)) return t;
+    if (!(force ? LETTRES.test(t) : phrase(t)) || technique(t) || autre(t, fichier)) return t;
     const [, a, c, z] = t.match(/^(\s*)([\s\S]*?)(\s*)$/);
     inventaire.push({ fichier, ligne, t: c, dans });
     return a + mot(inventaire.length - 1) + c + String.fromCodePoint(FIN) + z;

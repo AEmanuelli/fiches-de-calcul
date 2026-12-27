@@ -27,6 +27,13 @@ sc("accueil", {}, async (p) => {
 for (const [k, code] of [["séance commencée", place + `T("startJour")();const l=T("TS").les;l.i=2;l.log=[{ok:true,c:"r1",k:"q"}];T("gardeLec")()`], ["test en pause", `T("nouveau")("MOI");T("me")().enc={...T("newTest")(.9,1),n:7};T("saveP")()`], ["une question faite", `T("nouveau")("AB");T("PR").list.LM={...T("me")()};T("me")().enc={...T("newTest")(.9,1),n:1};T("saveP")()`], ["séance du jour", place + `T("PR").list.LM=T("PR").list.MOI;T("PR").cur="LM";T("saveP")()`], ["dernier chapitre", ""]])
   sc("retour, " + k, { memoire: deja("troisieme", { der: "r8" }) }, async (p) => { await p.va(); if (code) await p.T(code); await p.va(); await p.lis("accueil", "Accueil au retour : " + k, "", { racine: "header,#guide" }); });
 sc("pourquoi", { memoire: deja() }, async (p) => { await p.va("#pourquoi"); await p.lis("accueil", "Comment on avance ici", "#pourquoi", { racine: "#hero,.shop" }); });
+/* le programme de chaque année, toutes les notions ouvertes ; puis les liens « Voir en images » de chaque chapitre */
+for (const [c, n] of [["sixieme", "6e"], ["cinquieme", "5e"], ["quatrieme", "4e"], ["troisieme", "3e"], ["seconde", "2nde"]])
+  sc("programme " + n, { memoire: deja() }, async (p) => { await p.va("#programme-" + c); await p.evaluate(() => document.querySelectorAll(".pgm details").forEach((d) => (d.open = true))); await p.lis("programme", "Programme › " + n, "#programme-" + c, { racine: "#hero,.shop", sauf: ".att p,.nt input" }); }); /* sans les phrases officielles, qui ne se corrigent pas */
+sc("voir en images", { memoire: deja() }, async (p) => {
+  await p.va("#programme-seconde"); await p.T(`document.getElementById("catalog").innerHTML=T("CK").map(c=>T("voirHTML")(c,"Voir en images")).join("")`);
+  await p.evaluate(() => document.querySelectorAll("#catalog details").forEach((d) => (d.open = true))); await p.lis("programme", "« Voir en images »", "", { racine: "#catalog" });
+});
 sc("feuille en cours", { memoire: deja("troisieme") }, async (p) => {
   await p.va("#troisieme"); await p.T(`T("add")("r8",2)`); await p.lis("fiches", "Barre « Ma feuille »", "#troisieme", { racine: ".fbar,#toast" });
   await p.T(`T("add")("r5",1)`); await p.lis("fiches", "Barre « Ma feuille »", "#troisieme", { racine: ".fbar,#toast" }); await p.click("#fopen"); await p.waitForTimeout(150); await p.lis("fiches", "Fenêtre « Ma feuille »", "#troisieme", { racine: "#fdlg" });

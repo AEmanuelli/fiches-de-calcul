@@ -72,6 +72,7 @@ const T = {
     await p.click("#tswitch");
     await accueil(o);
     await G(p, "besoin", "jour");
+    await p.waitForSelector("#tini");
     const x = await lire(p, "#tin");
     t("deuxième élève : personne ne se reconnaît par erreur dans « Moi »", /Premier élève/.test(x) && !/\bMoi\b/.test(x) && /Qui s'entraîne/.test(x) && !/vingtaine/.test(x));
     await p.fill("#tini", "CD");

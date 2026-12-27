@@ -15,7 +15,7 @@ function copie() {
   const i = html.lastIndexOf("\n}\n</script>");
   html = html.slice(0, i) + "\nwindow.__T=c=>eval(c);" + html.slice(i);
   const js = {};
-  for (const f of ["etapes", "dessins", "memoire", "problemes", "erreurs"]) js[f] = M.marquerScript(lire("js/" + f + ".js"), "js/" + f + ".js", 0, new Set());
+  for (const f of ["etapes", "dessins", "memoire", "problemes", "erreurs", "programme"]) js[f] = M.marquerScript(lire("js/" + f + ".js"), "js/" + f + ".js", 0, new Set());
   /* adresse des comptes ouverts à tous : vide aujourd'hui, les scènes peuvent la remplir pour lire les textes prévus */
   html = html.replace('const BASE=""', 'let BASE=""');
   return { html, js };
