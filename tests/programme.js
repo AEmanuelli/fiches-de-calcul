@@ -36,13 +36,25 @@ for (const x of L) {
 }
 t("chaque chapitre du site a au moins une vidéo ou une simulation", C.every((c) => voir[c] && voir[c].length && voir[c].every(Boolean)), C.filter((c) => !voir[c] || !voir[c].every(Boolean)).join());
 t("aucun chapitre inconnu dans les ressources", Object.keys(voir).every((c) => C.includes(c)));
+/* la carte : chaque notion placée une fois, des liens qui existent, jamais vers une classe plus haute, jamais en rond */
+const { notions, aide } = w.Programme, j = page.indexOf("const PRE={"), PRE = new Function("return " + page.slice(j + 10, page.indexOf("};", j) + 1))(), IDS = L.filter((x) => x.id).map((x) => x.id);
+const rangCh = (c) => { for (const d of dom) for (const n of Object.keys(d.r).map(Number).sort()) if (d.r[n].includes(c)) return n; return -1; }, rang = (c) => (notions[c] ? notions[c].ci : rangCh(c));
+const avantK = (c) => (notions[c] ? notions[c].av : [...(PRE[c] || []), ...(aide[c] || [])]), TOUTES = [...C, ...IDS];
+t("carte : les notions du programme, toutes, une fois", IDS.length === Object.keys(notions).length && IDS.every((x) => notions[x]), IDS.filter((x) => !notions[x]).join());
+t("carte : des bandes connues", IDS.every((x) => /^(es|tr|fi|me|do|pr|fr|nb|li|eq|fo|al)$/.test(notions[x].b)));
+for (const c of TOUTES) for (const p of avantK(c)) t(`carte : ${p} avant ${c}`, TOUTES.includes(p) && p !== c && rang(p) <= rang(c), "rang " + rang(p) + " puis " + rang(c));
+t("carte : jamais deux fois le même lien", TOUTES.every((c) => new Set(avantK(c)).size === avantK(c).length));
+t("carte : les aides vont d'une notion à un chapitre du site", Object.keys(aide).every((c) => C.includes(c) && aide[c].every((x) => notions[x])));
+const fini = new Set(), enRond = []; const suivre = (c, ch) => { if (ch.includes(c)) { enRond.push([...ch, c].join(" → ")); return; } if (fini.has(c)) return; avantK(c).forEach((p) => suivre(p, [...ch, c])); fini.add(c); };
+TOUTES.forEach((c) => suivre(c, [])); t("carte : aucune boucle", !enRond.length, enRond[0]);
+const SEULES = IDS.filter((x) => !avantK(x).length && !TOUTES.some((c) => avantK(c).includes(x))); t("carte : chaque notion est reliée à une autre", !SEULES.length, SEULES.join());
 /* tous les liens, une seule fois */
 const TOUS = new Map();
 for (const r of [...Object.values(voir).flat(), ...L.flatMap((x) => x.r)]) if (r) TOUS.set(r.u, r);
 /* les nombres écrits dans les documents sont ceux de la page : les lignes « petits problèmes » n'y sont pas comptées */
-const NOTIONS = L.filter((x) => !x.pb), ICI = NOTIONS.filter((x) => !x.id).length, doc = (f) => fs.readFileSync(path.join(R, f), "utf8");
+const IDSN = L.filter((x) => x.id).length, NOTIONS = L.filter((x) => !x.pb), ICI = NOTIONS.filter((x) => !x.id).length, doc = (f) => fs.readFileSync(path.join(R, f), "utf8");
 t("README.md donne les bons nombres", doc("README.md").includes(`les ${NOTIONS.length} notions des programmes officiels, de la 6e à la 2nde. Le site en entraîne ${ICI}`));
-t("RECHERCHE.md aussi", doc("RECHERCHE.md").includes(`Le site entraîne ${ICI} des ${NOTIONS.length} notions du programme`) && doc("RECHERCHE.md").includes(`les ${TOUS.size} adresses`));
+t("RECHERCHE.md aussi", doc("RECHERCHE.md").includes(`Le site entraîne ${ICI} des ${NOTIONS.length} notions du programme`) && doc("RECHERCHE.md").includes(`les ${TOUS.size} adresses`) && doc("RECHERCHE.md").includes(`les ${IDSN} autres notions`) && doc("README.md").includes(`les ${IDSN} notions qui s'apprennent ailleurs`));
 const HOTES = /^https:\/\/(www\.lumni\.fr\/video\/[a-z0-9-]+|www\.youtube\.com\/watch\?v=[\w-]{11}|phet\.colorado\.edu\/sims\/html\/[a-z-]+\/latest\/[a-z-]+_fr\.html|scaleofuniverse\.com\/fr|educmat\.fr\/categories\/exercices_maths\/(6eme|5eme|4eme|3eme|2de)\/[\w%-]+\.pdf)$/;
 t("que des sites choisis, en https", [...TOUS.keys()].every((u) => HOTES.test(u)), [...TOUS.keys()].filter((u) => !HOTES.test(u)).join(" "));
 t("un titre court pour chaque lien", [...TOUS.values()].every((r) => r.t.length <= 40 && r.t.length > 3), [...TOUS.values()].filter((r) => r.t.length > 40).map((r) => r.t).join(" ; "));

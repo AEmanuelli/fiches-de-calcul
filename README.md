@@ -34,7 +34,7 @@ L'accueil dit d'abord à quoi sert le site, puis pose une seule question : « Qu
 | `/` | La présentation à la première visite, puis la question |
 | `/#troisieme`, `/#brevet`, `/#flash`… | La page demandée |
 | `/#fiche-r8` | Une fiche, sur la page de sa classe |
-| `/#carte-r8` | Un chapitre sur la carte : avant, après, et ce que demande le programme |
+| `/#carte-r8`, `/#carte-5sym` | Un chapitre ou une autre notion sur la carte : avant, après, et ce que demande le programme |
 | `/#pourquoi` | Comment on avance ici |
 | `/#programme-quatrieme` | Tout le programme d'une classe : ce qui s'entraîne ici, où apprendre le reste, ce qu'il reste |
 | `/#exemple-r8-12` | Un exemple corrigé ; un autre nombre donne un autre exemple |
@@ -63,7 +63,7 @@ La classe, le nombre de fiches et une séance commencée (gardée deux jours) re
   - Pas de points, pas de série de jours, pas de classement : l'élève voit ses réponses justes, ses chapitres validés, et ce qu'il ne savait pas et sait maintenant.
 - **Questions flash** (pratique en classe) : 3, 5 ou 8 questions à projeter, sur les chapitres choisis ; réponse, puis solution pas à pas ; au clavier ou à la télécommande ; « Mêmes questions, autres nombres » pour reprendre une série.
 - **Mode d'emploi** et **Sources** : tout ce que le site sait faire, et les 110 sources sur lesquelles il s'appuie, avec ce qui a été lu de chacune.
-- **Carte des chapitres** : les 60 chapitres de la 6e à la 2nde et leurs liens. Un chapitre touché montre ce qu'il faut savoir avant, ce qu'il ouvre et la phrase du programme en vigueur, avec un lien vers la bonne page (`js/attendus.js`). Sur téléphone, la carte devient un immeuble, la 6e en bas ; après le test, la carte coche les chapitres acquis. Les liens sont décrits dans `PRE` (dans `index.html`) : le premier de chaque liste est le lien principal. Ils ont été établis à partir des programmes et sont à relire par un enseignant.
+- **Carte des maths** : tout le programme, de la 6e à la 2nde, sur un seul dessin. En couleur, les 60 chapitres du site ; en contour, les 115 notions qui s'apprennent ailleurs, avec leurs liens et une case « Je sais faire ». Une case touchée allume ce qu'il faut savoir avant et ce qu'elle ouvre, et montre la phrase du programme en vigueur, avec un lien vers la bonne page. « Chapitres du site » cache les autres notions. Sur téléphone, on voit une classe à la fois. Après le test, la carte coche les chapitres acquis. Les liens entre chapitres sont dans `PRE` (`index.html`), le premier de chaque liste étant le principal ; ceux des autres notions sont dans `CARTE` et `AIDE` (`js/programme.js`), qui ne changent rien à la séance du jour. Tous ont été établis à partir des programmes et sont à relire par un enseignant.
 
 ### Comment le test choisit ses questions
 

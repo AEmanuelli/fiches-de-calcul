@@ -91,6 +91,54 @@ const T = {
     t("rien n'est parti vers un autre site " + dehors.join(), !dehors.length);
     await fin(t, o);
   },
+  /* la carte des maths : les 60 chapitres et les notions qui s'apprennent ailleurs, reliés */
+  async carte(t) {
+    const o = await ouvre("#carte", { viewport: { width: 1280, height: 900 } }), p = o.page, nb = (s) => p.locator(s).count();
+    t("60 chapitres en couleur, 115 notions en contour", (await nb("#kg .kn:not(.kx)")) === 60 && (await nb("#kg .kn.kx")) === 115);
+    const r = await p.evaluate(() => {
+      const T = __T, { notions: N, aide: H } = window.Programme, PRE = T("PRE"), POS = T("POS"), out = [], av = (x) => (N[x] ? N[x].av : [...(PRE[x] || []), ...(H[x] || [])]), K = [...Object.keys(POS), ...Object.keys(N)], tr = [...document.querySelectorAll("#kg path")];
+      if (tr.length !== K.reduce((n, c) => n + av(c).length, 0)) out.push(tr.length + " traits");
+      if (tr.some((x) => (N[x.dataset.a] || N[x.dataset.b]) && getComputedStyle(x).opacity !== "0")) out.push("au repos, les traits des notions se voient");
+      for (const id in N) {
+        const b = document.querySelector(`#kg [data-kn="${id}"]`); b.click(); const k = document.getElementById("kd"), x = N[id], ap = K.filter((c) => av(c).includes(id));
+        if ([...k.querySelectorAll(".kl")].map((e) => e.dataset.kn).join() !== [...x.av, ...ap].join()) out.push(id + " : avant ou après");
+        if (!k.querySelector("h3").textContent.replace(/\u00a0/g, " ").startsWith(x.n)) out.push(id + " : nom");
+        if (k.querySelectorAll(".kou .vl a").length !== x.r.length || !x.r.length && !k.querySelector(".kou [data-avis]")) out.push(id + " : où l'apprendre");
+        if (!k.querySelector(".att a") || !k.querySelector(`[data-nt="${id}"]`) || k.querySelector("[data-kles]")) out.push(id + " : programme ou case");
+        const A = new Set([id]), monte = (c) => av(c).forEach((q) => { if (!A.has(q)) { A.add(q); monte(q); } }); monte(id);
+        const on = [...document.querySelectorAll("#kg .kn.on")].map((e) => e.dataset.kn).sort().join(); if (on !== [...new Set([...A, ...ap])].sort().join()) out.push(id + " : cases allumées");
+        if ([...document.querySelectorAll("#kg path.on")].length < x.av.length + ap.length) out.push(id + " : traits allumés");
+        if (b.closest(".kcell") !== b.closest(".kc").children[x.ci]) out.push(id + " : colonne");
+        b.click();
+      }
+      return out;
+    });
+    t("chaque notion : avant, après, où l'apprendre, le programme, sa colonne " + r.slice(0, 4).join(), !r.length);
+    await p.click('#kg [data-kn="5sym"]'); await p.waitForTimeout(300); t("touchée, ses traits apparaissent", await p.evaluate(() => [...document.querySelectorAll("#kg path.on")].every((x) => getComputedStyle(x).opacity === "1")));
+    await p.check('#kd [data-nt="5sym"]'); t("« je sais faire » coche la case de la carte", (await nb('#kg [data-kn="5sym"].acq')) === 1 && /tu sais faire/.test(await p.locator('#kg [data-kn="5sym"] .sr').textContent()));
+    await p.goto(o.url + "?z=1#programme-cinquieme"); t("et celle du programme", await p.isChecked('[data-nt="5sym"]'));
+    await p.locator('.nt:has([data-nt="5sym"]) summary').first().click(); await p.locator('.nt:has([data-nt="5sym"]) a[href="#carte-5sym"]').click(); await p.waitForSelector("#kd h3");
+    t("du programme à la carte", /La symétrie centrale · 5e/.test((await p.innerText("#kd h3")).replace(/\u00a0/g, " ")) && (await nb('#kg [data-kn="5sym"].acq.me')) === 1);
+    await p.click('[data-kto=""]'); t("« Chapitres du site » : les 60 chapitres et leurs 89 liens", (await nb("#kg .kn")) === 60 && (await nb("#kg path")) === 89 && (await nb("#kd h3")) === 0 && (await p.evaluate(() => document.activeElement.dataset.kto)) === "");
+    await p.click('#kg [data-kn="r5"]'); t("sans les notions, un chapitre ne cite que des chapitres", !(await p.$$eval("#kd .kl", (L) => L.some((x) => window.Programme.notions[x.dataset.kn]))));
+    await p.click('[data-kto="1"]'); t("la case choisie reste choisie", /Pythagore/.test(await p.innerText("#kd h3")) && (await nb("#kg .kn")) === 175);
+    await p.evaluate(() => { document.querySelector('[data-kto=""]').click(); location.hash = "#carte-2arb"; }); await p.waitForFunction(() => /arbre/.test((document.querySelector("#kd h3") || {}).textContent || "")); t("un lien vers une notion la montre toujours", (await nb("#kg .kn")) === 175);
+    for (const w of [320, 390, 768, 1024, 1280]) { await p.setViewportSize({ width: w, height: 800 }); await p.waitForTimeout(60); t(`carte, ${w} px : rien ne dépasse, aucun nom coupé`, (await larg(p)) <= 0 && (await p.evaluate(() => [...document.querySelectorAll("#kg .kn")].filter((x) => x.offsetParent && !x.matches(".acq")).every((x) => x.scrollWidth <= x.clientWidth + 1 && x.scrollHeight <= x.clientHeight + 1)))); } /* la coche verte déborde exprès */
+    await p.evaluate(() => scrollTo(0, 2200)); await p.waitForTimeout(80); t("en descendant, les classes restent visibles", await p.evaluate(() => { const a = document.querySelector(".kh").getBoundingClientRect(), b = document.querySelector("header").getBoundingClientRect(); return a.top >= b.bottom - 2 && a.top < 200; }));
+    /* sur téléphone : une classe à la fois, et le panneau passe de l'une à l'autre */
+    await p.setViewportSize(TEL); await p.goto(o.url + "?z=2#carte-5rel"); await p.waitForSelector("#kd h3"); const cl = () => p.locator('#niv [aria-pressed="true"]').innerText();
+    t("téléphone : la classe de la notion s'ouvre", (await cl()) === "5e" && (await p.locator('#kg [data-kn="5rel"]').isVisible()) && !(await p.locator('#kg [data-kn="6dro"]').isVisible()));
+    await p.click('#kd [data-kn="6dro"]'); t("téléphone : une case du panneau change de classe", (await cl()) === "6e" && (await p.locator('#kg [data-kn="6dro"]').isVisible()) && (await p.evaluate(() => document.activeElement.dataset.kn)) === "6dro");
+    t("téléphone : le panneau laisse voir la carte, ses boutons entiers", await p.evaluate(() => { const z = document.getElementById("kd").getBoundingClientRect(); return z.height < innerHeight * 0.65 && [...document.querySelectorAll("#kd .act>*")].every((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().right <= z.right); }));
+    await p.click('#niv [data-kcl="4"]'); t("téléphone : un onglet montre sa classe", (await p.locator('#kg [data-kn="2vec"]').isVisible()) && !(await p.locator('#kg [data-kn="6dro"]').isVisible()));
+    t("téléphone : des cases assez hautes", await p.evaluate(() => [...document.querySelectorAll("#kg .kn")].filter((x) => x.offsetParent).every((x) => x.offsetHeight >= 40)));
+    /* au clavier */
+    await p.focus('#kg [data-kn="2vec"]'); await p.keyboard.press("Enter"); t("au clavier : Entrée ouvre la case", /Les vecteurs/.test(await p.innerText("#kd h3")));
+    await fin(t, o);
+    /* si js/programme.js ne charge pas, la carte des 60 chapitres marche comme avant */
+    const o2 = await L.ouvrir({ vu: true, viewport: { width: 1280, height: 800 } }); await o2.page.route("**/js/programme.js*", (x) => x.abort()); await o2.page.goto(o2.url + "#carte"); await o2.page.locator("#kg .kn").first().waitFor();
+    t("sans le programme : 60 chapitres, pas de bouton en trop", (await o2.page.locator("#kg .kn").count()) === 60 && !(await o2.page.locator("[data-kto]").count())); await o2.close();
+  },
   /* au clavier, et lisible par un lecteur d'écran */
   async clavier(t) {
     const o = await ouvre("#programme-seconde"), p = o.page;

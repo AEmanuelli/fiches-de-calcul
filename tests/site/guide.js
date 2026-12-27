@@ -433,13 +433,13 @@ const T = {
       const o = await go(vp, {}, "#carte"), p = o.page;
       const C = await p.evaluate(() => Object.keys(__T("POS")));
       const bon = await p.evaluate((C) => {
-        const T = __T, PRE = T("PRE"), CN = T("CN"), POS = T("POS"), thN = T("thN"), aval = T("aval"), out = [];
+        const T = __T, PRE = T("PRE"), CN = T("CN"), POS = T("POS"), { notions: N, aide: H } = window.Programme, av = (x) => (N[x] ? N[x].av : [...(PRE[x] || []), ...(H[x] || [])]), aval = (c) => [...Object.keys(POS), ...Object.keys(N)].filter((x) => av(x).includes(c)), out = [];
         for (const c of C) {
           const b = document.querySelector(`#kg [data-kn="${c}"]`);
           if (!b) { out.push(c + " absent"); continue; }
           b.click();
           const k = document.getElementById("kd"), l = [...k.querySelectorAll(".kl")].map((x) => x.dataset.kn), a = k.querySelector(".att"), h = a && [...a.querySelectorAll("a")];
-          if (l.join() !== [...(PRE[c] || []), ...aval(c)].join()) out.push(c + " : avant ou après");
+          if (l.join() !== [...av(c), ...aval(c)].join()) out.push(c + " : avant ou après");
           if (!k.querySelector("h3").textContent.includes(CN[POS[c].ci])) out.push(c + " : classe");
           if (!a || a.open || !/^« .{12,} »$/s.test(a.querySelector("p").textContent.replace(/\u00a0/g, " "))) out.push(c + " : programme");
           if (!h || !h.length || !h.every((x) => /^https:\/\/(www\.education\.gouv\.fr|eduscol\.education\.fr)\/.+#page=\d+$/.test(x.href) && x.rel === "noopener")) out.push(c + " : lien officiel");
@@ -449,8 +449,10 @@ const T = {
       }, C);
       t(`carte (${vp.width}) : ${C.length} chapitres, avant, après et programme pour chacun ${bon}`, C.length === 60 && !bon.length && Object.keys(A.ch).length === 60);
       if (vp.width < 760) {
-        const e = await p.$$eval(".ke section h2", (H) => H.map((h) => h.textContent));
-        t("sur téléphone : un immeuble, la 6e en bas", e.join() === "2nde,3e,4e,5e,6e" && !(await p.locator(".kw").count()));
+        t("sur téléphone, tout le programme : une classe à la fois", (await p.locator(".ke section:visible").count()) === 1 && (await p.locator("#niv [data-kcl]:visible").count()) === 5);
+        await p.click('[data-kto=""]');
+        const e = await p.$$eval(".ke section h2", (H) => H.filter((h) => h.offsetParent).map((h) => h.textContent));
+        t("les chapitres du site seulement : un immeuble, la 6e en bas", e.join() === "2nde,3e,4e,5e,6e" && !(await p.locator(".kw").count()));
         await p.click('#kg [data-kn="l2"]');
         const on = await p.$$eval("#kg .on", (B) => B.map((b) => b.dataset.kn));
         t("les étages sous une équation de 3e descendent jusqu'aux fractions", ["l1", "r4", "s3", "c4", "a6"].every((c) => on.includes(c)) && on.includes("p2"));

@@ -102,14 +102,15 @@ for (const [h, partie, nom] of [["fiches", "fiches", "Tables et bases"], ["sixie
   sc("page " + nom, { memoire: deja("troisieme") }, async (p) => { await p.va("#" + h); await p.lis(partie, nom, "#" + h, { racine: "header,#hero,#mix,.shop,#train,.foot", sauf: "#qb,.qbox" }); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(80); await p.lis(partie, nom + ", au téléphone", "#" + h, { racine: "header,#hero,#mix,.shop,#train,.foot", sauf: "#qb,.qbox" }); await p.setViewportSize({ width: 1280, height: 900 }); if (h === "troisieme") { await p.click('[data-mfmt="long"]'); await p.lis(partie, nom, "#" + h, { racine: "#mix" }); await p.T(`T("HIST").r8={n:1,last:"2026-01-01"};T("renderCatalog")()`); await p.lis(partie, nom + ", à refaire", "#" + h, { racine: ".due" }); } });
 /* la carte : les phrases du programme sont des textes officiels, relevées à part */
 sc("carte", { memoire: deja() }, async (p) => {
-  await p.va("#carte"); await p.lis("carte", "Carte des chapitres", "#carte", { racine: "#hero,.shop" });
+  await p.va("#carte"); await p.lis("carte", "Carte des maths", "#carte", { racine: "#hero,.shop", sauf: ".kx" }); /* les noms des notions sont relevés avec le programme */
   for (const c of ["a1", "r5", "s8", "l2"]) { await p.va("#carte-" + c); await p.lis("carte", "Carte, un chapitre", "#carte-" + c, { racine: "#kd", sauf: ".att p" }); }
+  for (const c of ["6med", "6mot"]) { await p.va("#carte-" + c); await p.lis("carte", "Carte, une notion à apprendre ailleurs", "#carte-" + c, { racine: "#kd", sauf: ".att p,.kl,.vl,h3" }); }
   await p.va("#carte-l2"); await p.click(".att summary"); await p.lis("carte", "Carte, ce que demande le programme", "#carte-l2", { racine: ".att summary,.att a" });
-  await p.setViewportSize({ width: 390, height: 844 }); await p.va("#carte"); await p.lis("carte", "Carte, au téléphone", "#carte", { racine: "#hero,.shop" }); await p.setViewportSize({ width: 1280, height: 900 });
+  await p.setViewportSize({ width: 390, height: 844 }); await p.va("#carte"); await p.lis("carte", "Carte, au téléphone", "#carte", { racine: "#hero,.shop", sauf: ".kx" }); await p.setViewportSize({ width: 1280, height: 900 });
   const A = JSON.parse(await p.T(`return JSON.stringify(window.Attendus)`));
   for (const c in A.ch) for (const [k, n, t] of A.ch[c]) ajoute({ m: t, s: "texte officiel", partie: "apart", lieu: "Texte officiel › " + A.textes[k][0] + ", page " + n, lien: "#carte-" + c });
   for (const c in A.notes) ajoute({ m: A.notes[c], s: "note", partie: "carte", lieu: "Carte, note sur le programme", lien: "#carte-" + c });
-  await p.T(place); await p.va("#carte"); await p.lis("carte", "Carte, après le test", "#carte", { racine: ".shop" }); await p.T(`T("PR").list.AB=T("PR").list.MOI;T("PR").cur="AB";T("renderCatalog")()`); await p.lis("carte", "Carte, après le test", "#carte", { racine: ".klg" });
+  await p.T(place); await p.va("#carte"); await p.lis("carte", "Carte, après le test", "#carte", { racine: ".shop", sauf: ".kx" }); await p.T(`T("PR").list.AB=T("PR").list.MOI;T("PR").cur="AB";T("renderCatalog")()`); await p.lis("carte", "Carte, après le test", "#carte", { racine: ".klg" });
 });
 sc("flash", { memoire: deja("troisieme") }, async (p) => {
   const L = (e) => p.lis("flash", "Questions flash" + e, "#flash", { racine: "#hero,.shop,#proj" }); await p.va("#flash"); await L(""); await p.click('[data-fall="0"]'); await L(", aucun chapitre"); await p.click('[data-fall="1"]'); await p.click("#flgo"); await L(", projetées"); await p.keyboard.press(" "); await L(", réponse"); await p.keyboard.press("s"); await L(", solution");

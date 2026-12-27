@@ -95,7 +95,7 @@ Ces idées s’inspirent d’autres domaines. Aucune n’a d’étude relue ici 
 - Au plus quatre questions de rappel par séance, dont deux erreurs anciennes ; un problème les jours sans chapitre nouveau.
 - Après deux échecs, laisser le chapitre se reposer trois jours et avancer ailleurs.
 - Refaire une question jumelle juste après une erreur.
-- Les liens de la carte des chapitres, et cinq correspondances partielles avec le programme (nombres premiers, ratios, priorités en 4e, expression d'une fonction affine, images en 2nde), à relire par des enseignants.
+- Les liens de la carte des maths, entre les 60 chapitres et vers les 115 autres notions, et cinq correspondances partielles avec le programme (nombres premiers, ratios, priorités en 4e, expression d'une fonction affine, images en 2nde), à relire par des enseignants.
 
 Ces réglages ont été essayés sur des élèves simulés : les séances font 5 à 13 écrans et aucun élève simulé ne reste bloqué. Ce n’est pas une preuve d’efficacité.
 

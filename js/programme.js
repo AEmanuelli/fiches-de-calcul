@@ -415,6 +415,31 @@
       ]]
     ] }
   };
+  /* ---- la carte : la bande d'une notion, puis ce qu'il faut savoir avant, le plus important d'abord ----
+     Chapitres du site (a1, c4…) ou autres notions (6dro…). Établi d'après l'ordre des programmes, pas encore relu par un enseignant.
+     Bandes : es espace et repérage, tr symétries et vecteurs, fi figures, me grandeurs et mesures, al programmer et raisonner ; les autres sont les compétences du site. */
+  var CARTE = {
+    "6gra": "nb", "6dro": "nb a1", "6enc": "nb a13", "6zer": "nb a3", "6quo": "fr a5", "6sch": "eq a2 a5", "6mot": "li",
+    "6lon": "me a3", "6com": "me a10", "6cva": "me 6lon a10", "6vol": "me 6cub", "6dis": "fi", "6cer": "fi 6dis", "6med": "fi 6dis", "6ang": "fi", "6bis": "fi 6ang",
+    "6tri": "fi 6cer 6ang", "6cir": "fi 6med 6tri", "6sym": "tr 6med", "6cub": "es", "6don": "do", "6has": "do a12", "6pro": "pr a5", "6ech": "pr a9 6lon", "6alg": "al",
+    "5exp": "nb c1", "5dis": "nb c1", "5mul": "nb a5", "5rel": "nb 6dro", "5for": "li 6mot c1", "5tes": "eq 5for", "5rep": "es 5rel", "5sol": "es 6cub", "5cyl": "me c10",
+    "5con": "me 6vol 6cva", "5sym": "tr 6sym", "5ang": "fi 6ang 5sym", "5tri": "fi 6tri", "5dro": "fi 6med 5tri", "5par": "fi 5sym", "5dia": "do 6don", "5has": "do 6has c12",
+    "5pro": "pr 6pro", "5fon": "fo 5rep 5for", "5pgm": "al 6alg",
+    "4pre": "nb r3", "4pui": "nb c5", "4rac": "nb c5", "4sim": "fr c4 c3", "4div": "nb 5mul c3", "4prg": "li r4", "4meq": "eq 5for l1", "4dia": "do 5dia 6ang c8", "4gra": "pr 5rep c8",
+    "4fon": "fo 5fon", "4rpy": "fi r5", "4rth": "fi r8", "4ega": "fi 5tri", "4tra": "tr 5par", "4agr": "tr c8", "4vol": "me 5cyl", "4pat": "es 5sol", "4esp": "es 5rep 5sol",
+    "4con": "me r11 a11", "4dem": "fi 5par 5dro", "4pgm": "al 5pgm",
+    "3rac": "nb 4rac r5", "3irr": "fr 4sim r6", "3div": "nb 4div r6", "3meq": "eq 4meq l2", "3his": "do 5dia", "3deu": "do r9", "3fre": "do 5has r9", "3lin": "fo 4gra 4fon", "3gra": "fo 4fon",
+    "3tra": "fo r12", "3mod": "fo r12 3gra", "3pap": "fi r8", "3sem": "fi 4ega 4agr", "3rot": "tr 5sym 6ang", "3hom": "tr 4agr r8", "3bou": "me 4vol c5", "3sec": "es 4pat", "3ter": "es 4esp 6ang",
+    "3gra2": "me 4con 5con", "3dem": "fi 4dem 4rpy 4rth", "3pgm": "al 4pgm",
+    "2ens": "nb 3irr 4rac", "2par": "nb 5mul s7", "2irr": "fr 3irr", "2enc": "nb 6enc 2ens", "2con": "me 3gra2 r3", "2quo": "eq p2", "2ine": "eq s10", "2sig": "eq s10 p2", "2vec": "tr 4tra",
+    "2col": "tr 2vec s11", "2dro": "fo s12 2col", "2geo": "fi 3dem s11", "2lir": "fo 3gra", "2def": "fo s13 s5", "2ref": "fo s13 2lir", "2res": "fo 2lir s5", "2var": "fo 2lir s5",
+    "2aff": "fo 3tra 2sig", "2mod": "fo 3mod 2var", "2pct": "pr r14", "2moy": "do r10", "2dis": "do r10", "2tab": "do c11 r14", "2arb": "do 2tab 3deu", "2rep": "do 3fre",
+    "2log": "al 3dem", "2pya": "al 3pgm", "2pyb": "al 2pya s13"
+  };
+  /* des notions qui aident un chapitre du site : montrées sur la carte, jamais imposées par la séance du jour */
+  var AIDE = { a4: "6zer", a6: "6quo", a9: "6pro", a10: "6cer", c9: "6ang", c2: "5rel", c13: "5rel", c3: "5mul", c6: "5for 5dis", c7: "5tes 6sch", c8: "5pro", c10: "6vol", c11: "5dia",
+    r3: "6gra", r5: "4rac", r8: "4agr", r11: "6ech", r12: "3lin", s1: "4pui", s2: "4rac", s11: "5rep", s12: "3tra" };
+
   /* mise en forme : une notion = { n nom, c [chapitres], id, pb, r [ressources], f feuille, o [[texte, page, phrase, entraînée ici]] } */
   var K, out = {};
   for (K in AN) (function (cl) {
@@ -430,5 +455,11 @@
   })(K);
   var voir = {};
   for (K in VOIR) voir[K] = VOIR[K].split(" ").map(res);
-  window.Programme = { an: out, voir: voir, voirK: VOIR, res: res, cles: Object.keys(LUMNI).concat(Object.keys(TUBE), Object.keys(PHET), Object.keys(WEB)) };
+  /* les notions que le site n'entraîne pas, par identifiant, pour la carte : cl classe, ci son rang, b bande, av à savoir avant */
+  var notions = {}, aide = {}, rang = 0;
+  for (K in out) (function (cl, ci) {
+    out[cl].forEach(function (d) { d.l.forEach(function (x) { if (x.id && CARTE[x.id]) { var m = CARTE[x.id].split(" "); x.cl = cl; x.ci = ci; x.b = m[0]; x.av = m.slice(1); notions[x.id] = x; } }); });
+  })(K, rang++);
+  for (K in AIDE) aide[K] = AIDE[K].split(" ");
+  window.Programme = { an: out, notions: notions, aide: aide, voir: voir, voirK: VOIR, res: res, cles: Object.keys(LUMNI).concat(Object.keys(TUBE), Object.keys(PHET), Object.keys(WEB)) };
 })();
